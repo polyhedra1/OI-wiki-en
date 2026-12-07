@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410">
+  <rect width="960" height="410" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111"/>
+    </marker>
+  </defs>
+  <style>
+    .edge { stroke: #4a4a4a; stroke-width: 2.2; }
+    .node { fill: #63a3cc; }
+    .hi   { fill: #bcc164; }
+    .val  { font-family: Georgia, serif; font-size: 20px; fill: #111; text-anchor: middle; }
+    .prio { font-family: Georgia, serif; font-size: 20px; fill: #fff; text-anchor: middle; }
+    .lbl  { font-family: Helvetica, Arial, sans-serif; font-size: 14px; fill: #222; text-anchor: middle; }
+    .leg  { font-family: Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #222; }
+  </style>
+  <!-- Left tree (Reverse [3, 5]) -->
+  <line x1="126" y1="54" x2="62" y2="140" class="edge"/>
+  <line x1="126" y1="54" x2="192" y2="140" class="edge"/>
+  <line x1="192" y1="140" x2="246" y2="216" class="edge"/>
+  <line x1="246" y1="216" x2="180" y2="326" class="edge"/>
+  <g transform="translate(126,54)"><circle r="22" class="node"/><text x="-8" y="7" class="val">2</text><text x="8" y="7" class="prio">1</text></g>
+  <g transform="translate(62,140)"><circle r="22" class="node"/><text x="-8" y="7" class="val">1</text><text x="8" y="7" class="prio">3</text></g>
+  <g transform="translate(192,140)"><circle r="22" class="node"/><text x="-8" y="7" class="val">5</text><text x="8" y="7" class="prio">2</text></g>
+  <g transform="translate(246,216)"><circle r="22" class="hi"/><text x="-8" y="7" class="val">3</text><text x="8" y="7" class="prio">4</text></g>
+  <g transform="translate(180,326)"><circle r="22" class="hi"/><text x="-8" y="7" class="val">4</text><text x="8" y="7" class="prio">5</text></g>
+  <text x="150" y="388" class="lbl">In-order: [1, 2, <tspan font-weight="700">5, 4, 3</tspan>]</text>
+
+  <!-- Left arrow -->
+  <text x="362" y="192" class="lbl">Reverse [3, 5]</text>
+  <line x1="412" y1="208" x2="314" y2="208" stroke="#111" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Legend -->
+  <rect x="308" y="256" width="122" height="94" rx="10" fill="#d4d4d4"/>
+  <circle cx="324" cy="274" r="7" class="node"/><text x="336" y="278" class="leg">Node</text>
+  <circle cx="324" cy="296" r="7" class="hi"/><text x="336" y="300" class="leg">Swapped node</text>
+  <text x="324" y="320" font-family="Georgia, serif" font-size="14" fill="#fff" text-anchor="middle">1</text><text x="336" y="319" class="leg">Heap priority</text>
+  <text x="324" y="340" font-family="Georgia, serif" font-size="14" fill="#111" text-anchor="middle">1</text><text x="336" y="339" class="leg">Tree value (val)</text>
+
+  <!-- Center tree (Original) -->
+  <line x1="504" y1="54" x2="440" y2="140" class="edge"/>
+  <line x1="504" y1="54" x2="570" y2="140" class="edge"/>
+  <line x1="570" y1="140" x2="522" y2="216" class="edge"/>
+  <line x1="522" y1="216" x2="586" y2="326" class="edge"/>
+  <g transform="translate(504,54)"><circle r="22" class="node"/><text x="-8" y="7" class="val">2</text><text x="8" y="7" class="prio">1</text></g>
+  <g transform="translate(440,140)"><circle r="22" class="node"/><text x="-8" y="7" class="val">1</text><text x="8" y="7" class="prio">3</text></g>
+  <g transform="translate(570,140)"><circle r="22" class="node"/><text x="-8" y="7" class="val">5</text><text x="8" y="7" class="prio">2</text></g>
+  <g transform="translate(522,216)"><circle r="22" class="node"/><text x="-8" y="7" class="val">3</text><text x="8" y="7" class="prio">4</text></g>
+  <g transform="translate(586,326)"><circle r="22" class="node"/><text x="-8" y="7" class="val">4</text><text x="8" y="7" class="prio">5</text></g>
+  <text x="515" y="388" class="lbl">In-order: [1, 2, 3, 4, 5]</text>
+
+  <!-- Right arrow -->
+  <text x="674" y="192" class="lbl">Reverse [3, 4]</text>
+  <line x1="624" y1="208" x2="722" y2="208" stroke="#111" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Right tree (Reverse [3, 4]) -->
+  <line x1="840" y1="54" x2="776" y2="140" class="edge"/>
+  <line x1="840" y1="54" x2="906" y2="140" class="edge"/>
+  <line x1="906" y1="140" x2="854" y2="216" class="edge"/>
+  <line x1="854" y1="216" x2="796" y2="326" class="edge"/>
+  <g transform="translate(840,54)"><circle r="22" class="node"/><text x="-8" y="7" class="val">2</text><text x="8" y="7" class="prio">1</text></g>
+  <g transform="translate(776,140)"><circle r="22" class="node"/><text x="-8" y="7" class="val">1</text><text x="8" y="7" class="prio">3</text></g>
+  <g transform="translate(906,140)"><circle r="22" class="node"/><text x="-8" y="7" class="val">5</text><text x="8" y="7" class="prio">2</text></g>
+  <g transform="translate(854,216)"><circle r="22" class="node"/><text x="-8" y="7" class="val">3</text><text x="8" y="7" class="prio">4</text></g>
+  <g transform="translate(796,326)"><circle r="22" class="hi"/><text x="-8" y="7" class="val">4</text><text x="8" y="7" class="prio">5</text></g>
+  <text x="845" y="388" class="lbl">In-order: [1, 2, <tspan font-weight="700">4, 3</tspan>, 5]</text>
+</svg>

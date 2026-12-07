@@ -1,0 +1,238 @@
+## Entringer Numbers
+
+The Entringer number (Entringer number, [OEIS A008281](http://oeis.org/A008281)) $E(n,k)$ is the number of permutations of $0$ to $n$ (total $n+1$ numbers) satisfying the following conditions:
+
+-   The first element is $k$;
+-   The next element is smaller than the first, the next is larger than the previous, the next is smaller than the previous, and so on, such that the size relationship between adjacent elements follows this alternating pattern.
+
+The initial values of the Entringer numbers are:
+
+$$
+E(0,0)=1
+$$
+
+$$
+E(n,0)=0,n>0
+$$
+
+They satisfy the recurrence relation:
+
+$$
+E(n,k)=E(n,k-1)+E(n-1,n-k)
+$$
+
+## Seidel–Entringer–Arnold Triangle
+
+A properly arranged triangular array of Entringer numbers is called the Seidel–Entringer–Arnold triangle (Seidel–Entringer–Arnold triangle, [OEIS A008280](http://oeis.org/A008280)). This triangle consists of the Entringer numbers $E(n,k)$ arranged in "ox-plowing order":
+
+$$
+\begin{aligned}
+& E(0,0) \\
+& E(1,0) \rightarrow E(1,1) \\
+& E(2,2) \leftarrow E(2,1) \leftarrow E(2,0) \\
+& E(3,0) \rightarrow E(3,1) \rightarrow E(3,2) \rightarrow E(3,3) \\
+& E(4,4) \leftarrow E(4,3) \leftarrow E(4,2) \leftarrow E(4,1) \leftarrow E(4,0)
+\end{aligned}
+$$
+
+That is:
+
+$$
+\begin{aligned}
+& 1 \\
+& 0 \rightarrow 1 \\
+& 1 \leftarrow 1 \leftarrow 0 \\
+& 0 \rightarrow 1 \rightarrow 2 \rightarrow 2 \\
+& 5 \leftarrow 5 \leftarrow 4 \leftarrow 2 \leftarrow 0
+\end{aligned}
+$$
+
+The advantage of arranging Entringer numbers in this way is that it is consistent with the recurrence relation $E(n,k)=E(n,k-1)+E(n-1,n-k)$, making it easy to memorize and understand.
+
+The Entringer numbers have an exponential generating function:
+
+$$
+\sum_{m=0}^\infty\sum_{n=0}^\infty E\left(m+n,\frac{1}{2}\left(m+n+{(-1)}^{m+n}(n-m)\right)\right)\frac{x^m}{m!}\frac{y^n}{n!}=\frac{\cos x+\sin x}{\cos (x+y)}
+$$
+
+The distribution of the coefficients of this generating function is actually a simple stretched deformation of the Seidel–Entringer–Arnold triangle above:
+
+$$
+\begin{array}{ccccc}
+E(0,0) & E(1,1) & E(2,0) & E(3,3) & E(4,0) \\
+E(1,0) & E(2,1) & E(3,2) & E(4,1) & \\
+E(2,2) & E(3,1) & E(4,2) & & \\
+E(3,0) & E(4,3) & & & \\
+E(4,4) & & & &
+\end{array}
+$$
+
+That is:
+
+$$
+\begin{aligned}
+& 1\quad 1\quad 0\quad 2\quad 0\\
+& 0\quad 1\quad 2\quad 2\\
+& 1\quad 1\quad 4\\
+& 0\quad 5\\
+& 5
+\end{aligned}
+$$
+
+## Zigzag Permutations
+
+A zigzag permutation is a permutation $c_1$ to $c_n$ of $1$ to $n$ such that no element $c_i$ lies between $c_{i-1}$ and $c_{i+1}$.
+
+For the number of zigzag permutations $Z_n$ ([OEIS A001250](http://oeis.org/A001250)), starting from $n=0$:
+
+$$
+1, 1, 2, 4, 10, 32, 122, 544, \cdots
+$$
+
+For example, the alternating permutations for the first few $n$ are:
+
+$$
+\begin{aligned}
+n=1: & \{1\}\\
+n=2: & \{1,2\}, \{2,1\}\\
+n=3: & \{1,3,2\}, \{2,1,3\}, \{2,3,1\}, \{3,1,2\}\\
+n=4: & \{1,3,2,4\}, \{1,4,2,3\}, \{2,1,4,3\}, \{2,3,1,4\}, \{2,4,1,3\}, \\
+& \{3,1,4,2\}, \{3,2,4,1\}, \{3,4,1,2\}, \{4,1,3,2\}, \{4,2,3,1\}
+\end{aligned}
+$$
+
+## Alternating Permutations and Zigzag Numbers
+
+(Note the distinction from "derangements".)
+
+For $n > 1$, every zigzag permutation reversed is still a zigzag permutation, so they can be paired up, meaning the total count must be even.
+
+Here is another way to pair them: divide zigzag permutations into alternating permutations and reverse alternating permutations.
+
+An alternating permutation has a first element greater than the second, with size relationships:
+
+$$
+c_1>c_2<c_3>\cdots
+$$
+
+A reverse alternating permutation has a first element smaller than the second, with size relationships:
+
+$$
+c_1<c_2>c_3<\cdots
+$$
+
+If we swap the positions of $1$ and $n$, $2$ and $n-1$, and so on, we can map the set of alternating permutations to the set of reverse alternating permutations. Therefore, the number of alternating permutations equals the number of reverse alternating permutations, which is exactly half of the total number of zigzag permutations.
+
+For $n > 1$, let:
+
+$$
+A_n=\frac{Z_n}{2}
+$$
+
+Define the initial values:
+
+$$
+A_0=A_1=1
+$$
+
+Here $A_n$ is called the zigzag number (Euler zigzag number, [OEIS A000111](http://oeis.org/A000111)), starting from $n=0$:
+
+$$
+1, 1, 1, 2, 5, 16, 61, 272, \cdots
+$$
+
+Next, let's try to solve for $A_n$.
+
+From $1$ to $n$, choosing $k$ numbers to form a subset can be done in $\dbinom{n}{k}$ ways.
+
+In this $k$-element subset, choosing a reverse alternating permutation $u$ gives $A_k$ ways; subtracting this $k$-element subset from the full set, choosing a reverse alternating permutation $v$ from the remaining $n-k$ elements gives $A_{n-k}$ ways.
+
+Consider an $(n+1)$-element permutation $w$, formed by taking $u$ reversed as the beginning, followed by $n+1$, and then $v$. Then $w$ must be a zigzag permutation, and any $(n+1)$-element zigzag permutation can be split at $n+1$ to obtain the corresponding reverse alternating permutations $u$ and $v$, where different $(n+1)$-element zigzag permutations correspond to different $u$ and $v$.
+
+Therefore, we have the recurrence relation:
+
+$$
+2A_{n+1}=\sum_{k=0}^n \dbinom{n}{k} A_k A_{n-k}
+$$
+
+$$
+2(n+1)\frac{A_{n+1}}{(n+1)!}=\sum_{k=0}^n \frac{A_k}{k!}\frac{A_{n-k}}{(n-k)!}
+$$
+
+This recurrence does not hold for $n=0$; the initial values $A_0$ and $A_1$ are both $1$.
+
+Clearly, this is a convolution of exponential generating functions. Assuming the exponential generating function of $A_n$ is $y$, we have the differential equation:
+
+$$
+2\frac{\mathrm{d}y}{\mathrm{d}x}=y^2+1
+$$
+
+The $+1$ on the right side of the equation is to handle the special case when $n=0$. The general solution to this equation is:
+
+$$
+y=\tan\left(\frac{1}{2}x+C\right)
+$$
+
+Substituting the $0$-th term as $1$, we obtain the particular solution:
+
+$$
+y=\tan x+\sec x
+$$
+
+The tangent function is an odd function, and the secant function is an even function; their sum forms the generating function for zigzag numbers.
+
+## Relationship Between Entringer Numbers and Zigzag Numbers
+
+According to the definition of Entringer numbers, $E(n,k)$ is the number of alternating permutations of $0$ to $n$ starting with $k$. Thus, Entringer numbers are related to zigzag numbers:
+
+$$
+A_n=E(n,n)
+$$
+
+There is also a reason for calling $A_n$ "zigzag numbers": let $E_n$ be the Euler numbers and $B_n$ be the Bernoulli numbers.
+
+When $n$ is even, the zigzag numbers with even indices are also called "secant numbers" $S_n$ or "zig numbers". They satisfy:
+
+$$
+A_n=(-1)^{n/2}E_n
+$$
+
+The first few terms are ([OEIS A000364](http://oeis.org/A000364)):
+
+$$
+1, 1, 5, 61, 1385, \cdots
+$$
+
+When $n$ is odd, the zigzag numbers with odd indices are also called "tangent numbers" $T_n$ or "zag numbers". They satisfy:
+
+$$
+A_n=\frac{(-1)^{(n-1)/2}2^{n+1}(2^{n+1}-1)B_{n+1}}{n+1}
+$$
+
+The first few terms are ([OEIS A000182](http://oeis.org/A000182)):
+
+$$
+1, 2, 16, 272, 7936, \cdots
+$$
+
+Thus, for the Taylor expansion at $x=0$, we can provide the secant and tangent numbers:
+
+$$
+\sec x=A_0+A_2\frac{x^2}{2!}+A_4\frac{x^4}{4!}+\cdots
+$$
+
+$$
+\tan x=A_1x+A_3\frac{x^3}{3!}+A_5\frac{x^5}{5!}+\cdots
+$$
+
+Or written together:
+
+$$
+\sec x+\tan x=A_0+A_1x+A_2\frac{x^2}{2!}+A_3\frac{x^3}{3!}+A_4\frac{x^4}{4!}+A_5\frac{x^5}{5!}+\cdots
+$$
+
+This forms the generating function for zigzag numbers.
+
+## References
+
+1.  [Alternating permutation - Wikipedia](https://en.wikipedia.org/wiki/Alternating_permutation)

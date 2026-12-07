@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500">
+  <rect width="960" height="500" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111"/>
+    </marker>
+  </defs>
+  <style>
+    .edge { stroke: #4a4a4a; stroke-width: 2.5; }
+    .node { fill: #63a3cc; }
+    .hi   { fill: #bcc164; }
+    .val  { font-family: Georgia, serif; font-size: 24px; fill: #111; text-anchor: middle; }
+    .prio { font-family: Georgia, serif; font-size: 24px; fill: #fff; text-anchor: middle; }
+    .lbl  { font-family: Helvetica, Arial, sans-serif; font-size: 14px; fill: #222; }
+    .big  { font-family: Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 600; fill: #111; text-anchor: middle; }
+  </style>
+  <!-- Legend -->
+  <rect x="18" y="370" width="166" height="106" rx="12" fill="#d4d4d4"/>
+  <circle cx="40" cy="394" r="10" class="node"/><text x="58" y="399" class="lbl">Node</text>
+  <text x="40" y="428" font-family="Georgia, serif" font-size="18" fill="#fff" text-anchor="middle">1</text><text x="58" y="427" class="lbl">Heap priority</text>
+  <text x="40" y="458" font-family="Georgia, serif" font-size="18" fill="#111" text-anchor="middle">1</text><text x="58" y="457" class="lbl">Tree value (val)</text>
+
+  <!-- Left panel: rotated dashed box around right chain -->
+  <polygon points="80,148 158,100 358,415 280,464" fill="#dfecf5" stroke="#555" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <polyline points="200,168 220,124 304,124" fill="none" stroke="#999" stroke-width="1"/>
+  <text x="224" y="118" class="lbl" font-weight="600">Right chain</text>
+  <line x1="134" y1="158" x2="54" y2="270" class="edge"/>
+  <line x1="134" y1="158" x2="216" y2="270" class="edge"/>
+  <line x1="216" y1="270" x2="298" y2="412" class="edge"/>
+  <g transform="translate(134,158)"><circle r="28" class="node"/><text x="-10" y="8" class="val">2</text><text x="10" y="8" class="prio">1</text></g>
+  <g transform="translate(54,270)"><circle r="28" class="node"/><text x="-10" y="8" class="val">1</text><text x="10" y="8" class="prio">3</text></g>
+  <g transform="translate(216,270)"><circle r="28" class="hi"/><text x="-10" y="8" class="val">3</text><text x="10" y="8" class="prio">4</text></g>
+  <g transform="translate(298,412)"><circle r="28" class="node"/><text x="-10" y="8" class="val">4</text><text x="10" y="8" class="prio">5</text></g>
+  <polyline points="228,244 248,208 386,208" fill="none" stroke="#999" stroke-width="1"/>
+  <text x="250" y="186" class="lbl">First node v on right</text>
+  <text x="250" y="202" class="lbl">chain with prio &gt; new</text>
+
+  <!-- Center Insert arrow + new node -->
+  <text x="436" y="246" class="big">Insert</text>
+  <line x1="376" y1="264" x2="494" y2="264" stroke="#111" stroke-width="2.5" marker-end="url(#arr)"/>
+  <g transform="translate(436,306)"><circle r="28" class="node"/><text x="-10" y="8" class="val">5</text><text x="10" y="8" class="prio">2</text></g>
+
+  <!-- Right panel -->
+  <polygon points="602,82 674,34 806,214 734,262" fill="#dfecf5" stroke="#555" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <polyline points="732,114 754,68 838,68" fill="none" stroke="#999" stroke-width="1"/>
+  <text x="758" y="62" class="lbl" font-weight="600">Right chain</text>
+  <line x1="664" y1="90" x2="582" y2="202" class="edge"/>
+  <line x1="664" y1="90" x2="746" y2="202" class="edge"/>
+  <line x1="746" y1="202" x2="688" y2="306" class="edge"/>
+  <line x1="688" y1="306" x2="770" y2="442" class="edge"/>
+  <g transform="translate(664,90)"><circle r="28" class="node"/><text x="-10" y="8" class="val">2</text><text x="10" y="8" class="prio">1</text></g>
+  <g transform="translate(582,202)"><circle r="28" class="node"/><text x="-10" y="8" class="val">1</text><text x="10" y="8" class="prio">3</text></g>
+  <g transform="translate(746,202)"><circle r="28" class="node"/><text x="-10" y="8" class="val">5</text><text x="10" y="8" class="prio">2</text></g>
+  <g transform="translate(688,306)"><circle r="28" class="hi"/><text x="-10" y="8" class="val">3</text><text x="10" y="8" class="prio">4</text></g>
+  <g transform="translate(770,442)"><circle r="28" class="node"/><text x="-10" y="8" class="val">4</text><text x="10" y="8" class="prio">5</text></g>
+  <polyline points="770,186 798,152 946,152" fill="none" stroke="#999" stroke-width="1"/>
+  <text x="800" y="146" class="lbl">u: last node on chain</text>
+  <polyline points="714,316 786,374 946,374" fill="none" stroke="#999" stroke-width="1"/>
+  <text x="790" y="352" class="lbl">v and its subtree</text>
+  <text x="790" y="368" class="lbl">become left child of u</text>
+</svg>

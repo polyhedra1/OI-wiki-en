@@ -1,0 +1,608 @@
+# Project Information
+site_name: OI Wiki (English Edition)
+site_description: A free, open-source competitive programming knowledge base — English translation of OI Wiki.
+site_author: OI Wiki Team
+strict: false
+
+# Copyright
+copyright: 'Copyright &copy; 2016 - 2026 OI Wiki Team &middot; Licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> and <a href="https://github.com/zTrix/sata-license">SATA</a>'
+
+# Navigation
+nav:
+  - Introduction:
+      - Getting Started: index.md
+      - About This Project: intro/about.md
+      - How to Contribute: intro/htc.md
+      - What OI Wiki Is Not: intro/what-oi-wiki-is-not.md
+      - Style & Formatting Guide: intro/format.md
+      - Mathematical Notation: intro/symbol.md
+      - F.A.Q.: intro/faq.md
+      - Mirror Sites: intro/mirrors.md
+      - Acknowledgements: intro/thanks.md
+  - Contests:
+      - Contests Overview: contest/index.md
+      - Competitions:
+          - OI Contests & Formats: contest/oi.md
+          - ICPC/CCPC Contests & Formats: contest/icpc.md
+      - Problem Types:
+          - Problem Types Overview: contest/problems.md
+          - Interactive Problems: contest/interaction.md
+      - Learning Roadmap: contest/roadmap.md
+      - Learning Resources: contest/resources.md
+      - Techniques:
+          - Fast I/O Optimization: contest/io.md
+          - Piecewise Lookup Tables: contest/dictionary.md
+          - Common Mistakes: contest/common-mistakes.md
+          - Common Tricks: contest/common-tricks.md
+      - Problem Setting: contest/problemsetting.md
+  - Tools:
+      - Tools Overview: tools/index.md
+      - Code Editors:
+          - Vim: tools/editor/vim.md
+          - Emacs: tools/editor/emacs.md
+          - VS Code: tools/editor/vscode.md
+          - Atom: tools/editor/atom.md
+          - Eclipse: tools/editor/eclipse.md
+          - Notepad++: tools/editor/npp.md
+          - Kate: tools/editor/kate.md
+          - Dev-C++: tools/editor/devcpp.md
+          - CLion: tools/editor/clion.md
+          - Geany: tools/editor/geany.md
+          - Xcode: tools/editor/xcode.md
+          - GUIDE: tools/editor/guide.md
+          - Sublime Text: tools/editor/sublime.md
+          - CP Editor: tools/editor/cpeditor.md
+          - Code::Blocks: tools/editor/codeblocks.md
+      - Judging Tools:
+          - Judging Tools Overview: tools/judger/index.md
+          - Arbiter: tools/judger/arbiter.md
+          - Cena: tools/judger/cena.md
+          - CCR Plus: tools/judger/ccr-plus.md
+          - Lemon: tools/judger/lemon.md
+      - Command Line: tools/cmd.md
+      - CLI Compilation & Debugging: tools/compile-debug.md
+      - Compilers: tools/compiler.md
+      - WSL (Windows 10): tools/wsl.md
+      - Special Judge: tools/special-judge.md
+      - Testlib:
+          - Testlib Overview: tools/testlib/index.md
+          - General: tools/testlib/general.md
+          - Generator: tools/testlib/generator.md
+          - Validator: tools/testlib/validator.md
+          - Interactor: tools/testlib/interactor.md
+          - Checker: tools/testlib/checker.md
+      - Polygon: tools/polygon.md
+      - OJ Tools: tools/oj-tool.md
+      - LaTeX Primer: tools/latex.md
+      - Git: tools/git.md
+  - Languages:
+      - Languages Overview: lang/index.md
+      - C++ Basics:
+          - Hello, World!: lang/helloworld.md
+          - C++ Syntax Basics: lang/basic.md
+          - Variables: lang/var.md
+          - Operators: lang/op.md
+          - Control Flow:
+              - Branching: lang/branch.md
+              - Loops: lang/loop.md
+          - Compound Data Types:
+              - Arrays: lang/array.md
+              - Structs: lang/struct.md
+              - Unions: lang/union.md
+              - Pointers: lang/pointer.md
+          - Functions: lang/func.md
+          - File I/O: lang/file-op.md
+      - C++ Standard Library:
+          - C++ Standard Library Overview: lang/csl/index.md
+          - STL Containers:
+              - STL Containers Overview: lang/csl/container.md
+              - Iterators: lang/csl/iterator.md
+              - Sequence Containers: lang/csl/sequence-container.md
+              - Associative Containers: lang/csl/associative-container.md
+              - Unordered Containers: lang/csl/unordered-container.md
+              - Container Adapters: lang/csl/container-adapter.md
+          - STL Algorithms: lang/csl/algorithm.md
+          - bitset: lang/csl/bitset.md
+          - string: lang/csl/string.md
+          - pair: lang/csl/pair.md
+      - Advanced C++:
+          - Classes: lang/class.md
+          - Namespaces: lang/namespace.md
+          - Value Categories: lang/value-category.md
+          - Operator Overloading: lang/op-overload.md
+          - References: lang/reference.md
+          - Constants: lang/const.md
+          - Modern C++ Features: lang/new.md
+          - Lambda Expressions: lang/lambda.md
+          - pb_ds:
+              - pb_ds Overview: lang/pb-ds/index.md
+              - Priority Queues: lang/pb-ds/pq.md
+              - Balanced Trees: lang/pb-ds/tree.md
+          - Compiler Optimizations: lang/optimizations.md
+      - C++ vs. Other Languages: lang/cpp-other-langs.md
+      - Pascal to C++ Crash Course: lang/pas-cpp.md
+      - Python Crash Course: lang/python.md
+      - Java Crash Course: lang/java.md
+      - Advanced Java: lang/java-pro.md
+  - Basic Algorithms:
+      - Basic Algorithms Overview: basic/index.md
+      - Complexity:
+          - Complexity Overview: basic/complexity.md
+          - Amortized Analysis: basic/amortized-analysis.md
+      - Enumeration: basic/enumerate.md
+      - Simulation: basic/simulate.md
+      - Recursion & Divide and Conquer: basic/divide-and-conquer.md
+      - Greedy: basic/greedy.md
+      - Sorting:
+          - Sorting Overview: basic/sort-intro.md
+          - Selection Sort: basic/selection-sort.md
+          - Bubble Sort: basic/bubble-sort.md
+          - Insertion Sort: basic/insertion-sort.md
+          - Counting Sort: basic/counting-sort.md
+          - Radix Sort: basic/radix-sort.md
+          - Quick Sort: basic/quick-sort.md
+          - Merge Sort: basic/merge-sort.md
+          - Heap Sort: basic/heap-sort.md
+          - Bucket Sort: basic/bucket-sort.md
+          - Shell Sort: basic/shell-sort.md
+          - Tournament Sort: basic/tournament-sort.md
+          - Timsort: basic/tim-sort.md
+          - STL Sorting: basic/stl-sort.md
+          - Applications of Sorting: basic/use-of-sort.md
+      - Prefix Sums & Difference Arrays: basic/prefix-sum.md
+      - Binary Search: basic/binary.md
+      - Binary Lifting: basic/binary-lifting.md
+      - Constructive Algorithms: basic/construction.md
+  - Search:
+      - Search Overview: search/index.md
+      - DFS (Search): search/dfs.md
+      - BFS (Search): search/bfs.md
+      - Bidirectional Search: search/bidirectional.md
+      - Heuristic Search: search/heuristic.md
+      - A*: search/astar.md
+      - Iterative Deepening Search: search/iterative.md
+      - IDA*: search/idastar.md
+      - Backtracking: search/backtracking.md
+      - Dancing Links: search/dlx.md
+      - Alpha-Beta Pruning: search/alpha-beta.md
+      - Search Optimizations: search/opt.md
+  - Dynamic Programming:
+      - Dynamic Programming Overview: dp/index.md
+      - DP Basics: dp/basic.md
+      - Memoization: dp/memo.md
+      - Knapsack DP:
+          - Knapsack DP Basics: dp/knapsack/basic.md
+          - Advanced Knapsack DP: dp/knapsack/advanced.md
+      - Interval DP: dp/interval.md
+      - DP on DAGs: dp/dag.md
+      - Tree DP: dp/tree.md
+      - Bitmask DP: dp/state.md
+      - Digit DP: dp/number.md
+      - Broken Profile (Plug) DP: dp/plug.md
+      - Counting DP: dp/count.md
+      - Dynamic DP: dp/dynamic.md
+      - Probability DP: dp/probability.md
+      - DP of DP: dp/dp-of-dp.md
+      - DP Optimizations:
+          - DP Optimizations Overview: dp/opt/dp-opt.md
+          - Monotonic Queue / Stack Optimization: dp/opt/monotonic-queue-stack.md
+          - Convex Hull Trick (Slope Optimization): dp/opt/slope.md
+          - Quadrangle Inequality Optimization: dp/opt/quadrangle.md
+          - Slope Trick: dp/opt/slope-trick.md
+          - WQS Binary Search (Aliens Trick): dp/opt/wqs-binary-search.md
+          - State Design Optimization: dp/opt/state.md
+  - Strings:
+      - Strings Overview: string/index.md
+      - String Basics: string/basic.md
+      - Standard Library String Functions: string/lib-func.md
+      - String Matching: string/match.md
+      - String Hashing: string/hash.md
+      - Trie: string/trie.md
+      - Prefix Function & KMP: string/kmp.md
+      - Boyer-Moore Algorithm: string/bm.md
+      - Z-Function (Extended KMP): string/z-func.md
+      - Aho-Corasick Automaton: string/ac-automaton.md
+      - Suffix Array (SA):
+          - Suffix Array Overview: string/sa.md
+          - Optimal In-Place Suffix Sorting: string/sa-optimal-inplace.md
+      - Suffix Automaton (SAM): string/sam.md
+      - Suffix Balanced Tree: string/suffix-bst.md
+      - Generalized Suffix Automaton: string/general-sam.md
+      - Suffix Tree: string/suffix-tree.md
+      - Manacher's Algorithm: string/manacher.md
+      - Palindromic Tree (Eertree): string/pam.md
+      - Subsequence Automaton: string/seq-automaton.md
+      - Minimal String Rotation: string/minimal-string.md
+      - Lyndon Factorization: string/lyndon.md
+      - Main-Lorentz Algorithm: string/main-lorentz.md
+  - Mathematics:
+      - Mathematics Overview: math/index.md
+      - Boolean Algebra: math/boolean-algebra.md
+      - Numeral Systems:
+          - Numeral Systems Overview: math/numeral-sys/intro.md
+          - Positional Notation: math/numeral-sys/base.md
+          - Balanced Ternary: math/numeral-sys/balanced-ternary.md
+          - Gray Code: math/numeral-sys/gray-code.md
+      - Bitwise Operations: math/bit.md
+      - Bitmask Set Operations: math/binary-set.md
+      - Arbitrary-Precision Arithmetic: math/bignum.md
+      - Binary Exponentiation: math/binary-exponentiation.md
+      - Permutations: math/permutation.md
+      - Radians & Coordinate Systems: math/coordinate.md
+      - Complex Numbers: math/complex.md
+      - Number Theory:
+          - Number Theory Basics: math/number-theory/basic.md
+          - Modular Arithmetic: math/number-theory/mod-arithmetic.md
+          - Prime Numbers: math/number-theory/prime.md
+          - Greatest Common Divisor: math/number-theory/gcd.md
+          - Euler's Totient Function: math/number-theory/euler-totient.md
+          - Sieves: math/number-theory/sieve.md
+          - Integer Factorization (Pollard's Rho): math/number-theory/pollard-rho.md
+          - Bezout's Identity & Linear Diophantine Equations: math/number-theory/bezouts.md
+          - Fermat's Little Theorem & Euler's Theorem: math/number-theory/fermat.md
+          - Modular Multiplicative Inverse: math/number-theory/inverse.md
+          - Linear Congruence Equations: math/number-theory/linear-equation.md
+          - Chinese Remainder Theorem: math/number-theory/crt.md
+          - Lifting the Exponent Lemma: math/number-theory/lift-the-exponent.md
+          - Factorials Modulo p: math/number-theory/factorial.md
+          - Lucas's Theorem: math/number-theory/lucas.md
+          - Congruence Equations: math/number-theory/congruence-equation.md
+          - Quadratic Residues: math/number-theory/quad-residue.md
+          - Multiplicative Order & Primitive Roots: math/number-theory/primitive-root.md
+          - Discrete Logarithm: math/number-theory/discrete-logarithm.md
+          - Higher-Order Residues & Roots of Unity: math/number-theory/residue.md
+          - Number-Theoretic Block Decomposition: math/number-theory/sqrt-decomposition.md
+          - Dirichlet Convolution: math/number-theory/dirichlet.md
+          - Mobius Inversion: math/number-theory/mobius.md
+          - Dirichlet Hyperbola Method & Du's Sieve: math/number-theory/hyperbola.md
+          - Prime Counting: math/number-theory/prime-counting.md
+          - Powerful Number Sieve: math/number-theory/powerful-number.md
+          - Min_25 Sieve: math/number-theory/min-25.md
+          - Zhouge Sieve: math/number-theory/zhou.md
+          - Floor Sum (Euclidean-like Algorithm): math/number-theory/euclidean.md
+          - Continued Fractions: math/number-theory/continued-fraction.md
+          - Stern-Brocot Tree & Farey Sequence: math/number-theory/stern-brocot.md
+          - Quadratic Fields: math/number-theory/quadratic.md
+          - Pell's Equation: math/number-theory/pell-equation.md
+      - Polynomials & Generating Functions:
+          - Polynomials & Generating Functions Overview: math/poly/intro.md
+          - Fundamental Theorem of Algebra: math/poly/fundamental.md
+          - Fast Fourier Transform (FFT): math/poly/fft.md
+          - Number Theoretic Transform (NTT): math/poly/ntt.md
+          - Fast Walsh-Hadamard Transform (FWT): math/poly/fwt.md
+          - Chirp Z-Transform: math/poly/czt.md
+          - Polynomial Newton's Method: math/poly/newton.md
+          - Multipoint Evaluation & Fast Interpolation: math/poly/multipoint-eval-interpolation.md
+          - Elementary Functions of Polynomials: math/poly/elementary-func.md
+          - Linear Recurrence Relations: math/poly/linear-recurrence.md
+          - Polynomial Shift & Sample Shift: math/poly/shift.md
+          - Symbolic Method: math/poly/symbolic-method.md
+          - Lagrange Inversion: math/poly/lagrange-inversion.md
+          - Power Series Composition & Reversion: math/poly/comp-rev.md
+          - Ordinary Generating Functions: math/poly/ogf.md
+          - Exponential Generating Functions: math/poly/egf.md
+      - Combinatorics:
+          - Permutations & Combinations: math/combinatorics/combination.md
+          - Pigeonhole Principle: math/combinatorics/drawer-principle.md
+          - Inclusion-Exclusion Principle: math/combinatorics/inclusion-exclusion-principle.md
+          - Fibonacci Numbers: math/combinatorics/fibonacci.md
+          - Derangements: math/combinatorics/derangement.md
+          - Catalan Numbers: math/combinatorics/catalan.md
+          - Stirling Numbers: math/combinatorics/stirling.md
+          - Bell Numbers: math/combinatorics/bell.md
+          - Bernoulli Numbers: math/combinatorics/bernoulli.md
+          - Entringer Numbers: math/combinatorics/entringer.md
+          - Eulerian Numbers: math/combinatorics/eulerian.md
+          - Integer Partitions: math/combinatorics/partition.md
+          - Vandermonde's Identity: math/combinatorics/vandermonde-convolution.md
+          - Polya Enumeration Theorem: math/combinatorics/polya.md
+          - Graph Enumeration: math/combinatorics/graph-enumeration.md
+      - Linear Algebra:
+          - Linear Algebra Overview: math/linear-algebra/index.md
+          - Vectors: math/linear-algebra/vector.md
+          - Dot & Cross Products: math/linear-algebra/product.md
+          - Matrices: math/linear-algebra/matrix.md
+          - Elementary Operations: math/linear-algebra/elementary-operations.md
+          - Determinants: math/linear-algebra/determinant.md
+          - Vector Spaces: math/linear-algebra/vector-space.md
+          - Linear Basis: math/linear-algebra/basis.md
+          - Linear Maps: math/linear-algebra/linear-mapping.md
+          - Characteristic Polynomial: math/linear-algebra/char-poly.md
+          - Diagonalization: math/linear-algebra/diagonalization.md
+          - Jordan Normal Form: math/linear-algebra/jordan.md
+      - Linear Programming:
+          - Linear Programming Basics: math/linear-programming.md
+          - Simplex Method: math/simplex.md
+      - Abstract Algebra:
+          - Basic Concepts: math/algebra/basic.md
+          - Group Theory: math/algebra/group-theory.md
+          - Ring Theory: math/algebra/ring-theory.md
+          - Field Theory: math/algebra/field-theory.md
+          - Schreier-Sims Algorithm: math/algebra/schreier-sims.md
+      - Probability Theory:
+          - Basic Concepts: math/probability/basic-conception.md
+          - Conditional Probability & Independence: math/probability/conditional-probability.md
+          - Random Variables: math/probability/random-variable.md
+          - Expectation & Variance: math/probability/exp-var.md
+          - Concentration Inequalities: math/probability/concentration-inequality.md
+      - Game Theory:
+          - Game Theory Overview: math/game-theory/intro.md
+          - Impartial Games: math/game-theory/impartial-game.md
+          - Zero-Sum Games: math/game-theory/zero-sum-game.md
+          - Partizan Games: math/game-theory/partizan-game.md
+      - Numerical Methods:
+          - Interpolation: math/numerical/interp.md
+          - Numerical Integration: math/numerical/integral.md
+          - Gaussian Elimination: math/numerical/gauss.md
+          - Newton's Method: math/numerical/newton.md
+      - Order Theory: math/order-theory.md
+      - Young Tableaux: math/young-tableau.md
+      - Matroids: math/matroid.md
+      - Berlekamp-Massey Algorithm: math/berlekamp-massey.md
+  - Data Structures:
+      - Data Structures Overview: ds/index.md
+      - Stack: ds/stack.md
+      - Queue: ds/queue.md
+      - Linked List: ds/linked-list.md
+      - Hash Table: ds/hash.md
+      - Disjoint Set Union:
+          - Disjoint Set Union (DSU): ds/dsu.md
+          - DSU Time Complexity: ds/dsu-complexity.md
+      - Heaps:
+          - Heaps Overview: ds/heap.md
+          - Binary Heap: ds/binary-heap.md
+          - Pairing Heap: ds/pairing-heap.md
+          - Leftist Tree: ds/leftist-tree.md
+      - Square-Root Data Structures:
+          - Sqrt Decomposition: ds/decompose.md
+          - Block Array: ds/block-array.md
+          - Block List: ds/block-list.md
+          - Tree Block Decomposition: ds/tree-decompose.md
+          - Sqrt Tree: ds/sqrt-tree.md
+      - Monotonic Stack: ds/monotonic-stack.md
+      - Monotonic Queue: ds/monotonic-queue.md
+      - Sparse Table: ds/sparse-table.md
+      - Fenwick Tree (BIT): ds/fenwick.md
+      - Segment Trees:
+          - Segment Tree Basics: ds/seg.md
+          - Segment Tree Merge & Split: ds/seg-merge-split.md
+          - Li Chao Segment Tree: ds/li-chao-tree.md
+          - Cat Tree: ds/cat-tree.md
+          - Segment Tree Beats: ds/seg-beats.md
+          - Kinetic Tournament Tree: ds/kinetic-tournament-tree.md
+      - Partition Tree: ds/dividing.md
+      - BST & Balanced Trees:
+          - BST & Balanced Trees Overview: ds/bst.md
+          - Treap: ds/treap.md
+          - Splay Tree: ds/splay.md
+          - WBLT: ds/wblt.md
+          - Scapegoat Tree: ds/sgt.md
+          - Cartesian Tree: ds/cartesian-tree.md
+          - Size Balanced Tree: ds/sbt.md
+          - AVL Tree: ds/avl.md
+          - Red-Black Tree: ds/rbtree.md
+          - Left-Leaning Red-Black Tree: ds/llrbt.md
+          - AA Tree: ds/aa-tree.md
+      - Skip List: ds/skiplist.md
+      - Persistent Data Structures:
+          - Persistent Data Structures Overview: ds/persistent.md
+          - Persistent Segment Tree: ds/persistent-seg.md
+          - Persistent Block Array: ds/persistent-block-array.md
+          - Persistent Balanced Tree: ds/persistent-balanced.md
+          - Persistent Trie: ds/persistent-trie.md
+          - Persistent Mergeable Heap: ds/persistent-heap.md
+      - Tree of Trees:
+          - Segment Tree inside Segment Tree: ds/seg-in-seg.md
+          - Segment Tree inside Balanced Tree: ds/seg-in-balanced.md
+          - Balanced Tree inside Segment Tree: ds/balanced-in-seg.md
+          - Segment Tree inside Fenwick Tree: ds/seg-in-bit.md
+          - Fenwick Tree inside Block Array: ds/bit-in-block-array.md
+      - K-D Tree: ds/kdt.md
+      - Global Balanced Binary Tree: ds/global-bst.md
+      - Dynamic Trees:
+          - Link Cut Tree: ds/lct.md
+          - Euler Tour Tree: ds/ett.md
+          - Top Tree: ds/top-tree.md
+      - Divide-Combine Tree: ds/divide-combine.md
+      - PQ Tree: ds/pq-tree.md
+      - Finger Tree: ds/finger-tree.md
+      - Huffman Tree: ds/huffman-tree.md
+  - Graph Theory:
+      - Graph Theory Overview: graph/index.md
+      - Graph Concepts: graph/concept.md
+      - Graph Representation: graph/save.md
+      - DFS (Graphs): graph/dfs.md
+      - BFS (Graphs): graph/bfs.md
+      - Tree Algorithms:
+          - Tree Basics: graph/tree-basic.md
+          - Tree Diameter: graph/tree-diameter.md
+          - Tree Center: graph/tree-center.md
+          - Tree Centroid: graph/tree-centroid.md
+          - Lowest Common Ancestor (LCA): graph/lca.md
+          - Heavy-Light Decomposition (HLD): graph/hld.md
+          - DSU on Tree: graph/dsu-on-tree.md
+          - Virtual Tree: graph/virtual-tree.md
+          - Centroid Decomposition: graph/tree-divide.md
+          - Dynamic Centroid Decomposition: graph/dynamic-tree-divide.md
+          - AHU Algorithm: graph/tree-ahu.md
+          - Tree Hashing: graph/tree-hash.md
+          - Random Walk on Trees: graph/tree-random-walk.md
+      - Directed Acyclic Graphs (DAG): graph/dag.md
+      - Topological Sort: graph/topo.md
+      - Shortest Paths:
+          - Shortest Path Algorithms: graph/shortest-path.md
+          - Difference Constraints: graph/diff-constraints.md
+          - k-th Shortest Path: graph/kth-path.md
+          - Modular Shortest Path: graph/mod-shortest-path.md
+      - Spanning Trees:
+          - Minimum Spanning Tree (MST): graph/mst.md
+          - Directed MST (Arborescence): graph/dmst.md
+          - Minimum Diameter Spanning Tree: graph/mdst.md
+      - Steiner Tree: graph/steiner-tree.md
+      - Vertex Splitting: graph/node.md
+      - Connectivity:
+          - Strongly Connected Components (SCC): graph/scc.md
+          - Biconnected Components (BCC): graph/bcc.md
+          - Articulation Points & Bridges: graph/cut.md
+          - Block-Cut Tree: graph/block-forest.md
+          - Vertex & Edge Connectivity: graph/connectivity.md
+      - Cycle Counting: graph/rings-count.md
+      - Minimum Cycle: graph/min-cycle.md
+      - 2-SAT: graph/2-sat.md
+      - Eulerian Graphs: graph/euler.md
+      - Hamiltonian Graphs: graph/hamilton.md
+      - Bipartite Graphs: graph/bi-graph.md
+      - Planar Graphs: graph/planar.md
+      - Chordal Graphs: graph/chord.md
+      - Graph Coloring: graph/color.md
+      - Network Flow:
+          - Network Flow Overview: graph/flow.md
+          - Maximum Flow: graph/flow/max-flow.md
+          - Minimum Cut: graph/flow/min-cut.md
+          - Min-Cost Max-Flow: graph/flow/min-cost.md
+          - Flow with Lower & Upper Bounds: graph/flow/bound.md
+          - Stoer-Wagner Algorithm: graph/stoer-wagner.md
+      - Graph Matching:
+          - Graph Matching Overview: graph/graph-matching/graph-match.md
+          - Maximum Bipartite Matching: graph/graph-matching/bigraph-match.md
+          - Maximum Weight Bipartite Matching: graph/graph-matching/bigraph-weight-match.md
+          - General Graph Maximum Matching: graph/graph-matching/general-match.md
+          - General Graph Maximum Weight Matching: graph/graph-matching/general-weight-match.md
+          - Stable Matching: graph/graph-matching/stable-match.md
+      - Prufer Sequence: graph/prufer.md
+      - Matrix-Tree Theorem: graph/matrix-tree.md
+      - LGV Lemma: graph/lgv.md
+      - Maximum Clique: graph/max-clique.md
+      - Dominator Tree: graph/dominator-tree.md
+      - Random Walk on Graphs: graph/graph-random-walk.md
+  - Computational Geometry:
+      - Geometry Overview: geometry/index.md
+      - 2D Geometry Basics: geometry/2d.md
+      - 3D Geometry Basics: geometry/3d.md
+      - Distances: geometry/distance.md
+      - Pick's Theorem: geometry/pick.md
+      - Triangulation: geometry/triangulation.md
+      - Convex Hull: geometry/convex-hull.md
+      - Sweep Line: geometry/scanning.md
+      - Rotating Calipers: geometry/rotating-calipers.md
+      - Half-Plane Intersection: geometry/half-plane.md
+      - Closest Pair of Points: geometry/nearest-points.md
+      - Randomized Incremental Construction: geometry/random-incremental.md
+      - Smallest Enclosing Circle: geometry/smallest-enclosing-circle.md
+      - Circle Inversion: geometry/inverse.md
+  - Miscellaneous:
+      - Miscellaneous Overview: misc/index.md
+      - Coordinate Compression: misc/discrete.md
+      - Two Pointers: misc/two-pointer.md
+      - Offline Algorithms:
+          - Offline Algorithms Overview: misc/offline.md
+          - CDQ Divide and Conquer: misc/cdq-divide.md
+          - Parallel Binary Search: misc/parallel-binsearch.md
+          - Mo's Algorithm:
+              - Mo's Algorithm Overview: misc/mo-algo-intro.md
+              - Standard Mo's Algorithm: misc/mo-algo.md
+              - Mo's Algorithm with Updates: misc/modifiable-mo-algo.md
+              - Mo's Algorithm on Trees: misc/mo-algo-on-tree.md
+              - Rollback Mo's Algorithm: misc/rollback-mo-algo.md
+              - 2D Mo's Algorithm: misc/mo-algo-2dimen.md
+              - Secondary Offline Mo's Algorithm: misc/mo-algo-secondary-offline.md
+              - Mo's Algorithm with Bitset: misc/mo-algo-with-bitset.md
+      - Fractional Programming: misc/frac-programming.md
+      - Randomization:
+          - Random Number Generation: misc/random.md
+          - Randomization Techniques: misc/rand-technique.md
+          - Hill Climbing: misc/hill-climbing.md
+          - Simulated Annealing: misc/simulated-annealing.md
+      - Largest Rectangle (Hoverline): misc/hoverline.md
+      - Finite State Machines: misc/fsm.md
+      - Theory of Computation Basics: misc/cc-basic.md
+      - Endianness: misc/endianness.md
+      - Josephus Problem: misc/josephus.md
+      - Expression Evaluation: misc/expression.md
+      - Single-Machine Job Scheduling: misc/job-order.md
+      - Majority Element: misc/main-element.md
+      - Garsia-Wachs Algorithm: misc/garsia-wachs.md
+      - 15-Puzzle: misc/15-puzzle.md
+      - Kahan Summation: misc/kahan-summation.md
+      - Old Driver Tree (ODT): misc/odt.md
+      - Space Optimization: misc/space-optimization.md
+  - Special Topics:
+      - RMQ: topic/rmq.md
+      - DSU Applications: topic/dsu-app.md
+      - Bracket Sequences: topic/bracket.md
+      - Offline Segment Tree Queries: topic/segment-tree-offline.md
+
+# Theme
+theme:
+  name: material
+  language: en
+  favicon: favicon.ico
+  icon:
+    logo: material/school
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: white
+      accent: red
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue
+      accent: blue
+      toggle:
+        icon: material/weather-night
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.instant
+    - navigation.tracking
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  font:
+    text: Fira Sans
+    code: Fira Mono
+
+plugins:
+  - search
+
+extra_javascript:
+  - _static/js/math-csr.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+extra_css:
+  - _static/css/extra.css
+
+# Extensions
+markdown_extensions:
+  - admonition
+  - def_list
+  - footnotes
+  - meta
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.caret
+  - pymdownx.critic
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.magiclink
+  - pymdownx.mark
+  - pymdownx.progressbar
+  - pymdownx.smartsymbols
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+  - pymdownx.tabbed:
+      alternate_style: true

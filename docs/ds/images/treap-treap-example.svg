@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500" width="640" height="500">
+  <rect width="640" height="500" fill="#ffffff"/>
+  <style>
+    .edge { stroke: #4a4a4a; stroke-width: 3; }
+    .node { fill: #63a3cc; }
+    .val  { font-family: Georgia, serif; font-size: 32px; fill: #111; text-anchor: middle; }
+    .prio { font-family: Georgia, serif; font-size: 32px; fill: #fff; text-anchor: middle; }
+    .leg  { font-family: Helvetica, Arial, sans-serif; font-size: 14px; fill: #222; }
+  </style>
+  <!-- Legend -->
+  <rect x="14" y="14" width="188" height="122" rx="14" fill="#d4d4d4"/>
+  <circle cx="40" cy="40" r="12" class="node"/>
+  <text x="64" y="45" class="leg">Node</text>
+  <text x="40" y="81" font-family="Georgia, serif" font-size="22" fill="#fff" text-anchor="middle">1</text>
+  <text x="64" y="79" class="leg">Heap priority</text>
+  <text x="40" y="117" font-family="Georgia, serif" font-size="22" fill="#111" text-anchor="middle">1</text>
+  <text x="64" y="115" class="leg">Tree value (val)</text>
+  <!-- Edges -->
+  <line x1="330" y1="60" x2="195" y2="235" class="edge"/>
+  <line x1="330" y1="60" x2="465" y2="235" class="edge"/>
+  <line x1="195" y1="235" x2="68" y2="438" class="edge"/>
+  <line x1="195" y1="235" x2="238" y2="438" class="edge"/>
+  <line x1="465" y1="235" x2="418" y2="438" class="edge"/>
+  <line x1="465" y1="235" x2="580" y2="438" class="edge"/>
+  <!-- Nodes -->
+  <g transform="translate(330,60)"><circle r="44" class="node"/><text x="-15" y="11" class="val">5</text><text x="15" y="11" class="prio">1</text></g>
+  <g transform="translate(195,235)"><circle r="44" class="node"/><text x="-15" y="11" class="val">3</text><text x="15" y="11" class="prio">2</text></g>
+  <g transform="translate(465,235)"><circle r="44" class="node"/><text x="-15" y="11" class="val">7</text><text x="15" y="11" class="prio">3</text></g>
+  <g transform="translate(68,438)"><circle r="44" class="node"/><text x="-15" y="11" class="val">1</text><text x="15" y="11" class="prio">4</text></g>
+  <g transform="translate(238,438)"><circle r="44" class="node"/><text x="-15" y="11" class="val">4</text><text x="15" y="11" class="prio">6</text></g>
+  <g transform="translate(418,438)"><circle r="44" class="node"/><text x="-15" y="11" class="val">6</text><text x="15" y="11" class="prio">7</text></g>
+  <g transform="translate(580,438)"><circle r="44" class="node"/><text x="-15" y="11" class="val">8</text><text x="15" y="11" class="prio">8</text></g>
+</svg>
