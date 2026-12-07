@@ -7,6 +7,7 @@ A complete, standalone English static edition of **[OI Wiki](https://github.com/
 ## Highlights
 
 - **462 translated articles** across all 12 competitive programming sections (plus 3 upstream stubs preserved in navigation)
+- **Standalone PDF for every article** — all 462 compiled LaTeX PDFs are stored alongside their `.md` files in `docs/` for offline reading
 - **Localized English vector diagrams** — Typst, TikZ, and hand-redrawn SVG algorithm illustrations with English labels
 - **Full-text search** across 5,800+ indexed sections
 - **MathJax 3** rendering for inline and display equations with instant navigation support
@@ -24,11 +25,17 @@ A complete, standalone English static edition of **[OI Wiki](https://github.com/
 - **Graph Theory** — Trees (LCA, HLD, centroid decomposition, virtual trees), shortest paths, MST, SCC/BCC, network flow, matchings, dominator trees
 - **Computational Geometry & Misc** — Convex hull, sweep line, half-plane intersection, rotating calipers, CDQ divide and conquer, Mo's algorithm, randomized algorithms
 
+## Offline PDFs
+
+Every article has a standalone, print-ready English PDF (462 PDFs total) stored in its matching directory under `docs/` — for example, `docs/ds/treap.pdf` sits right next to `docs/ds/treap.md` and is also directly accessible at:
+
+https://polyhedra1.github.io/OI-wiki-en/ds/treap.pdf
+
 ## Project Structure
 
 ```text
 .
-├── docs/                        # Translated Markdown articles, English SVG diagrams, and static assets
+├── docs/                        # Translated Markdown articles, standalone PDFs, English SVG diagrams, and static assets
 │   └── _static/                 # Custom CSS and MathJax 3 configuration
 ├── mkdocs.yml                   # MkDocs Material site configuration and English navigation tree
 ├── requirements.txt             # Python dependencies (mkdocs-material)
