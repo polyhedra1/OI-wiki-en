@@ -707,7 +707,7 @@ We simply insert the indices of the interval into the treap sequentially. In thi
 We know that in a naive Binary Search Tree, inserting nodes in increasing order results in a long chain, and an in-order traversal naturally yields the interval.
 
 <div align=center>
-  <img style="width: 50%; " src="./images/treap-search-tree-chain.svg" >
+  <img style="width: 50%; " src="../images/treap-search-tree-chain.svg" >
 </div>
 
 As shown in the figure above, inserting nodes in the order $1\ 2\ 3\ 4\ 5$ into a naive search tree results in $1\ 2\ 3\ 4\ 5$ during an in-order traversal.

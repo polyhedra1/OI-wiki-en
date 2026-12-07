@@ -2,6 +2,7 @@
 site_name: OI Wiki (English Edition)
 site_description: A free, open-source competitive programming knowledge base — English translation of OI Wiki.
 site_author: OI Wiki Team
+site_url: https://polyhedra1.github.io/OI-wiki-en/
 strict: false
 
 # Copyright
