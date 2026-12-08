@@ -731,7 +731,7 @@ Thus,
 
 $F_n(x)=\prod\limits_{i=0}^{n-1}(x+i)=\dfrac{(x+n-1)!}{(x-1)!}$
 
-This is actually the $n$-th rising factorial power of $x$, denoted as $x^{\overline n}$. This can be computed in $O(n\log^2n)$ using divide and conquer, but it can also be computed in $O(n\log n)$ using techniques related to rising powers. See [Polynomial Shift | Continuous Point Value Shift](../poly/shift.md#unsigned-stirling-numbers-of-the-first-kind-in-the-same-row) for details.
+This is actually the $n$-th rising factorial power of $x$, denoted as $x^{\overline n}$. This can be computed in $O(n\log^2n)$ using divide and conquer, but it can also be computed in $O(n\log n)$ using techniques related to rising powers. See [Polynomial Shift | Continuous Point Value Shift](../poly/shift.md#first-kind-unsigned-stirling-numbers-of-a-single-row) for details.
 
 ### Calculating Stirling Numbers of the First Kind in the Same Column
 

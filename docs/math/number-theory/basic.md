@@ -239,7 +239,7 @@ It is easy to observe:
 -   For any integer $a$, $a+\mathbf{Z}_m=\mathbf{Z}_m$;
 -   For any integer $b$ coprime to $m$, $b\mathbf{Z}_m=\mathbf{Z}_m$.
 
-From the definition of [Quotient Groups](../algebra/group-theory.md#quotient-groups), we know $\mathbf{Z}_m = \mathbf{Z}/m\mathbf{Z}$, so we sometimes use $\mathbf{Z}/m\mathbf{Z}$ to denote $\mathbf{Z}_m$.
+From the definition of [Quotient Groups](../algebra/group-theory.md#quotient-group), we know $\mathbf{Z}_m = \mathbf{Z}/m\mathbf{Z}$, so we sometimes use $\mathbf{Z}/m\mathbf{Z}$ to denote $\mathbf{Z}_m$.
 
 From the [Pigeonhole Principle](../combinatorics/drawer-principle.md), we know:
 
@@ -522,10 +522,10 @@ For the derivation of these and more general summation forms, please refer to th
 For more properties and applications of floor functions, please refer to the following pages:
 
 -   Modulo operation: $n\bmod m = n - \left\lfloor\dfrac{n}{m}\right\rfloor m$. It can be used for [optimizing integer modulo operations](./mod-arithmetic.md#related-algorithms).
--   Using Gauss's Lemma to prove the [Law of Quadratic Reciprocity](./quad-residue.md#law-of-quadratic-reciprocity).
+-   Using Gauss's Lemma to prove the [Law of Quadratic Reciprocity](./quad-residue.md#quadratic-reciprocity-law).
 -   [Number Theory Block Division (Square Root Decomposition)](./sqrt-decomposition.md), especially the section on the proof of its properties.
--   [Legendre's Formula](./factorial.md#legendre-formula) for calculating the exponent of a prime factor in a factorial.
--   [Beatty Sequences](../game-theory/impartial-game.md#wythoff-game), Rayleigh's Theorem, and Wythoff's Game.
+-   [Legendre's Formula](./factorial.md#legendres-formula) for calculating the exponent of a prime factor in a factorial.
+-   [Beatty Sequences](../game-theory/impartial-game.md#wythoffs-game), Rayleigh's Theorem, and Wythoff's Game.
 
 ## References and Notes
 

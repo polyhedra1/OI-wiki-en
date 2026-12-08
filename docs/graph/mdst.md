@@ -36,7 +36,7 @@ The absolute center of the graph may also be located at a vertex. We can update 
 
 ### Algorithm
 
-1.  Use an all-pairs shortest path algorithm ([Floyd](./shortest-path.md#floyd-algorithm), [Johnson](./shortest-path.md#johnson-all-pairs-shortest-path-algorithm), etc.) to compute the distance array $d$;
+1.  Use an all-pairs shortest path algorithm ([Floyd](./shortest-path.md#floyds-algorithm), [Johnson](./shortest-path.md#johnsons-all-pairs-shortest-paths-algorithm), etc.) to compute the distance array $d$;
 
 2.  Compute $\textit{rk}(i, j)$ and sort it in ascending order;
 

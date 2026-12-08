@@ -11,7 +11,7 @@ As the name suggests, a DSU supports two operations:
 -   Unite: Merge the sets containing two elements (merge the corresponding trees).
 -   Find: Query the set containing a specific element (find the root node of the corresponding tree), which can be used to determine whether two elements belong to the same set.
 
-With modifications, a DSU can also support single-element deletion, movement, or maintaining edge weights on trees. Using dynamic node creation segment trees, it can also implement [Persistent Disjoint Set Union](./persistent-seg.md#extension-persistent-dsu-based-on-chairman-tree).
+With modifications, a DSU can also support single-element deletion, movement, or maintaining edge weights on trees. Using dynamic node creation segment trees, it can also implement [Persistent Disjoint Set Union](./persistent-seg.md#extension-persistent-dsu-based-on-persistent-segment-trees).
 
 ???+ warning "Warning"
     DSU cannot support the separation of a set with low time complexity.
@@ -513,133 +513,133 @@ Most problems in competitive programming that directly test DSU require designin
     1.  Merge the sets containing two elements.
     2.  Move a single element to the set containing another element.
     3.  Query the size and sum of elements in the set containing a specific element.
-
-??? note "Solution"
-    In this problem, operations 1 and 3 are easy to handle, while the difficulty lies in operation 2. Suppose we want to move element $x$ to the set containing element $y$. In a standard DSU, directly setting the parent of element $x$ to the root of the set containing element $y$ is incorrect because this would move all elements in the subtree of element $x$ along with it. To address this issue, the solution is to ensure that element $x$ has no child nodes. To achieve this, when building the DSU, we create a virtual node $\tilde{x}$ for each element $x$, and point the parent of element $x$ to its corresponding virtual node $\tilde{x}$. Thus, when merging two sets, because we always connect one tree root to another, and all tree roots are virtual nodes, only virtual nodes have children, while all nodes actually storing elements have no children. At this point, moving an element becomes much easier to implement.
-
-??? note "Reference Implementation"
-    === "C++"
-        ```cpp
-        #include <cassert>
-        #include <iostream>
-        #include <numeric>
-        #include <vector>
-
-        using namespace std;
-
-        struct dsu {
-          vector<size_t> pa, size, sum;
-
-          explicit dsu(size_t size_)
-              : pa(size_ * 2), size(size_ * 2, 1), sum(size_ * 2) {
-            // The first half of size and sum is unused, just to simplify index calculation
-            iota(pa.begin(), pa.begin() + size_, size_);
-            iota(pa.begin() + size_, pa.end(), size_);
-            iota(sum.begin() + size_, sum.end(), 0);
-          }
-
-          void unite(size_t x, size_t y) {
-            x = find(x), y = find(y);
-            if (x == y) return;
-            if (size[x] < size[y]) swap(x, y);
-            pa[y] = x;
-            size[x] += size[y];
-            sum[x] += sum[y];
-          }
-
-          void move(size_t x, size_t y) {
-            auto fx = find(x), fy = find(y);
-            if (fx == fy) return;
-            pa[x] = fy;
-            --size[fx], ++size[fy];
-            sum[fx] -= x, sum[fy] += x;
-          }
-
-          size_t find(size_t x) { return pa[x] == x ? x : pa[x] = find(pa[x]); }
-        };
-
-        int main() {
-          size_t n, m, op, x, y;
-          while (cin >> n >> m) {
-            dsu dsu(n + 1);  // Element range is 1..n
-            while (m--) {
-              cin >> op;
-              switch (op) {
-                case 1:
-                  cin >> x >> y;
-                  dsu.unite(x, y);
-                  break;
-                case 2:
-                  cin >> x >> y;
-                  dsu.move(x, y);
-                  break;
-                case 3:
-                  cin >> x;
-                  x = dsu.find(x);
-                  cout << dsu.size[x] << ' ' << dsu.sum[x] << '\n';
-                  break;
-                default:
-                  assert(false);  // not reachable
-              }
-            }
-          }
-          return 0;
-        }
-        ```
     
-    === "Python"
-        ```python
-        class Dsu:
-            def __init__(self, size):
-                # The first half of size and sum is unused, just to simplify index calculation
-                self.pa = list(range(size, size * 2)) * 2
-                self.size = [1] * size * 2
-                self.sum = list(range(size)) * 2
-
-            def unite(self, x, y):
-                x, y = self.find(x), self.find(y)
-                if x == y:
-                    return
-                if self.size[x] < self.size[y]:
-                    x, y = y, x
-                self.pa[y] = x
-                self.size[x] += self.size[y]
-                self.sum[x] += self.sum[y]
-
-            def move(self, x, y):
-                fx, fy = self.find(x), self.find(y)
-                if fx == fy:
-                    return
-                self.pa[x] = fy
-                self.size[fx] -= 1
-                self.size[fy] += 1
-                self.sum[fx] -= x
-                self.sum[fy] += x
-
-            def find(self, x):
-                if self.pa[x] != x:
-                    self.pa[x] = self.find(self.pa[x])
-                return self.pa[x]
-
-
-        if __name__ == "__main__":
-            while True:
-                try:
-                    n, m = map(int, input().split())
-                    dsu = Dsu(n + 1)  # Element range is 1..n
-                    for _ in range(m):
-                        op_x_y = list(map(int, input().split()))
-                        op = op_x_y[0]
-                        if op == 1:
-                            dsu.unite(op_x_y[1], op_x_y[2])
-                        elif op == 2:
-                            dsu.move(op_x_y[1], op_x_y[2])
-                        elif op == 3:
-                            x = dsu.find(op_x_y[1])
-                            print(dsu.size[x], dsu.sum[x])
-                except EOFError:
-                    break
-        ```
+    ??? note "Solution"
+        In this problem, operations 1 and 3 are easy to handle, while the difficulty lies in operation 2. Suppose we want to move element $x$ to the set containing element $y$. In a standard DSU, directly setting the parent of element $x$ to the root of the set containing element $y$ is incorrect because this would move all elements in the subtree of element $x$ along with it. To address this issue, the solution is to ensure that element $x$ has no child nodes. To achieve this, when building the DSU, we create a virtual node $\tilde{x}$ for each element $x$, and point the parent of element $x$ to its corresponding virtual node $\tilde{x}$. Thus, when merging two sets, because we always connect one tree root to another, and all tree roots are virtual nodes, only virtual nodes have children, while all nodes actually storing elements have no children. At this point, moving an element becomes much easier to implement.
+    
+    ??? note "Reference Implementation"
+        === "C++"
+            ```cpp
+            #include <cassert>
+            #include <iostream>
+            #include <numeric>
+            #include <vector>
+        
+            using namespace std;
+        
+            struct dsu {
+              vector<size_t> pa, size, sum;
+        
+              explicit dsu(size_t size_)
+                  : pa(size_ * 2), size(size_ * 2, 1), sum(size_ * 2) {
+                // The first half of size and sum is unused, just to simplify index calculation
+                iota(pa.begin(), pa.begin() + size_, size_);
+                iota(pa.begin() + size_, pa.end(), size_);
+                iota(sum.begin() + size_, sum.end(), 0);
+              }
+        
+              void unite(size_t x, size_t y) {
+                x = find(x), y = find(y);
+                if (x == y) return;
+                if (size[x] < size[y]) swap(x, y);
+                pa[y] = x;
+                size[x] += size[y];
+                sum[x] += sum[y];
+              }
+        
+              void move(size_t x, size_t y) {
+                auto fx = find(x), fy = find(y);
+                if (fx == fy) return;
+                pa[x] = fy;
+                --size[fx], ++size[fy];
+                sum[fx] -= x, sum[fy] += x;
+              }
+        
+              size_t find(size_t x) { return pa[x] == x ? x : pa[x] = find(pa[x]); }
+            };
+        
+            int main() {
+              size_t n, m, op, x, y;
+              while (cin >> n >> m) {
+                dsu dsu(n + 1);  // Element range is 1..n
+                while (m--) {
+                  cin >> op;
+                  switch (op) {
+                    case 1:
+                      cin >> x >> y;
+                      dsu.unite(x, y);
+                      break;
+                    case 2:
+                      cin >> x >> y;
+                      dsu.move(x, y);
+                      break;
+                    case 3:
+                      cin >> x;
+                      x = dsu.find(x);
+                      cout << dsu.size[x] << ' ' << dsu.sum[x] << '\n';
+                      break;
+                    default:
+                      assert(false);  // not reachable
+                  }
+                }
+              }
+              return 0;
+            }
+            ```
+        
+        === "Python"
+            ```python
+            class Dsu:
+                def __init__(self, size):
+                    # The first half of size and sum is unused, just to simplify index calculation
+                    self.pa = list(range(size, size * 2)) * 2
+                    self.size = [1] * size * 2
+                    self.sum = list(range(size)) * 2
+        
+                def unite(self, x, y):
+                    x, y = self.find(x), self.find(y)
+                    if x == y:
+                        return
+                    if self.size[x] < self.size[y]:
+                        x, y = y, x
+                    self.pa[y] = x
+                    self.size[x] += self.size[y]
+                    self.sum[x] += self.sum[y]
+        
+                def move(self, x, y):
+                    fx, fy = self.find(x), self.find(y)
+                    if fx == fy:
+                        return
+                    self.pa[x] = fy
+                    self.size[fx] -= 1
+                    self.size[fy] += 1
+                    self.sum[fx] -= x
+                    self.sum[fy] += x
+        
+                def find(self, x):
+                    if self.pa[x] != x:
+                        self.pa[x] = self.find(self.pa[x])
+                    return self.pa[x]
+        
+        
+            if __name__ == "__main__":
+                while True:
+                    try:
+                        n, m = map(int, input().split())
+                        dsu = Dsu(n + 1)  # Element range is 1..n
+                        for _ in range(m):
+                            op_x_y = list(map(int, input().split()))
+                            op = op_x_y[0]
+                            if op == 1:
+                                dsu.unite(op_x_y[1], op_x_y[2])
+                            elif op == 2:
+                                dsu.move(op_x_y[1], op_x_y[2])
+                            elif op == 3:
+                                x = dsu.find(op_x_y[1])
+                                print(dsu.size[x], dsu.sum[x])
+                    except EOFError:
+                        break
+            ```
 
 ???+ example "[Luogu P2024 [NOI2001] Food Chain](https://www.luogu.com.cn/problem/P2024)"
     There are three types of animals in the animal kingdom, $A, B, C$, whose food chain forms an interesting cycle: $A$ eats $B$, $B$ eats $C$, and $C$ eats $A$.
@@ -658,245 +658,245 @@ Most problems in competitive programming that directly test DSU require designin
     -   The current statement implies that $X$ eats $X$.
     
     Your task is to output the total number of false statements given $N$ and the $K$ statements.
-
-??? note "Solution 1"
-    Consider using a potentialized DSU to maintain food chain information. If $x$ and $y$ are of the same species, then $x \equiv y \pmod 3$; if $x$ eats $y$, then $x - y \equiv 1 \pmod 3$. This transforms the problem into the aforementioned template problem.
     
-    Specifically, for each statement, excluding obvious falsehoods where $x > n$ or $y > n$, we need to check whether $x$ and $y$ are already connected: if they are connected, calculate their distance modulo $3$ and compare it with the relationship claimed by the statement; otherwise, connect them according to the information provided by the statement. Except for obvious cases, a statement is false if and only if the two mentioned nodes are already connected and the corresponding distance contradicts the relationship claimed by the statement.
-
-??? note "Reference Implementation 1"
-    === "C++"
-        ```cpp
-        #include <algorithm>
-        #include <iostream>
-        #include <numeric>
-        #include <vector>
-
-        constexpr int M = 3;
-
-        struct DSU {
-          std::vector<size_t> pa, size, dist;
-
-          explicit DSU(size_t size_) : pa(size_), size(size_, 1), dist(size_) {
-            std::iota(pa.begin(), pa.end(), 0);
-          }
-
-          size_t find(size_t x) {
-            if (pa[x] == x) return x;
-            size_t y = find(pa[x]);
-            (dist[x] += dist[pa[x]]) %= M;
-            return pa[x] = y;
-          }
-
-          bool unite(size_t x, size_t y, int d) {
-            find(x), find(y);
-            (d += M - dist[y]) %= M;
-            (d += dist[x]) %= M;
-            x = pa[x], y = pa[y];
-            if (x == y) return d == 0;
-            if (size[x] < size[y]) {
-              std::swap(x, y);
-              d = (M - d) % M;
-            }
-            pa[y] = x;
-            size[x] += size[y];
-            dist[y] = d;
-            return true;
-          }
-        };
-
-        int main() {
-          int n, m;
-          std::cin >> n >> m;
-          DSU dsu(n + 1);
-          int res = 0;
-          for (; m; --m) {
-            int op, x, y;
-            std::cin >> op >> x >> y;
-            if (x > n || y > n)
-              ++res;
-            else
-              res += !dsu.unite(x, y, op == 1 ? 0 : 1);
-          }
-          std::cout << res << std::endl;
-          return 0;
-        }
-        ```
+    ??? note "Solution 1"
+        Consider using a potentialized DSU to maintain food chain information. If $x$ and $y$ are of the same species, then $x \equiv y \pmod 3$; if $x$ eats $y$, then $x - y \equiv 1 \pmod 3$. This transforms the problem into the aforementioned template problem.
+        
+        Specifically, for each statement, excluding obvious falsehoods where $x > n$ or $y > n$, we need to check whether $x$ and $y$ are already connected: if they are connected, calculate their distance modulo $3$ and compare it with the relationship claimed by the statement; otherwise, connect them according to the information provided by the statement. Except for obvious cases, a statement is false if and only if the two mentioned nodes are already connected and the corresponding distance contradicts the relationship claimed by the statement.
     
-    === "Python"
-        ```python
-        M = 3
-
-
-        class DSU:
-            def __init__(self, size: int):
-                self.pa = list(range(size))
-                self.size = [1] * size
-                self.dist = [0] * size
-
-            def find(self, x: int) -> int:
-                if self.pa[x] == x:
-                    return x
-                y = self.find(self.pa[x])
-                self.dist[x] = (self.dist[x] + self.dist[self.pa[x]]) % M
-                self.pa[x] = y
-                return y
-
-            def unite(self, x: int, y: int, d: int) -> bool:
-                self.find(x)
-                self.find(y)
-                d = (d + M - self.dist[y]) % M
-                d = (d + self.dist[x]) % M
-                x, y = self.pa[x], self.pa[y]
-                if x == y:
-                    return d == 0
-                if self.size[x] < self.size[y]:
-                    x, y = y, x
-                    d = (M - d) % M
-                self.pa[y] = x
-                self.size[x] += self.size[y]
-                self.dist[y] = d
-                return True
-
-
-        if __name__ == "__main__":
-            n, m = map(int, input().split())
-            dsu = DSU(n + 1)
-            res = 0
-            for _ in range(m):
-                op, x, y = map(int, input().split())
-                if x > n or y > n:
-                    res += 1
-                else:
-                    res += not dsu.unite(x, y, 0 if op == 1 else 1)
-            print(res)
-        ```
-
-??? note "Solution 2"
-    Split a creature $x$ into three states. In specific implementations, we can directly treat different states as different elements:
-    
-    -   The state in the same set as $x$ belongs to the same species as $x$;
-    -   The state in the same set as $x+n$ can be eaten by $x$;
-    -   The state in the same set as $x+2n$ can eat $x$.
-    
-    Thus, for a statement:
-    
-    -   `1 x y` is false if and only if:
-    
-        1.  $x > N$ or $y > N$;
-        2.  $y$ is in the same set as either $x+n$ or $x+2n$.
-    -   `2 x y` is false if and only if:
-    
-        1.  $x > N$ or $y > N$;
-        2.  $y$ is in the same set as either $x$ or $x+2n$.
-    -   If it is true, merge the corresponding states.
-
-??? note "Reference Implementation 2"
-    === "C++"
-        ```cpp
-        #include <algorithm>
-        #include <iostream>
-        #include <numeric>
-        #include <vector>
-
-        struct DSU {
-          std::vector<size_t> pa, size;
-
-          explicit DSU(size_t size_) : pa(size_), size(size_, 1) {
-            std::iota(pa.begin(), pa.end(), 0);
-          }
-
-          size_t find(size_t x) { return pa[x] == x ? x : pa[x] = find(pa[x]); }
-
-          void unite(size_t x, size_t y) {
-            x = find(x), y = find(y);
-            if (x == y) return;
-            if (size[x] < size[y]) std::swap(x, y);
-            pa[y] = x;
-            size[x] += size[y];
-          }
-        };
-
-        int main() {
-          int n, m;
-          std::cin >> n >> m;
-          DSU dsu(n * 3 + 1);
-          int res = 0;
-          for (; m; --m) {
-            int op, x, y;
-            std::cin >> op >> x >> y;
-            if (x > n || y > n)
-              ++res;
-            else if (op == 1) {
-              if (dsu.find(x) == dsu.find(y + n) ||
-                  dsu.find(x) == dsu.find(y + (n << 1))) {
-                ++res;
-              } else {
-                dsu.unite(x, y);
-                dsu.unite(x + n, y + n);
-                dsu.unite(x + n * 2, y + n * 2);
+    ??? note "Reference Implementation 1"
+        === "C++"
+            ```cpp
+            #include <algorithm>
+            #include <iostream>
+            #include <numeric>
+            #include <vector>
+        
+            constexpr int M = 3;
+        
+            struct DSU {
+              std::vector<size_t> pa, size, dist;
+        
+              explicit DSU(size_t size_) : pa(size_), size(size_, 1), dist(size_) {
+                std::iota(pa.begin(), pa.end(), 0);
               }
-            } else {
-              if (dsu.find(x) == dsu.find(y) || dsu.find(x) == dsu.find(y + n)) {
-                ++res;
-              } else {
-                dsu.unite(x, y + n * 2);
-                dsu.unite(x + n, y);
-                dsu.unite(x + n * 2, y + n);
+        
+              size_t find(size_t x) {
+                if (pa[x] == x) return x;
+                size_t y = find(pa[x]);
+                (dist[x] += dist[pa[x]]) %= M;
+                return pa[x] = y;
               }
+        
+              bool unite(size_t x, size_t y, int d) {
+                find(x), find(y);
+                (d += M - dist[y]) %= M;
+                (d += dist[x]) %= M;
+                x = pa[x], y = pa[y];
+                if (x == y) return d == 0;
+                if (size[x] < size[y]) {
+                  std::swap(x, y);
+                  d = (M - d) % M;
+                }
+                pa[y] = x;
+                size[x] += size[y];
+                dist[y] = d;
+                return true;
+              }
+            };
+        
+            int main() {
+              int n, m;
+              std::cin >> n >> m;
+              DSU dsu(n + 1);
+              int res = 0;
+              for (; m; --m) {
+                int op, x, y;
+                std::cin >> op >> x >> y;
+                if (x > n || y > n)
+                  ++res;
+                else
+                  res += !dsu.unite(x, y, op == 1 ? 0 : 1);
+              }
+              std::cout << res << std::endl;
+              return 0;
             }
-          }
-          std::cout << res << std::endl;
-          return 0;
-        }
-        ```
-    
-    === "Python"
-        ```python
-        class Dsu:
-            def __init__(self, size):
-                self.pa = list(range(size))
-                self.size = [1] * size
-
-            def find(self, x):
-                if self.pa[x] != x:
-                    self.pa[x] = self.find(self.pa[x])
-                return self.pa[x]
-
-            def unite(self, x, y):
-                x, y = self.find(x), self.find(y)
-                if x == y:
-                    return
-                if self.size[x] < self.size[y]:
-                    x, y = y, x
-                self.pa[y] = x
-                self.size[x] += self.size[y]
-
-
-        if __name__ == "__main__":
-            n, m = map(int, input().split())
-            dsu = Dsu(n * 3 + 1)
-            res = 0
-            for _ in range(m):
-                op, x, y = map(int, input().split())
-                if x > n or y > n:
-                    res += 1
-                elif op == 1:
-                    if dsu.find(x) == dsu.find(y + n) or dsu.find(x) == dsu.find(y + (n << 1)):
+            ```
+        
+        === "Python"
+            ```python
+            M = 3
+        
+        
+            class DSU:
+                def __init__(self, size: int):
+                    self.pa = list(range(size))
+                    self.size = [1] * size
+                    self.dist = [0] * size
+        
+                def find(self, x: int) -> int:
+                    if self.pa[x] == x:
+                        return x
+                    y = self.find(self.pa[x])
+                    self.dist[x] = (self.dist[x] + self.dist[self.pa[x]]) % M
+                    self.pa[x] = y
+                    return y
+        
+                def unite(self, x: int, y: int, d: int) -> bool:
+                    self.find(x)
+                    self.find(y)
+                    d = (d + M - self.dist[y]) % M
+                    d = (d + self.dist[x]) % M
+                    x, y = self.pa[x], self.pa[y]
+                    if x == y:
+                        return d == 0
+                    if self.size[x] < self.size[y]:
+                        x, y = y, x
+                        d = (M - d) % M
+                    self.pa[y] = x
+                    self.size[x] += self.size[y]
+                    self.dist[y] = d
+                    return True
+        
+        
+            if __name__ == "__main__":
+                n, m = map(int, input().split())
+                dsu = DSU(n + 1)
+                res = 0
+                for _ in range(m):
+                    op, x, y = map(int, input().split())
+                    if x > n or y > n:
                         res += 1
                     else:
-                        dsu.unite(x, y)
-                        dsu.unite(x + n, y + n)
-                        dsu.unite(x + n * 2, y + n * 2)
-                else:
-                    if dsu.find(x) == dsu.find(y) or dsu.find(x) == dsu.find(y + n):
+                        res += not dsu.unite(x, y, 0 if op == 1 else 1)
+                print(res)
+            ```
+    
+    ??? note "Solution 2"
+        Split a creature $x$ into three states. In specific implementations, we can directly treat different states as different elements:
+        
+        -   The state in the same set as $x$ belongs to the same species as $x$;
+        -   The state in the same set as $x+n$ can be eaten by $x$;
+        -   The state in the same set as $x+2n$ can eat $x$.
+        
+        Thus, for a statement:
+        
+        -   `1 x y` is false if and only if:
+        
+            1.  $x > N$ or $y > N$;
+            2.  $y$ is in the same set as either $x+n$ or $x+2n$.
+        -   `2 x y` is false if and only if:
+        
+            1.  $x > N$ or $y > N$;
+            2.  $y$ is in the same set as either $x$ or $x+2n$.
+        -   If it is true, merge the corresponding states.
+    
+    ??? note "Reference Implementation 2"
+        === "C++"
+            ```cpp
+            #include <algorithm>
+            #include <iostream>
+            #include <numeric>
+            #include <vector>
+        
+            struct DSU {
+              std::vector<size_t> pa, size;
+        
+              explicit DSU(size_t size_) : pa(size_), size(size_, 1) {
+                std::iota(pa.begin(), pa.end(), 0);
+              }
+        
+              size_t find(size_t x) { return pa[x] == x ? x : pa[x] = find(pa[x]); }
+        
+              void unite(size_t x, size_t y) {
+                x = find(x), y = find(y);
+                if (x == y) return;
+                if (size[x] < size[y]) std::swap(x, y);
+                pa[y] = x;
+                size[x] += size[y];
+              }
+            };
+        
+            int main() {
+              int n, m;
+              std::cin >> n >> m;
+              DSU dsu(n * 3 + 1);
+              int res = 0;
+              for (; m; --m) {
+                int op, x, y;
+                std::cin >> op >> x >> y;
+                if (x > n || y > n)
+                  ++res;
+                else if (op == 1) {
+                  if (dsu.find(x) == dsu.find(y + n) ||
+                      dsu.find(x) == dsu.find(y + (n << 1))) {
+                    ++res;
+                  } else {
+                    dsu.unite(x, y);
+                    dsu.unite(x + n, y + n);
+                    dsu.unite(x + n * 2, y + n * 2);
+                  }
+                } else {
+                  if (dsu.find(x) == dsu.find(y) || dsu.find(x) == dsu.find(y + n)) {
+                    ++res;
+                  } else {
+                    dsu.unite(x, y + n * 2);
+                    dsu.unite(x + n, y);
+                    dsu.unite(x + n * 2, y + n);
+                  }
+                }
+              }
+              std::cout << res << std::endl;
+              return 0;
+            }
+            ```
+        
+        === "Python"
+            ```python
+            class Dsu:
+                def __init__(self, size):
+                    self.pa = list(range(size))
+                    self.size = [1] * size
+        
+                def find(self, x):
+                    if self.pa[x] != x:
+                        self.pa[x] = self.find(self.pa[x])
+                    return self.pa[x]
+        
+                def unite(self, x, y):
+                    x, y = self.find(x), self.find(y)
+                    if x == y:
+                        return
+                    if self.size[x] < self.size[y]:
+                        x, y = y, x
+                    self.pa[y] = x
+                    self.size[x] += self.size[y]
+        
+        
+            if __name__ == "__main__":
+                n, m = map(int, input().split())
+                dsu = Dsu(n * 3 + 1)
+                res = 0
+                for _ in range(m):
+                    op, x, y = map(int, input().split())
+                    if x > n or y > n:
                         res += 1
+                    elif op == 1:
+                        if dsu.find(x) == dsu.find(y + n) or dsu.find(x) == dsu.find(y + (n << 1)):
+                            res += 1
+                        else:
+                            dsu.unite(x, y)
+                            dsu.unite(x + n, y + n)
+                            dsu.unite(x + n * 2, y + n * 2)
                     else:
-                        dsu.unite(x, y + n * 2)
-                        dsu.unite(x + n, y)
-                        dsu.unite(x + n * 2, y + n)
-            print(res)
-        ```
+                        if dsu.find(x) == dsu.find(y) or dsu.find(x) == dsu.find(y + n):
+                            res += 1
+                        else:
+                            dsu.unite(x, y + n * 2)
+                            dsu.unite(x + n, y)
+                            dsu.unite(x + n * 2, y + n)
+                print(res)
+            ```
 
 ???+ example "[ABC396E Min of Restricted Sum](https://atcoder.jp/contests/abc396/tasks/abc396_e)"
     Given integers $N, M$ and integer sequences of length $M$, $X=(X_1,X_2,\ldots,X_M)$, $Y=(Y_1,Y_2,\ldots,Y_M)$, and $Z=(Z_1,Z_2,\ldots,Z_M)$. It is guaranteed that all elements of $X$ and $Y$ are in the range $1$ to $N$.
@@ -906,147 +906,147 @@ Most problems in competitive programming that directly test DSU require designin
     -   For all integers $i$ such that $1 \leq i \leq M$, $A_{X_i} \oplus A_{Y_i} = Z_i$, where $\oplus$ denotes the bitwise XOR operation.
     
     Determine whether such a good integer sequence exists. If it exists, find the good integer sequence that minimizes the sum of elements $\displaystyle \sum_{i=1}^N A_i$, and output the sequence.
-
-??? note "Solution"
-    XOR is simply the "same" or "different" relationship on individual binary bits. Therefore, by separating all binary bits of $A_i$, the XOR relationship can be maintained using a potentialized DSU (or species DSU). Elements in the same connected component must correspond to the same bit of different numbers in $A$. When calculating the answer, elements in the same connected component are typically divided into two groups, and values between the two groups should be complementary. We only need to assign $0$ to the group with the larger total value and $1$ to the other to guarantee the minimum total weight.
-
-??? note "Reference Implementation"
-    === "C++"
-        ```cpp
-        #include <algorithm>
-        #include <iostream>
-        #include <numeric>
-        #include <vector>
-
-        constexpr int M = 2;
-
-        struct DSU {
-          std::vector<size_t> pa, size, dist;
-
-          explicit DSU(size_t size_) : pa(size_), size(size_, 1), dist(size_) {
-            std::iota(pa.begin(), pa.end(), 0);
-          }
-
-          size_t find(size_t x) {
-            if (pa[x] == x) return x;
-            size_t y = find(pa[x]);
-            (dist[x] += dist[pa[x]]) %= M;
-            return pa[x] = y;
-          }
-
-          bool unite(size_t x, size_t y, int d) {
-            find(x), find(y);
-            (d += M - dist[y]) %= M;
-            (d += dist[x]) %= M;
-            x = pa[x], y = pa[y];
-            if (x == y) return d == 0;
-            if (size[x] < size[y]) {
-              std::swap(x, y);
-              d = (M - d) % M;
-            }
-            pa[y] = x;
-            size[x] += size[y];
-            dist[y] = d;
-            return true;
-          }
-        };
-
-        int main() {
-          int n, m;
-          std::cin >> n >> m;
-          DSU dsu((n + 1) << 5);
-          for (; m; --m) {
-            int x, y, z;
-            std::cin >> x >> y >> z;
-            for (int i = 0; i < 31; ++i) {
-              if (!dsu.unite((x << 5) | i, (y << 5) | i, (z >> i) & 1)) {
-                std::cout << -1 << std::endl;
-                return 0;
-              }
-            }
-          }
-          std::vector<int> a(n + 1), cnt((n + 1) << 5);
-          for (int i = 1; i < ((n + 1) << 5); ++i) {
-            dsu.find(i);
-            if (dsu.dist[i]) ++cnt[dsu.pa[i]];
-          }
-          for (int i = 1; i <= n; ++i) {
-            for (int j = 0; j < 31; ++j) {
-              int x = (i << 5) | j, y = dsu.pa[x];
-              if ((cnt[y] > dsu.size[y] / 2) ^ dsu.dist[x]) {
-                a[i] |= 1 << j;
-              }
-            }
-          }
-          for (int i = 1; i <= n; ++i) std::cout << a[i] << ' ';
-          std::cout << std::endl;
-          return 0;
-        }
-        ```
     
-    === "Python"
-        ```python
-        M = 2
-
-
-        class DSU:
-            def __init__(self, size: int):
-                self.pa = list(range(size))
-                self.size = [1] * size
-                self.dist = [0] * size
-
-            def find(self, x: int) -> int:
-                if self.pa[x] == x:
-                    return x
-                y = self.find(self.pa[x])
-                self.dist[x] = (self.dist[x] + self.dist[self.pa[x]]) % M
-                self.pa[x] = y
-                return y
-
-            def unite(self, x: int, y: int, d: int) -> bool:
-                self.find(x)
-                self.find(y)
-                d = (d + M - self.dist[y]) % M
-                d = (d + self.dist[x]) % M
-                x, y = self.pa[x], self.pa[y]
-                if x == y:
-                    return d == 0
-                if self.size[x] < self.size[y]:
-                    x, y = y, x
-                    d = (M - d) % M
-                self.pa[y] = x
-                self.size[x] += self.size[y]
-                self.dist[y] = d
-                return True
-
-
-        if __name__ == "__main__":
-            n, m = map(int, input().split())
-            dsu = DSU((n + 1) << 5)
-            for _ in range(m):
-                x, y, z = map(int, input().split())
-                for i in range(31):
-                    if not dsu.unite((x << 5) | i, (y << 5) | i, (z >> i) & 1):
-                        print(-1)
-                        exit()
-
-            a = [0] * (n + 1)
-            cnt = [0] * ((n + 1) << 5)
-
-            for i in range(1, (n + 1) << 5):
-                dsu.find(i)
-                if dsu.dist[i]:
-                    cnt[dsu.pa[i]] += 1
-
-            for i in range(1, n + 1):
-                for j in range(31):
-                    x = (i << 5) | j
-                    y = dsu.pa[x]
-                    if (cnt[y] > dsu.size[y] // 2) ^ dsu.dist[x]:
-                        a[i] |= 1 << j
-
-            print(" ".join(map(str, a[1:])))
-        ```
+    ??? note "Solution"
+        XOR is simply the "same" or "different" relationship on individual binary bits. Therefore, by separating all binary bits of $A_i$, the XOR relationship can be maintained using a potentialized DSU (or species DSU). Elements in the same connected component must correspond to the same bit of different numbers in $A$. When calculating the answer, elements in the same connected component are typically divided into two groups, and values between the two groups should be complementary. We only need to assign $0$ to the group with the larger total value and $1$ to the other to guarantee the minimum total weight.
+    
+    ??? note "Reference Implementation"
+        === "C++"
+            ```cpp
+            #include <algorithm>
+            #include <iostream>
+            #include <numeric>
+            #include <vector>
+        
+            constexpr int M = 2;
+        
+            struct DSU {
+              std::vector<size_t> pa, size, dist;
+        
+              explicit DSU(size_t size_) : pa(size_), size(size_, 1), dist(size_) {
+                std::iota(pa.begin(), pa.end(), 0);
+              }
+        
+              size_t find(size_t x) {
+                if (pa[x] == x) return x;
+                size_t y = find(pa[x]);
+                (dist[x] += dist[pa[x]]) %= M;
+                return pa[x] = y;
+              }
+        
+              bool unite(size_t x, size_t y, int d) {
+                find(x), find(y);
+                (d += M - dist[y]) %= M;
+                (d += dist[x]) %= M;
+                x = pa[x], y = pa[y];
+                if (x == y) return d == 0;
+                if (size[x] < size[y]) {
+                  std::swap(x, y);
+                  d = (M - d) % M;
+                }
+                pa[y] = x;
+                size[x] += size[y];
+                dist[y] = d;
+                return true;
+              }
+            };
+        
+            int main() {
+              int n, m;
+              std::cin >> n >> m;
+              DSU dsu((n + 1) << 5);
+              for (; m; --m) {
+                int x, y, z;
+                std::cin >> x >> y >> z;
+                for (int i = 0; i < 31; ++i) {
+                  if (!dsu.unite((x << 5) | i, (y << 5) | i, (z >> i) & 1)) {
+                    std::cout << -1 << std::endl;
+                    return 0;
+                  }
+                }
+              }
+              std::vector<int> a(n + 1), cnt((n + 1) << 5);
+              for (int i = 1; i < ((n + 1) << 5); ++i) {
+                dsu.find(i);
+                if (dsu.dist[i]) ++cnt[dsu.pa[i]];
+              }
+              for (int i = 1; i <= n; ++i) {
+                for (int j = 0; j < 31; ++j) {
+                  int x = (i << 5) | j, y = dsu.pa[x];
+                  if ((cnt[y] > dsu.size[y] / 2) ^ dsu.dist[x]) {
+                    a[i] |= 1 << j;
+                  }
+                }
+              }
+              for (int i = 1; i <= n; ++i) std::cout << a[i] << ' ';
+              std::cout << std::endl;
+              return 0;
+            }
+            ```
+        
+        === "Python"
+            ```python
+            M = 2
+        
+        
+            class DSU:
+                def __init__(self, size: int):
+                    self.pa = list(range(size))
+                    self.size = [1] * size
+                    self.dist = [0] * size
+        
+                def find(self, x: int) -> int:
+                    if self.pa[x] == x:
+                        return x
+                    y = self.find(self.pa[x])
+                    self.dist[x] = (self.dist[x] + self.dist[self.pa[x]]) % M
+                    self.pa[x] = y
+                    return y
+        
+                def unite(self, x: int, y: int, d: int) -> bool:
+                    self.find(x)
+                    self.find(y)
+                    d = (d + M - self.dist[y]) % M
+                    d = (d + self.dist[x]) % M
+                    x, y = self.pa[x], self.pa[y]
+                    if x == y:
+                        return d == 0
+                    if self.size[x] < self.size[y]:
+                        x, y = y, x
+                        d = (M - d) % M
+                    self.pa[y] = x
+                    self.size[x] += self.size[y]
+                    self.dist[y] = d
+                    return True
+        
+        
+            if __name__ == "__main__":
+                n, m = map(int, input().split())
+                dsu = DSU((n + 1) << 5)
+                for _ in range(m):
+                    x, y, z = map(int, input().split())
+                    for i in range(31):
+                        if not dsu.unite((x << 5) | i, (y << 5) | i, (z >> i) & 1):
+                            print(-1)
+                            exit()
+        
+                a = [0] * (n + 1)
+                cnt = [0] * ((n + 1) << 5)
+        
+                for i in range(1, (n + 1) << 5):
+                    dsu.find(i)
+                    if dsu.dist[i]:
+                        cnt[dsu.pa[i]] += 1
+        
+                for i in range(1, n + 1):
+                    for j in range(31):
+                        x = (i << 5) | j
+                        y = dsu.pa[x]
+                        if (cnt[y] > dsu.size[y] // 2) ^ dsu.dist[x]:
+                            a[i] |= 1 << j
+        
+                print(" ".join(map(str, a[1:])))
+            ```
 
 ## Practice Problems
 

@@ -1,5 +1,5 @@
 ???+ failure "Restriction on Adding New Information"
-    Since [OI Wiki is not a promotional tool](./what-oi-wiki-is-not.md#oi-wiki-不是宣传工具), barring special reasons, this page **will not accept any new information**.
+    Since [OI Wiki is not a promotional tool](./what-oi-wiki-is-not.md#oi-wiki-is-not-a-promotional-tool), barring special reasons, this page **will not accept any new information**.
 
 **OI Wiki** is hosted on overseas servers, and sometimes connectivity issues may occur due to various reasons.
 

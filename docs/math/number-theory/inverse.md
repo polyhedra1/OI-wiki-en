@@ -65,7 +65,7 @@ This algorithm is applicable to all cases where the inverse exists.
 
 ### Binary Exponentiation
 
-This method is mainly applicable when the modulus is a prime number $p$. In this case, by [Fermat's Little Theorem](./fermat.md#fermat-s-little-theorem), for any $a$ coprime to $p$ ($a\perp p$), we have
+This method is mainly applicable when the modulus is a prime number $p$. In this case, by [Fermat's Little Theorem](./fermat.md#fermats-little-theorem), for any $a$ coprime to $p$ ($a\perp p$), we have
 
 $$
 a\cdot a^{p-2} = a^{p-1} \equiv 1 \pmod p.
@@ -99,7 +99,7 @@ According to the uniqueness of the inverse, the inverse $a^{-1}\bmod p$ is equal
 
         ```
 
-Of course, theoretically, this method can be generalized to an arbitrary modulus $m$ using [Euler's Theorem](./fermat.md#euler-s-theorem), which computes the inverse as $a^{\varphi(m)-1}\bmod m$. However, computing [Euler's totient function](./euler-totient.md) $\varphi(m)$ for a single query is not trivial, so this algorithm is generally inefficient in the general case.
+Of course, theoretically, this method can be generalized to an arbitrary modulus $m$ using [Euler's Theorem](./fermat.md#eulers-theorem), which computes the inverse as $a^{\varphi(m)-1}\bmod m$. However, computing [Euler's totient function](./euler-totient.md) $\varphi(m)$ for a single query is not trivial, so this algorithm is generally inefficient in the general case.
 
 ## Finding Multiple Inverses
 

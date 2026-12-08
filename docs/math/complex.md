@@ -200,7 +200,7 @@ $$
 \sin z=\frac{\exp (\mathrm{i}z)-\exp (-\mathrm{i}z)}{2\mathrm{i}}
 $$
 
-If we take $z\in\mathbf{R}$, then by [Euler's Formula](#euler-s-formula), we have:
+If we take $z\in\mathbf{R}$, then by [Euler's Formula](#eulers-formula), we have:
 
 $$
 \cos z=\operatorname{Re}\left(\mathrm{e}^{\mathrm{i}z}\right)
@@ -269,13 +269,13 @@ To understand the structure of $n$-th primitive roots of unity, we need to consi
 
 ???+ note "Property"
     For integers $n$ and $k$, let $d=\gcd(n,k)$. Then $\omega_n^k = \omega_{n/d}^{k/d}$.
-
-??? note "Proof"
-    By direct calculation:
     
-    $$
-    w_n^k = \exp\dfrac{2\pi k\mathrm{i}}{n} = \exp\dfrac{2\pi (k/d)\mathrm{i}}{n/d} = \omega_{n/d}^{k/d}.
-    $$
+    ??? note "Proof"
+        By direct calculation:
+        
+        $$
+        w_n^k = \exp\dfrac{2\pi k\mathrm{i}}{n} = \exp\dfrac{2\pi (k/d)\mathrm{i}}{n/d} = \omega_{n/d}^{k/d}.
+        $$
 
 This shows that as long as $\gcd(n,k)\neq 1$, then $\omega_n^k$ must be a $\dfrac{n}{\gcd(n,k)}$-th (primitive) root of unity. Therefore, a root of unity $\omega_n^k$ that satisfies the aforementioned property must satisfy $\gcd(n,k)=1$. This is precisely why primitive roots of unity are defined as they are.
 

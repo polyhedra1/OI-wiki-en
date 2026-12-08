@@ -10,7 +10,7 @@ When $n$ is a prime number, it is clear that $\varphi(n) = n - 1$.
 
 ## Properties
 
--   Euler's totient function is a [multiplicative function](./basic.md#multiplicative-function).
+-   Euler's totient function is a [multiplicative function](./basic.md#multiplicative-functions).
 
     That is, for any two integers $a, b$ such that $\gcd(a, b) = 1$, we have $\varphi(ab) = \varphi(a)\varphi(b)$.
 
@@ -95,7 +95,7 @@ If you only need to calculate the Euler's totient value for a single number, you
 
 If you need the Euler's totient values for multiple numbers, you can use the linear sieve method mentioned later.
 
-For details, see: [Sieve Methods for Euler's Totient Function](./sieve.md#sieve-methods-for-euler-s-totient-function)
+For details, see: [Sieve Methods for Euler's Totient Function](./sieve.md#sieving-eulers-totient-function)
 
 ## Applications
 

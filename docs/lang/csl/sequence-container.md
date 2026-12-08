@@ -230,7 +230,7 @@ for (int i = 0; i != v0.size(); ++i) cout << v0[i] << " ";
 
 ## `deque`
 
-`std::deque` is the [double-ended queue](../../ds/queue.md#double-ended-queue) data structure provided by the STL. It offers linear-time insertion and deletion, and constant-time random access.
+`std::deque` is the [double-ended queue](../../ds/queue.md#double-ended-queue-deque) data structure provided by the STL. It offers linear-time insertion and deletion, and constant-time random access.
 
 ### How to Use `deque`
 

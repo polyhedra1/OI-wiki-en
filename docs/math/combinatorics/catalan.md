@@ -256,36 +256,36 @@ Since Catalan numbers have clear combinatorial interpretations, these forms can 
 
 ???+ example "[Luogu P1044 Stack](https://www.luogu.com.cn/problem/P1044)"
     The input order is $1, 2, \ldots, n$. Find the total number of possible output sequences.
-
-??? note "Reference Code"
-    === "C++"
-        ```cpp
-        #include <iostream>
-        using namespace std;
-
-        int n;
-        long long f[25];
-
-        int main() {
-          f[0] = 1;
-          cin >> n;
-          for (int i = 1; i <= n; i++) f[i] = f[i - 1] * (4 * i - 2) / (i + 1);
-          // Using common form 4
-          cout << f[n] << endl;
-          return 0;
-        }
-        ```
     
-    === "Python"
-        ```python
-        f = [0] * 25
-        f[0] = 1
-        n = int(input())
-        for i in range(1, n + 1):
-            f[i] = f[i - 1] * (4 * i - 2) // (i + 1)
-            # Using common form 4
-        print(f[n])
-        ```
+    ??? note "Reference Code"
+        === "C++"
+            ```cpp
+            #include <iostream>
+            using namespace std;
+        
+            int n;
+            long long f[25];
+        
+            int main() {
+              f[0] = 1;
+              cin >> n;
+              for (int i = 1; i <= n; i++) f[i] = f[i - 1] * (4 * i - 2) / (i + 1);
+              // Using common form 4
+              cout << f[n] << endl;
+              return 0;
+            }
+            ```
+        
+        === "Python"
+            ```python
+            f = [0] * 25
+            f[0] = 1
+            n = int(input())
+            for i in range(1, n + 1):
+                f[i] = f[i - 1] * (4 * i - 2) // (i + 1)
+                # Using common form 4
+            print(f[n])
+            ```
 
 ## Practice Problems
 

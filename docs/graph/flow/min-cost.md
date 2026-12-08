@@ -32,12 +32,12 @@ In summary, the SSP algorithm can correctly compute the minimum-cost maximum-flo
 
 ### Time Complexity
 
-If the [Bellman–Ford algorithm](../shortest-path.md#bellmanford-算法) is used to solve for the shortest path, the time complexity of finding each augmenting path is $O(nm)$. Let the maximum flow of the network be $f$, then the worst-case time complexity is $O(nmf)$. In fact, the SSP algorithm is [pseudo-polynomial time](../../misc/cc-basic.md#pseudo-polynomial-time-伪多项式时间).
+If the [Bellman–Ford algorithm](../shortest-path.md#bellman-ford-algorithm) is used to solve for the shortest path, the time complexity of finding each augmenting path is $O(nm)$. Let the maximum flow of the network be $f$, then the worst-case time complexity is $O(nmf)$. In fact, the SSP algorithm is [pseudo-polynomial time](../../misc/cc-basic.md#pseudo-polynomial-time).
 
 ???+ note "Why is the SSP algorithm pseudo-polynomial time?"
- The time complexity of the SSP algorithm has an upper bound of $O(nmf)$, which is a polynomial with respect to the value range, hence it is pseudo-polynomial time.
- 
- One can construct a network with $m=n^2, f=2^{n/2}$[^note1] such that the time complexity of the SSP algorithm reaches $O(n^3 2^{n/2})$, so the SSP algorithm is not polynomial time.
+    The time complexity of the SSP algorithm has an upper bound of $O(nmf)$, which is a polynomial with respect to the value range, hence it is pseudo-polynomial time.
+    
+    One can construct a network with $m=n^2, f=2^{n/2}$[^note1] such that the time complexity of the SSP algorithm reaches $O(n^3 2^{n/2})$, so the SSP algorithm is not polynomial time.
 
 ### Implementation
 
@@ -174,7 +174,7 @@ One simply needs to replace the augmenting path finding process in the Edmonds-K
 
 The time complexity of using Bellman–Ford to solve for the shortest path is $O(nm)$, which is inferior to Dijkstra's algorithm[^note2] on both sparse and dense graphs. However, since there are edges with negative unit costs in the network, Dijkstra's algorithm cannot be used directly.
 
-The idea of the Primal-Dual algorithm is similar to [Johnson's all-pairs shortest paths algorithm](../shortest-path.md#johnson-全源最短路径算法): potentials are assigned to each vertex to transform the costs of all edges in the network (hereinafter referred to as edge weights) into non-negative values, and then Dijkstra's algorithm is used to find the augmenting path with the minimum unit cost in the network.
+The idea of the Primal-Dual algorithm is similar to [Johnson's all-pairs shortest paths algorithm](../shortest-path.md#johnsons-all-pairs-shortest-paths-algorithm): potentials are assigned to each vertex to transform the costs of all edges in the network (hereinafter referred to as edge weights) into non-negative values, and then Dijkstra's algorithm is used to find the augmenting path with the minimum unit cost in the network.
 
 First, run the shortest path algorithm once to find the shortest distance from the source to each vertex (which is also the initial potential of that vertex) $h_i$. Next, like in Johnson's algorithm, for an edge from $u$ to $v$ with unit cost $w$, reset its edge weight to $w+h_u-h_v$.
 

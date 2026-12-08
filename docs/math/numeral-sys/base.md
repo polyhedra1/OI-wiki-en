@@ -300,7 +300,7 @@ In standard numeral systems, the base corresponding to each digit position is fi
 
 A number $a_n\cdots a_1a_0$ in base $b$ represents $\sum_{i=0}^n a_ib^i$, whereas in a mixed radix system, it represents $\sum_{i=0}^n a_i\prod_{j=0}^{i-1}b_j$, where $b_j$ is the base corresponding to $a_j$.
 
-In competitive programming, the most common mixed radix numeral system is the [factorial number system](https://en.wikipedia.org/wiki/Factorial_number_system), where numbers can be denoted as ${a_n\cdots a_1a_0}_{~!}$, representing the value $\sum_{i=0}^na_i i!$[^note2]. Applications of the factorial number system in competitive programming can be found in [Lehmer Code / Cantor Expansion](../permutation.md#ranking).
+In competitive programming, the most common mixed radix numeral system is the [factorial number system](https://en.wikipedia.org/wiki/Factorial_number_system), where numbers can be denoted as ${a_n\cdots a_1a_0}_{~!}$, representing the value $\sum_{i=0}^na_i i!$[^note2]. Applications of the factorial number system in competitive programming can be found in [Lehmer Code / Cantor Expansion](../permutation.md#rank).
 
 ???+ note "Implementation (Decimal to Factorial Number System)"
     ```cpp

@@ -116,7 +116,7 @@ Using an [Adjacency List](./save.md#adjacency-list) as the graph representation:
                 dfs(v)
     ```
 
-Taking [Linked Forward Star](./save.md#linked-forward-star) as an example:
+Taking [Linked Forward Star](./save.md#forward-star-linked-list-implementation) as an example:
 
 === "C++"
     ```cpp

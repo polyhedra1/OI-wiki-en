@@ -40,14 +40,14 @@ First, there are only $O(\sqrt{n})$ such distinct values. Therefore, the number 
 
 ???+ note "Property 1"
     $|D(n)|\le 2\sqrt{n}$.
-
-??? note "Proof"
-    Discuss in two cases:
     
-    -   When $i\le\sqrt{n}$, there are at most $\sqrt{n}$ possible values for $i$, so there are at most $\sqrt{n}$ possible values for $\left\lfloor\dfrac{n}{i}\right\rfloor$.
-    -   When $i>\sqrt{n}$, $\left\lfloor\dfrac{n}{i}\right\rfloor \le\dfrac{n}{i} < \sqrt{n}$, which also has at most $\sqrt{n}$ possible values.
-    
-    Therefore, the total number of all possible values satisfies $|D(n)|\le 2\sqrt{n}$.
+    ??? note "Proof"
+        Discuss in two cases:
+        
+        -   When $i\le\sqrt{n}$, there are at most $\sqrt{n}$ possible values for $i$, so there are at most $\sqrt{n}$ possible values for $\left\lfloor\dfrac{n}{i}\right\rfloor$.
+        -   When $i>\sqrt{n}$, $\left\lfloor\dfrac{n}{i}\right\rfloor \le\dfrac{n}{i} < \sqrt{n}$, which also has at most $\sqrt{n}$ possible values.
+        
+        Therefore, the total number of all possible values satisfies $|D(n)|\le 2\sqrt{n}$.
 
 Through more meticulous analysis, we can actually describe the set $D(n)$ and its size precisely.
 
@@ -59,18 +59,18 @@ Through more meticulous analysis, we can actually describe the set $D(n)$ and it
     $$
     
     Furthermore, $|D(n)| = \lfloor \sqrt{4n+1}\rfloor - 1$.
-
-??? note "Proof"
-    First, for $1 \le i \le s$, we can prove that $\left\lfloor\dfrac{n}{\lfloor n/i\rfloor}\right\rfloor = i$. Let $d = \left\lfloor\dfrac{n}{i}\right\rfloor$; we need to prove that $\left\lfloor\dfrac{n}{d}\right\rfloor = i$. Written as an inequality, we are given $d \le \dfrac{n}{i} < d + 1$, and we need to prove $i \le \dfrac{n}{d} < i + 1$. The given condition can be written as $i\le\dfrac{n}{d} < i + \dfrac{i}{d}$. Therefore, we only need to prove $\dfrac{i}{d} \le 1$, which is equivalent to $i \le d = \left\lfloor\dfrac{n}{i}\right\rfloor$. This is equivalent to $i \le \dfrac{n}{i}$, which holds for all $1 \le i \le s \le \sqrt{n}$.
     
-    This result actually shows that the mapping $i \mapsto \left\lfloor\dfrac{n}{i}\right\rfloor$ forms a bijection between the set $\{i:1\le i \le s\}$ and the set $\left\{\left\lfloor\dfrac{n}{i}\right\rfloor: 1\le i\le s\right\}$. Since the $i$'s are all distinct, the $\left\lfloor\dfrac{n}{i}\right\rfloor$'s are also all distinct. The only possible element shared by both sets is $s$ and $\left\lfloor\dfrac{n}{s}\right\rfloor$. Thus, $|D(n)|=2s - \left[s = \lfloor n/s\rfloor\right]$.
-    
-    To obtain the final expression for $|D(n)|$, we need to examine when $s = \left\lfloor\dfrac{n}{s}\right\rfloor$ holds.
-    
-    -   When $s = \left\lfloor\dfrac{n}{s}\right\rfloor$, we always have $s \le \dfrac{n}{s} < s + 1$, which means $s^2 \le n < s^2+s$. At this time, we have $4s^2 + 1 \le 4n + 1 < 4s^2+4s+1 = (2s+1)^2$. Also, since $4n+1$ must be an odd number, the left side can be equivalently relaxed to $4s^2$, so this condition is equivalent to $2s \le \sqrt{4n+1} < 2s+1$, which means $\lfloor \sqrt{4n+1}\rfloor = 2s$.
-    -   When $s < \left\lfloor\dfrac{n}{s}\right\rfloor$, we always have $s + 1 \le \dfrac{n}{s}$, which means $s^2 + s\le n$. Also because $n < (s+1)^2$, we have $s^2 + s\le n < (s+1)^2$. This is equivalent to $(2s+1)^2\le 4n+1 < 4(s+1)^2+1$. Utilizing the fact that $4n+1$ is odd once again, the right side can be equivalently tightened to $4(s+1)^2$, so this condition is equivalent to $2s+1\le\sqrt{4n+1} < 2s+2$, which means $\lfloor \sqrt{4n+1}\rfloor = 2s+1$.
-    
-    Summarizing these two cases, we obtain $|D(n)| = \lfloor \sqrt{4n+1}\rfloor - 1$.
+    ??? note "Proof"
+        First, for $1 \le i \le s$, we can prove that $\left\lfloor\dfrac{n}{\lfloor n/i\rfloor}\right\rfloor = i$. Let $d = \left\lfloor\dfrac{n}{i}\right\rfloor$; we need to prove that $\left\lfloor\dfrac{n}{d}\right\rfloor = i$. Written as an inequality, we are given $d \le \dfrac{n}{i} < d + 1$, and we need to prove $i \le \dfrac{n}{d} < i + 1$. The given condition can be written as $i\le\dfrac{n}{d} < i + \dfrac{i}{d}$. Therefore, we only need to prove $\dfrac{i}{d} \le 1$, which is equivalent to $i \le d = \left\lfloor\dfrac{n}{i}\right\rfloor$. This is equivalent to $i \le \dfrac{n}{i}$, which holds for all $1 \le i \le s \le \sqrt{n}$.
+        
+        This result actually shows that the mapping $i \mapsto \left\lfloor\dfrac{n}{i}\right\rfloor$ forms a bijection between the set $\{i:1\le i \le s\}$ and the set $\left\{\left\lfloor\dfrac{n}{i}\right\rfloor: 1\le i\le s\right\}$. Since the $i$'s are all distinct, the $\left\lfloor\dfrac{n}{i}\right\rfloor$'s are also all distinct. The only possible element shared by both sets is $s$ and $\left\lfloor\dfrac{n}{s}\right\rfloor$. Thus, $|D(n)|=2s - \left[s = \lfloor n/s\rfloor\right]$.
+        
+        To obtain the final expression for $|D(n)|$, we need to examine when $s = \left\lfloor\dfrac{n}{s}\right\rfloor$ holds.
+        
+        -   When $s = \left\lfloor\dfrac{n}{s}\right\rfloor$, we always have $s \le \dfrac{n}{s} < s + 1$, which means $s^2 \le n < s^2+s$. At this time, we have $4s^2 + 1 \le 4n + 1 < 4s^2+4s+1 = (2s+1)^2$. Also, since $4n+1$ must be an odd number, the left side can be equivalently relaxed to $4s^2$, so this condition is equivalent to $2s \le \sqrt{4n+1} < 2s+1$, which means $\lfloor \sqrt{4n+1}\rfloor = 2s$.
+        -   When $s < \left\lfloor\dfrac{n}{s}\right\rfloor$, we always have $s + 1 \le \dfrac{n}{s}$, which means $s^2 + s\le n$. Also because $n < (s+1)^2$, we have $s^2 + s\le n < (s+1)^2$. This is equivalent to $(2s+1)^2\le 4n+1 < 4(s+1)^2+1$. Utilizing the fact that $4n+1$ is odd once again, the right side can be equivalently tightened to $4(s+1)^2$, so this condition is equivalent to $2s+1\le\sqrt{4n+1} < 2s+2$, which means $\lfloor \sqrt{4n+1}\rfloor = 2s+1$.
+        
+        Summarizing these two cases, we obtain $|D(n)| = \lfloor \sqrt{4n+1}\rfloor - 1$.
 
 Next, the left and right endpoints of a single block are very easy to determine.
 
@@ -80,25 +80,25 @@ Next, the left and right endpoints of a single block are very easy to determine.
     $$
     \left\lfloor\dfrac{n}{d+1}\right\rfloor + 1\le i \le \left\lfloor\dfrac{n}{d}\right\rfloor.
     $$
-
-??? note "Proof"
-    Because $\left\lfloor\dfrac{n}{i}\right\rfloor=d$ is equivalent to the inequality
     
-    $$
-    d\le \dfrac{n}{i} < d+1.
-    $$
-    
-    Which is further equivalent to
-    
-    $$
-    \dfrac{n}{d+1} < i\le \dfrac{n}{d}.
-    $$
-    
-    Using the fact that $i\in\mathbf N_+$, we can take the ceiling of this inequality, making it equivalent to
-    
-    $$
-    \left\lfloor\dfrac{n}{d+1}\right\rfloor + 1 \le i\le \left\lfloor\dfrac{n}{d}\right\rfloor.
-    $$
+    ??? note "Proof"
+        Because $\left\lfloor\dfrac{n}{i}\right\rfloor=d$ is equivalent to the inequality
+        
+        $$
+        d\le \dfrac{n}{i} < d+1.
+        $$
+        
+        Which is further equivalent to
+        
+        $$
+        \dfrac{n}{d+1} < i\le \dfrac{n}{d}.
+        $$
+        
+        Using the fact that $i\in\mathbf N_+$, we can take the ceiling of this inequality, making it equivalent to
+        
+        $$
+        \left\lfloor\dfrac{n}{d+1}\right\rfloor + 1 \le i\le \left\lfloor\dfrac{n}{d}\right\rfloor.
+        $$
 
 This property also reflects the symmetry of the graph: the set of right endpoints of each block (the green dots in the previous figure) is precisely $D(n)$. This is easy to understand because the entire graph is symmetric with respect to the line $y=x$.
 
@@ -106,17 +106,17 @@ In addition to these properties, the set $D(n)$ also possesses good recursive pr
 
 ???+ note "Property 4"
     For $m\in D(n)$, we have $D(m)\subseteq D(n)$.
-
-??? note "Proof"
-    Let $m = \left\lfloor\dfrac{n}{k}\right\rfloor$. Then, since for all $i\in\mathbf N_+$, we have
     
-    $$
-    \left\lfloor\dfrac{m}{i}\right\rfloor = \left\lfloor\dfrac{\lfloor n/k\rfloor}{i}\right\rfloor = \left\lfloor\dfrac{n}{ki}\right\rfloor \in D(n),
-    $$
-    
-    Therefore, $D(m)\subseteq D(n)$. Here, the second equality uses the property of the [floor function](./basic.md#floor-function) regarding nested fractions.
+    ??? note "Proof"
+        Let $m = \left\lfloor\dfrac{n}{k}\right\rfloor$. Then, since for all $i\in\mathbf N_+$, we have
+        
+        $$
+        \left\lfloor\dfrac{m}{i}\right\rfloor = \left\lfloor\dfrac{\lfloor n/k\rfloor}{i}\right\rfloor = \left\lfloor\dfrac{n}{ki}\right\rfloor \in D(n),
+        $$
+        
+        Therefore, $D(m)\subseteq D(n)$. Here, the second equality uses the property of the [floor function](./basic.md#rounding-functions) regarding nested fractions.
 
-As mentioned earlier, $D(n)$ is both the set of values of $\left\lfloor\dfrac{n}{i}\right\rfloor$ in each block and the set of right endpoints of each block. This means that if we recursively apply number theoretic block division (i.e., the value of the function at $n$ depends on its values at $m\in D(n)\setminus\{n\}$), the set of values and the set of right endpoints involved throughout the entire computation process are actually both $D(n)$. A typical example is [Du's Sieve](./hyperbola.md#duijiao-sieve).
+As mentioned earlier, $D(n)$ is both the set of values of $\left\lfloor\dfrac{n}{i}\right\rfloor$ in each block and the set of right endpoints of each block. This means that if we recursively apply number theoretic block division (i.e., the value of the function at $n$ depends on its values at $m\in D(n)\setminus\{n\}$), the set of values and the set of right endpoints involved throughout the entire computation process are actually both $D(n)$. A typical example is [Du's Sieve](./hyperbola.md#dus-sieve).
 
 ## Algorithm
 
@@ -228,22 +228,22 @@ where $\alpha$ and $\beta$ are positive real numbers. In the basic form discusse
         $$
         \left\lfloor\dfrac{n^{\alpha/\beta}}{(d+1)^{1/\beta}}\right\rfloor + 1\le i \le \left\lfloor\dfrac{n^{\alpha/\beta}}{d^{1/\beta}}\right\rfloor.
         $$
-
-??? note "Proof"
-    For the first point, we consider two cases:
     
-    -   When $i\le \dfrac{n^\alpha}{i^\beta}$, we have $i\le n^{\alpha/(1+\beta)}$, so $\left\lfloor\dfrac{n^\alpha}{i^\beta}\right\rfloor$ takes at most $n^{\alpha/(1+\beta)}$ distinct values.
-    -   When $i > \dfrac{n^\alpha}{i^\beta}$, we have $i> n^{\alpha/(1+\beta)}$, which implies $\dfrac{n^\alpha}{i^\beta} < n^{\alpha/(1+\beta)}$, so $\left\lfloor\dfrac{n^\alpha}{i^\beta}\right\rfloor$ also takes at most $n^{\alpha/(1+\beta)}$ distinct values.
-    
-    Combining both cases, we get $|D(n,\alpha,\beta)|\le 2n^{\alpha/(1+\beta)}$.
-    
-    For the second point, $\left\lfloor\dfrac{n^\alpha}{i^\beta}\right\rfloor=d$ is equivalent to
-    
-    $$
-    d \le \dfrac{n^\alpha}{i^\beta} < d+1 \iff \dfrac{n^{\alpha/\beta}}{(d+1)^{1/\beta}} < i \le \dfrac{n^{\alpha/\beta}}{d^{1/\beta}}.
-    $$
-    
-    Taking the bounds of this inequality yields the second proposition.
+    ??? note "Proof"
+        For the first point, we consider two cases:
+        
+        -   When $i\le \dfrac{n^\alpha}{i^\beta}$, we have $i\le n^{\alpha/(1+\beta)}$, so $\left\lfloor\dfrac{n^\alpha}{i^\beta}\right\rfloor$ takes at most $n^{\alpha/(1+\beta)}$ distinct values.
+        -   When $i > \dfrac{n^\alpha}{i^\beta}$, we have $i> n^{\alpha/(1+\beta)}$, which implies $\dfrac{n^\alpha}{i^\beta} < n^{\alpha/(1+\beta)}$, so $\left\lfloor\dfrac{n^\alpha}{i^\beta}\right\rfloor$ also takes at most $n^{\alpha/(1+\beta)}$ distinct values.
+        
+        Combining both cases, we get $|D(n,\alpha,\beta)|\le 2n^{\alpha/(1+\beta)}$.
+        
+        For the second point, $\left\lfloor\dfrac{n^\alpha}{i^\beta}\right\rfloor=d$ is equivalent to
+        
+        $$
+        d \le \dfrac{n^\alpha}{i^\beta} < d+1 \iff \dfrac{n^{\alpha/\beta}}{(d+1)^{1/\beta}} < i \le \dfrac{n^{\alpha/\beta}}{d^{1/\beta}}.
+        $$
+        
+        Taking the bounds of this inequality yields the second proposition.
 
 Using these properties, we can implement number theoretic block division for arbitrary exponents with a time complexity of $O(n^{\alpha/(1+\beta)})$.
 
@@ -260,85 +260,85 @@ Using these properties, we can implement number theoretic block division for arb
 
 ???+ example "[UVa11526 H(n)](https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&category=27&page=show_problem&problem=2521)"
     Given $T$ test cases, each containing an integer $n$. For each test case, output $\sum_{i=1}^n\left\lfloor\dfrac ni\right\rfloor$.
-
-??? note "Solution"
-    According to the previous analysis, we can compute the sum for each block of identical $\left\lfloor\dfrac{n}{i}\right\rfloor$ values together. The time complexity is $O(T\sqrt{n})$.
-
-??? note "Implementation"
-    ```cpp
-    #include <iostream>
-
-    long long H(int n) {
-      long long res = 0;  // Store the result
-      int l = 1, r;       // Left and right endpoints of the block
-      while (l <= n) {
-        r = n / (n / l);  // Calculate the right endpoint of the current block
-        // Add the contribution of this block to the result. Multiply by 1LL to prevent overflow
-        res += 1LL * (r - l + 1) * (n / l);
-        l = r + 1;  // Move the left endpoint to the next block
-      }
-      return res;
-    }
-
-    int main() {
-      std::ios::sync_with_stdio(false);
-      std::cin.tie(nullptr);
-      int t, n;
-      std::cin >> t;
-      while (t--) {
-        std::cin >> n;
-        std::cout << H(n) << '\n';
-      }
-      return 0;
-    }
-    ```
+    
+    ??? note "Solution"
+        According to the previous analysis, we can compute the sum for each block of identical $\left\lfloor\dfrac{n}{i}\right\rfloor$ values together. The time complexity is $O(T\sqrt{n})$.
+    
+    ??? note "Implementation"
+        ```cpp
+        #include <iostream>
+        
+        long long H(int n) {
+          long long res = 0;  // Store the result
+          int l = 1, r;       // Left and right endpoints of the block
+          while (l <= n) {
+            r = n / (n / l);  // Calculate the right endpoint of the current block
+            // Add the contribution of this block to the result. Multiply by 1LL to prevent overflow
+            res += 1LL * (r - l + 1) * (n / l);
+            l = r + 1;  // Move the left endpoint to the next block
+          }
+          return res;
+        }
+        
+        int main() {
+          std::ios::sync_with_stdio(false);
+          std::cin.tie(nullptr);
+          int t, n;
+          std::cin >> t;
+          while (t--) {
+            std::cin >> n;
+            std::cout << H(n) << '\n';
+          }
+          return 0;
+        }
+        ```
 
 ???+ example "[Codeforces 1954E Chain Reaction](https://codeforces.com/contest/1954/problem/E)"
     There is a row of $n$ monsters, where the $i$-th monster has an initial health of $a_i$. An attack reduces the health of a contiguous segment of living monsters by $k$, and monsters with health $\le 0$ are considered dead. For each $k$, find the total number of attacks required to kill all monsters, where $n, a_i \le 10^5$.
-
-??? note "Solution"
-    Let $a_0 = 0$. Suppose it takes $T(k, i-1)$ attacks to kill the first $(i-1)$ monsters, and the health of the $i$-th monster is $a_i$. Since killing the $(i-1)$-th monster requires attacking it $\lceil a_{i-1}/k \rceil$ times, all of these attacks can be extended to cover the $i$-th monster as well. Therefore, to kill the $i$-th monster, we only need an additional $\max\{0, \lceil a_i/k \rceil - \lceil a_{i-1}/k \rceil\}$ attacks. Consequently, the total number of attacks is
     
-    $$
-    T(k,n)=\sum_{i=1}^n\max\left\{0,\left\lceil\dfrac{a_i}{k}\right\rceil-\left\lceil\dfrac{a_{i-1}}{k}\right\rceil\right\}.
-    $$
+    ??? note "Solution"
+        Let $a_0 = 0$. Suppose it takes $T(k, i-1)$ attacks to kill the first $(i-1)$ monsters, and the health of the $i$-th monster is $a_i$. Since killing the $(i-1)$-th monster requires attacking it $\lceil a_{i-1}/k \rceil$ times, all of these attacks can be extended to cover the $i$-th monster as well. Therefore, to kill the $i$-th monster, we only need an additional $\max\{0, \lceil a_i/k \rceil - \lceil a_{i-1}/k \rceil\}$ attacks. Consequently, the total number of attacks is
+        
+        $$
+        T(k,n)=\sum_{i=1}^n\max\left\{0,\left\lceil\dfrac{a_i}{k}\right\rceil-\left\lceil\dfrac{a_{i-1}}{k}\right\rceil\right\}.
+        $$
+        
+        Since the values of $n$ and $k$ involved in the problem are relatively large, computing this sum independently for each $k$ is infeasible. Instead, we can maintain the sequence $\{T(k, i)\}_k$ for each $i = 1, 2, \cdots, n$. Initially, let $T(k, 0) \equiv 0$. Assuming the sequence $\{T(k, i-1)\}_k$ is known, consider how to update it to obtain the sequence $\{T(k, i)\}_k$. Based on the previous analysis, we only need to increase the $k$-th term of the sequence by $\max\left\{0, \left\lceil\dfrac{a_i}{k}\right\rceil-\left\lceil\dfrac{a_{i-1}}{k}\right\rceil\right\}$. Using multi-dimensional number theoretic block division, this update operation can be split into $O(\sqrt{a_{i-1}} + \sqrt{a_i})$ range update operations, where the increment value is constant on each range. The final resulting sequence $\{T(k, n)\}_k$ is the answer.
+        
+        Since the problem involves a series of range addition operations and queries only occur after all modifications are complete, we can maintain a difference array to perform range additions, and finally obtain the desired sequence via prefix sums. The total time complexity is $O(\max_i a_i + \sum_i \sqrt{a_i})$. Alternative solutions also exist for this problem.
     
-    Since the values of $n$ and $k$ involved in the problem are relatively large, computing this sum independently for each $k$ is infeasible. Instead, we can maintain the sequence $\{T(k, i)\}_k$ for each $i = 1, 2, \cdots, n$. Initially, let $T(k, 0) \equiv 0$. Assuming the sequence $\{T(k, i-1)\}_k$ is known, consider how to update it to obtain the sequence $\{T(k, i)\}_k$. Based on the previous analysis, we only need to increase the $k$-th term of the sequence by $\max\left\{0, \left\lceil\dfrac{a_i}{k}\right\rceil-\left\lceil\dfrac{a_{i-1}}{k}\right\rceil\right\}$. Using multi-dimensional number theoretic block division, this update operation can be split into $O(\sqrt{a_{i-1}} + \sqrt{a_i})$ range update operations, where the increment value is constant on each range. The final resulting sequence $\{T(k, n)\}_k$ is the answer.
-    
-    Since the problem involves a series of range addition operations and queries only occur after all modifications are complete, we can maintain a difference array to perform range additions, and finally obtain the desired sequence via prefix sums. The total time complexity is $O(\max_i a_i + \sum_i \sqrt{a_i})$. Alternative solutions also exist for this problem.
-
-??? note "Implementation"
-    ```cpp
-    #include <algorithm>
-    #include <iostream>
-
-    constexpr int N = 100009;
-    int n, a[N], maxn;
-    long long ans[N];
-
-    int main() {
-      std::ios::sync_with_stdio(false);
-      std::cin.tie(nullptr);
-      std::cin >> n;
-      for (int i = 1; i <= n; ++i) {
-        std::cin >> a[i];
-        maxn = std::max(maxn, a[i]);
-      }
-      for (int i = 0; i < n; ++i)
-        for (int l = 1, r;; l = r + 1) {
-          r = std::min(l < a[i] ? (a[i] - 1) / ((a[i] - 1) / l) : N,
-                       l < a[i + 1] ? (a[i + 1] - 1) / ((a[i + 1] - 1) / l)
-                                    : N);  // 2D number theoretic block division
-          if (r == N) break;
-          int x = (a[i + 1] - 1) / l - std::max(a[i] - 1, 0) / l;
-          if (x > 0) ans[l] += x, ans[r + 1] -= x;  // Accumulate contribution
+    ??? note "Implementation"
+        ```cpp
+        #include <algorithm>
+        #include <iostream>
+        
+        constexpr int N = 100009;
+        int n, a[N], maxn;
+        long long ans[N];
+        
+        int main() {
+          std::ios::sync_with_stdio(false);
+          std::cin.tie(nullptr);
+          std::cin >> n;
+          for (int i = 1; i <= n; ++i) {
+            std::cin >> a[i];
+            maxn = std::max(maxn, a[i]);
+          }
+          for (int i = 0; i < n; ++i)
+            for (int l = 1, r;; l = r + 1) {
+              r = std::min(l < a[i] ? (a[i] - 1) / ((a[i] - 1) / l) : N,
+                           l < a[i + 1] ? (a[i + 1] - 1) / ((a[i + 1] - 1) / l)
+                                        : N);  // 2D number theoretic block division
+              if (r == N) break;
+              int x = (a[i + 1] - 1) / l - std::max(a[i] - 1, 0) / l;
+              if (x > 0) ans[l] += x, ans[r + 1] -= x;  // Accumulate contribution
+            }
+          ++ans[0];  // The formula ⌈a/l⌉=(a-1)/l+1 fails when a=0 and needs correction
+          for (int i = 1; i <= maxn; ++i)
+            std::cout << (ans[i] += ans[i - 1]) << " \n"[i == maxn];
+          return 0;
         }
-      ++ans[0];  // The formula ⌈a/l⌉=(a-1)/l+1 fails when a=0 and needs correction
-      for (int i = 1; i <= maxn; ++i)
-        std::cout << (ans[i] += ans[i - 1]) << " \n"[i == maxn];
-      return 0;
-    }
-    ```
+        ```
 
 ## Practice Problems
 

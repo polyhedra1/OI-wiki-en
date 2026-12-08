@@ -104,3 +104,149 @@ mjx-container > img {
 div.md-typeset__scrollwrap:has(table[data-review-enabled]) {
   overflow: visible;
 }
+
+/* ==========================================================================
+   Collapsible Right Table of Contents (TOC) Sidebar
+   ========================================================================== */
+
+.toc-toggle-btn {
+  display: none;
+}
+
+@media screen and (min-width: 60em) {
+  /* Smooth collapse/expand transition for the right TOC sidebar.
+     Keep overflow visible when open because Material sets height: 0 on .md-sidebar--secondary. */
+  .md-sidebar--secondary {
+    transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+                padding 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .md-sidebar--secondary .md-sidebar__scrollwrap {
+    overflow-x: hidden;
+  }
+
+  /* Prevent TOC text wrapping/reflow during collapse animation */
+  .md-sidebar--secondary .md-sidebar__inner {
+    min-width: 11.5rem;
+  }
+
+  /* Align "Table of contents" title and collapse button */
+  .md-sidebar--secondary .md-nav--secondary > .md-nav__title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+
+  /* Collapse button inside the TOC sidebar header */
+  .toc-toggle-btn--collapse {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: none;
+    border-radius: 0.2rem;
+    background: transparent;
+    color: var(--md-default-fg-color--light);
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .toc-toggle-btn--collapse:hover,
+  .toc-toggle-btn--collapse:focus-visible {
+    color: var(--md-accent-fg-color);
+    background-color: var(--md-default-fg-color--lightest);
+    outline: none;
+  }
+
+  .toc-toggle-btn--collapse svg {
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+  }
+
+  /* Collapsed state OR pages without a TOC: collapse right sidebar to 0 so article expands fully */
+  html.has-toc.toc-collapsed .md-sidebar--secondary,
+  html.no-toc .md-sidebar--secondary,
+  .md-sidebar--secondary:not(:has(.md-nav--secondary .md-nav__item)) {
+    width: 0 !important;
+    min-width: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  html.has-toc.toc-collapsed .md-sidebar--secondary .md-sidebar__scrollwrap,
+  html.no-toc .md-sidebar--secondary .md-sidebar__scrollwrap,
+  .md-sidebar--secondary:not(:has(.md-nav--secondary .md-nav__item)) .md-sidebar__scrollwrap {
+    overflow: hidden;
+  }
+
+  /* Keep clean right spacing on the expanded article content */
+  html.has-toc.toc-collapsed .md-content > .md-content__inner,
+  html.no-toc .md-content > .md-content__inner {
+    margin-right: 1.2rem;
+  }
+
+  /* Floating right-edge reopen button when TOC is collapsed */
+  .toc-toggle-btn--expand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+    position: fixed;
+    right: 0;
+    top: 5.8rem;
+    z-index: 3;
+    height: 2.1rem;
+    padding: 0 0.45rem 0 0.35rem;
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-right: none;
+    border-radius: 0.4rem 0 0 0.4rem;
+    background-color: var(--md-default-bg-color);
+    color: var(--md-default-fg-color--light);
+    box-shadow: var(--md-shadow-z1, 0 2px 6px rgba(0, 0, 0, 0.12));
+    cursor: pointer;
+    opacity: 0;
+    transform: translateX(100%);
+    pointer-events: none;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+                color 0.15s ease,
+                background-color 0.15s ease,
+                box-shadow 0.15s ease;
+  }
+
+  .toc-toggle-btn--expand svg {
+    width: 0.95rem;
+    height: 0.95rem;
+    fill: currentColor;
+  }
+
+  html.has-toc.toc-collapsed .toc-toggle-btn--expand {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .toc-toggle-btn--expand:hover,
+  .toc-toggle-btn--expand:focus-visible {
+    color: var(--md-accent-fg-color);
+    background-color: var(--md-default-bg-color);
+    box-shadow: var(--md-shadow-z2, 0 4px 10px rgba(0, 0, 0, 0.18));
+    outline: none;
+  }
+}
+
+@media print {
+  .toc-toggle-btn {
+    display: none !important;
+  }
+}

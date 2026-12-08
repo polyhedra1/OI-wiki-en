@@ -1,5 +1,5 @@
 ???+ note "Note"
- This page focuses on Git, a version control system. For content related to GitHub, please refer to [GitHub Help](https://docs.github.com/en) and [How to Contribute - OI Wiki](../intro/htc.md).
+    This page focuses on Git, a version control system. For content related to GitHub, please refer to [GitHub Help](https://docs.github.com/en) and [How to Contribute - OI Wiki](../intro/htc.md).
 
 Git is one of the most widely used version control systems. **OI Wiki** also uses Git as its version control system.
 
@@ -28,7 +28,7 @@ $ git config --global user.email oi-wiki@example.com
 ```
 
 ???+ note "Note"
- The username and email provided here are for demonstration purposes only. Please remember to replace them with your own information when configuring based on this page.
+    The username and email provided here are for demonstration purposes only. Please remember to replace them with your own information when configuring based on this page.
 
 The `--global` flag here indicates that you are modifying the global configuration, meaning the settings will be valid for all repositories under the current user. If the `--global` option is omitted, the configuration file for the current repository will be modified by default.
 
@@ -67,9 +67,9 @@ $ git clone https://github.com/OI-wiki/OI-wiki
 ```
 
 ???+ note "Remote Repository Links"
- The repository link provided here is an HTTP(S) link, meaning we are using the HTTP(S) method to connect to the remote repository.
- 
- In fact, there are multiple ways to connect to remote repositories. SSH is more convenient and secure; we will briefly introduce its usage in the "Managing Remote Repositories" section.
+    The repository link provided here is an HTTP(S) link, meaning we are using the HTTP(S) method to connect to the remote repository.
+    
+    In fact, there are multiple ways to connect to remote repositories. SSH is more convenient and secure; we will briefly introduce its usage in the "Managing Remote Repositories" section.
 
 The contents of the cloned repository will be stored in a new folder with the same name as the repository in the current directory. In this example, a new folder named `OI-wiki` will appear in the current directory.
 
@@ -152,16 +152,16 @@ You will find that `README.md` is in both the staging area and the non-staging a
 Git provides a hint: executing `git add README.md` will move the changes from the non-staging area into the staging area.
 
 ???+ note "Staging All Changes at Once"
- The `git add` command moves changes for specified files into the staging area.
- 
- In most cases, users prefer to move all changes into the staging area at once. In this case, you can use the `git add -A` command. This command moves all changes (including untracked files, but excluding ignored files) into the staging area.
- 
- If you only want to update files that are already tracked and do not want to add untracked files to the staging area, you can use `git add -u`.
+    The `git add` command moves changes for specified files into the staging area.
+    
+    In most cases, users prefer to move all changes into the staging area at once. In this case, you can use the `git add -A` command. This command moves all changes (including untracked files, but excluding ignored files) into the staging area.
+    
+    If you only want to update files that are already tracked and do not want to add untracked files to the staging area, you can use `git add -u`.
 
 ???+ note "Ignoring Files"
- Sometimes we do not want to include certain files (such as executable files) in version tracking. In this case, you can create a `.gitignore` file in the root directory of the repository and list the files you want to ignore. Git will not include these files in version tracking.
- 
- For example, `*.exe` will automatically ignore all files with the `.exe` extension in the repository.
+    Sometimes we do not want to include certain files (such as executable files) in version tracking. In this case, you can create a `.gitignore` file in the root directory of the repository and list the files you want to ignore. Git will not include these files in version tracking.
+    
+    For example, `*.exe` will automatically ignore all files with the `.exe` extension in the repository.
 
 Now, add the non-staged files to the staging area and commit all changes together.
 
@@ -494,7 +494,7 @@ Before you start tracking, you need to execute `git fetch <remote-name>` to fetc
 Next, execute `git switch <remote-branch>`. This will automatically create a new local branch named `<remote-branch>` and set it to automatically track the corresponding remote branch.
 
 ???+ note "Note"
- Note that Git will only automatically create the branch and set it to track the corresponding remote branch if the branch does not already exist locally and there is exactly one remote branch whose name matches that branch.
+    Note that Git will only automatically create the branch and set it to track the corresponding remote branch if the branch does not already exist locally and there is exactly one remote branch whose name matches that branch.
 
 At this point, executing the `git status` command will prompt you with the differences between the current branch and the remote branch.
 

@@ -120,91 +120,91 @@ In the 2D case, the time complexity of the above algorithm is simply $O(mn)$, wh
 
 ???+ example "[Luogu P1387 Maximum Square](https://www.luogu.com.cn/problem/P1387)"
     Find the largest square containing no $0$s in an $n \times m$ matrix consisting only of $0$s and $1$s, and output its side length.
-
-??? note "Reference Code"
-    === "C++"
-        ```cpp
-        #include <algorithm>
-        #include <iostream>
-        #include <vector>
-
-        int n, m;
-        std::vector<std::vector<int>> a, ps;  // (n + 1) x (m + 1).
-
-        // Calculate the prefix sum of 2-d array.
-        void prefix_sum() {
-          ps = a;
-          for (int i = 1; i <= n; ++i)
-            for (int j = 1; j <= m; ++j)
-              ps[i][j] += ps[i - 1][j] + ps[i][j - 1] - ps[i - 1][j - 1];
-        }
-
-        // Find the sum of elements in submatrix [x1, y1] to [x2, y2].
-        int query(int x1, int y1, int x2, int y2) {
-          return ps[x2][y2] - ps[x1 - 1][y2] - ps[x2][y1 - 1] + ps[x1 - 1][y1 - 1];
-        }
-
-        int main() {
-          std::cin >> n >> m;
-          a.assign(n + 1, std::vector<int>(m + 1));
-
-          for (int i = 1; i <= n; i++)
-            for (int j = 1; j <= m; j++) std::cin >> a[i][j];
-
-          prefix_sum();
-
-          int ans = 0;
-          for (int l = 1; l <= std::min(n, m); ++l)
-            for (int i = l; i <= n; i++)
-              for (int j = l; j <= m; j++)
-                if (query(i - l + 1, j - l + 1, i, j) == l * l) ans = std::max(ans, l);
-
-          std::cout << ans << std::endl;
-          return 0;
-        }
-        ```
     
-    === "Python"
-        ```python
-        n, m = 0, 0
-        a = []  # (n+1) x (m+1)
-        ps = []  # prefix sum array
-
-
-        # Calculate the prefix sum of 2D array.
-        def prefix_sum():
-            global ps
-            ps = [row[:] for row in a]  # Deep copy of a
-            for i in range(1, n + 1):
-                for j in range(1, m + 1):
-                    ps[i][j] += ps[i - 1][j] + ps[i][j - 1] - ps[i - 1][j - 1]
-
-
-        # Find the sum of elements in submatrix [x1, y1] to [x2, y2].
-        def query(x1, y1, x2, y2):
-            return ps[x2][y2] - ps[x1 - 1][y2] - ps[x2][y1 - 1] + ps[x1 - 1][y1 - 1]
-
-
-        if __name__ == "__main__":
-            n, m = map(int, input().split())
-
-            # Initialize with zero padding for 1-based indexing
-            a = [[0] * (m + 1)]
-            for _ in range(n):
-                row = list(map(int, input().split()))
-                a.append([0] + row)
-
-            prefix_sum()
-            ans = 0
-
-            for l in range(1, min(n, m) + 1):
-                for i in range(l, n + 1):
-                    for j in range(l, m + 1):
-                        if query(i - l + 1, j - l + 1, i, j) == l * l:
-                            ans = max(ans, l)
-
-            print(ans)
-        ```
+    ??? note "Reference Code"
+        === "C++"
+            ```cpp
+            #include <algorithm>
+            #include <iostream>
+            #include <vector>
+        
+            int n, m;
+            std::vector<std::vector<int>> a, ps;  // (n + 1) x (m + 1).
+        
+            // Calculate the prefix sum of 2-d array.
+            void prefix_sum() {
+              ps = a;
+              for (int i = 1; i <= n; ++i)
+                for (int j = 1; j <= m; ++j)
+                  ps[i][j] += ps[i - 1][j] + ps[i][j - 1] - ps[i - 1][j - 1];
+            }
+        
+            // Find the sum of elements in submatrix [x1, y1] to [x2, y2].
+            int query(int x1, int y1, int x2, int y2) {
+              return ps[x2][y2] - ps[x1 - 1][y2] - ps[x2][y1 - 1] + ps[x1 - 1][y1 - 1];
+            }
+        
+            int main() {
+              std::cin >> n >> m;
+              a.assign(n + 1, std::vector<int>(m + 1));
+        
+              for (int i = 1; i <= n; i++)
+                for (int j = 1; j <= m; j++) std::cin >> a[i][j];
+        
+              prefix_sum();
+        
+              int ans = 0;
+              for (int l = 1; l <= std::min(n, m); ++l)
+                for (int i = l; i <= n; i++)
+                  for (int j = l; j <= m; j++)
+                    if (query(i - l + 1, j - l + 1, i, j) == l * l) ans = std::max(ans, l);
+        
+              std::cout << ans << std::endl;
+              return 0;
+            }
+            ```
+        
+        === "Python"
+            ```python
+            n, m = 0, 0
+            a = []  # (n+1) x (m+1)
+            ps = []  # prefix sum array
+        
+        
+            # Calculate the prefix sum of 2D array.
+            def prefix_sum():
+                global ps
+                ps = [row[:] for row in a]  # Deep copy of a
+                for i in range(1, n + 1):
+                    for j in range(1, m + 1):
+                        ps[i][j] += ps[i - 1][j] + ps[i][j - 1] - ps[i - 1][j - 1]
+        
+        
+            # Find the sum of elements in submatrix [x1, y1] to [x2, y2].
+            def query(x1, y1, x2, y2):
+                return ps[x2][y2] - ps[x1 - 1][y2] - ps[x2][y1 - 1] + ps[x1 - 1][y1 - 1]
+        
+        
+            if __name__ == "__main__":
+                n, m = map(int, input().split())
+        
+                # Initialize with zero padding for 1-based indexing
+                a = [[0] * (m + 1)]
+                for _ in range(n):
+                    row = list(map(int, input().split()))
+                    a.append([0] + row)
+        
+                prefix_sum()
+                ans = 0
+        
+                for l in range(1, min(n, m) + 1):
+                    for i in range(l, n + 1):
+                        for j in range(l, m + 1):
+                            if query(i - l + 1, j - l + 1, i, j) == l * l:
+                                ans = max(ans, l)
+        
+                print(ans)
+            ```
 
 #### Dimension-by-Dimension Prefix Sum
 
@@ -498,91 +498,91 @@ After all update operations are finished, calculating the subtree sum once yield
     FJ has installed $N-1$ pipes between $N(2 \le N \le 50,000)$ stalls in his barn, with stalls numbered $1$ to $N$. All stalls are connected by pipes.
     
     FJ has $K(1 \le K \le 100,000)$ milk transport routes, where the $i$-th route transports milk from stall $s_i$ to stall $t_i$. A transport route adds one unit of transport pressure to the stalls at its two endpoints and all stalls along the path between them. You need to calculate the maximum pressure among all stalls.
-
-??? note "Solution"
-    We need to count how many times each node is visited. Using tree difference to add one to the nodes along each path allows us to quickly obtain the visit count for each node. Here, we use binary lifting to calculate the LCA, then perform a DFS traversal of the entire tree, summing the difference array during backtracking to obtain the answer.
-
-??? note "Reference Code"
-    ```cpp
-    #include <algorithm>
-    #include <iostream>
-    using namespace std;
-
-    constexpr int MAXN = 50010;
-
-    struct node {
-      int to, next;
-    } edge[MAXN << 1];
-
-    int fa[MAXN][30], head[MAXN << 1];
-    int power[MAXN];
-    int depth[MAXN], lg[MAXN];
-    int n, k, ans = 0, tot = 0;
-
-    void add(int x, int y) {  // Add edge
-      edge[++tot].to = y;
-      edge[tot].next = head[x];
-      head[x] = tot;
-    }
-
-    void dfs(int now, int father) {  // DFS to preprocess node depths and binary lifting ancestors
-      fa[now][0] = father;
-      depth[now] = depth[father] + 1;
-      for (int i = 1; i <= lg[depth[now]]; ++i)
-        fa[now][i] = fa[fa[now][i - 1]][i - 1];
-      for (int i = head[now]; i; i = edge[i].next)
-        if (edge[i].to != father) dfs(edge[i].to, now);
-    }
-
-    int lca(int x, int y) {  // Find LCA (Lowest Common Ancestor)
-      if (depth[x] < depth[y]) swap(x, y);
-      while (depth[x] > depth[y]) x = fa[x][lg[depth[x] - depth[y]] - 1];
-      if (x == y) return x;
-      for (int k = lg[depth[x]] - 1; k >= 0; k--) {
-        if (fa[x][k] != fa[y][k]) x = fa[x][k], y = fa[y][k];
-      }
-      return fa[x][0];
-    }
-
-    // Use DFS to accumulate subtree differences, calculate node pressure, and update max pressure
-    void get_ans(int u, int father) {
-      for (int i = head[u]; i; i = edge[i].next) {
-        int to = edge[i].to;
-        if (to == father) continue;
-        get_ans(to, u);
-        power[u] += power[to];
-      }
-      ans = max(ans, power[u]);
-    }
-
-    int main() {
-      cin.tie(nullptr)->sync_with_stdio(false);
-      cin >> n >> k;
-      int x, y;
-      for (int i = 1; i <= n; i++) {
-        lg[i] = lg[i - 1] + (1 << lg[i - 1] == i);
-      }
-      for (int i = 1; i <= n - 1; i++) {  // Build graph
-        cin >> x >> y;
-        add(x, y);
-        add(y, x);
-      }
-      dfs(1, 0);
-      int s, t;
-      for (int i = 1; i <= k; i++) {
-        cin >> s >> t;
-        int ancestor = lca(s, t);
-        // Tree difference
-        power[s]++;
-        power[t]++;
-        power[ancestor]--;
-        power[fa[ancestor][0]]--;
-      }
-      get_ans(1, 0);
-      cout << ans << '\n';
-      return 0;
-    }
-    ```
+    
+    ??? note "Solution"
+        We need to count how many times each node is visited. Using tree difference to add one to the nodes along each path allows us to quickly obtain the visit count for each node. Here, we use binary lifting to calculate the LCA, then perform a DFS traversal of the entire tree, summing the difference array during backtracking to obtain the answer.
+    
+    ??? note "Reference Code"
+        ```cpp
+        #include <algorithm>
+        #include <iostream>
+        using namespace std;
+        
+        constexpr int MAXN = 50010;
+        
+        struct node {
+          int to, next;
+        } edge[MAXN << 1];
+        
+        int fa[MAXN][30], head[MAXN << 1];
+        int power[MAXN];
+        int depth[MAXN], lg[MAXN];
+        int n, k, ans = 0, tot = 0;
+        
+        void add(int x, int y) {  // Add edge
+          edge[++tot].to = y;
+          edge[tot].next = head[x];
+          head[x] = tot;
+        }
+        
+        void dfs(int now, int father) {  // DFS to preprocess node depths and binary lifting ancestors
+          fa[now][0] = father;
+          depth[now] = depth[father] + 1;
+          for (int i = 1; i <= lg[depth[now]]; ++i)
+            fa[now][i] = fa[fa[now][i - 1]][i - 1];
+          for (int i = head[now]; i; i = edge[i].next)
+            if (edge[i].to != father) dfs(edge[i].to, now);
+        }
+        
+        int lca(int x, int y) {  // Find LCA (Lowest Common Ancestor)
+          if (depth[x] < depth[y]) swap(x, y);
+          while (depth[x] > depth[y]) x = fa[x][lg[depth[x] - depth[y]] - 1];
+          if (x == y) return x;
+          for (int k = lg[depth[x]] - 1; k >= 0; k--) {
+            if (fa[x][k] != fa[y][k]) x = fa[x][k], y = fa[y][k];
+          }
+          return fa[x][0];
+        }
+        
+        // Use DFS to accumulate subtree differences, calculate node pressure, and update max pressure
+        void get_ans(int u, int father) {
+          for (int i = head[u]; i; i = edge[i].next) {
+            int to = edge[i].to;
+            if (to == father) continue;
+            get_ans(to, u);
+            power[u] += power[to];
+          }
+          ans = max(ans, power[u]);
+        }
+        
+        int main() {
+          cin.tie(nullptr)->sync_with_stdio(false);
+          cin >> n >> k;
+          int x, y;
+          for (int i = 1; i <= n; i++) {
+            lg[i] = lg[i - 1] + (1 << lg[i - 1] == i);
+          }
+          for (int i = 1; i <= n - 1; i++) {  // Build graph
+            cin >> x >> y;
+            add(x, y);
+            add(y, x);
+          }
+          dfs(1, 0);
+          int s, t;
+          for (int i = 1; i <= k; i++) {
+            cin >> s >> t;
+            int ancestor = lca(s, t);
+            // Tree difference
+            power[s]++;
+            power[t]++;
+            power[ancestor]--;
+            power[fa[ancestor][0]]--;
+          }
+          get_ans(1, 0);
+          cout << ans << '\n';
+          return 0;
+        }
+        ```
 
 ## Practice Problems
 

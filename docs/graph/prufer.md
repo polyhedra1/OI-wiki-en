@@ -1,5 +1,5 @@
 ???+ note "Note"
- This article is translated from [e-maxx Prüfer Code](https://github.com/e-maxx-eng/e-maxx-eng/blob/master/src/graph/pruefer_code.md). Additionally, note that while the original text uses 0-based indexing for nodes, this article uses 1-based indexing, which is more common.
+    This article is translated from [e-maxx Prüfer Code](https://github.com/e-maxx-eng/e-maxx-eng/blob/master/src/graph/pruefer_code.md). Additionally, note that while the original text uses 0-based indexing for nodes, this article uses 1-based indexing, which is more common.
 
 This article introduces the Prüfer sequence (Prüfer code), a method for representing a labeled tree as a unique sequence of integers.
 
@@ -22,7 +22,7 @@ The Prüfer sequence is constructed as follows: repeatedly select the leaf node 
 Clearly, using a heap, this can be done with $O(n \log n)$ complexity.
 
 ???+ note "Implementation"
- === "C++"
+    === "C++"
         ```cpp
         // Code from original, nodes are 0-indexed
         vector<vector<int>> adj;
@@ -51,8 +51,8 @@ Clearly, using a heap, this can be done with $O(n \log n)$ complexity.
           return code;
         }
         ```
- 
- === "Python"
+    
+    === "Python"
         ```python
         import heapq
         

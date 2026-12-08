@@ -262,7 +262,7 @@ You can test it using `man help`.
 # apt install -y build-essential vim ddd gdb fpc emacs gedit anjuta lazarus
 ```
 
-For GUIDE installation, please refer to [Installing GUIDE under Debian or Ubuntu](./editor/guide.md#installing-guide-under-debian-or-ubuntu).
+For GUIDE installation, please refer to [Installing GUIDE under Debian or Ubuntu](./editor/guide.md#installing-on-debian-or-ubuntu).
 
 Here we install the basic environment required officially by NOI. If needed, you can install other software packages using `sudo apt install <package_name>`.
 If you want to install other versions, you can refer to Debian's official [Reference Manual](https://www.debian.org/doc/manuals/debian-reference/).

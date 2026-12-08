@@ -224,7 +224,7 @@ R=
 \end{bmatrix}.
 $$
 
-For three-dimensional space, vector rotation requires two angular parameters, namely the zenith angle and the azimuth angle; one can use [Spherical Coordinate System](../coordinate.md#空间球坐标系) to rotate vectors.
+For three-dimensional space, vector rotation requires two angular parameters, namely the zenith angle and the azimuth angle; one can use [Spherical Coordinate System](../coordinate.md#spherical-coordinate-system) to rotate vectors.
 
 #### Vector Rotation Around a Line
 

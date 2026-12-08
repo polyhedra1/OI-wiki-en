@@ -152,7 +152,7 @@ x_k=(\dots((a_k-x_1)r_{1,k}-x_2)r_{2,k}-\dots)r_{k-1,k} \bmod p_k
 $$
 
 ??? note "Implementation"
- === "C++"
+    === "C++"
         ```cpp
         for (int i = 0; i < k; ++i) {
           x[i] = a[i];
@@ -163,8 +163,8 @@ $$
           }
         }
         ```
- 
- === "Python"
+    
+    === "Python"
         ```python
         for i in range(0, k):
             x[i] = a[i]
@@ -206,11 +206,11 @@ In this case, you can calculate the result modulo each prime factor separately a
 The following problem is a good example.
 
 ???+ note "[Luogu P2480 [SDOI2010] Ancient Pig Literature](https://www.luogu.com.cn/problem/P2480)"
- Given $G, n$ ($1 \leq G, n \leq 10^9$), find:
- 
- $$
- G^{\sum_{k\mid n}\binom{n}{k}} \bmod 999~911~659
- $$
+    Given $G, n$ ($1 \leq G, n \leq 10^9$), find:
+    
+    $$
+    G^{\sum_{k\mid n}\binom{n}{k}} \bmod 999~911~659
+    $$
 
 First, when $G = 999,911,659$, the result is clearly $0$.
 

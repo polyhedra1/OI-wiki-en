@@ -266,7 +266,7 @@ Sorting code:
     ```
 
 ???+ warning "Minor Detail"
-    When using `sort` to compare two structures, avoid a situation where both $a < b$ and $b < a$ can be true at the same time; otherwise, it will lead to a runtime error. For details, see [Common Mistakes](../contest/common-mistakes.md#causes-re).
+    When using `sort` to compare two structures, avoid a situation where both $a < b$ and $b < a$ can be true at the same time; otherwise, it will lead to a runtime error. For details, see [Common Mistakes](../contest/common-mistakes.md#causes-of-re).
 
 For the compact version, if there is no special handling for `r == x.r`, when $l$ belongs to the same odd-numbered block and $r$ is equal, the issue mentioned in the small detail above will occur (try simulating it manually). For the verbose version, writing less-than-or-equal (or greater-than-or-equal) will also cause the same problem.
 

@@ -3,7 +3,7 @@
 The Persistent Segment Tree is also known as the Chairman Tree (or the Fully Persistent Value Segment Tree), see this [Zhihu discussion](https://www.zhihu.com/question/59195374).
 
 ???+ warning "About Functional Segment Trees"
-    A **functional segment tree** refers to a segment tree that adopts functional programming paradigms. In functional programming, computer operations are treated as mathematical functions, avoiding mutable states or variables. It is not difficult to find that a functional segment tree is [fully persistent](persistent.md#完全可持久化-fully-persistent).
+    A **functional segment tree** refers to a segment tree that adopts functional programming paradigms. In functional programming, computer operations are treated as mathematical functions, avoiding mutable states or variables. It is not difficult to find that a functional segment tree is [fully persistent](persistent.md#fully-persistent).
 
 ## Introduction
 

@@ -27,71 +27,71 @@ Since the occurrence count of the majority element exceeds $n/2$, for a complete
 
 ???+ example "[Luogu P2397 yyy loves Maths VI (mode)](https://www.luogu.com.cn/problem/P2397)"
     Find the majority element of a given sequence.
-
-??? note "Reference Code"
-    ```cpp
-    #include <cstdio>
-
-    int main() {
-      int n;
-      scanf("%d", &n);
-      int val, cnt = 0;
-      while (n--) {
-        int x;
-        scanf("%d", &x);
-        if (!cnt) val = x;
-        (val == x) ? ++cnt : --cnt;
-      }
-      printf("%d\n", val);
-      return 0;
-    }
-    ```
+    
+    ??? note "Reference Code"
+        ```cpp
+        #include <cstdio>
+        
+        int main() {
+          int n;
+          scanf("%d", &n);
+          int val, cnt = 0;
+          while (n--) {
+            int x;
+            scanf("%d", &x);
+            if (!cnt) val = x;
+            (val == x) ? ++cnt : --cnt;
+          }
+          printf("%d\n", val);
+          return 0;
+        }
+        ```
 
 ???+ example "[LeetCode 229. Majority Element II](https://leetcode.com/problems/majority-element-ii)"
     Given an integer array of size $n$, find all elements that appear more than $\lfloor n/3\rfloor$ times.
-
-??? note "Reference Code"
-    ```cpp
-    class Solution {
-     public:
-      vector<int> majorityElement(vector<int>& nums) {
-        // Change the 'cancel 2 different elements' of the majority vote algorithm to 'cancel 3 pairwise different elements'
-        int maj1, maj2;
-        int cnt1 = 0, cnt2 = 0;
-        for (int num : nums) {
-          if (num == maj1) {
-            ++cnt1;
-          } else if (num == maj2) {
-            ++cnt2;
-          } else if (cnt1 == 0) {
-            maj1 = num;
-            ++cnt1;
-          } else if (cnt2 == 0) {
-            maj2 = num;
-            ++cnt2;
-          } else {
-            --cnt1;
-            --cnt2;
+    
+    ??? note "Reference Code"
+        ```cpp
+        class Solution {
+         public:
+          vector<int> majorityElement(vector<int>& nums) {
+            // Change the 'cancel 2 different elements' of the majority vote algorithm to 'cancel 3 pairwise different elements'
+            int maj1, maj2;
+            int cnt1 = 0, cnt2 = 0;
+            for (int num : nums) {
+              if (num == maj1) {
+                ++cnt1;
+              } else if (num == maj2) {
+                ++cnt2;
+              } else if (cnt1 == 0) {
+                maj1 = num;
+                ++cnt1;
+              } else if (cnt2 == 0) {
+                maj2 = num;
+                ++cnt2;
+              } else {
+                --cnt1;
+                --cnt2;
+              }
+            }
+        
+            // Since the problem does not guarantee the existence of 2 elements appearing more than ⌊ n/3 ⌋ times, verification is required
+            vector<int> ans;
+            cnt1 = 0, cnt2 = 0;
+            for (int num : nums) {
+              if (num == maj1)
+                ++cnt1;
+              else if (num == maj2)
+                ++cnt2;
+            }
+            int n = nums.size();
+            if (cnt1 > n / 3) ans.push_back(maj1);
+            if (cnt2 > n / 3) ans.push_back(maj2);
+        
+            return ans;
           }
-        }
-
-        // Since the problem does not guarantee the existence of 2 elements appearing more than ⌊ n/3 ⌋ times, verification is required
-        vector<int> ans;
-        cnt1 = 0, cnt2 = 0;
-        for (int num : nums) {
-          if (num == maj1)
-            ++cnt1;
-          else if (num == maj2)
-            ++cnt2;
-        }
-        int n = nums.size();
-        if (cnt1 > n / 3) ans.push_back(maj1);
-        if (cnt2 > n / 3) ans.push_back(maj2);
-
-        return ans;
-      }
-    };
-    ```
+        };
+        ```
 
 ## References
 

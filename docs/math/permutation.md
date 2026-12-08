@@ -205,7 +205,7 @@ That is to say, the composition of two permutations with the same parity is an e
 
 In particular, a single transposition necessarily changes the parity of a permutation. Therefore, although the way a single permutation is decomposed into transpositions is not unique, the parity of the number of transpositions required is definite.
 
-The sign of a permutation appears in the [Leibniz expansion of determinants](./linear-algebra/determinant.md#definition-via-full-permutations).
+The sign of a permutation appears in the [Leibniz expansion of determinants](./linear-algebra/determinant.md#definition-via-permutations).
 
 ### Order of a Permutation
 
@@ -272,7 +272,7 @@ In a permutation, if a larger number precedes a smaller number, the pair is said
 
 The total number of inversions appearing in a permutation is called the **number of inversions** of the permutation. The number of inversions of a permutation is the minimum number of adjacent swaps required to restore it to the sorted (ascending) order. Therefore, the parity of the number of inversions of a permutation is consistent with the parity of the corresponding permutation. This can serve as an equivalent definition of the parity of a permutation.
 
-Algorithms for finding the number of inversions include [Merge Sort](../basic/merge-sort.md#inversion-count) or [Fenwick Tree](../ds/fenwick.md#global-inversion-count-global-two-dimensional-partial-order), both of which have a time complexity of $O(n\log n)$. The explanations of both algorithms are detailed in their respective chapters, and their reference implementations are given below.
+Algorithms for finding the number of inversions include [Merge Sort](../basic/merge-sort.md#inversions) or [Fenwick Tree](../ds/fenwick.md#global-inversions-global-2d-partial-order), both of which have a time complexity of $O(n\log n)$. The explanations of both algorithms are detailed in their respective chapters, and their reference implementations are given below.
 
 ??? example "Reference Implementation"
     === "Merge Sort"

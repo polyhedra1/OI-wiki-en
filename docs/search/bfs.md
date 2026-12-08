@@ -16,107 +16,107 @@ However, compared to DFS, BFS also has its drawbacks. Generally speaking, BFS re
 
 ???+ example "Example Problem [Luogu B3625 Maze Exploration](https://www.luogu.com.cn/problem/B3625)"
     In an $n \times m$ maze matrix, `.` represents a walkable area, and `#` represents an obstacle. Starting from $(1,1)$, you can move in the four directions of up, down, left, and right at each step. Determine whether you can reach the destination $(n,m)$.
-
-??? note "Solution"
-    During implementation, use a queue to store the coordinates to be processed, along with a visited marker array to avoid duplicate calculations. When expanding outward from a node, consider the four directions: up, down, left, and right, which correspond to $(x, y + 1)$, $(x, y - 1)$, $(x + 1, y)$, and $(x - 1, y)$. Direction arrays are used in the code. Be careful to avoid positions with obstacles.
-
-??? note "Reference Implementation"
-    ```cpp
-    #include <iostream>
-    #include <queue>
-    using namespace std;
-
-    char a[110][110];    // Store maze map
-    bool vis[110][110];  // Record visited status
-    int n, m;            // Maze size
-
-    struct node {
-      int x, y;
-    };  // Define coordinate structure
-
-    int dx[] = {0, 0, 1, -1}, dy[] = {1, -1, 0, 0};  // Direction array (right, left, down, up)
-
-    // Check if coordinate is valid
-    bool chk(int x, int y) {
-      return (x >= 1 && x <= n && y >= 1 && y <= m  // Boundary check
-              && !vis[x][y]                         // Not visited
-              && a[x][y] != '#');                   // Not an obstacle
-    }
-
-    bool bfs() {
-      queue<node> q;
-      q.push({1, 1});  // Push start point into queue
-      vis[1][1] = 1;   // Mark start point as visited
-      while (!q.empty()) {
-        node p = q.front();  // Dequeue front coordinate
-        q.pop();
-        int px = p.x, py = p.y;
-        if (px == n && py == m) return true;  // Return immediately upon reaching end
-        // Expand in four directions
-        for (int i = 0; i < 4; ++i) {
-          int nx = px + dx[i], ny = py + dy[i];
-          if (chk(nx, ny)) {   // Validity check
-            q.push({nx, ny});  // Push new coordinate into queue
-            vis[nx][ny] = 1;   // Mark as visited
-          }
+    
+    ??? note "Solution"
+        During implementation, use a queue to store the coordinates to be processed, along with a visited marker array to avoid duplicate calculations. When expanding outward from a node, consider the four directions: up, down, left, and right, which correspond to $(x, y + 1)$, $(x, y - 1)$, $(x + 1, y)$, and $(x - 1, y)$. Direction arrays are used in the code. Be careful to avoid positions with obstacles.
+    
+    ??? note "Reference Implementation"
+        ```cpp
+        #include <iostream>
+        #include <queue>
+        using namespace std;
+        
+        char a[110][110];    // Store maze map
+        bool vis[110][110];  // Record visited status
+        int n, m;            // Maze size
+        
+        struct node {
+          int x, y;
+        };  // Define coordinate structure
+        
+        int dx[] = {0, 0, 1, -1}, dy[] = {1, -1, 0, 0};  // Direction array (right, left, down, up)
+        
+        // Check if coordinate is valid
+        bool chk(int x, int y) {
+          return (x >= 1 && x <= n && y >= 1 && y <= m  // Boundary check
+                  && !vis[x][y]                         // Not visited
+                  && a[x][y] != '#');                   // Not an obstacle
         }
-      }
-      return false;
-    }
-
-    int main() {
-      cin >> n >> m;
-      for (int i = 1; i <= n; ++i)
-        for (int j = 1; j <= m; ++j) cin >> a[i][j];
-      cout << (bfs() ? "Yes" : "No") << endl;
-      return 0;
-    }
-    ```
+        
+        bool bfs() {
+          queue<node> q;
+          q.push({1, 1});  // Push start point into queue
+          vis[1][1] = 1;   // Mark start point as visited
+          while (!q.empty()) {
+            node p = q.front();  // Dequeue front coordinate
+            q.pop();
+            int px = p.x, py = p.y;
+            if (px == n && py == m) return true;  // Return immediately upon reaching end
+            // Expand in four directions
+            for (int i = 0; i < 4; ++i) {
+              int nx = px + dx[i], ny = py + dy[i];
+              if (chk(nx, ny)) {   // Validity check
+                q.push({nx, ny});  // Push new coordinate into queue
+                vis[nx][ny] = 1;   // Mark as visited
+              }
+            }
+          }
+          return false;
+        }
+        
+        int main() {
+          cin >> n >> m;
+          for (int i = 1; i <= n; ++i)
+            for (int j = 1; j <= m; ++j) cin >> a[i][j];
+          cout << (bfs() ? "Yes" : "No") << endl;
+          return 0;
+        }
+        ```
 
 ???+ example "Example Problem [Luogu P1135 Strange Elevator](https://www.luogu.com.cn/problem/P1135)"
     There are $n$ floors and an elevator. When the elevator is on the $i$-th floor, it can move up or down by a fixed number of floors $k_i$. If the resulting floor is invalid (i.e., not between $1$ and $n$), the corresponding operation cannot be performed. Question: What is the minimum number of elevator operations required to go from floor $a$ to floor $b$? If it is unreachable, output $-1$.
-
-??? note "Solution"
-    This problem requires calculating the shortest path, which is precisely what BFS excels at solving. During implementation, you need to maintain both the floor position to be processed and the shortest distance from the starting floor $a$ to the current floor in the queue, along with a visited marker array to prevent pushing the same element multiple times. When expanding outward from node $i$, you should expand to $i + k_i$ and $i - k_i$, taking care not to reach invalid floors. When reaching a valid floor that has not been visited yet, you need to add it to the queue and record the shortest distance to this floor as the shortest distance to the current floor plus one. When node $b$ is reached for the first time, the recorded shortest distance is the final answer.
     
-    In the code, a distance array is directly recorded, and whether the distance equals its default value (i.e., $-1$) is used to determine whether a node has been visited yet.
-
-??? note "Reference Implementation"
-    ```cpp
-    #include <iostream>
-    #include <queue>
-    using namespace std;
-    const int N = 210;
-    int n, a, b, k[N], d[N];
-
-    int main() {
-      cin >> n >> a >> b;
-      for (int i = 1; i <= n; ++i) cin >> k[i];
-      for (int i = 1; i <= n; ++i) d[i] = -1;
-      queue<int> q;
-      d[a] = 0;
-      q.push(a);
-      while (!q.empty()) {
-        int x = q.front();
-        q.pop();
-        if (x == b) {
-          break;
+    ??? note "Solution"
+        This problem requires calculating the shortest path, which is precisely what BFS excels at solving. During implementation, you need to maintain both the floor position to be processed and the shortest distance from the starting floor $a$ to the current floor in the queue, along with a visited marker array to prevent pushing the same element multiple times. When expanding outward from node $i$, you should expand to $i + k_i$ and $i - k_i$, taking care not to reach invalid floors. When reaching a valid floor that has not been visited yet, you need to add it to the queue and record the shortest distance to this floor as the shortest distance to the current floor plus one. When node $b$ is reached for the first time, the recorded shortest distance is the final answer.
+        
+        In the code, a distance array is directly recorded, and whether the distance equals its default value (i.e., $-1$) is used to determine whether a node has been visited yet.
+    
+    ??? note "Reference Implementation"
+        ```cpp
+        #include <iostream>
+        #include <queue>
+        using namespace std;
+        const int N = 210;
+        int n, a, b, k[N], d[N];
+        
+        int main() {
+          cin >> n >> a >> b;
+          for (int i = 1; i <= n; ++i) cin >> k[i];
+          for (int i = 1; i <= n; ++i) d[i] = -1;
+          queue<int> q;
+          d[a] = 0;
+          q.push(a);
+          while (!q.empty()) {
+            int x = q.front();
+            q.pop();
+            if (x == b) {
+              break;
+            }
+            int y = x + k[x];
+            if (y <= n && d[y] == -1) {
+              d[y] = d[x] + 1;
+              q.push(y);
+            }
+            y = x - k[x];
+            if (y >= 1 && d[y] == -1) {
+              d[y] = d[x] + 1;
+              q.push(y);
+            }
+          }
+          cout << d[b] << endl;
+          return 0;
         }
-        int y = x + k[x];
-        if (y <= n && d[y] == -1) {
-          d[y] = d[x] + 1;
-          q.push(y);
-        }
-        y = x - k[x];
-        if (y >= 1 && d[y] == -1) {
-          d[y] = d[x] + 1;
-          q.push(y);
-        }
-      }
-      cout << d[b] << endl;
-      return 0;
-    }
-    ```
+        ```
 
 ## Practice Problems
 

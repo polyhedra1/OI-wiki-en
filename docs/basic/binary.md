@@ -53,7 +53,7 @@ int binary_search(int x, int l = 1, int r = n) {  // Find the index of number x 
 ```
 
 ???+ note "Note"
-    -   Refer to [Compilation Optimizations #Bit Shifts Instead of Multiplication](../lang/optimizations.md#bit-shifts-instead-of-multiplication). When $s$ is a signed integer and guaranteed to be $s \ge 0$, `s >> 1` requires fewer instructions than `s / 2`.
+    -   Refer to [Compilation Optimizations #Bit Shifts Instead of Multiplication](../lang/optimizations.md#shifting-instead-of-multiplication). When $s$ is a signed integer and guaranteed to be $s \ge 0$, `s >> 1` requires fewer instructions than `s / 2`.
     
     -   When $l$ or $r$ are extremely large, $l + r$ may overflow. If $r - l$ does not overflow, you can replace `(l + r) >> 1` in the code with `l + ((r - l) >> 1)`.
 
@@ -403,63 +403,63 @@ double binary_search_eps(double L, double R) {  // eps implementation
     For example, if the heights of a row of trees are $20,~15,~10,~17$, and Mirko sets the saw blade to a height of $15$ meters, the remaining heights of the trees after cutting will be $15,~15,~10,~15$. Mirko will obtain $5$ meters of wood from the first tree and $2$ meters of wood from the fourth tree, totaling $7$ meters of wood.
     
     Mirko is very concerned about ecological protection, so he does not want to cut down too much wood. This is precisely why he sets the woodcutter's saw blade as high as possible. Your task is to help Mirko find the maximum integer height $H$ of the saw blade such that he can obtain at least $M$ meters of wood. That is, if the saw blade were raised by another $1$ meter, he would not obtain $M$ meters of wood.
-
-??? note "Solution"
-    We can iterate through the possible answers from $0$ to $10^9$, but this naive approach definitely cannot get a full score because iterating from $0$ to $10^9$ takes too much time. We can perform a binary search for the candidate answer within $[0,~10^9]$ and check the feasibility of the candidate answer (usually using a greedy approach). **This is Binary Search on Answer.**
-
-??? note "Reference Code"
-    ```cpp
-    #include <iostream>
-    using namespace std;
-
-    int a[1000005];
-    int n, m;
-
-    bool check(int k) {  // Check feasibility, k is the saw blade height
-      long long sum = 0;
-      for (int i = 1; i <= n; i++)       // Check each tree
-        if (a[i] > k)                    // If the tree is taller than the saw blade height
-          sum += (long long)(a[i] - k);  // Accumulate the wood length
-      return sum >= m;                   // If the minimum length is met, it is feasible
-    }
-
-    int find() {
-      int l = 0, r = 1e9 + 1;   // Since it is left-closed and right-open, 10^9 needs to plus 1
-                                // Keep check(l) true and check(r) false
-      while (l + 1 < r) {       // If two points are not adjacent
-        int mid = (l + r) / 2;  // Take the middle value
-        if (check(mid))         // If feasible
-          l = mid;              // Raise the saw blade height
-        else
-          r = mid;  // Otherwise lower the saw blade height
-      }
-      return l;  // Return the left value
-    }
-
-    int main() {
-      cin >> n >> m;
-      for (int i = 1; i <= n; i++) cin >> a[i];
-      cout << find();
-      return 0;
-    }
-    ```
     
-    After reading the code above, you will certainly have two questions:
+    ??? note "Solution"
+        We can iterate through the possible answers from $0$ to $10^9$, but this naive approach definitely cannot get a full score because iterating from $0$ to $10^9$ takes too much time. We can perform a binary search for the candidate answer within $[0,~10^9]$ and check the feasibility of the candidate answer (usually using a greedy approach). **This is Binary Search on Answer.**
     
-    1.  Why is the search range left-closed and right-open?
-    
-        Because when the search reaches the end, it looks like this (taking the maximum valid value as an example):
-    
-        ![](./images/binary-final-1.svg)
-    
-        Then it becomes
-    
-        ![](./images/binary-final-2.svg)
-    
-        The minimum valid value is precisely the opposite.
-    2.  Why return the left value?
-    
-        Same as above. When the loop terminates, $l+1=r$, `check(l)` is true and `check(r)` is false, so $l$ is the maximum valid value.
+    ??? note "Reference Code"
+        ```cpp
+        #include <iostream>
+        using namespace std;
+        
+        int a[1000005];
+        int n, m;
+        
+        bool check(int k) {  // Check feasibility, k is the saw blade height
+          long long sum = 0;
+          for (int i = 1; i <= n; i++)       // Check each tree
+            if (a[i] > k)                    // If the tree is taller than the saw blade height
+              sum += (long long)(a[i] - k);  // Accumulate the wood length
+          return sum >= m;                   // If the minimum length is met, it is feasible
+        }
+        
+        int find() {
+          int l = 0, r = 1e9 + 1;   // Since it is left-closed and right-open, 10^9 needs to plus 1
+                                    // Keep check(l) true and check(r) false
+          while (l + 1 < r) {       // If two points are not adjacent
+            int mid = (l + r) / 2;  // Take the middle value
+            if (check(mid))         // If feasible
+              l = mid;              // Raise the saw blade height
+            else
+              r = mid;  // Otherwise lower the saw blade height
+          }
+          return l;  // Return the left value
+        }
+        
+        int main() {
+          cin >> n >> m;
+          for (int i = 1; i <= n; i++) cin >> a[i];
+          cout << find();
+          return 0;
+        }
+        ```
+        
+        After reading the code above, you will certainly have two questions:
+        
+        1.  Why is the search range left-closed and right-open?
+        
+            Because when the search reaches the end, it looks like this (taking the maximum valid value as an example):
+        
+            ![](./images/binary-final-1.svg)
+        
+            Then it becomes
+        
+            ![](./images/binary-final-2.svg)
+        
+            The minimum valid value is precisely the opposite.
+        2.  Why return the left value?
+        
+            Same as above. When the loop terminates, $l+1=r$, `check(l)` is true and `check(r)` is false, so $l$ is the maximum valid value.
 
 ## Ternary Search
 
@@ -599,65 +599,65 @@ $$
 
 ???+ note "[Luogu P3382 - Ternary Search](https://www.luogu.com.cn/problem/P3382)"
     Given an $N$-th degree polynomial function and a range $[l, r]$, find the unique value of $x$ such that the function is monotonically increasing on $[l, x]$ and monotonically decreasing on $[x, r]$.
-
-??? note "Solution"
-    This problem asks for the value of the independent variable when an $N$-th degree function takes its maximum value in $[l, r]$. Obviously, ternary search can be used. The following implementation uses two trisection points and updates the interval endpoints to the actually compared division points; when the interval length is sufficiently small, it outputs the midpoint of the interval.
-
-??? note "Reference Code"
-    === "C++"
-        ```cpp
-        #include <cmath>
-        #include <iomanip>
-        #include <iostream>
-        using namespace std;
-
-        constexpr double eps = 1e-7;
-        int N;
-        double l, r, A[20], lmid, rmid;
-
-        double f(double x) {
-          double res = (double)0;
-          for (int i = N; i >= 0; i--) res += A[i] * pow(x, i);
-          return res;
-        }
-
-        int main() {
-          cin.tie(nullptr)->sync_with_stdio(false);
-          cin >> N >> l >> r;
-          for (int i = N; i >= 0; i--) cin >> A[i];
-          while (r - l > eps) {
-            lmid = l + (r - l) / 3;
-            rmid = r - (r - l) / 3;
-            if (f(lmid) > f(rmid))
-              r = rmid;
-            else
-              l = lmid;
-          }
-          cout << fixed << setprecision(6) << (l + r) / 2;
-          return 0;
-        }
-        ```
     
-    === "Python"
-        ```python
-        eps = 1e-7
-        n, l, r = map(float, input().split())
-        a = tuple(map(float, input().split()))[::-1]
-
-
-        def f(x):
-            return sum(x**i * j for i, j in enumerate(a))
-
-
-        while r - l > eps:
-            lmid = l + (r - l) / 3
-            rmid = r - (r - l) / 3
-            if f(lmid) > f(rmid):
-                r = rmid
-            else:
-                l = lmid
-        print(f"{(l + r) / 2:.6f}")
-        ```
+    ??? note "Solution"
+        This problem asks for the value of the independent variable when an $N$-th degree function takes its maximum value in $[l, r]$. Obviously, ternary search can be used. The following implementation uses two trisection points and updates the interval endpoints to the actually compared division points; when the interval length is sufficiently small, it outputs the midpoint of the interval.
+    
+    ??? note "Reference Code"
+        === "C++"
+            ```cpp
+            #include <cmath>
+            #include <iomanip>
+            #include <iostream>
+            using namespace std;
+        
+            constexpr double eps = 1e-7;
+            int N;
+            double l, r, A[20], lmid, rmid;
+        
+            double f(double x) {
+              double res = (double)0;
+              for (int i = N; i >= 0; i--) res += A[i] * pow(x, i);
+              return res;
+            }
+        
+            int main() {
+              cin.tie(nullptr)->sync_with_stdio(false);
+              cin >> N >> l >> r;
+              for (int i = N; i >= 0; i--) cin >> A[i];
+              while (r - l > eps) {
+                lmid = l + (r - l) / 3;
+                rmid = r - (r - l) / 3;
+                if (f(lmid) > f(rmid))
+                  r = rmid;
+                else
+                  l = lmid;
+              }
+              cout << fixed << setprecision(6) << (l + r) / 2;
+              return 0;
+            }
+            ```
+        
+        === "Python"
+            ```python
+            eps = 1e-7
+            n, l, r = map(float, input().split())
+            a = tuple(map(float, input().split()))[::-1]
+        
+        
+            def f(x):
+                return sum(x**i * j for i, j in enumerate(a))
+        
+        
+            while r - l > eps:
+                lmid = l + (r - l) / 3
+                rmid = r - (r - l) / 3
+                if f(lmid) > f(rmid):
+                    r = rmid
+                else:
+                    l = lmid
+            print(f"{(l + r) / 2:.6f}")
+            ```
 
 ### Practice Problems
 

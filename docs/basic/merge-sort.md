@@ -181,11 +181,11 @@ Repeat the above process until only one sorted segment remains, which is the sor
 
 ## Inversions
 
-Related reading and reference implementation: [Inversions](../math/permutation.md#inversion-number)
+Related reading and reference implementation: [Inversions](../math/permutation.md#inversions)
 
 An inversion is an ordered pair $(i, j)$ such that $i < j$ and $a_i > a_j$.
 
-A sorted array contains no inversions. During the merge operation of merge sort, every time the first element of the back segment is taken as the current minimum, the number of remaining elements in the front segment is added to the total count of inversions reduced by the merge operation. Therefore, the time complexity for counting inversions using merge sort is $\Theta (n \log n)$. Additionally, inversion counting can be solved using a Fenwick Tree or a Segment Tree, also with a time complexity of $O(n \log n)$; for a detailed explanation of this algorithm, see the corresponding description in [Fenwick Tree](../ds/fenwick.md#global-inversions-global-two-dimensional-partial-order). Reference implementations for both algorithms can be found in the [Inversions](../math/permutation.md#inversion-number) section.
+A sorted array contains no inversions. During the merge operation of merge sort, every time the first element of the back segment is taken as the current minimum, the number of remaining elements in the front segment is added to the total count of inversions reduced by the merge operation. Therefore, the time complexity for counting inversions using merge sort is $\Theta (n \log n)$. Additionally, inversion counting can be solved using a Fenwick Tree or a Segment Tree, also with a time complexity of $O(n \log n)$; for a detailed explanation of this algorithm, see the corresponding description in [Fenwick Tree](../ds/fenwick.md#global-inversions-global-2d-partial-order). Reference implementations for both algorithms can be found in the [Inversions](../math/permutation.md#inversions) section.
 
 ## External Links
 

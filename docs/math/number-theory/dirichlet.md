@@ -55,94 +55,94 @@ Dirichlet convolution possesses a series of algebraic properties.
         $$
         g(n) = \dfrac{\varepsilon(n) - \sum_{k\ell = n,~k\neq 1}f(k)g(\ell)}{f(1)}.
         $$
+    
+    ??? note "Proof"
+        To verify commutativity, direct calculation shows:
+        
+        $$
+        (f\ast g)(n) = \sum_{k\ell=n}f(k)g(\ell) = (g\ast f)(n).
+        $$
+        
+        To verify associativity, direct calculation shows:
+        
+        $$
+        ((f\ast g)\ast h)(n) = \sum_{k\ell m = n}f(k)g(\ell)h(m) = (f\ast (g\ast h))(n).
+        $$
+        
+        To verify distributivity, direct calculation shows:
+        
+        $$
+        \begin{aligned}
+        ((f+g)\ast h)(n) &= \sum_{k\ell = n}(f(k) + g(k))h(\ell) \\
+        &= \sum_{k\ell=n}f(k)h(\ell) + \sum_{k\ell=n}g(k)h(\ell) = (f\ast h+g\ast h)(n).
+        \end{aligned}
+        $$
+        
+        To verify that $\varepsilon(n)$ is the identity element, direct calculation shows:
+        
+        $$
+        (f\ast\varepsilon)(n) = \sum_{k\ell = n}f(k)\varepsilon(\ell) = f(n).
+        $$
+        
+        The second equality holds because $\varepsilon(\ell)$ is non-zero only when $\ell=1$, i.e., $k=n$.
+        
+        Finally, we prove that $f^{-1}$ exists if and only if $f(1)\neq 0$. For any $f$, assume there exists $g$ such that $f\ast g=\varepsilon$. This implies:
+        
+        $$
+        (f\ast g)(n) = \sum_{k\ell = n}f(k)g(\ell) = \varepsilon(n).
+        $$
+        
+        This effectively provides a system of equations for the values of $g(n)$, from which $g(n)$ can be directly solved. Specifically, when $n=1$, the equation becomes $f(1)g(1)=1$, so the existence of $g$ requires $f(1)\neq 0$. As long as $f(1)\neq 0$, we can directly solve for:
+        
+        $$
+        g(n) = \dfrac{\varepsilon(n) - \sum_{k\ell = n,~k\neq 1}f(k)g(\ell)}{f(1)}.
+        $$
+        
+        This can be used to compute $g(n)$ recursively. Thus, the inverse $g$ exists if and only if $f(1)\neq 0$.
 
-??? note "Proof"
-    To verify commutativity, direct calculation shows:
-    
-    $$
-    (f\ast g)(n) = \sum_{k\ell=n}f(k)g(\ell) = (g\ast f)(n).
-    $$
-    
-    To verify associativity, direct calculation shows:
-    
-    $$
-    ((f\ast g)\ast h)(n) = \sum_{k\ell m = n}f(k)g(\ell)h(m) = (f\ast (g\ast h))(n).
-    $$
-    
-    To verify distributivity, direct calculation shows:
-    
-    $$
-    \begin{aligned}
-    ((f+g)\ast h)(n) &= \sum_{k\ell = n}(f(k) + g(k))h(\ell) \\
-    &= \sum_{k\ell=n}f(k)h(\ell) + \sum_{k\ell=n}g(k)h(\ell) = (f\ast h+g\ast h)(n).
-    \end{aligned}
-    $$
-    
-    To verify that $\varepsilon(n)$ is the identity element, direct calculation shows:
-    
-    $$
-    (f\ast\varepsilon)(n) = \sum_{k\ell = n}f(k)\varepsilon(\ell) = f(n).
-    $$
-    
-    The second equality holds because $\varepsilon(\ell)$ is non-zero only when $\ell=1$, i.e., $k=n$.
-    
-    Finally, we prove that $f^{-1}$ exists if and only if $f(1)\neq 0$. For any $f$, assume there exists $g$ such that $f\ast g=\varepsilon$. This implies:
-    
-    $$
-    (f\ast g)(n) = \sum_{k\ell = n}f(k)g(\ell) = \varepsilon(n).
-    $$
-    
-    This effectively provides a system of equations for the values of $g(n)$, from which $g(n)$ can be directly solved. Specifically, when $n=1$, the equation becomes $f(1)g(1)=1$, so the existence of $g$ requires $f(1)\neq 0$. As long as $f(1)\neq 0$, we can directly solve for:
-    
-    $$
-    g(n) = \dfrac{\varepsilon(n) - \sum_{k\ell = n,~k\neq 1}f(k)g(\ell)}{f(1)}.
-    $$
-    
-    This can be used to compute $g(n)$ recursively. Thus, the inverse $g$ exists if and only if $f(1)\neq 0$.
-
-In the language of abstract algebra, these properties imply that the set of all number-theoretic functions forms a [commutative ring](../algebra/basic.md#环) under (pointwise) addition and Dirichlet convolution, and the set of all invertible elements consists of those functions that are non-zero at $n=1$. This ring is called the **Dirichlet ring**.
+In the language of abstract algebra, these properties imply that the set of all number-theoretic functions forms a [commutative ring](../algebra/basic.md#rings) under (pointwise) addition and Dirichlet convolution, and the set of all invertible elements consists of those functions that are non-zero at $n=1$. This ring is called the **Dirichlet ring**.
 
 Multiplicative functions are a special class of number-theoretic functions. They are closed under Dirichlet convolution and Dirichlet inversion.
 
 ???+ note "Theorem"
     Let $f, g$ be multiplicative functions. Then $f\ast g$ is also a multiplicative function. Furthermore, the inverse $f^{-1}$ always exists and is also a multiplicative function.
+    
+    ??? note "Proof"
+        For the first part, let $h=f\ast g$. By direct verification, for $n_1\perp n_2$:
+        
+        $$
+        \begin{aligned}
+        h(n_1)h(n_2) &= \left(\sum_{k_1\ell_1=n_1}f(k_1)g(\ell_1)\right)\left(\sum_{k_2\ell_2=n_2}f(k_2)g(\ell_2)\right)\\
+        &= \sum_{k_1\ell_1=n_1,~k_2\ell_2=n_2}f(k_1)f(k_2)g(\ell_1)g(\ell_2)\\
+        &= \sum_{k\ell = n_1n_2}f(k)g(\ell) \\
+        &= h(n_1n_2).
+        \end{aligned}
+        $$
+        
+        The third equality uses the multiplicativity of $f$ and $g$. The logic for changing the order of summation is: as $k$ iterates over the divisors of $n_1n_2$, the prime factors of $k$ can be partitioned into two sets based on whether they are prime factors of $n_1$ or $n_2$. Multiplying the prime factors (with multiplicity) in each set yields $k_1$ and $k_2$, which iterate over the divisors of $n_1$ and $n_2$ respectively; conversely, given divisors $k_1$ of $n_1$ and $k_2$ of $n_2$, one always obtains a divisor $k=k_1k_2$ of $n_1n_2$.
+        
+        For the second part, let $g=f^{-1}$ and apply mathematical induction. First, $g(1)=1/f(1)=1$. The recurrence relation for the inverse can be written as:
+        
+        $$
+        g(n) = \varepsilon(n) - \sum_{k\ell = n,~k\neq 1} f(k)g(\ell).
+        $$
+        
+        Thus, for $n_1\perp n_2$ and $n_1n_2 > 1$:
+        
+        $$
+        \begin{aligned}
+        g(n_1n_2) &= -\sum_{k\ell=n_1n_2,~k\neq 1}f(k)g(\ell) \\
+        &= -\sum_{k_1\ell_1=n_1,~k_2\ell_2=n_2,~k_1k_2\neq 1}f(k_1)f(k_2)g(\ell_1)g(\ell_2)\\
+        &= f(1)f(1)g(n_1)g(n_2) - \sum_{k_1\ell_1=n_1,~k_2\ell_2=n_2}f(k_1)f(k_2)g(\ell_1)g(\ell_2)\\
+        &= g(n_1)g(n_2) - \left(\sum_{k_1\ell_1=n_1}f(k_1)g(\ell_1)\right)\left(\sum_{k_2\ell_2=n_2}f(k_2)g(\ell_2)\right) \\
+        &= g(n_1)g(n_2) - \varepsilon(n_1)\varepsilon(n_2)\\
+        &= g(n_1)g(n_2).
+        \end{aligned}
+        $$
+        
+        The second equality uses the inductive hypothesis that for $\ell_1\ell_2 < n_1n_2$ and $\ell_1\perp\ell_2$, the condition $g(\ell_1\ell_2)=g(\ell_1)g(\ell_2)$ holds.
 
-??? note "Proof"
-    For the first part, let $h=f\ast g$. By direct verification, for $n_1\perp n_2$:
-    
-    $$
-    \begin{aligned}
-    h(n_1)h(n_2) &= \left(\sum_{k_1\ell_1=n_1}f(k_1)g(\ell_1)\right)\left(\sum_{k_2\ell_2=n_2}f(k_2)g(\ell_2)\right)\\
-    &= \sum_{k_1\ell_1=n_1,~k_2\ell_2=n_2}f(k_1)f(k_2)g(\ell_1)g(\ell_2)\\
-    &= \sum_{k\ell = n_1n_2}f(k)g(\ell) \\
-    &= h(n_1n_2).
-    \end{aligned}
-    $$
-    
-    The third equality uses the multiplicativity of $f$ and $g$. The logic for changing the order of summation is: as $k$ iterates over the divisors of $n_1n_2$, the prime factors of $k$ can be partitioned into two sets based on whether they are prime factors of $n_1$ or $n_2$. Multiplying the prime factors (with multiplicity) in each set yields $k_1$ and $k_2$, which iterate over the divisors of $n_1$ and $n_2$ respectively; conversely, given divisors $k_1$ of $n_1$ and $k_2$ of $n_2$, one always obtains a divisor $k=k_1k_2$ of $n_1n_2$.
-    
-    For the second part, let $g=f^{-1}$ and apply mathematical induction. First, $g(1)=1/f(1)=1$. The recurrence relation for the inverse can be written as:
-    
-    $$
-    g(n) = \varepsilon(n) - \sum_{k\ell = n,~k\neq 1} f(k)g(\ell).
-    $$
-    
-    Thus, for $n_1\perp n_2$ and $n_1n_2 > 1$:
-    
-    $$
-    \begin{aligned}
-    g(n_1n_2) &= -\sum_{k\ell=n_1n_2,~k\neq 1}f(k)g(\ell) \\
-    &= -\sum_{k_1\ell_1=n_1,~k_2\ell_2=n_2,~k_1k_2\neq 1}f(k_1)f(k_2)g(\ell_1)g(\ell_2)\\
-    &= f(1)f(1)g(n_1)g(n_2) - \sum_{k_1\ell_1=n_1,~k_2\ell_2=n_2}f(k_1)f(k_2)g(\ell_1)g(\ell_2)\\
-    &= g(n_1)g(n_2) - \left(\sum_{k_1\ell_1=n_1}f(k_1)g(\ell_1)\right)\left(\sum_{k_2\ell_2=n_2}f(k_2)g(\ell_2)\right) \\
-    &= g(n_1)g(n_2) - \varepsilon(n_1)\varepsilon(n_2)\\
-    &= g(n_1)g(n_2).
-    \end{aligned}
-    $$
-    
-    The second equality uses the inductive hypothesis that for $\ell_1\ell_2 < n_1n_2$ and $\ell_1\perp\ell_2$, the condition $g(\ell_1\ell_2)=g(\ell_1)g(\ell_2)$ holds.
-
-In the language of abstract algebra, the set of all multiplicative functions forms a [subgroup](../algebra/group-theory.md#子群) of the multiplicative group of the Dirichlet ring.
+In the language of abstract algebra, the set of all multiplicative functions forms a [subgroup](../algebra/group-theory.md#subgroups) of the multiplicative group of the Dirichlet ring.
 
 Even more special are completely multiplicative functions.
 
@@ -151,62 +151,62 @@ Even more special are completely multiplicative functions.
     
     1.  Distributivity: $(\alpha f)\ast(\alpha g) = \alpha\cdot(f\ast g)$.
     2.  Inverse: $(\alpha f)^{-1}=\alpha f^{-1}$, provided $f^{-1}$ exists.
-    3.  A multiplicative function $f$ is completely multiplicative if and only if $f^{-1}=\mu f$, where $\mu$ is the [Möbius function](./mobius.md#莫比乌斯函数).
+    3.  A multiplicative function $f$ is completely multiplicative if and only if $f^{-1}=\mu f$, where $\mu$ is the [Möbius function](./mobius.md#mobius-function).
+    
+    ??? note "Proof"
+        For the first part, direct verification shows:
+        
+        $$
+        \begin{aligned}
+        ((\alpha f)\ast(\alpha g))(n) &= \sum_{k\ell = n}(\alpha f)(k)(\alpha g)(\ell) \\
+        &= \sum_{k\ell = n}\alpha(k)f(k)\alpha(\ell)g(\ell) \\
+        &= \sum_{k\ell = n}\alpha(n)f(k)g(\ell) \\
+        &= \alpha(n)(f\ast g)(n).
+        \end{aligned}
+        $$
+        
+        The third equality uses the property of completely multiplicative functions: $\alpha(n)=\alpha(k)\alpha(\ell)$ holds for all $n=k\ell$.
+        
+        For the second part, using the first part:
+        
+        $$
+        (\alpha f)\ast(\alpha f^{-1}) = \alpha(f\ast f^{-1}) = \alpha\varepsilon = \varepsilon.
+        $$
+        
+        The last equality uses $\alpha(1)=1$. By the definition of the inverse, $(\alpha f)^{-1}=\alpha f^{-1}$.
+        
+        For the third part, using the second part and $1^{-1}=\mu$, if $f$ is completely multiplicative, then:
+        
+        $$
+        f^{-1} = (1f)^{-1} = 1^{-1}\cdot f = \mu f.
+        $$
+        
+        where $1$ is the constant function. Conversely, if $f$ is multiplicative and $f^{-1}=\mu f$, we only need to prove $f(p^e)=f(p)^e$ for all primes $p$ and $e\in\mathbf N_+$ to show $f$ is completely multiplicative. We apply mathematical induction on $e\in\mathbf N_+$. The base case $e=1$ is trivial. For any $e > 1$, applying the inverse recurrence relation:
+        
+        $$
+        \begin{aligned}
+        f^{-1}(p^e) &= -\sum_{i=1}^{e}f(p^i)f^{-1}(p^{e-i}) \\
+        &= -\sum_{i=1}^{e}f(p^i)\mu(p^{e-i})f(p^{e-i})\\
+        &= -f(p^e)f(1)\mu(1) - f(p^{e-1})\mu(p)f(p)\\
+        &= -f(p^e) + f(p)^e.
+        \end{aligned}
+        $$
+        
+        The last equality uses the inductive hypothesis $f(p^{e-1})=f(p)^{e-1}$. Applying $f^{-1}=\mu f$:
+        
+        $$
+        f^{-1}(p^e) = \mu(p^e)f(p^e) = 0.
+        $$
+        
+        Substituting this into the previous expression yields:
+        
+        $$
+        f(p^e) = f(p)^e.
+        $$
+        
+        Thus, the inductive step holds. The original proposition is proven.
 
-??? note "Proof"
-    For the first part, direct verification shows:
-    
-    $$
-    \begin{aligned}
-    ((\alpha f)\ast(\alpha g))(n) &= \sum_{k\ell = n}(\alpha f)(k)(\alpha g)(\ell) \\
-    &= \sum_{k\ell = n}\alpha(k)f(k)\alpha(\ell)g(\ell) \\
-    &= \sum_{k\ell = n}\alpha(n)f(k)g(\ell) \\
-    &= \alpha(n)(f\ast g)(n).
-    \end{aligned}
-    $$
-    
-    The third equality uses the property of completely multiplicative functions: $\alpha(n)=\alpha(k)\alpha(\ell)$ holds for all $n=k\ell$.
-    
-    For the second part, using the first part:
-    
-    $$
-    (\alpha f)\ast(\alpha f^{-1}) = \alpha(f\ast f^{-1}) = \alpha\varepsilon = \varepsilon.
-    $$
-    
-    The last equality uses $\alpha(1)=1$. By the definition of the inverse, $(\alpha f)^{-1}=\alpha f^{-1}$.
-    
-    For the third part, using the second part and $1^{-1}=\mu$, if $f$ is completely multiplicative, then:
-    
-    $$
-    f^{-1} = (1f)^{-1} = 1^{-1}\cdot f = \mu f.
-    $$
-    
-    where $1$ is the constant function. Conversely, if $f$ is multiplicative and $f^{-1}=\mu f$, we only need to prove $f(p^e)=f(p)^e$ for all primes $p$ and $e\in\mathbf N_+$ to show $f$ is completely multiplicative. We apply mathematical induction on $e\in\mathbf N_+$. The base case $e=1$ is trivial. For any $e > 1$, applying the inverse recurrence relation:
-    
-    $$
-    \begin{aligned}
-    f^{-1}(p^e) &= -\sum_{i=1}^{e}f(p^i)f^{-1}(p^{e-i}) \\
-    &= -\sum_{i=1}^{e}f(p^i)\mu(p^{e-i})f(p^{e-i})\\
-    &= -f(p^e)f(1)\mu(1) - f(p^{e-1})\mu(p)f(p)\\
-    &= -f(p^e) + f(p)^e.
-    \end{aligned}
-    $$
-    
-    The last equality uses the inductive hypothesis $f(p^{e-1})=f(p)^{e-1}$. Applying $f^{-1}=\mu f$:
-    
-    $$
-    f^{-1}(p^e) = \mu(p^e)f(p^e) = 0.
-    $$
-    
-    Substituting this into the previous expression yields:
-    
-    $$
-    f(p^e) = f(p)^e.
-    $$
-    
-    Thus, the inductive step holds. The original proposition is proven.
-
-In the language of abstract algebra, if $\alpha$ is a completely multiplicative function, the mapping $f\mapsto \alpha f$ is an [endomorphism](../algebra/ring-theory.md#理想) of the Dirichlet ring.
+In the language of abstract algebra, if $\alpha$ is a completely multiplicative function, the mapping $f\mapsto \alpha f$ is an [endomorphism](../algebra/ring-theory.md#ideals) of the Dirichlet ring.
 
 ## Dirichlet Generating Functions
 
@@ -224,16 +224,16 @@ The product of Dirichlet generating functions corresponds to the Dirichlet convo
 
 ???+ note "Theorem"
     For number-theoretic functions $f$ and $g$ with Dirichlet generating functions $F$ and $G$, the generating function of their Dirichlet convolution $f\ast g$ is equal to $F\cdot G$.
-
-??? note "Proof"
-    Verify directly:
     
-    $$
-    \begin{aligned}
-    F(s)G(s) &= \left(\sum_{k=1}^\infty\dfrac{f(k)}{k^s}\right)\left(\sum_{\ell=1}^\infty\dfrac{g(\ell)}{\ell^s}\right)= \sum_{k=1}^\infty\sum_{\ell=1}^\infty\dfrac{f(k)g(\ell)}{(k\ell)^s}\\
-    &= \sum_{n=1}^{\infty}\dfrac{\sum_{k\ell = n}f(k)g(\ell)}{n^s} = \sum_{n=1}^\infty\dfrac{(f\ast g)(n)}{n^s}.
-    \end{aligned}
-    $$
+    ??? note "Proof"
+        Verify directly:
+        
+        $$
+        \begin{aligned}
+        F(s)G(s) &= \left(\sum_{k=1}^\infty\dfrac{f(k)}{k^s}\right)\left(\sum_{\ell=1}^\infty\dfrac{g(\ell)}{\ell^s}\right)= \sum_{k=1}^\infty\sum_{\ell=1}^\infty\dfrac{f(k)g(\ell)}{(k\ell)^s}\\
+        &= \sum_{n=1}^{\infty}\dfrac{\sum_{k\ell = n}f(k)g(\ell)}{n^s} = \sum_{n=1}^\infty\dfrac{(f\ast g)(n)}{n^s}.
+        \end{aligned}
+        $$
 
 By utilizing the correspondence between Dirichlet convolution and the product of Dirichlet generating functions, one can understand the properties of Dirichlet convolution from the perspective of Dirichlet generating functions. Since the multiplication of formal Dirichlet series satisfies the commutative, associative, and distributive laws over addition, the Dirichlet convolution of number-theoretic functions satisfies the same algebraic properties.
 
@@ -364,7 +364,7 @@ Dirichlet generating functions can be used to represent number-theoretic functio
 
 For example, in the process of Du's Sieve, to calculate the prefix sum of a number-theoretic function $f$, one needs to find another number-theoretic function $g$ such that the prefix sums of both $f \ast g$ and $g$ can be computed efficiently. This process can be derived using Dirichlet generating functions.
 
-Taking the example problem [Luogu P3768 Simple Math Problem](../number-theory/hyperbola.md#example-problem) from the Du's Sieve section, we need to construct a number-theoretic function $g(n)$ for $f(n)=n^2\varphi(n)$ that satisfies the aforementioned conditions. Since $f$ is a multiplicative function, its Dirichlet generating function is
+Taking the example problem [Luogu P3768 Simple Math Problem](../number-theory/hyperbola.md#example-problems) from the Du's Sieve section, we need to construct a number-theoretic function $g(n)$ for $f(n)=n^2\varphi(n)$ that satisfies the aforementioned conditions. Since $f$ is a multiplicative function, its Dirichlet generating function is
 
 $$
 F(s) = \prod_{p\in\mathbf P}\left(1 + \sum_{k=1}^{\infty}\dfrac{p^{3k-1}(p-1)}{p^{ks}}\right) = \prod_{p\in\mathbf P}\dfrac{1-p^{2-s}}{1-p^{3-s}} = \dfrac{\zeta(s-3)}{\zeta(s-2)}.

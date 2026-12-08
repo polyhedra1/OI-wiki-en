@@ -89,7 +89,7 @@ The result obtained is the same as the method above.
 
 ### Lagrange Interpolation Formula Method
 
-Consider the [Lagrange Interpolation Formula](../numerical/interp.md#lagrange-interpolation-method)
+Consider the [Lagrange Interpolation Formula](../numerical/interp.md#lagrange-interpolation)
 
 $$
 \begin{aligned}
@@ -369,7 +369,7 @@ For a more general case, similar to the fast factorial algorithm cases above, wh
     Given the coefficients of all $P_k$ and $a_0,a_1,\dots,a_{m-1}$, find $a_n$.  
     Modulo $998244353$. $n\le6\times10^8$, $1\le m,d\le7$, time limit $7s$.
 
-To describe the matrix construction process in the above example problems more systematically, we introduce the concept of [$\lambda$-matrices](../linear-algebra/jordan.md#lambda-matrix).
+To describe the matrix construction process in the above example problems more systematically, we introduce the concept of [$\lambda$-matrices](../linear-algebra/jordan.md#lambda-matrices).
 
 To implement holonomic recurrence, we should notice that during the fast factorial algorithm, the point values we maintain are not actually $n!$, but $\prod_{i=0}^{T-1}(aT+i)$, which is **the proportional relationship between a pair of point values**.
 

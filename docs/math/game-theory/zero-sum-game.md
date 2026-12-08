@@ -1,6 +1,6 @@
 Prerequisite: [Introduction to Game Theory](./intro.md)
 
-This article discusses (two-player) [zero-sum games](./intro.md#zero-sum-and-non-zero-sum-games).
+This article discusses (two-player) [zero-sum games](./intro.md#zero-sumnon-zero-sum-games).
 
 In a zero-sum game, the sum of the payoffs of the two players is always zero; one player's gain necessarily implies the other's loss. Zero-sum games can be viewed as a special case of constant-sum games. Conversely, any constant-sum game can be equivalently transformed into a zero-sum game by adding or subtracting a constant from one player's payoff, so it is sufficient to discuss zero-sum games.
 
@@ -47,84 +47,84 @@ When applying this algorithm to practical problems, the following specific metho
 
     where $a_{s\to t}$ denotes the action that transitions the state from $s$ to $t$; if there are multiple such actions, take the one with the highest payoff $w(a)$.
 
--   Impartial games are all sequential zero-sum games; one only needs to set the payoffs for the winner and loser as $+1$ and $-1$, respectively. In this case, the recurrence relation for the payoff function $V(\cdot)$ is essentially the [lemma](./impartial-game.md#game-graphs-and-states) for determining winning and losing states.
+-   Impartial games are all sequential zero-sum games; one only needs to set the payoffs for the winner and loser as $+1$ and $-1$, respectively. In this case, the recurrence relation for the payoff function $V(\cdot)$ is essentially the [lemma](./impartial-game.md#game-graph-and-states) for determining winning and losing states.
 
     There is a common variation of this type of problem: finding the minimum number of turns required for the winner to win and the maximum number of turns the loser can hold out. To solve this, perform a BFS starting from the terminal states, determine winning and losing states according to the lemma, and record the BFS round number at which each state is determined; this is the required number of turns. This is because a state is determined to be a winning state if at least one successor state is a losing state, and it is always reached from the losing successor state with the minimum round number; conversely, a state is determined to be a losing state if all successor states are winning states, and it is always reached from the winning successor state with the maximum round number.
 
-    This method can also be generalized to general [directed graph games](./impartial-game.md#directed-graph-games).
+    This method can also be generalized to general [directed graph games](./impartial-game.md#games-on-directed-graphs).
 
 ### Example Problem
 
 ???+ example "[Codeforces 794 E. Choosing Carrot](https://codeforces.com/problemset/problem/794/E)"
     Given a sequence $\{a_i\}$ of length $n$. Two players, 1 and 2, take turns removing a number from either end of the sequence until only one number remains. Player 1's goal is to maximize this final remaining number, and player 2's goal is to minimize it. Before the game officially starts, player 1 can perform $k$ extra moves. Assuming both players adopt optimal strategies throughout the process, for each $k = 0, 1, 2, \dots, n-1$, find the final remaining number. Here, $1 \le n \le 3\times 10^5$.
-
-??? note "Solution"
-    Since the remaining part of the sequence is always a contiguous subarray regardless of how the numbers are removed, the game states can be described solely by the interval $[l, r]$ and the current player $i=1, 2$. A dynamic programming algorithm can be used. Let $f(l, r, i)$ be the final remaining number when the state is $(l, r, i)$. From the analysis above, when $l < r$, this function satisfies the state transition equation:
     
-    $$
-    \begin{aligned}
-    f(l,r,1) &= \max\{f(l+1,r,2),f(l,r-1,2)\},\\
-    f(l,r,2) &= \min\{f(l+1,r,1),f(l,r-1,1)\}.
-    \end{aligned}
-    $$
+    ??? note "Solution"
+        Since the remaining part of the sequence is always a contiguous subarray regardless of how the numbers are removed, the game states can be described solely by the interval $[l, r]$ and the current player $i=1, 2$. A dynamic programming algorithm can be used. Let $f(l, r, i)$ be the final remaining number when the state is $(l, r, i)$. From the analysis above, when $l < r$, this function satisfies the state transition equation:
+        
+        $$
+        \begin{aligned}
+        f(l,r,1) &= \max\{f(l+1,r,2),f(l,r-1,2)\},\\
+        f(l,r,2) &= \min\{f(l+1,r,1),f(l,r-1,1)\}.
+        \end{aligned}
+        $$
+        
+        The base case is $f(l, l, 1) = f(l, l, 2) = a_l$. Based on this, all function values for possible states can be computed in $\Theta(n^2)$ time. For each $k$, the answer is
+        
+        $$
+        g(k) = \max f(l,r,1) \text{ subject to } r - l + 1 = n - k.
+        $$
+        
+        This algorithm cannot pass within the constraints of the original problem, so we must consider optimizing the transitions. There are many ways to handle this; here we provide one.
+        
+        View the state transition equation as an operation on the sequence as a whole. The two transition equations represent taking the maximum and minimum of adjacent numbers to obtain a new sequence, which we call the "maximization operation" and "minimization operation," respectively. Each operation reduces the sequence length by one. There are $(n-d+1)$ results corresponding to all intervals of length $d$, which is equivalent to the sequence obtained after $(d-1)$ operations. Additionally, to obtain the result $f(l, r, 1)$, we must ensure the last operation is a maximization operation. Therefore, these operation sequences alternate between the two types, ending with a maximization operation.
+        
+        Consider the change brought to the sequence by two consecutive operations. Suppose we perform a minimization operation followed by a maximization operation. The sequence $a_1, a_2, a_3$ becomes
+        
+        $$
+        \max\{\min\{a_1,a_2\},\min\{a_2,a_3\}\}.
+        $$
+        
+        Enumerating all possible size relationships between $a_1, a_2, a_3$, we find that except for the case where $a_1 < a_2$ and $a_2 > a_3$ (i.e., $a_2$ is a strict local maximum), this expression is always equal to $a_2$. In other words, if a sequence contains no strict local maxima, the only effect of two consecutive operations is to remove one number from each end of the sequence. This significantly simplifies the transition. The only remaining question is: how to ensure the sequence has no strict local maxima? In fact, performing one maximization operation on the sequence ensures there are no strict local maxima. Thus, the results of all even-numbered operations can be obtained by taking the sequence after two operations on the initial sequence and removing elements from the ends in pairs; the results of all odd-numbered operations can be obtained by taking the sequence after one operation on the initial sequence and removing elements from the ends in pairs. (The case of zero operations, i.e., $k=n-1$, where the answer is $\max_i a_i$, must be handled separately.)
+        
+        Since at most 3 full operations are performed on the sequence, and calculating the answers only requires 2 traversals, the total time complexity of this algorithm is $\Theta(n)$.
     
-    The base case is $f(l, l, 1) = f(l, l, 2) = a_l$. Based on this, all function values for possible states can be computed in $\Theta(n^2)$ time. For each $k$, the answer is
-    
-    $$
-    g(k) = \max f(l,r,1) \text{ subject to } r - l + 1 = n - k.
-    $$
-    
-    This algorithm cannot pass within the constraints of the original problem, so we must consider optimizing the transitions. There are many ways to handle this; here we provide one.
-    
-    View the state transition equation as an operation on the sequence as a whole. The two transition equations represent taking the maximum and minimum of adjacent numbers to obtain a new sequence, which we call the "maximization operation" and "minimization operation," respectively. Each operation reduces the sequence length by one. There are $(n-d+1)$ results corresponding to all intervals of length $d$, which is equivalent to the sequence obtained after $(d-1)$ operations. Additionally, to obtain the result $f(l, r, 1)$, we must ensure the last operation is a maximization operation. Therefore, these operation sequences alternate between the two types, ending with a maximization operation.
-    
-    Consider the change brought to the sequence by two consecutive operations. Suppose we perform a minimization operation followed by a maximization operation. The sequence $a_1, a_2, a_3$ becomes
-    
-    $$
-    \max\{\min\{a_1,a_2\},\min\{a_2,a_3\}\}.
-    $$
-    
-    Enumerating all possible size relationships between $a_1, a_2, a_3$, we find that except for the case where $a_1 < a_2$ and $a_2 > a_3$ (i.e., $a_2$ is a strict local maximum), this expression is always equal to $a_2$. In other words, if a sequence contains no strict local maxima, the only effect of two consecutive operations is to remove one number from each end of the sequence. This significantly simplifies the transition. The only remaining question is: how to ensure the sequence has no strict local maxima? In fact, performing one maximization operation on the sequence ensures there are no strict local maxima. Thus, the results of all even-numbered operations can be obtained by taking the sequence after two operations on the initial sequence and removing elements from the ends in pairs; the results of all odd-numbered operations can be obtained by taking the sequence after one operation on the initial sequence and removing elements from the ends in pairs. (The case of zero operations, i.e., $k=n-1$, where the answer is $\max_i a_i$, must be handled separately.)
-    
-    Since at most 3 full operations are performed on the sequence, and calculating the answers only requires 2 traversals, the total time complexity of this algorithm is $\Theta(n)$.
-
-??? note "Reference Code"
-    ```cpp
-    #include <algorithm>
-    #include <iostream>
-    #include <vector>
-
-    int main() {
-      int n;
-      std::cin >> n;
-      std::vector<int> a(n);
-      for (int& x : a) std::cin >> x;
-      std::vector<int> ans(n), tmp;
-      tmp = a;
-      for (int i = 0; i < n - 1; ++i) {
-        tmp[i] = std::max(tmp[i], tmp[i + 1]);
-      }
-      for (int l = n / 2 - 1, r = (n - 1) / 2, ma = 0; l >= 0; --l, ++r) {
-        ma = std::max({ma, tmp[l], tmp[r]});
-        ans[r - l] = ma;
-      }
-      tmp = a;
-      for (int i = 0; i < n - 1; ++i) {
-        tmp[i] = std::min(tmp[i], tmp[i + 1]);
-      }
-      for (int i = 0; i < n - 2; ++i) {
-        tmp[i] = std::max(tmp[i], tmp[i + 1]);
-      }
-      for (int l = (n - 1) / 2 - 1, r = n / 2 - 1, ma = 0; l >= 0; --l, ++r) {
-        ma = std::max({ma, tmp[l], tmp[r]});
-        ans[r - l] = ma;
-      }
-      ans[n - 1] = *std::max_element(a.begin(), a.end());
-      for (auto x : ans) std::cout << x << ' ';
-      std::cout << std::endl;
-      return 0;
-    }
-    ```
+    ??? note "Reference Code"
+        ```cpp
+        #include <algorithm>
+        #include <iostream>
+        #include <vector>
+        
+        int main() {
+          int n;
+          std::cin >> n;
+          std::vector<int> a(n);
+          for (int& x : a) std::cin >> x;
+          std::vector<int> ans(n), tmp;
+          tmp = a;
+          for (int i = 0; i < n - 1; ++i) {
+            tmp[i] = std::max(tmp[i], tmp[i + 1]);
+          }
+          for (int l = n / 2 - 1, r = (n - 1) / 2, ma = 0; l >= 0; --l, ++r) {
+            ma = std::max({ma, tmp[l], tmp[r]});
+            ans[r - l] = ma;
+          }
+          tmp = a;
+          for (int i = 0; i < n - 1; ++i) {
+            tmp[i] = std::min(tmp[i], tmp[i + 1]);
+          }
+          for (int i = 0; i < n - 2; ++i) {
+            tmp[i] = std::max(tmp[i], tmp[i + 1]);
+          }
+          for (int l = (n - 1) / 2 - 1, r = n / 2 - 1, ma = 0; l >= 0; --l, ++r) {
+            ma = std::max({ma, tmp[l], tmp[r]});
+            ans[r - l] = ma;
+          }
+          ans[n - 1] = *std::max_element(a.begin(), a.end());
+          for (auto x : ans) std::cout << x << ' ';
+          std::cout << std::endl;
+          return 0;
+        }
+        ```
 
 ### Practice Problems
 
@@ -226,39 +226,39 @@ After introducing mixed strategies, the results obtained from the maximin and mi
     $$
     
     The maximum payoff for player $2$ is $-w$.
-
-??? note "Proof"
-    Let $w = \max_{s_1 \in S_1} \min_{s_2 \in S_2} v(s_1, s_2)$. Consider the inner minimization problem. Since $v(s_1, s_2) = \sum_{a_2 \in A_2} s_2(a_2) v(s_1, a_2)$, we have $\min_{s_2 \in S_2} v(s_1, s_2) = \min_{a_2 \in A_2} v(s_1, a_2)$, where the pure strategy corresponding to the optimal solution of the latter is an optimal solution for the former. Therefore, $w = \max_{s_1 \in S_1} \min_{a_2 \in A_2} v(s_1, a_2)$. Furthermore, by introducing an auxiliary variable $u$, the problem can be rewritten as:
     
-    $$
-    w = \max_{u,s_1} u \text{ subject to }u \le \min_{a_2\in A_2} v(s_1,a_2).
-    $$
-    
-    This constraint is equivalent to $u \le v(s_1, a_2)$ holding for all $a_2 \in A_2$. Finally, introducing the definition of the mixed strategy $s_1$ and the expression for the payoff function $v(s_1, a_2)$, the original problem is equivalent to the [Linear Programming problem](../linear-programming.md):
-    
-    $$
-    (P) \qquad
-    \begin{aligned}
-    w = \max_{u,s_1}\; & u\\
-    \text{subject to }& \sum_{a_1\in A_1}s_1(a_1)v(a_1,a_2) \ge u,~\forall a_2\in A_2,\\
-    & \sum_{a_1\in A_1}s_1(a_1) = 1,\\
-    & s_1(a_1) \ge 0,~\forall a_1\in A_1.
-    \end{aligned}
-    $$
-    
-    This problem is clearly feasible, and the objective function is bounded, so an optimal solution exists. According to the [Duality Principle](../linear-programming.md#duality-principle), its optimal value is equal to the optimal value of the dual problem:
-    
-    $$
-    (D) \qquad
-    \begin{aligned}
-    w = \min_{t,s_2}\; & t\\
-    \text{subject to }&\sum_{a_2\in A_2}s_2(a_2)v(a_1,a_2) \le t,~\forall a_1\in A_1,\\
-    &\sum_{a_2\in A_2}s_2(a_2) = 1,\\
-    &s_2(a_2)\ge 0,~\forall a_2\in A_2.
-    \end{aligned}
-    $$
-    
-    Repeating the previous steps, this problem is equivalent to $\min_{s_2 \in S_2} \max_{s_1 \in S_1} v(s_1, s_2)$. The theorem is proven.
+    ??? note "Proof"
+        Let $w = \max_{s_1 \in S_1} \min_{s_2 \in S_2} v(s_1, s_2)$. Consider the inner minimization problem. Since $v(s_1, s_2) = \sum_{a_2 \in A_2} s_2(a_2) v(s_1, a_2)$, we have $\min_{s_2 \in S_2} v(s_1, s_2) = \min_{a_2 \in A_2} v(s_1, a_2)$, where the pure strategy corresponding to the optimal solution of the latter is an optimal solution for the former. Therefore, $w = \max_{s_1 \in S_1} \min_{a_2 \in A_2} v(s_1, a_2)$. Furthermore, by introducing an auxiliary variable $u$, the problem can be rewritten as:
+        
+        $$
+        w = \max_{u,s_1} u \text{ subject to }u \le \min_{a_2\in A_2} v(s_1,a_2).
+        $$
+        
+        This constraint is equivalent to $u \le v(s_1, a_2)$ holding for all $a_2 \in A_2$. Finally, introducing the definition of the mixed strategy $s_1$ and the expression for the payoff function $v(s_1, a_2)$, the original problem is equivalent to the [Linear Programming problem](../linear-programming.md):
+        
+        $$
+        (P) \qquad
+        \begin{aligned}
+        w = \max_{u,s_1}\; & u\\
+        \text{subject to }& \sum_{a_1\in A_1}s_1(a_1)v(a_1,a_2) \ge u,~\forall a_2\in A_2,\\
+        & \sum_{a_1\in A_1}s_1(a_1) = 1,\\
+        & s_1(a_1) \ge 0,~\forall a_1\in A_1.
+        \end{aligned}
+        $$
+        
+        This problem is clearly feasible, and the objective function is bounded, so an optimal solution exists. According to the [Duality Principle](../linear-programming.md#duality-principle), its optimal value is equal to the optimal value of the dual problem:
+        
+        $$
+        (D) \qquad
+        \begin{aligned}
+        w = \min_{t,s_2}\; & t\\
+        \text{subject to }&\sum_{a_2\in A_2}s_2(a_2)v(a_1,a_2) \le t,~\forall a_1\in A_1,\\
+        &\sum_{a_2\in A_2}s_2(a_2) = 1,\\
+        &s_2(a_2)\ge 0,~\forall a_2\in A_2.
+        \end{aligned}
+        $$
+        
+        Repeating the previous steps, this problem is equivalent to $\min_{s_2 \in S_2} \max_{s_1 \in S_1} v(s_1, s_2)$. The theorem is proven.
 
 The optimal strategies of both sides constitute a [Nash equilibrium](https://en.wikipedia.org/wiki/Nash_equilibrium) of this game. That is, assuming both sides choose the optimal strategies in the equilibrium, no player can strictly benefit from unilaterally deviating from the equilibrium strategy.
 

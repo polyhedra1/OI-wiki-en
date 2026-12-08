@@ -231,7 +231,7 @@ The `void` type is a type with no values. Unlike the types mentioned above, you 
 
 ### Null Pointer Type
 
-Please refer to the [corresponding section](./pointer.md#null-pointer) on pointers.
+Please refer to the [corresponding section](./pointer.md#null-pointers) on pointers.
 
 ## Fixed-Width Integer Types
 
@@ -536,4 +536,4 @@ If you attempt to modify the value of a constant, the compiler will report an er
 
 [^note15]: A more accurate term is [Point of declaration](https://zh.cppreference.com/w/cpp/language/scope#.E5.A3.B0.E6.98.8E.E7.82.B9).
 
-[^note16]: Before C++20, it was stipulated that signed integers must at least cover the representation range of [ones' complement](../math/bit.md#整数与位序列) (i.e., $-2^{x-1}+1 \sim 2^{x-1}-1$), but in practice, the vast majority of implementations used [two's complement](../math/bit.md#整数与位序列); since C++20, it is further stipulated that signed integers must use two's complement implementation. See [Range of values - cppreference](https://en.cppreference.com/w/cpp/language/types.html#Range_of_values) for details.
+[^note16]: Before C++20, it was stipulated that signed integers must at least cover the representation range of [ones' complement](../math/bit.md#integers-and-bit-sequences) (i.e., $-2^{x-1}+1 \sim 2^{x-1}-1$), but in practice, the vast majority of implementations used [two's complement](../math/bit.md#integers-and-bit-sequences); since C++20, it is further stipulated that signed integers must use two's complement implementation. See [Range of values - cppreference](https://en.cppreference.com/w/cpp/language/types.html#Range_of_values) for details.

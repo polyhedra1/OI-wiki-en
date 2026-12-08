@@ -371,7 +371,7 @@ Given polynomials $f\left(x\right)$ and $g\left(x\right)$, find the quotient $Q\
 
 ### Solution
 
-We notice that if we can eliminate the effect of $R\left(x\right)$, we can directly solve this using [Polynomial Inversion](#polynomial-inversion).
+We notice that if we can eliminate the effect of $R\left(x\right)$, we can directly solve this using [Polynomial Inversion](#polynomial-inverse).
 
 Consider constructing the transformation:
 

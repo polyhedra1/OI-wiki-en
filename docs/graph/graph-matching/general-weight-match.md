@@ -33,31 +33,31 @@ $$
 ### Dual Problem
 
 ???+ note "Primal Problem"
- $$
- \begin{aligned}
- & \max\sum_{e\in E}w(e)x_e \\
- & \text{Constraint:} \\
- & x(\delta(u))=1:\forall u\in V \\
- & x(\gamma(B))\leq\lfloor\frac{|B|}{2}\rfloor:\forall B\in O \\
- & x_e\geq0:\forall e\in E \\
- \end{aligned}
- $$
+    $$
+    \begin{aligned}
+    & \max\sum_{e\in E}w(e)x_e \\
+    & \text{Constraint:} \\
+    & x(\delta(u))=1:\forall u\in V \\
+    & x(\gamma(B))\leq\lfloor\frac{|B|}{2}\rfloor:\forall B\in O \\
+    & x_e\geq0:\forall e\in E \\
+    \end{aligned}
+    $$
 
 We then convert the problem into its dual problem via Primal-Dual.
 
 ???+ note "Dual Problem"
- $$
- \begin{aligned}
- & \min\sum_{u\in V}z_u+\sum_{B\in O}\left\lfloor\frac{|B|}{2}\right\rfloor z_B \\
- & \text{Constraint:} \\
- & z_B\geq0:\forall B\in O \\
- & z_e\geq0:\forall e\in E \\
- & \text{Let} e=(u,v), \text{Here} \\
- & \begin{array}{lll}
- z_e & = & z_u + z_v - w(e) + \sum_{\substack{B \in O \\ u,v \in \gamma(B)}} z_B
- \end{array}
- \end{aligned}
- $$
+    $$
+    \begin{aligned}
+    & \min\sum_{u\in V}z_u+\sum_{B\in O}\left\lfloor\frac{|B|}{2}\right\rfloor z_B \\
+    & \text{Constraint:} \\
+    & z_B\geq0:\forall B\in O \\
+    & z_e\geq0:\forall e\in E \\
+    & \text{Let} e=(u,v), \text{Here} \\
+    & \begin{array}{lll}
+    z_e & = & z_u + z_v - w(e) + \sum_{\substack{B \in O \\ u,v \in \gamma(B)}} z_B
+    \end{array}
+    \end{aligned}
+    $$
 
 Edges with $x_e=1$ are matching edges, and edges with $x_e=0$ are non-matching edges. Just like in bipartite graphs, we must satisfy $x_e\in\{0,1\}:\forall e\in E$. Therefore, in a maximum weight perfect matching, all matching edges must be **equality edges**.
 
@@ -115,11 +115,11 @@ Just like in bipartite graphs, there can be cases where no "equality edges" can 
 The vertex labeling must still maintain the greater-than-or-equal property, must not change existing "equality edges", and should keep $z_B$ as small as possible.
 
 ???+ note "Definition of Odd/Even Vertex Symbols"
- $u^−$ denotes that $u$ is an odd vertex on the alternating tree. 
- $u^+$ denotes that $u$ is an even vertex on the alternating tree. 
- $u^\varnothing$ denotes that $u$ is not on any alternating tree. 
- All subsequent references to $B$ default to being blossoms, and simultaneously represent the vertex after blossom contraction. 
- Blossoms can also be classified as odd or even blossoms, so symbols like $B^+$, $B^−$, and $B^\varnothing$ also apply.
+    $u^−$ denotes that $u$ is an odd vertex on the alternating tree. 
+    $u^+$ denotes that $u$ is an even vertex on the alternating tree. 
+    $u^\varnothing$ denotes that $u$ is not on any alternating tree. 
+    All subsequent references to $B$ default to being blossoms, and simultaneously represent the vertex after blossom contraction. 
+    Blossoms can also be classified as odd or even blossoms, so symbols like $B^+$, $B^−$, and $B^\varnothing$ also apply.
 
 Suppose there are currently $r$ alternating trees $T_i=(U_{t_i},V_{t_i}):1\leq i\leq r$, let
 
@@ -587,8 +587,8 @@ int get_lca(int u, int v) {
     ```
 
 ???+ note "Initialization"
- Important: Must be initialized before use
- 
+    Important: Must be initialized before use
+    
     ```cpp
     void init_weight_graph() {
       // Must initialize before inputting edges into the graph

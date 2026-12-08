@@ -1,6 +1,6 @@
-Prerequisites: [Fermat's Little Theorem](./fermat.md#fermats-little-theorem), [Euler's Theorem](./fermat.md#eulers-theorem), [Lagrange's Theorem](./congruence-equation.md#prime-modulus-congruence-equation)
+Prerequisites: [Fermat's Little Theorem](./fermat.md#fermats-little-theorem), [Euler's Theorem](./fermat.md#eulers-theorem), [Lagrange's Theorem](./congruence-equation.md#congruence-equations-modulo-primes)
 
-Order and primitive roots are important tools for understanding the multiplicative structure of the reduced residue system modulo $m$, denoted as $\mathbf Z_m^*$, [see here for more details](./basic.md#congruence-classes-and-residue-systems). Based on these concepts, definitions such as [discrete logarithms](./discrete-logarithm.md) can be formulated. For a more general discussion, please refer to related chapters in abstract algebra, such as [Group Theory](../algebra/group-theory.md#order) and [Ring Theory](../algebra/ring-theory.md#applications-of-multiplicative-groups-of-integers-modulo-n).
+Order and primitive roots are important tools for understanding the multiplicative structure of the reduced residue system modulo $m$, denoted as $\mathbf Z_m^*$, [see here for more details](./basic.md#congruence-classes-and-residue-systems). Based on these concepts, definitions such as [discrete logarithms](./discrete-logarithm.md) can be formulated. For a more general discussion, please refer to related chapters in abstract algebra, such as [Group Theory](../algebra/group-theory.md#order) and [Ring Theory](../algebra/ring-theory.md#applications-multiplicative-group-of-integers-modulo-n).
 
 ## Order
 
@@ -34,15 +34,15 @@ This shows that for a power with any exponent, it can be shifted to the first no
 
 ???+ note "Property 1"
     For $a \in \mathbf Z, m \in \mathbf N_+$ and $a \perp m$, the powers $a^0(=1), a, a^2, \cdots, a^{\delta_m(a)-1}$ are pairwise incongruent modulo $m$.
-
-??? note "Proof"
-    Consider proof by contradiction. Suppose there exist two distinct integers $0 \le i < j < \delta_m(a)$ such that $a^i \equiv a^j \pmod m$, which implies $a^{j - i} \equiv 1 \pmod m$. However, $0 < j - i < \delta_m(a)$. This contradicts the minimality of the order, so the original proposition holds.
+    
+    ??? note "Proof"
+        Consider proof by contradiction. Suppose there exist two distinct integers $0 \le i < j < \delta_m(a)$ such that $a^i \equiv a^j \pmod m$, which implies $a^{j - i} \equiv 1 \pmod m$. However, $0 < j - i < \delta_m(a)$. This contradicts the minimality of the order, so the original proposition holds.
 
 ???+ note "Property 2"
     For $a, n \in \mathbf Z, m \in \mathbf N_+$ and $a \perp m$, the congruence $a^n \equiv 1 \pmod m$ holds if and only if $\delta_m(a) \mid n$.
-
-??? note "Proof"
-    As stated previously, $a^n \equiv a^{n \bmod \delta_m(a)} \pmod m$. By Property 1, the unique $r$ in $0 \le r < \delta_m(a)$ such that $a^r \equiv 1 \pmod m$ is $r = 0$. Therefore, $a^n \equiv 1 \pmod m$ if and only if $n \bmod \delta_m(a) = 0$, which means $\delta_m(a) \mid n$.
+    
+    ??? note "Proof"
+        As stated previously, $a^n \equiv a^{n \bmod \delta_m(a)} \pmod m$. By Property 1, the unique $r$ in $0 \le r < \delta_m(a)$ such that $a^r \equiv 1 \pmod m$ is $r = 0$. Therefore, $a^n \equiv 1 \pmod m$ if and only if $n \bmod \delta_m(a) = 0$, which means $\delta_m(a) \mid n$.
 
 In [Euler's Theorem](./fermat.md#eulers-theorem), the congruence $a^{\varphi(m)} \equiv 1 \pmod m$ holds for all $a \perp m$. Combined with Property 2, this implies that for all $a \perp m$, we have $\delta_m(a) \mid \varphi(m)$. In other words, $\varphi(m)$ is a common multiple of the orders of all $a$ coprime to $m$. For a positive integer $m$, the least common multiple of the orders $\delta_m(a)$ for all $a \perp m$ is denoted as $\lambda(m)$, which is the [Carmichael Function](#carmichael-function) of $m$. Its properties will be discussed in detail later.
 
@@ -54,19 +54,19 @@ Similar to other cyclic structures, the order of $a^k$ can be calculated based o
     $$
     \delta_m(a^k) = \dfrac{\delta_m(a)}{(\delta_m(a),k)}.
     $$
-
-??? note "Proof"
-    By Property 2, the congruence $(a^k)^n = a^{kn} \equiv 1 \pmod m$ holds if and only if $\delta_m(a) \mid kn$. This condition is equivalent to:
     
-    $$
-    \dfrac{\delta_m(a)}{\left(\delta_m(a),k\right)} \mid n.
-    $$
-    
-    The smallest positive integer satisfying this condition is:
-    
-    $$
-    \delta_m(a^k)=\dfrac{\delta_m(a)}{\left(\delta_m(a),k\right)}.
-    $$
+    ??? note "Proof"
+        By Property 2, the congruence $(a^k)^n = a^{kn} \equiv 1 \pmod m$ holds if and only if $\delta_m(a) \mid kn$. This condition is equivalent to:
+        
+        $$
+        \dfrac{\delta_m(a)}{\left(\delta_m(a),k\right)} \mid n.
+        $$
+        
+        The smallest positive integer satisfying this condition is:
+        
+        $$
+        \delta_m(a^k)=\dfrac{\delta_m(a)}{\left(\delta_m(a),k\right)}.
+        $$
 
 ### Order of a Product
 
@@ -78,21 +78,21 @@ Let $a$ and $b$ be integers coprime to $m$. If the orders $\delta_m(a)$ and $\de
     $$
     \dfrac{[\delta_m(a),\delta_m(b)]}{(\delta_m(a),\delta_m(b))} \mid \delta_m(ab) \mid [\delta_m(a),\delta_m(b)].
     $$
-
-??? note "Proof"
-    Since $[\delta_m(a), \delta_m(b)]$ is a multiple of both $\delta_m(a)$ and $\delta_m(b)$, by Property 2 we have:
     
-    $$
-    (ab)^{[\delta_m(a),\delta_m(b)]} = a^{[\delta_m(a),\delta_m(b)]} b^{[\delta_m(a),\delta_m(b)]} \equiv 1 \pmod m.
-    $$
-    
-    Applying Property 2 again, we get:
-    
-    $$
-    \delta_m(ab) \mid [\delta_m(a),\delta_m(b)].
-    $$
-    
-    This gives
+    ??? note "Proof"
+        Since $[\delta_m(a), \delta_m(b)]$ is a multiple of both $\delta_m(a)$ and $\delta_m(b)$, by Property 2 we have:
+        
+        $$
+        (ab)^{[\delta_m(a),\delta_m(b)]} = a^{[\delta_m(a),\delta_m(b)]} b^{[\delta_m(a),\delta_m(b)]} \equiv 1 \pmod m.
+        $$
+        
+        Applying Property 2 again, we get:
+        
+        $$
+        \delta_m(ab) \mid [\delta_m(a),\delta_m(b)].
+        $$
+        
+        This gives
 
 ## Primitive Root
 
@@ -104,7 +104,7 @@ Primitive roots are special elements—their order is equal to the number of ele
 Not all positive integers $m$ have primitive roots modulo $m$. From [Property 1](#cyclic-structure-of-powers) above, if a primitive root $g$ modulo $m$ exists, then the congruence classes containing $g, g^2, \cdots, g^{\varphi(m)}$ are all distinct and form a reduced residue system modulo $m$. In particular, for a prime $p$, the remainders $g^i\bmod p$ for $i=1, 2, \cdots, p-1$ are pairwise distinct.
 
 ???+ tip "Note"
-    In [Abstract Algebra](../algebra/ring-theory.md#application-to-multiplicative-groups-of-integer-congruence-classes), primitive roots are generators of cyclic groups. This term is only called a "primitive root" in the context of the multiplicative group formed by the reduced residue system modulo $m$, and is generally called a "generator" in arbitrary cyclic groups. Not every multiplicative group formed by a reduced residue system modulo $m$ is a cyclic group; the existence of a primitive root indicates that it is isomorphic to a cyclic group, while its non-existence indicates that it is not isomorphic.
+    In [Abstract Algebra](../algebra/ring-theory.md#applications-multiplicative-group-of-integers-modulo-n), primitive roots are generators of cyclic groups. This term is only called a "primitive root" in the context of the multiplicative group formed by the reduced residue system modulo $m$, and is generally called a "generator" in arbitrary cyclic groups. Not every multiplicative group formed by a reduced residue system modulo $m$ is a cyclic group; the existence of a primitive root indicates that it is isomorphic to a cyclic group, while its non-existence indicates that it is not isomorphic.
 
 When the modulus is $1$, the integer multiplication group modulo $1$ is $\{0\}$. This is clearly a cyclic group, so the primitive root is $0$.
 
@@ -118,15 +118,15 @@ If all prime factors of $\varphi(m)$ are known, it is easy to determine whether 
     $$
     g^{\frac{\varphi(m)}{p}}\not\equiv 1 \pmod m.
     $$
-
-??? note "Proof"
-    The necessity is obvious. To prove sufficiency, we use proof by contradiction. If $g$ is not a primitive root modulo $m$, then we must have $\delta_m(g)< \varphi(m)$. By [Property 2](#cyclic-structure-of-powers) and Euler's Theorem, $\delta_m(g)\mid\varphi(m)$. Consequently, let $p$ be a prime factor of $\dfrac{\varphi(m)}{\delta_m(g)}$, then $\delta_m(g)\mid\varphi(m)/p$. Applying Property 2 again yields
     
-    $$
-    g^{\frac{\varphi(m)}{p}} \equiv 1 \pmod m.
-    $$
-    
-    However, $p$ is also a prime factor of $\varphi(m)$, which contradicts the given condition. Therefore, the sufficiency of the original proposition holds.
+    ??? note "Proof"
+        The necessity is obvious. To prove sufficiency, we use proof by contradiction. If $g$ is not a primitive root modulo $m$, then we must have $\delta_m(g)< \varphi(m)$. By [Property 2](#cyclic-structure-of-powers) and Euler's Theorem, $\delta_m(g)\mid\varphi(m)$. Consequently, let $p$ be a prime factor of $\dfrac{\varphi(m)}{\delta_m(g)}$, then $\delta_m(g)\mid\varphi(m)/p$. Applying Property 2 again yields
+        
+        $$
+        g^{\frac{\varphi(m)}{p}} \equiv 1 \pmod m.
+        $$
+        
+        However, $p$ is also a prime factor of $\varphi(m)$, which contradicts the given condition. Therefore, the sufficiency of the original proposition holds.
 
 ### Number of Primitive Roots
 
@@ -134,24 +134,24 @@ If a primitive root exists, it is not necessarily unique. In general, for all po
 
 ???+ note "Theorem"
     If a positive integer $m$ has a primitive root $g$, then elements of order $d$ modulo $m$ exist if and only if $d\mid\varphi(m)$, and there are exactly $\varphi(d)$ such elements. In particular, the number of primitive roots modulo $m$ is $\varphi(\varphi(m))$.
-
-??? note "Proof"
-    According to the definition of a primitive root, all reduced congruence classes modulo $m$ can be written in the form $g^k\bmod m$, where $k$ is one of $1, 2, \cdots, \varphi(m)$. By [Property 3](#cyclic-structure-of-powers), the orders of these elements are equal to
     
-    $$
-    \delta_m(g^k) = \dfrac{\varphi(m)}{(\varphi(m),k)}.
-    $$
-    
-    Therefore, elements of order $d$ exist if and only if $d\mid\varphi(m)$. Moreover, for $d\mid\varphi(m)$, letting $d'=\varphi(m)/d$, the set of these elements is
-    
-    $$
-    \begin{aligned}
-    A &= \{g^k : (\varphi(m),k)=d',~1\le k \le\varphi(m)\} \\
-    &= \{g^k : d'\mid k,~ (d, k/d') = 1,~ 1 \le k/d' \le d\}.
-    \end{aligned}
-    $$
-    
-    The corresponding $k'=k/d'$ for these elements are precisely those positive integers not exceeding $d$ and coprime to $d$. By the definition of Euler's totient function, this count is $\varphi(d)$.
+    ??? note "Proof"
+        According to the definition of a primitive root, all reduced congruence classes modulo $m$ can be written in the form $g^k\bmod m$, where $k$ is one of $1, 2, \cdots, \varphi(m)$. By [Property 3](#cyclic-structure-of-powers), the orders of these elements are equal to
+        
+        $$
+        \delta_m(g^k) = \dfrac{\varphi(m)}{(\varphi(m),k)}.
+        $$
+        
+        Therefore, elements of order $d$ exist if and only if $d\mid\varphi(m)$. Moreover, for $d\mid\varphi(m)$, letting $d'=\varphi(m)/d$, the set of these elements is
+        
+        $$
+        \begin{aligned}
+        A &= \{g^k : (\varphi(m),k)=d',~1\le k \le\varphi(m)\} \\
+        &= \{g^k : d'\mid k,~ (d, k/d') = 1,~ 1 \le k/d' \le d\}.
+        \end{aligned}
+        $$
+        
+        The corresponding $k'=k/d'$ for these elements are precisely those positive integers not exceeding $d$ and coprime to $d$. By the definition of Euler's totient function, this count is $\varphi(d)$.
 
 ### Primitive Root Existence Theorem
 
@@ -180,7 +180,7 @@ To explain this conclusion, we need to discuss the following four cases separate
         f(x) = x^{d(k-1)} + x^{d(k-2)} + \cdots + x^d + 1. 
         $$
         
-        According to [Euler's Theorem](./fermat.md#euler-s-theorem), the congruence equation $(x^d-1)f(x)=x^{p-1}-1\equiv 0\pmod{p}$ has exactly $p-1$ pairwise incongruent solutions. These solutions are the zeros of $x^d-1$ and $f(x)$. By [Lagrange's Theorem](./congruence-equation.md#congruence-equations-with-prime-modulus), they have at most $d$ and $d(k-1)$ pairwise incongruent zeros respectively. Since $d+d(k-1)=p-1$, the former must have exactly $d$ pairwise incongruent zeros. This shows that the congruence equation $x^d\equiv 1\pmod p$ has exactly $d$ pairwise incongruent solutions.
+        According to [Euler's Theorem](./fermat.md#eulers-theorem), the congruence equation $(x^d-1)f(x)=x^{p-1}-1\equiv 0\pmod{p}$ has exactly $p-1$ pairwise incongruent solutions. These solutions are the zeros of $x^d-1$ and $f(x)$. By [Lagrange's Theorem](./congruence-equation.md#congruence-equations-modulo-primes), they have at most $d$ and $d(k-1)$ pairwise incongruent zeros respectively. Since $d+d(k-1)=p-1$, the former must have exactly $d$ pairwise incongruent zeros. This shows that the congruence equation $x^d\equiv 1\pmod p$ has exactly $d$ pairwise incongruent solutions.
         
         **Step 2**: For $d\mid(p-1)$, there are exactly $\varphi(d)$ elements of order $d$.
         
@@ -342,57 +342,57 @@ Although it is not a multiplicative function, when computing the Carmichael func
 
 ???+ note "Lemma"
     For coprime positive integers $m_1,m_2$, we have $\lambda(m_1m_2)=[\lambda(m_1),\lambda(m_2)]$.
-
-??? note "Proof"
-    Let $a_1$ and $a_2$ be the $\lambda$-primitive roots modulo $m_1$ and modulo $m_2$ respectively. Let $m=m_1m_2$. By the [Chinese Remainder Theorem](./crt.md), there exists $a\perp m$ such that $a\equiv a_i\pmod{m_i}$ holds for $i=1,2$. Since $a^{\lambda(m)}\equiv 1\pmod m$, we have $a_i^{\lambda(m)} \equiv 1\pmod{m_i}$ for $i=1,2$. Then, by [Property 2](#cyclic-structure-of-powers) and the choice of $a_i$, we get $\lambda(m_i)=\delta_{m_i}(a_i)\mid \lambda(m)$. This shows that $[\lambda(m_1),\lambda(m_2)]\mid\lambda(m)$.
     
-    Conversely, for any $a\perp m$ and $i=1,2$, we have $a^{[\lambda(m_1),\lambda(m_2)]} \equiv 1 \pmod{m_i}$. Applying the Chinese Remainder Theorem, we obtain $a^{[\lambda(m_1),\lambda(m_2)]} \equiv 1 \pmod{m}$ for all $a\perp m$. According to the definition of the Carmichael function, $\lambda(m)\mid [\lambda(m_1),\lambda(m_2)]$.
-    
-    Thus, the equality in the proposition holds.
+    ??? note "Proof"
+        Let $a_1$ and $a_2$ be the $\lambda$-primitive roots modulo $m_1$ and modulo $m_2$ respectively. Let $m=m_1m_2$. By the [Chinese Remainder Theorem](./crt.md), there exists $a\perp m$ such that $a\equiv a_i\pmod{m_i}$ holds for $i=1,2$. Since $a^{\lambda(m)}\equiv 1\pmod m$, we have $a_i^{\lambda(m)} \equiv 1\pmod{m_i}$ for $i=1,2$. Then, by [Property 2](#cyclic-structure-of-powers) and the choice of $a_i$, we get $\lambda(m_i)=\delta_{m_i}(a_i)\mid \lambda(m)$. This shows that $[\lambda(m_1),\lambda(m_2)]\mid\lambda(m)$.
+        
+        Conversely, for any $a\perp m$ and $i=1,2$, we have $a^{[\lambda(m_1),\lambda(m_2)]} \equiv 1 \pmod{m_i}$. Applying the Chinese Remainder Theorem, we obtain $a^{[\lambda(m_1),\lambda(m_2)]} \equiv 1 \pmod{m}$ for all $a\perp m$. According to the definition of the Carmichael function, $\lambda(m)\mid [\lambda(m_1),\lambda(m_2)]$.
+        
+        Thus, the equality in the proposition holds.
 
 Therefore, we now only need to compute the values of the Carmichael function at prime powers. First, we handle the case of powers of $2$.
 
 ???+ note "Lemma"
     For $m=2^e$ and $e\in\mathbf N_+$, we have $\lambda(2)=1$, $\lambda(4)=2$, and for $e\ge 3$, $\lambda(m)=2^{e-2}$.
-
-??? note "Proof"
-    The cases $m=2,4$ can be discussed separately. For $m=2^e$ with $e\ge 3$, first repeating the first part of the proof of [Lemma 4](#existence-theorem-of-primitive-roots) from earlier, we get $\lambda(m)\le 2^{e-2}$. Next, we only need to prove the existence of an element of order $2^{e-2}$. To this end, we have
     
-    $$
-    5^{2^{e-3}} = (1 + 2^2)^{2^{e-3}} \equiv 1 + 2^2\times 2^{e-3} = 1 + 2^{e-1} \not\equiv 1 \pmod{2^e}.
-    $$
-    
-    This shows that $\delta_m(5)\nmid 2^{e-3}$. Since $\delta_m(5) \mid 2^{e-2}$ as well, $5$ must be an element of order $2^{e-2}$. This proves that $\lambda(m)=2^{e-2}$.
+    ??? note "Proof"
+        The cases $m=2,4$ can be discussed separately. For $m=2^e$ with $e\ge 3$, first repeating the first part of the proof of [Lemma 4](#primitive-root-existence-theorem) from earlier, we get $\lambda(m)\le 2^{e-2}$. Next, we only need to prove the existence of an element of order $2^{e-2}$. To this end, we have
+        
+        $$
+        5^{2^{e-3}} = (1 + 2^2)^{2^{e-3}} \equiv 1 + 2^2\times 2^{e-3} = 1 + 2^{e-1} \not\equiv 1 \pmod{2^e}.
+        $$
+        
+        This shows that $\delta_m(5)\nmid 2^{e-3}$. Since $\delta_m(5) \mid 2^{e-2}$ as well, $5$ must be an element of order $2^{e-2}$. This proves that $\lambda(m)=2^{e-2}$.
 
 In the course of proving this lemma, we actually obtain a characterization of the structure of the reduced residue system modulo $2^e$:
 
 ???+ note "Corollary"
     Let the modulus be $2^e$ where $e \ge 2$. Then every odd integer is congruent to a unique integer of the form $\pm 5^k$, where $k\in\mathbf N$ and $k < 2^{e-2}$. That is, $\pm 1,\pm 5,\cdots,\pm 5^{2^{e-2}-1}$ are mutually incongruent modulo $2^e$ and form a reduced residue system.
-
-??? note "Proof"
-    It is easy to verify that the case $e=2$ holds. For $e \ge 3$, since the preceding proof already establishes that the order of $5$ modulo $2^e$ is $2^{e-2}$, the integers $1,5,\cdots,5^{2^{e-2}-1}$ are mutually incongruent. Since these integers are all congruent to $1$ modulo $4$, and their opposites are all congruent to $3$ modulo $4$, $\pm 1,\pm 5,\cdots,\pm 5^{2^{e-2}-1}$ are mutually incongruent modulo $2^e$. Because there are $2^{e-1}$ of them, which is exactly the size of the reduced residue system modulo $2^e$, they form the reduced residue system itself.
+    
+    ??? note "Proof"
+        It is easy to verify that the case $e=2$ holds. For $e \ge 3$, since the preceding proof already establishes that the order of $5$ modulo $2^e$ is $2^{e-2}$, the integers $1,5,\cdots,5^{2^{e-2}-1}$ are mutually incongruent. Since these integers are all congruent to $1$ modulo $4$, and their opposites are all congruent to $3$ modulo $4$, $\pm 1,\pm 5,\cdots,\pm 5^{2^{e-2}-1}$ are mutually incongruent modulo $2^e$. Because there are $2^{e-1}$ of them, which is exactly the size of the reduced residue system modulo $2^e$, they form the reduced residue system itself.
 
 Next, we handle the case of odd prime powers.
 
 ???+ note "Lemma"
     For $m=p^e$, where $p$ is an odd prime and $e\in\mathbf N_+$, we have $\lambda(m)=p^{e-1}(p-1)$.
-
-??? note "Proof"
-    First, we prove the proposition for $e=1$, i.e., $m=p$ is an odd prime. By definition of the Carmichael function, all integers $a$ coprime to $p$ are solutions to the congruence $x^{\lambda(p)}\equiv 1\pmod{p}$. modulo $p$, this congruence has a total of $p-1$ distinct solutions. According to [Lagrange's Theorem](./congruence-equation.md#prime-modulus-congruence-equations), $p-1\le\lambda(p)$. At the same time, Euler's theorem requires that $\lambda(p)\mid\varphi(p)=p-1$. Therefore, $\lambda(p)=p-1$.
     
-    For $m=p^e$ with $e> 1$, we can start by proving that $1+p$ is an element of order $p^{e-1}$. To do this, we have
-    
-    $$
-    (1+p)^{p^{e-1}} \equiv 1,\quad (1+p)^{p^{e-2}} \equiv 1 + p^{e-1} \not\equiv 1 \pmod{p^e}.
-    $$
-    
-    Therefore, $\delta_m(1+p)=p^{e-1}$. Additionally, let $g$ be a primitive root modulo $p$. Since $g^{\delta_m(g)}\equiv 1 \pmod{p}$, by [Property 2](#cyclic-structure-of-powers) of orders, we have $p-1\mid\delta_m(g)$. By the definition of the Carmichael function and Euler's theorem,
-    
-    $$
-    p^{e-1}(p-1) \mid [\delta_m(1+p),\delta_m(g)] \mid \lambda(m) \mid \varphi(m) = p^{e-1}(p-1).
-    $$
-    
-    Thus, $\lambda(m)=p^{e-1}(p-1)$.
+    ??? note "Proof"
+        First, we prove the proposition for $e=1$, i.e., $m=p$ is an odd prime. By definition of the Carmichael function, all integers $a$ coprime to $p$ are solutions to the congruence $x^{\lambda(p)}\equiv 1\pmod{p}$. modulo $p$, this congruence has a total of $p-1$ distinct solutions. According to [Lagrange's Theorem](./congruence-equation.md#congruence-equations-modulo-primes), $p-1\le\lambda(p)$. At the same time, Euler's theorem requires that $\lambda(p)\mid\varphi(p)=p-1$. Therefore, $\lambda(p)=p-1$.
+        
+        For $m=p^e$ with $e> 1$, we can start by proving that $1+p$ is an element of order $p^{e-1}$. To do this, we have
+        
+        $$
+        (1+p)^{p^{e-1}} \equiv 1,\quad (1+p)^{p^{e-2}} \equiv 1 + p^{e-1} \not\equiv 1 \pmod{p^e}.
+        $$
+        
+        Therefore, $\delta_m(1+p)=p^{e-1}$. Additionally, let $g$ be a primitive root modulo $p$. Since $g^{\delta_m(g)}\equiv 1 \pmod{p}$, by [Property 2](#cyclic-structure-of-powers) of orders, we have $p-1\mid\delta_m(g)$. By the definition of the Carmichael function and Euler's theorem,
+        
+        $$
+        p^{e-1}(p-1) \mid [\delta_m(1+p),\delta_m(g)] \mid \lambda(m) \mid \varphi(m) = p^{e-1}(p-1).
+        $$
+        
+        Thus, $\lambda(m)=p^{e-1}(p-1)$.
 
 Simply summarizing the results of this section gives the recurrence relation for the Carmichael function:
 
@@ -432,25 +432,25 @@ From the definition of the Carmichael function, a composite number $n$ is a Carm
 
 ???+ note "Korselt's Criterion[^korselt1899probleme]"
     A composite number $n$ is a Carmichael number if and only if $n$ is square-free and $(p-1) \mid (n-1)$ for every prime factor $p$ of $n$.
-
-??? note "Proof"
-    We first prove the necessity of the condition. Assume $\lambda(n) \mid (n-1)$. Inspecting the recurrence relation of the Carmichael function, if $n$ has a squared prime factor $p^2$, then $p \mid \lambda(n)$ must hold. However, $p \nmid (n-1)$, which is a contradiction. Similarly, for any prime factor $p$ of $n$, the recurrence relation of the Carmichael function implies that $(p-1) \mid \lambda(n)$, and thus $(p-1) \mid (n-1)$ must also hold.
     
-    Next, we prove the sufficiency. Since $n$ is a square-free composite number, it must have at least two distinct prime factors, among which there must be an odd prime factor $p$. Since $(p-1) \mid (n-1)$, $n-1$ is even, which implies that $n$ must be odd. For a square-free odd composite number $n$, the recurrence relation of the Carmichael function gives $\lambda(n) = \operatorname{lcm}\{p-1 : p \mid n\}$. Therefore, as long as $(p-1) \mid (n-1)$ holds for all prime factors $p$, we necessarily have $\lambda(n) \mid (n-1)$.
+    ??? note "Proof"
+        We first prove the necessity of the condition. Assume $\lambda(n) \mid (n-1)$. Inspecting the recurrence relation of the Carmichael function, if $n$ has a squared prime factor $p^2$, then $p \mid \lambda(n)$ must hold. However, $p \nmid (n-1)$, which is a contradiction. Similarly, for any prime factor $p$ of $n$, the recurrence relation of the Carmichael function implies that $(p-1) \mid \lambda(n)$, and thus $(p-1) \mid (n-1)$ must also hold.
+        
+        Next, we prove the sufficiency. Since $n$ is a square-free composite number, it must have at least two distinct prime factors, among which there must be an odd prime factor $p$. Since $(p-1) \mid (n-1)$, $n-1$ is even, which implies that $n$ must be odd. For a square-free odd composite number $n$, the recurrence relation of the Carmichael function gives $\lambda(n) = \operatorname{lcm}\{p-1 : p \mid n\}$. Therefore, as long as $(p-1) \mid (n-1)$ holds for all prime factors $p$, we necessarily have $\lambda(n) \mid (n-1)$.
 
 Based on this criterion, we can establish some simple properties of Carmichael numbers:
 
 ???+ note "Corollary"
     Carmichael numbers are odd, square-free, and have at least $3$ distinct prime factors.
-
-??? note "Proof"
-    The first two properties follow directly from Korselt's criterion and its proof. To prove the third property, we only need to show further that the product $n = p_1p_2$ of two distinct primes $p_1, p_2$ cannot be a Carmichael number. Suppose $n = p_1p_2$ is a Carmichael number. By Korselt's criterion, $(p_i-1) \mid (n-1)$. However, we have
     
-    $$
-    n-1=p_1p_2-1\equiv p_2-1 \pmod{p_1-1}.
-    $$
-    
-    Therefore, $(p_1-1) \mid (p_2-1)$. Similarly, $(p_2-1) \mid (p_1-1)$. This implies $p_1 = p_2$, which contradicts our assumption. Hence, a Carmichael number $n$ must have at least $3$ distinct prime factors.
+    ??? note "Proof"
+        The first two properties follow directly from Korselt's criterion and its proof. To prove the third property, we only need to show further that the product $n = p_1p_2$ of two distinct primes $p_1, p_2$ cannot be a Carmichael number. Suppose $n = p_1p_2$ is a Carmichael number. By Korselt's criterion, $(p_i-1) \mid (n-1)$. However, we have
+        
+        $$
+        n-1=p_1p_2-1\equiv p_2-1 \pmod{p_1-1}.
+        $$
+        
+        Therefore, $(p_1-1) \mid (p_2-1)$. Similarly, $(p_2-1) \mid (p_1-1)$. This implies $p_1 = p_2$, which contradicts our assumption. Hence, a Carmichael number $n$ must have at least $3$ distinct prime factors.
 
 Using analytic number theory, we can also derive certain properties regarding the distribution of Carmichael numbers. Let $C(n)$ denote the number of Carmichael numbers less than or equal to $n$. Alford, Granville, and Pomerance[^alford1994infinitely] proved that for sufficiently large $n$, $C(n) > n^{2/7}$. Consequently, there are infinitely many Carmichael numbers. Prior to this, Erdős[^erdos1956pseudoprimes] had already proven that $C(n) < n\exp\left(-c\dfrac{\ln n\ln\ln\ln n}{\ln\ln n}\right)$, where $c$ is a constant. Therefore, the distribution of Carmichael numbers is very sparse (relative to primes). In fact, we know that[^pinchcarmichael] $C(10^9) = 646$ and $C(10^{18}) = 1~401~644$.
 

@@ -12,7 +12,7 @@ is called a **linear congruence equation**.
 
 Solving a linear congruence equation requires finding all solutions for $x$ in the interval $[0,n-1]$. Of course, adding or subtracting any multiple of $n$ to them still yields solutions to the equation. Modulo $n$, these constitute all solutions to the equation.
 
-Next, this article introduces two approaches to solving linear congruence equations, using modular inverses and Diophantine equations respectively. In the general case, finding both modular inverses and solutions to Diophantine equations requires the [Extended Euclidean Algorithm](./gcd.md#扩展欧几里得算法); therefore, these two approaches are essentially equivalent.
+Next, this article introduces two approaches to solving linear congruence equations, using modular inverses and Diophantine equations respectively. In the general case, finding both modular inverses and solutions to Diophantine equations requires the [Extended Euclidean Algorithm](./gcd.md#extended-euclidean-algorithm); therefore, these two approaches are essentially equivalent.
 
 ## Solving Using the Modular Inverse
 
@@ -50,7 +50,7 @@ Summarizing these two cases, the **number of solutions** to a linear congruence 
 
 ## Solving Using Diophantine Equations
 
-A linear congruence equation is equivalent to a [linear Diophantine equation in two variables](./bezouts.md#两个变量的情形) $x$ and $y$:
+A linear congruence equation is equivalent to a [linear Diophantine equation in two variables](./bezouts.md#case-of-two-variables) $x$ and $y$:
 
 $$
 ax + ny = b.

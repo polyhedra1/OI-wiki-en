@@ -28,7 +28,7 @@ Here, each $f(i,\cdot)$ is an array or some other complex object. Thus, although
 
 Related page: [Prefix Sum](../../basic/prefix-sum.md#prefix-sum)
 
-If the computation of the current state depends on the subsegment sum of previous states, we can maintain prefix sums to accelerate the computation. A class of problems involving high-dimensional prefix sums is also known as [SOS DP](../../basic/prefix-sum.md#sum-over-subsets-dp).
+If the computation of the current state depends on the subsegment sum of previous states, we can maintain prefix sums to accelerate the computation. A class of problems involving high-dimensional prefix sums is also known as [SOS DP](../../basic/prefix-sum.md#special-case-subset-sum-dp).
 
 Practice Problems:
 
@@ -55,13 +55,13 @@ Practice Problems:
 
 ### CDQ Divide and Conquer Optimized DP
 
-Main page: [CDQ Divide and Conquer Optimized DP](../../misc/cdq-divide.md#cdq-divide-and-conquer-optimization-for-1d1d-dynamic-programming-transitions)
+Main page: [CDQ Divide and Conquer Optimized DP](../../misc/cdq-divide.md#cdq-divide-and-conquer-to-optimize-1d1d-dynamic-programming-transitions)
 
 Similar to the previous discussion, we view the entire DP process as a series of query and modification operations. For some problems where sequential computation is too slow, we can process all queries and modifications offline and use CDQ divide and conquer to accelerate the computation.
 
 CDQ divide and conquer optimized DP is also commonly seen in the following types of problems:
 
--   [Slope Optimization DP Based on CDQ Divide and Conquer](./slope.md#binary-search-cdq-balanced-tree-optimized-dp)
+-   [Slope Optimization DP Based on CDQ Divide and Conquer](./slope.md#binary-search-cdq-balanced-bst-optimized-dp)
 -   [Divide and Conquer Optimized Monotonicity of Decision DP](./quadrangle.md#divide-and-conquer)
 
 ### Binary Lifting Optimized DP
@@ -132,7 +132,7 @@ $$
 f(n) = F^n(f(0))
 $$
 
-to obtain the final answer. Since a single operation $F$ can often be written in matrix form, this optimization method is commonly referred to as matrix exponentiation optimized DP. In fact, any transformation satisfying associativity (i.e., any element within a [Monoid](../../math/algebra/basic.md#group)) can be accelerated using this method.
+to obtain the final answer. Since a single operation $F$ can often be written in matrix form, this optimization method is commonly referred to as matrix exponentiation optimized DP. In fact, any transformation satisfying associativity (i.e., any element within a [Monoid](../../math/algebra/basic.md#groups)) can be accelerated using this method.
 
 Practice Problems:
 

@@ -38,9 +38,9 @@ Unless otherwise specified, we assume $a \leq b \leq c \leq d$ below. The quadra
 
 ???+ note "Theorem 1"
     If $w$ satisfies the quadrangle inequality, then Problem (1) satisfies decision monotonicity.
-
-??? note "Proof"
-    To prove this, we use proof by contradiction. Suppose for some $c < d$, we have $a = \operatorname{opt}(d) < \operatorname{opt}(c) = b$. At this point, $a < b \leq c < d$. According to the optimization condition, $w(a, d) \leq w(b, d)$ and $w(b, c) < w(a, c)$. Thus, $w(a, d) - w(b, d) \leq 0 < w(a, c) - w(b, c)$, which contradicts the quadrangle inequality.
+    
+    ??? note "Proof"
+        To prove this, we use proof by contradiction. Suppose for some $c < d$, we have $a = \operatorname{opt}(d) < \operatorname{opt}(c) = b$. At this point, $a < b \leq c < d$. According to the optimization condition, $w(a, d) \leq w(b, d)$ and $w(b, c) < w(a, c)$. Thus, $w(a, d) - w(b, d) \leq 0 < w(a, c) - w(b, c)$, which contradicts the quadrangle inequality.
 
 The quadrangle inequality can be understood as the second-order mixed difference $\Delta_i\Delta_jw(j, i)$ of $w$ being non-positive within a reasonable domain.
 
@@ -98,9 +98,9 @@ To explain why the problems $i$ for which decision point $j$ is the minimum opti
 
 ???+ note "Corollary 1"
     Let $\operatorname{opt}_k(i)$ be the minimum optimal decision for Problem $i$ when considering only decisions in $[1, k]$. If $w$ satisfies the quadrangle inequality, then for any $i_1 < i_2$, $\operatorname{opt}_k(i_1) \leq \operatorname{opt}_k(i_2)$ must hold.
-
-??? note "Proof"
-    Let $M$ be a sufficiently large positive real number. The function $w'(j, i) = w(j, i) + M[j > k]$ still satisfies the quadrangle inequality, where $[\cdot]$ is the Iverson bracket. Consider an auxiliary DP with $w'$ as the cost function. In the auxiliary DP, for any Problem $i$, a decision $j > k$ cannot be the minimum optimal one, i.e., $\operatorname{opt}'(i) = \operatorname{opt}'_k(i) = \operatorname{opt}_k(i)$. Applying Theorem 1 to the auxiliary DP yields this corollary.
+    
+    ??? note "Proof"
+        Let $M$ be a sufficiently large positive real number. The function $w'(j, i) = w(j, i) + M[j > k]$ still satisfies the quadrangle inequality, where $[\cdot]$ is the Iverson bracket. Consider an auxiliary DP with $w'$ as the cost function. In the auxiliary DP, for any Problem $i$, a decision $j > k$ cannot be the minimum optimal one, i.e., $\operatorname{opt}'(i) = \operatorname{opt}'_k(i) = \operatorname{opt}_k(i)$. Applying Theorem 1 to the auxiliary DP yields this corollary.
 
 The algorithm process is as follows: [^cmp-min-opt]
 
@@ -356,31 +356,31 @@ For this problem, utilizing decision monotonicity, there are actually other opti
 
 ???+ note "Theorem 2"
     If $w$ satisfies the quadrangle inequality, then for problem (2), $\operatorname{opt}(k-1,i) \leq \operatorname{opt}(k,i) \leq \operatorname{opt}(k,i+1)$ holds.
-
-??? note "Proof"
-    The second inequality is just the decision monotonicity of the $k$-th layer. The key lies in the first inequality.
     
-    We prove $\operatorname{opt}(k,i) \leq \operatorname{opt}(k+1,i)$. Assume there are two partitions of the interval $[1,i]$ (labeled in reverse order): $[a_{k},d_{k}],\dots,[a_1,d_1]$ and $[b_{k+1},c_{k+1}],\dots,[b_1,c_1]$. Among them, the left endpoint of each interval is the minimum optimal decision for the problem at its right endpoint; similarly, considering all possible partitions from right to left, the right endpoint is the minimum optimal decision for the problem at its left endpoint. For example, $d_j$ and $c_j$ are the minimum optimal decisions for the right endpoint of the first interval starting from the left when partitioning $[a_j,i]$ and $[b_j,i]$ into $j$ segments, respectively. According to decision monotonicity, if $a_{j-1} > b_{j-1}$, i.e., $d_j > c_j$, then $a_j > b_j$ must hold. Thus, if the statement to be proved does not hold, then $a_1 > b_1$. It can then be proven by induction that $a_{k} > b_{k}$. This clearly contradicts the assumption. Thus, it is proven.
-    
-    The first inequality can also be proven as follows. Similarly, consider the two partitions in the proof above. If the proposition to be proved does not hold, then $a_1 > b_1$, but since $a_{k} < b_{k}$, we can find the smallest $j>1$ such that $a_j \leq b_j$. Consequently, at this point, $a_{j-1} > b_{j-1}$, so $d_j>c_j$. We have found a set of intervals satisfying $a_j \leq b_j \leq c_j < d_j$. Consider the result of recombining these two partitions. Consider the partition $[b_{k+1},c_{k+1}],\dots,[b_{j+1},c_{j+1}],[b_j,d_j],[a_{j-1},d_{j-1}],\dots,[a_1,d_1]$, totaling $(k+1)$ segments. From the optimality assumption, we can infer:
-    
-    $$
-    \begin{aligned}
-    &w(b_{k+1},c_{k+1})+\cdots+w(b_{j+1},c_{j+1})+w(b_j,c_j)+w(b_{j-1},c_{j-1})+\cdots+w(b_1,c_1) \\
-    &\qquad \leq w(b_{k+1},c_{k+1})+\cdots+w(b_{j+1},c_{j+1})+w(b_j,d_j)+w(a_{j-1},d_{j-1})+\cdots+w(a_1,d_1).
-    \end{aligned}
-    $$
-    
-    Similarly, consider the partition $[a_{k},d_{k}],\dots,[a_{j+1},d_{j+1}],[a_j,c_j],[b_{j-1},c_{j-1}],\dots,[b_1,c_1]$, totaling $k$ segments, then we have:
-    
-    $$
-    \begin{aligned}
-    &w(a_{k},d_{k})+\cdots+w(a_{j+1},d_{j+1})+w(a_j,d_j)+w(a_{j-1},d_{j-1})+\cdots+w(a_1,d_1) \\
-    &\qquad < w(a_{k},d_{k})+\cdots+w(a_{j+1},d_{j+1})+w(a_j,c_j)+w(b_{j-1},c_{j-1})+\cdots+w(b_1,c_1).
-    \end{aligned}
-    $$
-    
-    At this point, the inequality is strict because $a_1 > b_1$, but by assumption, $a_1$ is the minimum optimal left endpoint of the last segment of all $k$-segment partitions. Adding the two inequality conditions gives $w(b_j,c_j) + w(a_j,d_j) < w(b_j,d_j) + w(a_j,c_j)$, which contradicts the quadrangle inequality. Thus, the original conclusion is proven.
+    ??? note "Proof"
+        The second inequality is just the decision monotonicity of the $k$-th layer. The key lies in the first inequality.
+        
+        We prove $\operatorname{opt}(k,i) \leq \operatorname{opt}(k+1,i)$. Assume there are two partitions of the interval $[1,i]$ (labeled in reverse order): $[a_{k},d_{k}],\dots,[a_1,d_1]$ and $[b_{k+1},c_{k+1}],\dots,[b_1,c_1]$. Among them, the left endpoint of each interval is the minimum optimal decision for the problem at its right endpoint; similarly, considering all possible partitions from right to left, the right endpoint is the minimum optimal decision for the problem at its left endpoint. For example, $d_j$ and $c_j$ are the minimum optimal decisions for the right endpoint of the first interval starting from the left when partitioning $[a_j,i]$ and $[b_j,i]$ into $j$ segments, respectively. According to decision monotonicity, if $a_{j-1} > b_{j-1}$, i.e., $d_j > c_j$, then $a_j > b_j$ must hold. Thus, if the statement to be proved does not hold, then $a_1 > b_1$. It can then be proven by induction that $a_{k} > b_{k}$. This clearly contradicts the assumption. Thus, it is proven.
+        
+        The first inequality can also be proven as follows. Similarly, consider the two partitions in the proof above. If the proposition to be proved does not hold, then $a_1 > b_1$, but since $a_{k} < b_{k}$, we can find the smallest $j>1$ such that $a_j \leq b_j$. Consequently, at this point, $a_{j-1} > b_{j-1}$, so $d_j>c_j$. We have found a set of intervals satisfying $a_j \leq b_j \leq c_j < d_j$. Consider the result of recombining these two partitions. Consider the partition $[b_{k+1},c_{k+1}],\dots,[b_{j+1},c_{j+1}],[b_j,d_j],[a_{j-1},d_{j-1}],\dots,[a_1,d_1]$, totaling $(k+1)$ segments. From the optimality assumption, we can infer:
+        
+        $$
+        \begin{aligned}
+        &w(b_{k+1},c_{k+1})+\cdots+w(b_{j+1},c_{j+1})+w(b_j,c_j)+w(b_{j-1},c_{j-1})+\cdots+w(b_1,c_1) \\
+        &\qquad \leq w(b_{k+1},c_{k+1})+\cdots+w(b_{j+1},c_{j+1})+w(b_j,d_j)+w(a_{j-1},d_{j-1})+\cdots+w(a_1,d_1).
+        \end{aligned}
+        $$
+        
+        Similarly, consider the partition $[a_{k},d_{k}],\dots,[a_{j+1},d_{j+1}],[a_j,c_j],[b_{j-1},c_{j-1}],\dots,[b_1,c_1]$, totaling $k$ segments, then we have:
+        
+        $$
+        \begin{aligned}
+        &w(a_{k},d_{k})+\cdots+w(a_{j+1},d_{j+1})+w(a_j,d_j)+w(a_{j-1},d_{j-1})+\cdots+w(a_1,d_1) \\
+        &\qquad < w(a_{k},d_{k})+\cdots+w(a_{j+1},d_{j+1})+w(a_j,c_j)+w(b_{j-1},c_{j-1})+\cdots+w(b_1,c_1).
+        \end{aligned}
+        $$
+        
+        At this point, the inequality is strict because $a_1 > b_1$, but by assumption, $a_1$ is the minimum optimal left endpoint of the last segment of all $k$-segment partitions. Adding the two inequality conditions gives $w(b_j,c_j) + w(a_j,d_j) < w(b_j,d_j) + w(a_j,c_j)$, which contradicts the quadrangle inequality. Thus, the original conclusion is proven.
 
 Using this result, we can limit the search range of decision $j$. When implementing the algorithm, iterate forward for $k$ and backward for $i$, and perform a brute-force search for $j$ within the previously determined upper and lower bounds to ensure an algorithm complexity of $O(n(n+m))$.
 
@@ -391,30 +391,30 @@ The last optimization method comes from the following observation.
 
 ???+ note "Theorem 3"
     If $w$ satisfies the quadrangle inequality, then the optimal solution $g(k):=f(k,n)$ of problem (2) is a convex function with respect to $k$.
-
-??? note "Proof"
-    We prove $g(k-1) + g(k+1) \ge 2g(k)$. To do this, consider the optimal partitions into $(k-1)$ segments and $(k+1)$ segments, which are $[a_1,d_1],\dots,[a_{k-1},d_{k-1}]$ and $[b_1,c_1],\dots,[b_{k+1},c_{k+1}]$. Take the smallest $1 \leq j \leq k-1$ such that $c_{j+1} \leq d_j$, whose existence can be inferred from $c_{k} < n = d_{k-1}$. From its minimality, we know $b_{j+1} > a_j$. Therefore, $a_j < b_{j+1} \leq c_{j+1} \leq d_j$. Similar to the above, by swapping the latter halves of the two existing partitions, we can obtain the following two interval partitions:
     
-    $$
-    \begin{aligned}
-    & [a_1,d_1],\cdots,[a_{j-1},d_{j-1}],[a_j,c_{j+1}],[b_{j+2},c_{j+2}],\cdots,[b_{k+1},c_{k+1}], \\
-    & [b_1,c_1],\cdots,[b_j,c_j],[b_{j+1},d_j],[a_{j+1},d_{j+1}],\cdots,[a_{k-1},d_{k-1}].
-    \end{aligned}
-    $$
-    
-    Both resulting partitions have $k$ segments, so from the optimality condition, we know:
-    
-    $$
-    \begin{aligned}
-    2g(k) &\le w(a_1,d_1) + \cdots + w(a_{j-1},d_{j-1}) + w(a_j,c_{j+1}) + w(b_{j+2},c_{j+2}) + \cdots + w(b_{k+1},c_{k+1}) \\
-    &\quad + w(b_1,c_1) + \cdots + w(b_j,c_j) + w(b_{j+1},d_j) + w(a_{j+1},d_{j+1}) + \cdots + w(a_{k-1},d_{k-1}) \\
-    &\le w(a_1,d_1) + \cdots + w(a_{j-1},d_{j-1}) + w(a_j,d_j) + w(a_{j+1},d_{j+1}) + \cdots + w(a_{k-1},d_{k-1}) \\
-    &\quad + w(b_1,c_1) + \cdots + w(b_j,c_j) + w(b_{j+1},c_{j+1}) + w(b_{j+2},c_{j+2}) + \cdots + w(b_{k+1},c_{k+1}) \\
-    &= g(k-1) + g(k+1).
-    \end{aligned}
-    $$
-    
-    Here, the second inequality is exactly the quadrangle inequality. The required convexity is thus proven.
+    ??? note "Proof"
+        We prove $g(k-1) + g(k+1) \ge 2g(k)$. To do this, consider the optimal partitions into $(k-1)$ segments and $(k+1)$ segments, which are $[a_1,d_1],\dots,[a_{k-1},d_{k-1}]$ and $[b_1,c_1],\dots,[b_{k+1},c_{k+1}]$. Take the smallest $1 \leq j \leq k-1$ such that $c_{j+1} \leq d_j$, whose existence can be inferred from $c_{k} < n = d_{k-1}$. From its minimality, we know $b_{j+1} > a_j$. Therefore, $a_j < b_{j+1} \leq c_{j+1} \leq d_j$. Similar to the above, by swapping the latter halves of the two existing partitions, we can obtain the following two interval partitions:
+        
+        $$
+        \begin{aligned}
+        & [a_1,d_1],\cdots,[a_{j-1},d_{j-1}],[a_j,c_{j+1}],[b_{j+2},c_{j+2}],\cdots,[b_{k+1},c_{k+1}], \\
+        & [b_1,c_1],\cdots,[b_j,c_j],[b_{j+1},d_j],[a_{j+1},d_{j+1}],\cdots,[a_{k-1},d_{k-1}].
+        \end{aligned}
+        $$
+        
+        Both resulting partitions have $k$ segments, so from the optimality condition, we know:
+        
+        $$
+        \begin{aligned}
+        2g(k) &\le w(a_1,d_1) + \cdots + w(a_{j-1},d_{j-1}) + w(a_j,c_{j+1}) + w(b_{j+2},c_{j+2}) + \cdots + w(b_{k+1},c_{k+1}) \\
+        &\quad + w(b_1,c_1) + \cdots + w(b_j,c_j) + w(b_{j+1},d_j) + w(a_{j+1},d_{j+1}) + \cdots + w(a_{k-1},d_{k-1}) \\
+        &\le w(a_1,d_1) + \cdots + w(a_{j-1},d_{j-1}) + w(a_j,d_j) + w(a_{j+1},d_{j+1}) + \cdots + w(a_{k-1},d_{k-1}) \\
+        &\quad + w(b_1,c_1) + \cdots + w(b_j,c_j) + w(b_{j+1},c_{j+1}) + w(b_{j+2},c_{j+2}) + \cdots + w(b_{k+1},c_{k+1}) \\
+        &= g(k-1) + g(k+1).
+        \end{aligned}
+        $$
+        
+        Here, the second inequality is exactly the quadrangle inequality. The required convexity is thus proven.
 
 This conclusion guarantees that WQS binary search (known internationally as the Aliens Trick) can be used to solve this problem. Specifically, consider the parametric cost function $w_c(j,i):=w(j,i)+c$, solve the problem without limiting the number of intervals, and obtain its optimal solution $f_c(n)$. As the real number $c$ increases, the number of corresponding optimal intervals monotonically decreases, so we can binary search to find the parameter $c$ such that the number of optimal intervals is exactly $m$. Then the optimal solution to the original problem is $f(m,n) = f_c(n)-cm$. The real number $c$ here can be viewed as the Lagrange multiplier for the constraint on the number of intervals. There are many details in the implementation of this algorithm; you can refer to the [WQS Binary Search](./wqs-binary-search.md) page. The time complexity of this algorithm is $O(n\log n\log C)$, where $C$ is the size of the range of values for parameter $c$.
 
@@ -550,41 +550,41 @@ This is essentially the first-order condition of the cost function, meaning $w(j
 
 ???+ note "Lemma 1"
     If $w$ satisfies interval inclusion monotonicity and the Quadrangle Inequality, then the state $f(j, i)$ satisfies the Quadrangle Inequality.
-
-??? note "Proof"
-    Assume $a \leq b \leq c \leq d$. We want to prove $f(a, d) + f(b, c) \geq f(a, c) + f(b, d)$. We proceed by induction on $d-a$. When $a=b$ or $c=d$, the expression becomes an equality. For the general case, we classify based on the position of $d' = \operatorname{opt}(a, d)$.
     
-    Case 1: $c \leq d'$ or $d' < b$, i.e., $[b, c]$ is contained within $[a, d']$ or $[d'+1, d]$.
-    
-    Assume $c \leq d'$, the other case is symmetric. Then:
-    
-    $$
-    \begin{aligned}
-    f(a,d) + f(b,c)
-    & = f(a,d') + f(d'+1,d) + w(a,d) + f(b,c) \\
-    & \geq f(a,c) + f(b,d') + f(d'+1,d) + w(a,d) \\
-    & \geq f(a,c) + f(b,d') + f(d'+1,d) + w(b,d) \\
-    & \geq f(a,c) + f(b,d).
-    \end{aligned}
-    $$
-    
-    Here, the first inequality comes from the inductive hypothesis $f(a, c) + f(b, d') \leq f(a, d') + f(b, c)$, the second inequality comes from the interval inclusion monotonicity $w(b, d) \leq w(a, d)$, and the third inequality comes from the optimality condition $f(b, d) \leq f(b, d') + f(d'+1, d) + w(b, d)$.
-    
-    Case 2: $b \leq d' < c$, i.e., $d'$ lies within $[b, c]$. In this case, consider the position of $c' = \operatorname{opt}(b, c)$.
-    
-    Assume $c' \leq d'$, i.e., $[b, c']$ is contained within $[a, d']$, the other case is symmetric. Then:
-    
-    $$
-    \begin{aligned}
-    f(a,d) + f(b,c)
-    & = f(a,d') + f(d'+1,d) + w(a,d) + f(b,c') + f(c'+1,c) + w(b,c) \\
-    & \geq f(a,c') + f(c'+1,c) + w(b,c) + f(b,d') + f(d'+1,d) + w(a,d) \\
-    & \geq f(a,c') + f(c'+1,c) + w(a,c) + f(b,d') + f(d'+1,d) + w(b,d) \\
-    & \geq f(a,c) + f(b,d).
-    \end{aligned}
-    $$
-    
-    Here, the first inequality comes from the inductive hypothesis $f(a, c') + f(b, d') \leq f(a, d') + f(b, c')$, the second inequality comes from the Quadrangle Inequality $w(a, c) + w(b, d) \leq w(a, d) + w(b, c)$, and the third inequality comes from the optimality conditions for $f(a, c)$ and $f(b, d)$.
+    ??? note "Proof"
+        Assume $a \leq b \leq c \leq d$. We want to prove $f(a, d) + f(b, c) \geq f(a, c) + f(b, d)$. We proceed by induction on $d-a$. When $a=b$ or $c=d$, the expression becomes an equality. For the general case, we classify based on the position of $d' = \operatorname{opt}(a, d)$.
+        
+        Case 1: $c \leq d'$ or $d' < b$, i.e., $[b, c]$ is contained within $[a, d']$ or $[d'+1, d]$.
+        
+        Assume $c \leq d'$, the other case is symmetric. Then:
+        
+        $$
+        \begin{aligned}
+        f(a,d) + f(b,c)
+        & = f(a,d') + f(d'+1,d) + w(a,d) + f(b,c) \\
+        & \geq f(a,c) + f(b,d') + f(d'+1,d) + w(a,d) \\
+        & \geq f(a,c) + f(b,d') + f(d'+1,d) + w(b,d) \\
+        & \geq f(a,c) + f(b,d).
+        \end{aligned}
+        $$
+        
+        Here, the first inequality comes from the inductive hypothesis $f(a, c) + f(b, d') \leq f(a, d') + f(b, c)$, the second inequality comes from the interval inclusion monotonicity $w(b, d) \leq w(a, d)$, and the third inequality comes from the optimality condition $f(b, d) \leq f(b, d') + f(d'+1, d) + w(b, d)$.
+        
+        Case 2: $b \leq d' < c$, i.e., $d'$ lies within $[b, c]$. In this case, consider the position of $c' = \operatorname{opt}(b, c)$.
+        
+        Assume $c' \leq d'$, i.e., $[b, c']$ is contained within $[a, d']$, the other case is symmetric. Then:
+        
+        $$
+        \begin{aligned}
+        f(a,d) + f(b,c)
+        & = f(a,d') + f(d'+1,d) + w(a,d) + f(b,c') + f(c'+1,c) + w(b,c) \\
+        & \geq f(a,c') + f(c'+1,c) + w(b,c) + f(b,d') + f(d'+1,d) + w(a,d) \\
+        & \geq f(a,c') + f(c'+1,c) + w(a,c) + f(b,d') + f(d'+1,d) + w(b,d) \\
+        & \geq f(a,c) + f(b,d).
+        \end{aligned}
+        $$
+        
+        Here, the first inequality comes from the inductive hypothesis $f(a, c') + f(b, d') \leq f(a, d') + f(b, c')$, the second inequality comes from the Quadrangle Inequality $w(a, c) + w(b, d) \leq w(a, d) + w(b, c)$, and the third inequality comes from the optimality conditions for $f(a, c)$ and $f(b, d)$.
 
 ???+ note "Theorem 4"
     If $w$ satisfies interval inclusion monotonicity and the Quadrangle Inequality, then the minimum optimal decision $\operatorname{opt}(j, i)$ in problem (3) satisfies:
@@ -592,9 +592,9 @@ This is essentially the first-order condition of the cost function, meaning $w(j
     $$
     \operatorname{opt}(j,i-1) \leq \operatorname{opt}(j,i) \leq \operatorname{opt}(j+1,i). \qquad (j + 1 < i)
     $$
-
-??? note "Proof"
-    Lemma 1 has already proven that $f(j, i)$ satisfies the Quadrangle Inequality, so the objective function $f(j, k) + f(k+1, i) + w(j, i)$ satisfies the Quadrangle Inequality as a function of $(k, i)$ for a fixed $j$. Thus, by Theorem 1, $\operatorname{opt}(j, i-1) \leq \operatorname{opt}(j, i)$. Note that terms not containing $(k, i)$ do not affect the validity of the Quadrangle Inequality. Similarly, it also satisfies the Quadrangle Inequality as a function of $(j, k)$ for a fixed $i$, so $\operatorname{opt}(j, i) \leq \operatorname{opt}(j+1, i)$. This completes the proof.
+    
+    ??? note "Proof"
+        Lemma 1 has already proven that $f(j, i)$ satisfies the Quadrangle Inequality, so the objective function $f(j, k) + f(k+1, i) + w(j, i)$ satisfies the Quadrangle Inequality as a function of $(k, i)$ for a fixed $j$. Thus, by Theorem 1, $\operatorname{opt}(j, i-1) \leq \operatorname{opt}(j, i)$. Note that terms not containing $(k, i)$ do not affect the validity of the Quadrangle Inequality. Similarly, it also satisfies the Quadrangle Inequality as a function of $(j, k)$ for a fixed $i$, so $\operatorname{opt}(j, i) \leq \operatorname{opt}(j+1, i)$. This completes the proof.
 
 Using this conclusion, we can restrict the search range for the decision point $k$. By iterating through the interval length $i-j+1$ in increasing order, then iterating through all intervals $[j, i]$ of the same length, we can brute-force search for $k$ between $\operatorname{opt}(j, i-1)$ and $\operatorname{opt}(j+1, i)$ to find the optimal $f(j, i)$ and record the minimum optimal decision $\operatorname{opt}(j, i)$. For all intervals of the same length, the total length of the decision space in this algorithm is $O(n)$, and the number of possible interval lengths is also $O(n)$, resulting in a total algorithm complexity of $O(n^2)$.
 

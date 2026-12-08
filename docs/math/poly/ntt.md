@@ -16,7 +16,7 @@ Learning the number-theoretic transform requires the following prerequisites: Di
 
 ### Number-Theoretic Transform
 
-In mathematics, NTT is a discrete Fourier transform (DFT) over an arbitrary [ring](../algebra/basic.md#环). In the case of a finite fields, it is usually called the number-theoretic transform (NTT).
+In mathematics, NTT is a discrete Fourier transform (DFT) over an arbitrary [ring](../algebra/basic.md#rings). In the case of a finite fields, it is usually called the number-theoretic transform (NTT).
 
 The **number-theoretic transform** (NTT) maps the discrete Fourier transform to $F={\mathbb {Z}/p}$, where integers are modulo a prime $p$. This is a **finite field**. As long as $n$ divides $p-1$, there exists a primitive $n$-th root of unity, so we have $p=\xi n+1$ for some positive integer $\xi$. Specifically, for a prime $p=qn+1$ (where $n=2^m$), the primitive root $g$ satisfies $g^{qn} \equiv 1 \pmod p$. Treating $g_n=g^q\pmod p$ as equivalent to $\omega_n$, it satisfies similar properties, such as $g_n^n \equiv 1 \pmod p$ and $g_n^{n/2} \equiv -1 \pmod p$.
 

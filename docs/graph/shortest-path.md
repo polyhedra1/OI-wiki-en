@@ -599,7 +599,7 @@ For instance, Floyd records `pre[i][j] = k;`, while Bellman–Ford and Dijkstra 
 ## Some Special Cases
 
 -   Shortest path on graphs where edge weights are only $0$ and $1$: [0-1 BFS](./bfs.md#deque-bfs);
--   Shortest path problems allowing at most $k$ operations such as modifying path costs: [Layered Graph Shortest Path](./node.md#layered-graph-shortest-path).
+-   Shortest path problems allowing at most $k$ operations such as modifying path costs: [Layered Graph Shortest Path](./node.md#shortest-path-in-layered-graphs).
 
 ## References and Notes
 

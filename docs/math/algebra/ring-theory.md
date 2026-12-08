@@ -50,7 +50,7 @@ Clearly, both the kernel and the image of a ring homomorphism are subrings. Conv
 Here, the ideal $I$ is required to be closed under left and right multiplication by elements of the ring $R$. This condition is natural because elements in an ideal are mapped to the zero element under a ring homomorphism, and any number multiplied by zero on the left or right should equal zero; this is the required closure. Furthermore, because the additive structure of a ring is an Abelian group, every subgroup is a normal subgroup; and the multiplicative structure of a ring is quite primitive and does not impose additional restrictions on substructures. This shows that the condition of being closed under left and right multiplication is also sufficient.
 
 ???+ example "Example: The Ring of Integers $\mathbf Z$ (continued)"
-    As an example, the subring $n\mathbf Z$ mentioned earlier is actually an ideal of $\mathbf Z$. It is the set of all multiples of $n$. A multiple of $n$ multiplied by any integer results in a multiple of $n$. In fact, all ideals of $\mathbf Z$ are of this form; such rings are called [Principal Ideal Domains](#principal-ideal-domains). For general rings, some ideals are not sets of multiples of a single element; the existence of such general rings is the original motivation for studying ideals (rather than simply studying multiples) [^ideal-history].
+    As an example, the subring $n\mathbf Z$ mentioned earlier is actually an ideal of $\mathbf Z$. It is the set of all multiples of $n$. A multiple of $n$ multiplied by any integer results in a multiple of $n$. In fact, all ideals of $\mathbf Z$ are of this form; such rings are called [Principal Ideal Domains](#principal-ideal-domain). For general rings, some ideals are not sets of multiples of a single element; the existence of such general rings is the original motivation for studying ideals (rather than simply studying multiples) [^ideal-history].
 
 ### Quotient Rings
 
@@ -133,9 +133,9 @@ A non-zero ring $R$ always has two trivial ideals, namely $\{0\}$ and $R$. If $R
 
 ???+ note "Theorem"
     Let $R$ be a commutative non-zero ring with identity. Then $R$ is a field if and only if $R$ has only the trivial ideals $\{0\}$ and $R$.
-
-??? note "Proof"
-    If $R$ is a field, for any non-zero ideal $I$, we can choose a non-zero element $a\in I$. Then, for any element $r\in R$, we have $r=(ra^{-1})a\in (ra^{-1})I\subseteq I$, hence $I=R$. Conversely, for any $a\in R$ with $a\neq 0$, one can verify that $aR=\{ar:r\in R\}$ is an ideal, which must equal $R$. Thus, there exists $b\in R$ such that $ab=1$, which implies that $a$ has an inverse, so $R$ is a field.
+    
+    ??? note "Proof"
+        If $R$ is a field, for any non-zero ideal $I$, we can choose a non-zero element $a\in I$. Then, for any element $r\in R$, we have $r=(ra^{-1})a\in (ra^{-1})I\subseteq I$, hence $I=R$. Conversely, for any $a\in R$ with $a\neq 0$, one can verify that $aR=\{ar:r\in R\}$ is an ideal, which must equal $R$. Thus, there exists $b\in R$ such that $ab=1$, which implies that $a$ has an inverse, so $R$ is a field.
 
 The condition that the ring is commutative is necessary here; otherwise, one must restrict both left and right ideals to be trivial to ensure the ring is a division ring.
 
@@ -154,9 +154,9 @@ Not all rings have maximal ideals, but every non-zero ring with identity always 
 
 ???+ note "Theorem (Krull)"
     For any ideal $I\neq R$ in a non-zero ring with identity $R$, there exists a maximal ideal $M$ of $R$ such that $I\subseteq M$.
-
-??? note "Proof"
-    The idea is to use Zorn's Lemma. Consider the set $\mathcal S$ of all proper ideals of $R$ (ideals not equal to $R$) that contain $I$. Since $I\in\mathcal S$, it is non-empty and forms a partially ordered set under inclusion. For any chain $J_0\subseteq J_1\subseteq\cdots\subseteq J_n\subseteq\cdots$ in $\mathcal S$, let $J$ be their union; it is easy to verify that $J$ is also an ideal. Furthermore, $J\neq R$, because if $1\in J$, then $1\in J_n$ for some $n$, which contradicts the fact that $J_n$ is a proper ideal. Thus, by Zorn's Lemma, there exists a maximal ideal $M\supseteq I$.
+    
+    ??? note "Proof"
+        The idea is to use Zorn's Lemma. Consider the set $\mathcal S$ of all proper ideals of $R$ (ideals not equal to $R$) that contain $I$. Since $I\in\mathcal S$, it is non-empty and forms a partially ordered set under inclusion. For any chain $J_0\subseteq J_1\subseteq\cdots\subseteq J_n\subseteq\cdots$ in $\mathcal S$, let $J$ be their union; it is easy to verify that $J$ is also an ideal. Furthermore, $J\neq R$, because if $1\in J$, then $1\in J_n$ for some $n$, which contradicts the fact that $J_n$ is a proper ideal. Thus, by Zorn's Lemma, there exists a maximal ideal $M\supseteq I$.
 
 Maximal ideals are analogous to irreducible elements in divisibility theory. This is because the inclusion relation of ideals corresponds to the divisibility relation of integers; having no ideal as a proper superset is equivalent to having no factors that can divide it. However, the concept of a maximal ideal is broader than that of an irreducible element because not all ideals are principal ideals.
 
@@ -171,9 +171,9 @@ This definition may seem slightly abrupt, but compared to the [definition of pri
 
 ???+ note "Theorem"
     Let $R$ be a commutative non-zero ring with identity and $P$ be an ideal of $R$. Then the quotient ring $R/P$ is an integral domain if and only if $P$ is a prime ideal.
-
-??? note "Proof"
-    For a commutative non-zero ring with identity $R$, the quotient ring $R/P$ is an integral domain if and only if $R/P$ has no zero divisors. Let the coset $a+P$ be denoted by $\bar a$. The quotient ring $R/P$ has no zero divisors if and only if $\bar a\bar b=\bar 0$ implies $\bar a=\bar 0$ or $\bar b=\bar 0$. According to the definition of a quotient ring, this is equivalent to $ab\in P$ implying $a\in P$ or $b\in P$.
+    
+    ??? note "Proof"
+        For a commutative non-zero ring with identity $R$, the quotient ring $R/P$ is an integral domain if and only if $R/P$ has no zero divisors. Let the coset $a+P$ be denoted by $\bar a$. The quotient ring $R/P$ has no zero divisors if and only if $\bar a\bar b=\bar 0$ implies $\bar a=\bar 0$ or $\bar b=\bar 0$. According to the definition of a quotient ring, this is equivalent to $ab\in P$ implying $a\in P$ or $b\in P$.
 
 In the ring of integers $\mathbf Z$, $n\mathbf Z$ is a maximal ideal if and only if $n$ is a prime number; $n\mathbf Z$ is a prime ideal if and only if $n$ is a prime number or $n=0$. In general commutative rings, a maximal ideal is always a prime ideal, but the converse is not necessarily true; this can be seen from the properties of their corresponding quotient rings.
 
@@ -240,9 +240,9 @@ Similar to proving that prime ideals are maximal in a Principal Ideal Domain, we
 
 ???+ note "Theorem"
     Let $R$ be an integral domain. If $a\in R$ is a prime element, then $a$ is also an irreducible element.
-
-??? note "Proof"
-    Let $r\in R$ be a prime element, and $a,b\in R$ satisfy $r=ab$. Since $r$ is a prime element, assume without loss of generality that $r\mid a$. Then $a=cr=cba$. Because the cancellation law holds in an integral domain, we have $1=bc$, so $b$ has an inverse $c$. This shows that $r$ is an irreducible element.
+    
+    ??? note "Proof"
+        Let $r\in R$ be a prime element, and $a,b\in R$ satisfy $r=ab$. Since $r$ is a prime element, assume without loss of generality that $r\mid a$. Then $a=cr=cba$. Because the cancellation law holds in an integral domain, we have $1=bc$, so $b$ has an inverse $c$. This shows that $r$ is an irreducible element.
 
 Conversely, this conclusion does not hold.
 
@@ -276,9 +276,9 @@ In fact, every ideal in a Euclidean domain is a principal ideal.
 
 ???+ note "Theorem"
     Every ideal in a Euclidean domain is a principal ideal.
-
-??? note "Proof"
-    Let $R$ be a Euclidean domain and $I$ be an ideal of $R$. If $I=\{0\}$, it is clearly a principal ideal. Let $I$ be a non-zero ideal. By definition, there is a norm $N(\cdot)$ on $R$, so we can choose a non-zero element $d\in I$ with the minimal norm. For any $a\in I$, there exist $q,r\in R$ such that $a=qb+r$ with $r=0$ or $N(r)<N(d)$. Since $r=a-qd\in I$, by the choice of $d$, we must have $r=0$, which means $a=qd\in (d)$. This shows that $I$ must be a principal ideal.
+    
+    ??? note "Proof"
+        Let $R$ be a Euclidean domain and $I$ be an ideal of $R$. If $I=\{0\}$, it is clearly a principal ideal. Let $I$ be a non-zero ideal. By definition, there is a norm $N(\cdot)$ on $R$, so we can choose a non-zero element $d\in I$ with the minimal norm. For any $a\in I$, there exist $q,r\in R$ such that $a=qb+r$ with $r=0$ or $N(r)<N(d)$. Since $r=a-qd\in I$, by the choice of $d$, we must have $r=0$, which means $a=qd\in (d)$. This shows that $I$ must be a principal ideal.
 
 ### Principal Ideal Domain
 
@@ -296,9 +296,9 @@ In a Principal Ideal Domain, maximal ideals are equivalent to ideals generated b
 
 ???+ note "Theorem"
     Let $R$ be a Principal Ideal Domain and $I$ be a non-zero ideal of $R$. Then $I$ is a prime ideal if and only if $I$ is a maximal ideal.
-
-??? note "Proof"
-    We only need to prove that prime ideals are maximal ideals. Let $(p)$ be a non-zero prime ideal in a PID $R$, and suppose there exists an ideal $(a)$ such that $(p)\subseteq(a)\subseteq R$. This implies $a\mid p$, so there exists $b\in R$ such that $p=ab$. Since $(p)$ is a prime ideal, $ab\in(p)$ implies $a\in(p)$ or $b\in(p)$. If $a\in(p)$, then $(a)\subseteq (p)$, so $(a)=(p)$; if $b\in(p)$, then $b=cp$, so $p=acp$. Since $p\neq 0$, we have $1=ac$, meaning $a$ has an inverse $c$, so $(a)=R$. This shows that $(p)$ is a maximal ideal.
+    
+    ??? note "Proof"
+        We only need to prove that prime ideals are maximal ideals. Let $(p)$ be a non-zero prime ideal in a PID $R$, and suppose there exists an ideal $(a)$ such that $(p)\subseteq(a)\subseteq R$. This implies $a\mid p$, so there exists $b\in R$ such that $p=ab$. Since $(p)$ is a prime ideal, $ab\in(p)$ implies $a\in(p)$ or $b\in(p)$. If $a\in(p)$, then $(a)\subseteq (p)$, so $(a)=(p)$; if $b\in(p)$, then $b=cp$, so $p=acp$. Since $p\neq 0$, we have $1=ac$, meaning $a$ has an inverse $c$, so $(a)=R$. This shows that $(p)$ is a maximal ideal.
 
 ???+ note "Corollary"
     Let $R$ be a Principal Ideal Domain and $r$ be a non-zero element of $R$. Then $r$ is a prime element if and only if $r$ is an irreducible element.
@@ -312,7 +312,7 @@ In other words, [Bézout's Identity](../number-theory/bezouts.md) still holds in
 
 ### Unique Factorization Domain
 
-A more general concept than a Principal Ideal Domain is the Unique Factorization Domain. The unique factorization theorem for integers is known as the [Fundamental Theorem of Arithmetic](../number-theory/basic.md#算术基本定理). Similar unique factorization theorems actually hold in some integral domains that are not Principal Ideal Domains. Such integral domains are called Unique Factorization Domains.
+A more general concept than a Principal Ideal Domain is the Unique Factorization Domain. The unique factorization theorem for integers is known as the [Fundamental Theorem of Arithmetic](../number-theory/basic.md#fundamental-theorem-of-arithmetic). Similar unique factorization theorems actually hold in some integral domains that are not Principal Ideal Domains. Such integral domains are called Unique Factorization Domains.
 
 ???+ abstract "Unique Factorization Domain"
     For an integral domain $R$, if any non-zero and non-invertible element $r$ can be written in the form $r=p_1\cdots p_n$, where $p_1,\cdots,p_n$ are (possibly repeating) irreducible elements, and this factorization is unique up to associates and reordering, then the integral domain $R$ is called a **Unique Factorization Domain** (UFD).
@@ -323,21 +323,21 @@ We previously provided a counterexample where an irreducible element is not a pr
 
 ???+ note "Theorem"
     For a Unique Factorization Domain $R$ and its non-zero element $a\in R$, $a$ is a prime element if and only if $a$ is an irreducible element.
-
-??? note "Proof"
-    We only need to prove that irreducible elements are prime elements. For an irreducible element $r$, if $r\mid ab$, there exists $c\in R$ such that $ab=rc$. Since $R$ is a UFD, we can factor $a, b,$ and $c$ into products of irreducible elements. Comparing both sides, by the uniqueness of factorization, $r$ must be associated with some irreducible factor of $a$ or $b$, so $r$ divides either $a$ or $b$. This shows that $r$ is also a prime element.
+    
+    ??? note "Proof"
+        We only need to prove that irreducible elements are prime elements. For an irreducible element $r$, if $r\mid ab$, there exists $c\in R$ such that $ab=rc$. Since $R$ is a UFD, we can factor $a, b,$ and $c$ into products of irreducible elements. Comparing both sides, by the uniqueness of factorization, $r$ must be associated with some irreducible factor of $a$ or $b$, so $r$ divides either $a$ or $b$. This shows that $r$ is also a prime element.
 
 Every Principal Ideal Domain is a Unique Factorization Domain.
 
 ???+ note "Theorem"
     Every Principal Ideal Domain is a Unique Factorization Domain.
-
-??? note "Proof"
-    Let $R$ be a PID, and $r\in R$ be neither zero nor invertible. To show that $r$ can be uniquely factored into a product of irreducible elements, we proceed in two steps: first, prove the existence of the factorization, then prove its uniqueness.
     
-    The existence of the factorization is natural. If $r$ is already irreducible, no further factorization is needed; otherwise, there exist $r_1,r_2$ such that $r=r_1r_2$ where neither $r_1$ nor $r_2$ is invertible. Furthermore, if $r_1$ and $r_2$ are both irreducible, no further factorization is needed; otherwise, we can continue to factor the non-irreducible components. Thus, as long as the product does not consist entirely of irreducible elements, the factorization process can continue. The factorization must terminate in a finite number of steps. Otherwise, the Axiom of Choice guarantees the existence of an infinitely long chain of elements $\{r_{(i)}\}_{i=0}^\infty$ such that $r_{(0)}=r$ and $r_{(i+1)}\mid r_{(i)}$ for all $i\in\mathbf N$, where these divisibility relations are strict (i.e., no two elements in the chain are associates). In the language of ideals, this corresponds to a strictly ascending chain of ideals: $I_{0}\subset I_{1}\subset \cdots\subset I_{i}\subset\cdots\subset R$, where $I_i=(r_{(i)})$. It is easy to verify that the union of these ideals $I=\bigcup_{i=0}^\infty I_i$ is also an ideal, and thus must be a principal ideal. Let $a$ be the generator of $I$. Then there exists $n\in\mathbf N$ such that $a\in I_n$. Therefore, $I=(a)\subseteq I_n$. This shows that such a strictly ascending chain of ideals cannot exist, so the factorization process must terminate in a finite number of steps.
-    
-    Next, we prove the uniqueness of the factorization. We can use induction on the number of factors. The key step is to verify that if $r=p_1p_2\cdots p_n=q_1q_2\cdots q_m$ with $n\le m$, then $p_1$ must be associated with some $q_j$. We use the previous result: in a PID, irreducible elements are prime. Since $p_1$ is irreducible, it is prime, so by induction on the product on the right, there must exist some $q_j$ such that $p_1\mid q_j$. Thus, there exists $c\in R$ such that $q_j=p_1c$. Since $q_j$ and $p_1$ are irreducible, $c$ must be invertible, so $p_1$ and $q_j$ are associates. We can then use the cancellation law to remove $p_1$ and $q_j$ from both sides, absorbing the associate factor into one of the remaining elements. By the inductive hypothesis, the number of irreducible factors in $p_2\cdots p_n$ and $q_1\cdots q_{j-1}q_{j+1}\cdots q_m$ must be equal, and they are the same up to associates. The theorem is proved.
+    ??? note "Proof"
+        Let $R$ be a PID, and $r\in R$ be neither zero nor invertible. To show that $r$ can be uniquely factored into a product of irreducible elements, we proceed in two steps: first, prove the existence of the factorization, then prove its uniqueness.
+        
+        The existence of the factorization is natural. If $r$ is already irreducible, no further factorization is needed; otherwise, there exist $r_1,r_2$ such that $r=r_1r_2$ where neither $r_1$ nor $r_2$ is invertible. Furthermore, if $r_1$ and $r_2$ are both irreducible, no further factorization is needed; otherwise, we can continue to factor the non-irreducible components. Thus, as long as the product does not consist entirely of irreducible elements, the factorization process can continue. The factorization must terminate in a finite number of steps. Otherwise, the Axiom of Choice guarantees the existence of an infinitely long chain of elements $\{r_{(i)}\}_{i=0}^\infty$ such that $r_{(0)}=r$ and $r_{(i+1)}\mid r_{(i)}$ for all $i\in\mathbf N$, where these divisibility relations are strict (i.e., no two elements in the chain are associates). In the language of ideals, this corresponds to a strictly ascending chain of ideals: $I_{0}\subset I_{1}\subset \cdots\subset I_{i}\subset\cdots\subset R$, where $I_i=(r_{(i)})$. It is easy to verify that the union of these ideals $I=\bigcup_{i=0}^\infty I_i$ is also an ideal, and thus must be a principal ideal. Let $a$ be the generator of $I$. Then there exists $n\in\mathbf N$ such that $a\in I_n$. Therefore, $I=(a)\subseteq I_n$. This shows that such a strictly ascending chain of ideals cannot exist, so the factorization process must terminate in a finite number of steps.
+        
+        Next, we prove the uniqueness of the factorization. We can use induction on the number of factors. The key step is to verify that if $r=p_1p_2\cdots p_n=q_1q_2\cdots q_m$ with $n\le m$, then $p_1$ must be associated with some $q_j$. We use the previous result: in a PID, irreducible elements are prime. Since $p_1$ is irreducible, it is prime, so by induction on the product on the right, there must exist some $q_j$ such that $p_1\mid q_j$. Thus, there exists $c\in R$ such that $q_j=p_1c$. Since $q_j$ and $p_1$ are irreducible, $c$ must be invertible, so $p_1$ and $q_j$ are associates. We can then use the cancellation law to remove $p_1$ and $q_j$ from both sides, absorbing the associate factor into one of the remaining elements. By the inductive hypothesis, the number of irreducible factors in $p_2\cdots p_n$ and $q_1\cdots q_{j-1}q_{j+1}\cdots q_m$ must be equal, and they are the same up to associates. The theorem is proved.
 
 Finally, the existence of the greatest common divisor still holds in a Unique Factorization Domain.
 
@@ -483,7 +483,7 @@ However, such a sequence can only have a finite number of non-zero terms. If two
 Sometimes it is necessary to substitute elements from the ring into the indeterminate of a polynomial. For example, if $f(x)$ is a polynomial over $R$ and $a \in R$, the result of substituting $a$ into $f(x)$ is $f(a)$. Its meaning is: in the formal sum of the polynomial, replace $x$ with $a$ to obtain an arithmetic expression in $R$, and $f(a)$ is the result of evaluating this expression in $R$.
 
 ??? info "Polynomials vs. Polynomial Functions"
-    Readers should not confuse these two concepts. A polynomial is just a finite sequence of coefficients; it does not automatically become a function. Although the operation of substituting elements of the ring into the indeterminate does map a polynomial to a polynomial function, this mapping is not necessarily injective. For example, $f(x) = x^p - x$ as a polynomial over the field $\mathbf F_p$ is clearly not the zero polynomial; however, as a polynomial function $\mathbf F_p \rightarrow \mathbf F_p$, it is identically zero (by Fermat's Little Theorem). Although the concepts are different, many concepts of polynomial functions can be extended to polynomials, such as defining (formal) [derivatives](../poly/intro.md#导数), [indefinite integrals](../poly/intro.md#导数), and [composition](../poly/intro.md#复合) of polynomials by imitating those of polynomial functions. These formal operations do not depend on any topological structure, yet many operational rules still hold.
+    Readers should not confuse these two concepts. A polynomial is just a finite sequence of coefficients; it does not automatically become a function. Although the operation of substituting elements of the ring into the indeterminate does map a polynomial to a polynomial function, this mapping is not necessarily injective. For example, $f(x) = x^p - x$ as a polynomial over the field $\mathbf F_p$ is clearly not the zero polynomial; however, as a polynomial function $\mathbf F_p \rightarrow \mathbf F_p$, it is identically zero (by Fermat's Little Theorem). Although the concepts are different, many concepts of polynomial functions can be extended to polynomials, such as defining (formal) [derivatives](../poly/intro.md#derivative), [indefinite integrals](../poly/intro.md#derivative), and [composition](../poly/intro.md#composition) of polynomials by imitating those of polynomial functions. These formal operations do not depend on any topological structure, yet many operational rules still hold.
 
 For polynomials
 
@@ -551,9 +551,9 @@ The existence of division with remainder implies that the roots of a polynomial 
 
 ???+ note "Theorem"
     For a polynomial $f(x)$ over a field $F$ and an element $\xi \in F$, $\xi$ is a root of $f(x)$ if and only if $f(x)$ has a linear factor $(x - \xi)$.
-
-??? note "Proof"
-    Division with remainder implies the existence of $q(x), r(x)$ such that $f(x) = q(x)(x - \xi) + r(x)$ with $\deg r(x) < \deg(x - \xi) = 1$. Thus, $r(x)$ is a constant polynomial or the zero polynomial. Let $r(x) = c$; then $f(x) = q(x)(x - \xi) + c$. Substituting $x = \xi$, we get $0 = f(\xi) = c$, which means $f(x) = q(x)(x - \xi)$.
+    
+    ??? note "Proof"
+        Division with remainder implies the existence of $q(x), r(x)$ such that $f(x) = q(x)(x - \xi) + r(x)$ with $\deg r(x) < \deg(x - \xi) = 1$. Thus, $r(x)$ is a constant polynomial or the zero polynomial. Let $r(x) = c$; then $f(x) = q(x)(x - \xi) + c$. Substituting $x = \xi$, we get $0 = f(\xi) = c$, which means $f(x) = q(x)(x - \xi)$.
 
 The concept of a root can be extended to multiple roots.
 
@@ -562,11 +562,11 @@ The concept of a root can be extended to multiple roots.
 
 ???+ note "Theorem"
     If a polynomial $f(x)$ over a field $F$ has roots $\xi_1, \dots, \xi_k$ (possibly with repetitions), then it must have the factor $(x - \xi_1)\cdots(x - \xi_k)$. Furthermore, if $f(x)$ is a polynomial of degree $n$ over a field $F$, it has at most $n$ roots (counting multiplicity).
+    
+    ??? note "Proof"
+        Note that $F[x]$ is a Unique Factorization Domain.
 
-??? note "Proof"
-    Note that $F[x]$ is a Unique Factorization Domain.
-
-Although polynomials over fields satisfy the unique factorization theorem, there is no general method to determine whether a given polynomial is irreducible. Cases with small degrees are relatively easy. For example, all linear polynomials are irreducible. In specific fields, all irreducible polynomials are linear. Such fields are called [Algebraically Closed Fields](./field-theory.md#algebraically-closed-field). In such fields, every polynomial of degree greater than zero has a root, so any polynomial of degree greater than one can be further decomposed. An example is the complex field $\mathbf C$. In the real field $\mathbf R$, there exist irreducible quadratic polynomials; in the rational field $\mathbf Q$, the structure of irreducible polynomials is even more complex. The [Field Theory](./field-theory.md) page provides further discussion on polynomials over rational and finite fields.
+Although polynomials over fields satisfy the unique factorization theorem, there is no general method to determine whether a given polynomial is irreducible. Cases with small degrees are relatively easy. For example, all linear polynomials are irreducible. In specific fields, all irreducible polynomials are linear. Such fields are called [Algebraically Closed Fields](./field-theory.md#algebraically-closed-fields). In such fields, every polynomial of degree greater than zero has a root, so any polynomial of degree greater than one can be further decomposed. An example is the complex field $\mathbf C$. In the real field $\mathbf R$, there exist irreducible quadratic polynomials; in the rational field $\mathbf Q$, the structure of irreducible polynomials is even more complex. The [Field Theory](./field-theory.md) page provides further discussion on polynomials over rational and finite fields.
 
 The above conclusions concern polynomials over fields. Polynomials over more general integral domains can often be reduced to these cases.
 
@@ -574,13 +574,13 @@ Now consider the polynomial ring $R[x]$ over a Unique Factorization Domain $R$. 
 
 ???+ note "Gauss's Lemma"
     For a UFD $R$ and its field of fractions $F$, if $f(x) \in R[x]$ and $f(x) = A(x)B(x)$ in $F[x]$, then there exist $s, t \in F$ such that $a(x) = sA(x) \in R[x]$, $b(x) = tB(x) \in R[x]$, and $f(x) = a(x)b(x)$. Therefore, if a polynomial $f(x)$ of degree greater than zero is irreducible in $R[x]$, it is also irreducible in $F[x]$.
-
-??? note "Proof"
-    Suppose $f(x) \in R[x]$ is reducible in $F[x]$, with $f(x) = A(x)B(x)$. Let $r_a$ and $r_b$ be the least common multiples of the denominators of all coefficients in $A(x)$ and $B(x)$, respectively. Then $\tilde a(x) = r_aA(x)$ and $\tilde b(x) = r_bB(x)$ are polynomials over $R$. Let $r = r_ar_b$; then $rf(x) = \tilde a(x)\tilde b(x)$. If $r$ is an invertible element in $R$, we can take the factorization $f(x) = (r^{-1}\tilde a(x))\tilde b(x)$, which satisfies the lemma.
     
-    Otherwise, if $r$ contains an irreducible factor $p$, we must show that this factor can be canceled from both sides while keeping all coefficients in the integral domain $R$. Note that $p$ must be a prime element, so $(p)$ is a prime ideal. Modulo $p$ on both sides, we get $0 = \bar a(x)\bar b(x)$ in $(R/(p))[x]$, where $\bar a$ and $\bar b$ are the polynomials after reduction. Since $R/(p)$ is an integral domain, $(R/(p))[x]$ is also an integral domain, so we can set $\bar a(x) = 0$. This means $p$ divides all coefficients of $\tilde a(x)$. Thus, the factor $p$ can be canceled from both sides.
-    
-    By the definition of a UFD, $r$ has only finitely many such irreducible factors, so after finitely many cancellations, it reduces to the case where $r$ is an invertible element in $R$. The lemma is proved.
+    ??? note "Proof"
+        Suppose $f(x) \in R[x]$ is reducible in $F[x]$, with $f(x) = A(x)B(x)$. Let $r_a$ and $r_b$ be the least common multiples of the denominators of all coefficients in $A(x)$ and $B(x)$, respectively. Then $\tilde a(x) = r_aA(x)$ and $\tilde b(x) = r_bB(x)$ are polynomials over $R$. Let $r = r_ar_b$; then $rf(x) = \tilde a(x)\tilde b(x)$. If $r$ is an invertible element in $R$, we can take the factorization $f(x) = (r^{-1}\tilde a(x))\tilde b(x)$, which satisfies the lemma.
+        
+        Otherwise, if $r$ contains an irreducible factor $p$, we must show that this factor can be canceled from both sides while keeping all coefficients in the integral domain $R$. Note that $p$ must be a prime element, so $(p)$ is a prime ideal. Modulo $p$ on both sides, we get $0 = \bar a(x)\bar b(x)$ in $(R/(p))[x]$, where $\bar a$ and $\bar b$ are the polynomials after reduction. Since $R/(p)$ is an integral domain, $(R/(p))[x]$ is also an integral domain, so we can set $\bar a(x) = 0$. This means $p$ divides all coefficients of $\tilde a(x)$. Thus, the factor $p$ can be canceled from both sides.
+        
+        By the definition of a UFD, $r$ has only finitely many such irreducible factors, so after finitely many cancellations, it reduces to the case where $r$ is an invertible element in $R$. The lemma is proved.
 
 ???+ note "Corollary"
     For a UFD $R$ and its field of fractions $F$, if $f(x) \in R[x]$ and all coefficients of $f(x)$ are coprime (i.e., their greatest common divisor is the identity element of $R$), then $f(x)$ is irreducible in $R[x]$ if and only if it is irreducible in $F[x]$.
@@ -589,9 +589,9 @@ In other words, irreducible elements in the ring of polynomials with integer coe
 
 ???+ note "Eisenstein's Criterion"
     Let $f(x) = a_0 + a_1x + \cdots + a_{n-1}x^{n-1} + a_nx^n$ be a polynomial of degree $n$ with integer coefficients. If there exists a prime $p$ such that $p \mid a_i$ for all $i = 0, 1, \dots, n-1$, $p \nmid a_n$, and $p^2 \nmid a_0$, then $f(x)$ is irreducible over the rational field $\mathbf Q$. If $\gcd(a_0, a_1, \dots, a_n) = 1$, then $f(x)$ is also irreducible over the ring of integers $\mathbf Z$.
-
-??? note "Proof"
-    Using Gauss's Lemma, if $f(x)$ is reducible over $\mathbf Q$, it is also reducible over $\mathbf Z$. Let $f(x) = b(x)c(x)$ be its factorization in $\mathbf Z[x]$. Reducing both sides modulo $p$ gives a factorization $\overline{f}(x) = \overline{b}(x)\overline{c}(x)$ in $\mathbf F_p[x]$. However, the conditions of the theorem imply $\overline{f}(x) = x^n$, so there must exist an integer $m$ such that $\overline{b}(x) = x^m$ and $\overline{c}(x) = x^{n-m}$, where $0 < m < n$. Thus, the constant terms $b_0$ and $c_0$ of $b(x)$ and $c(x)$ are multiples of $p$. Consequently, the constant term $a_0 = b_0c_0$ of $f(x)$ must be a multiple of $p^2$, which contradicts the given condition.
+    
+    ??? note "Proof"
+        Using Gauss's Lemma, if $f(x)$ is reducible over $\mathbf Q$, it is also reducible over $\mathbf Z$. Let $f(x) = b(x)c(x)$ be its factorization in $\mathbf Z[x]$. Reducing both sides modulo $p$ gives a factorization $\overline{f}(x) = \overline{b}(x)\overline{c}(x)$ in $\mathbf F_p[x]$. However, the conditions of the theorem imply $\overline{f}(x) = x^n$, so there must exist an integer $m$ such that $\overline{b}(x) = x^m$ and $\overline{c}(x) = x^{n-m}$, where $0 < m < n$. Thus, the constant terms $b_0$ and $c_0$ of $b(x)$ and $c(x)$ are multiples of $p$. Consequently, the constant term $a_0 = b_0c_0$ of $f(x)$ must be a multiple of $p^2$, which contradicts the given condition.
 
 ??? example "Example"
     1. The polynomial $x^3 - 2$ is irreducible in $\mathbf Q[x]$. Apply Eisenstein's Criterion with $p = 2$.
@@ -674,15 +674,15 @@ In the case of a ring with identity, if we consider principal ideals $(a)$ and $
     $$
     R/(I_1\cdots I_n)=R/(I_1\cap\cdots\cap I_n)\cong R/I_1\times\cdots\times R/I_n.
     $$
-
-??? note "Proof"
-    The theorem is rich in content, but there are only two conclusions that need to be proven: that $\varphi$ is surjective and that $I_1 \cap \dots \cap I_n = I_1 \cdots I_n$. The key lies in utilizing the comaximal condition effectively.
     
-    First, prove the case for $n=2$. Because ideals $I_1$ and $I_2$ are comaximal, i.e., $I_1+I_2=R$, the identity element $1$ in $R$ can be written as $a_1+a_2$, where $a_i \in I_i$. Since $a_1 \in I_1$ and $a_1 = 1-a_2 \in 1+I_2$, we have $\varphi(a_1) = (I_1, 1+I_2)$; similarly, $\varphi(a_2) = (1+I_1, I_2)$. Thus, $(\varphi(a_2), \varphi(a_1))$ acts like a "basis" in a vector space. Therefore, for any image $(r_1+I_1, r_2+I_2)$, we can find a preimage $r_1a_2+r_2a_1$ under the homomorphism $\varphi$. This shows that $\varphi$ is surjective.
-    
-    It remains to prove $I_1 \cap I_2 = I_1I_2$. For general rings, $I_1I_2 \subseteq I_1 \cap I_2$ always holds; the key is the reverse inclusion. For any $r \in I_1 \cap I_2$, we have $r = r(a_1+a_2) = ra_1+ra_2 \in I_1I_2$. Thus, $I_1 \cap I_2 \subseteq I_1I_2$ also holds. Therefore, the claim is proven.
-    
-    For the case $n>2$, mathematical induction is required. The key step in the induction is to prove that for pairwise comaximal ideals $I_1, \dots, I_n$, the ideal $I_1$ and the ideal $I_2 \cdots I_n$ are comaximal. Since $I_1$ is comaximal with $I_2, \dots, I_n$, for each $i=2, \dots, n$, there exist $a_i \in I_1$ and $b_i \in I_i$ such that $1 = a_i+b_i$ holds. Consequently, $1 = (a_2+b_2) \cdots (a_n+b_n)$ holds. Therefore, $1 \in (b_2 \cdots b_n) + I_1 \subseteq I_1 + (I_2 \cdots I_n)$. This shows that the ideals $I_1$ and $I_2 \cdots I_n$ are comaximal.
+    ??? note "Proof"
+        The theorem is rich in content, but there are only two conclusions that need to be proven: that $\varphi$ is surjective and that $I_1 \cap \dots \cap I_n = I_1 \cdots I_n$. The key lies in utilizing the comaximal condition effectively.
+        
+        First, prove the case for $n=2$. Because ideals $I_1$ and $I_2$ are comaximal, i.e., $I_1+I_2=R$, the identity element $1$ in $R$ can be written as $a_1+a_2$, where $a_i \in I_i$. Since $a_1 \in I_1$ and $a_1 = 1-a_2 \in 1+I_2$, we have $\varphi(a_1) = (I_1, 1+I_2)$; similarly, $\varphi(a_2) = (1+I_1, I_2)$. Thus, $(\varphi(a_2), \varphi(a_1))$ acts like a "basis" in a vector space. Therefore, for any image $(r_1+I_1, r_2+I_2)$, we can find a preimage $r_1a_2+r_2a_1$ under the homomorphism $\varphi$. This shows that $\varphi$ is surjective.
+        
+        It remains to prove $I_1 \cap I_2 = I_1I_2$. For general rings, $I_1I_2 \subseteq I_1 \cap I_2$ always holds; the key is the reverse inclusion. For any $r \in I_1 \cap I_2$, we have $r = r(a_1+a_2) = ra_1+ra_2 \in I_1I_2$. Thus, $I_1 \cap I_2 \subseteq I_1I_2$ also holds. Therefore, the claim is proven.
+        
+        For the case $n>2$, mathematical induction is required. The key step in the induction is to prove that for pairwise comaximal ideals $I_1, \dots, I_n$, the ideal $I_1$ and the ideal $I_2 \cdots I_n$ are comaximal. Since $I_1$ is comaximal with $I_2, \dots, I_n$, for each $i=2, \dots, n$, there exist $a_i \in I_1$ and $b_i \in I_i$ such that $1 = a_i+b_i$ holds. Consequently, $1 = (a_2+b_2) \cdots (a_n+b_n)$ holds. Therefore, $1 \in (b_2 \cdots b_n) + I_1 \subseteq I_1 + (I_2 \cdots I_n)$. This shows that the ideals $I_1$ and $I_2 \cdots I_n$ are comaximal.
 
 ### Application: Lagrange Interpolation Formula
 

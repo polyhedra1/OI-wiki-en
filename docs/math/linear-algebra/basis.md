@@ -474,7 +474,7 @@ The steps are as follows:
 -   Insert elements $\beta_j$ from $\beta$ into $\gamma$ as $(\beta_j, 0)$.
 -   In the final linear basis $\gamma$, for all non-zero elements $(c_k, d_k)$, the set of $c_k$ for which $c_k \neq 0$ forms a basis for the union of $\alpha$ and $\beta$, and the set of $d_k$ for which $c_k = 0$ forms a basis for the intersection of $\alpha$ and $\beta$.
 
-The construction method for $\gamma$ can be the [Greedy Method](#greedy-method) or [Gaussian Elimination](#gaussian-elimination), provided that $\gamma$ is in row-echelon form.
+The construction method for $\gamma$ can be the [Greedy Method](#greedy-method) or [Gaussian Elimination](#gaussian-elimination-method), provided that $\gamma$ is in row-echelon form.
 
 Comparing the elimination steps of the Zassenhaus algorithm with the naive algorithm, it is clear that the Zassenhaus algorithm based on the greedy method is equivalent to the naive algorithm maintaining the contribution of elements in $\alpha$.
 
@@ -493,7 +493,7 @@ Comparing the elimination steps of the Zassenhaus algorithm with the naive algor
     \end{aligned}
     $$
     
-    According to the [theorems on linear mappings](./linear-mapping.md#kernel-and-image-of-a-linear-mapping), $\dim H = \dim\pi(H)+\dim\ker\pi = \dim(U+W)+\dim(U\cap W)$.
+    According to the [theorems on linear mappings](./linear-mapping.md#kernel-and-image-spaces-of-linear-mappings), $\dim H = \dim\pi(H)+\dim\ker\pi = \dim(U+W)+\dim(U\cap W)$.
     
     The row-echelon form ensures that the number of rows where $c_k \neq 0$ equals the row rank of $\alpha\cup\beta$, which is $\dim(U+W)$. The remaining non-zero rows have $c_k=0$ and are $\dim(U\cap W)$ in number. For these rows, $(0, d_k) \in \ker\pi$, so $d_k \in U\cap W$. Since these rows are linearly independent, the $d_k$ are linearly independent and form a basis for the intersection.
 
@@ -593,7 +593,7 @@ Based on the [Greedy Method](#greedy-method) for constructing a linear basis men
     -   If $i > t_x$, meaning the vector to be added is more recent, set $a_x$ to $v$, update the timestamp to $i$, and continue the addition process with the old $a_x \oplus v$ using the previously recorded time $t_x$.
     -   If $i < t_x$, meaning the vector to be added is older, do not update $a_x$ or $t_x$; instead, XOR $v$ with $a_x$ and continue the addition process.
 
-In other words, if the current bit can be represented by a newer vector, use the newer vector directly; otherwise, keep the original vector. When updating the vector at position $x$, we cannot store the result of the XOR $a_x \oplus v$ at position $x$ because the timestamp of the result $a_x \oplus v$ is $\min\{t(a_x), t(v)\} = t(a_x)$, which is less than the timestamp $t(v)$ of the vector $v$ being added. For the same reason, the [Gaussian Elimination](#gaussian-elimination) method for constructing a linear basis is no longer suitable for constructing a prefix linear basis, as upward updates during construction may violate the timestamp property.
+In other words, if the current bit can be represented by a newer vector, use the newer vector directly; otherwise, keep the original vector. When updating the vector at position $x$, we cannot store the result of the XOR $a_x \oplus v$ at position $x$ because the timestamp of the result $a_x \oplus v$ is $\min\{t(a_x), t(v)\} = t(a_x)$, which is less than the timestamp $t(v)$ of the vector $v$ being added. For the same reason, the [Gaussian Elimination](#gaussian-elimination-method) method for constructing a linear basis is no longer suitable for constructing a prefix linear basis, as upward updates during construction may violate the timestamp property.
 
 The template code is as follows:
 

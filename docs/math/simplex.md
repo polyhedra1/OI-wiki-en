@@ -866,103 +866,103 @@ This section provides a reference implementation of the two-phase simplex method
 
 ???+ example "[NOI 2008] Volunteer Recruitment"
     A total of $n$ days of activities require volunteer recruitment. Specifically, at least $b_i$ volunteers are needed on the $i$-th day. There are $m$ types of volunteers; the $j$-th type of volunteer can work for a consecutive interval of days $[l_j, r_j]$, with a unit recruitment cost of $c_j$. Find an optimal recruitment plan that minimizes the total cost of recruiting volunteers.
-
-??? note "Solution"
-    Let $x_j$ be the number of volunteers recruited of the $j$-th type. Then, the linear programming problem can be formulated as
     
-    $$
-    \begin{align*}
-    \min_{x}\; & \sum_{j=1}^mc_jx_j \\
-    \text{subject to }& \sum_{j=1}^m a_{ij}x_j \ge b_i,~i=1,\cdots,n,\\
-    & x_j\ge 0,~j=1,\cdots,m.
-    \end{align*}
-    $$
-    
-    where the coefficients are
-    
-    $$
-    a_{ij} = 
-    \begin{cases}
-    1,& l_j\le i\le r_j,\\
-    0,& \text{otherwise.}
-    \end{cases}
-    $$
-    
-    The original problem does not have an obvious initial feasible solution. Therefore, we can consider its [Dual Problem](./linear-programming.md#dual-problem):
-    
-    $$
-    \begin{align*}
-    \max_{y}\; & \sum_{i=1}^n b_iy_i \\
-    \text{subject to } & \sum_{i=1}^na_{ij}y_i \le c_j,~j=1,\cdots,m,\\
-    & y_i\ge 0,~i=1,\cdots,n.
-    \end{align*}
-    $$
-    
-    By adding slack variables, we can easily obtain a set of initial feasible solutions, allowing us to skip Phase I and solve it directly using the simplex method. According to the duality principle, the solution obtained is the solution to the original problem.
-    
-    ```cpp
-    #include <cmath>
-    #include <cstring>
-    #include <iostream>
-    using namespace std;
-    constexpr int M = 10005, N = 1005, INF = 1e9;
-
-    int n, m;
-    double a[M][N], b[M], c[N], v;
-
-    void pivot(int l, int e) {  // Pivot operation function
-      b[l] /= a[l][e];
-      for (int j = 1; j <= n; j++)
-        if (j != e) a[l][j] /= a[l][e];
-      a[l][e] = 1 / a[l][e];
-
-      for (int i = 1; i <= m; i++)
-        if (i != l && fabs(a[i][e]) > 0) {
-          b[i] -= a[i][e] * b[l];
+    ??? note "Solution"
+        Let $x_j$ be the number of volunteers recruited of the $j$-th type. Then, the linear programming problem can be formulated as
+        
+        $$
+        \begin{align*}
+        \min_{x}\; & \sum_{j=1}^mc_jx_j \\
+        \text{subject to }& \sum_{j=1}^m a_{ij}x_j \ge b_i,~i=1,\cdots,n,\\
+        & x_j\ge 0,~j=1,\cdots,m.
+        \end{align*}
+        $$
+        
+        where the coefficients are
+        
+        $$
+        a_{ij} = 
+        \begin{cases}
+        1,& l_j\le i\le r_j,\\
+        0,& \text{otherwise.}
+        \end{cases}
+        $$
+        
+        The original problem does not have an obvious initial feasible solution. Therefore, we can consider its [Dual Problem](./linear-programming.md#duality):
+        
+        $$
+        \begin{align*}
+        \max_{y}\; & \sum_{i=1}^n b_iy_i \\
+        \text{subject to } & \sum_{i=1}^na_{ij}y_i \le c_j,~j=1,\cdots,m,\\
+        & y_i\ge 0,~i=1,\cdots,n.
+        \end{align*}
+        $$
+        
+        By adding slack variables, we can easily obtain a set of initial feasible solutions, allowing us to skip Phase I and solve it directly using the simplex method. According to the duality principle, the solution obtained is the solution to the original problem.
+        
+        ```cpp
+        #include <cmath>
+        #include <cstring>
+        #include <iostream>
+        using namespace std;
+        constexpr int M = 10005, N = 1005, INF = 1e9;
+        
+        int n, m;
+        double a[M][N], b[M], c[N], v;
+        
+        void pivot(int l, int e) {  // Pivot operation function
+          b[l] /= a[l][e];
           for (int j = 1; j <= n; j++)
-            if (j != e) a[i][j] -= a[i][e] * a[l][j];
-          a[i][e] = -a[i][e] * a[l][e];
+            if (j != e) a[l][j] /= a[l][e];
+          a[l][e] = 1 / a[l][e];
+        
+          for (int i = 1; i <= m; i++)
+            if (i != l && fabs(a[i][e]) > 0) {
+              b[i] -= a[i][e] * b[l];
+              for (int j = 1; j <= n; j++)
+                if (j != e) a[i][j] -= a[i][e] * a[l][j];
+              a[i][e] = -a[i][e] * a[l][e];
+            }
+        
+          v += c[e] * b[l];
+          for (int j = 1; j <= n; j++)
+            if (j != e) c[j] -= c[e] * a[l][j];
+          c[e] = -c[e] * a[l][e];
+        
+          // swap(B[l],N[e])
         }
-
-      v += c[e] * b[l];
-      for (int j = 1; j <= n; j++)
-        if (j != e) c[j] -= c[e] * a[l][j];
-      c[e] = -c[e] * a[l][e];
-
-      // swap(B[l],N[e])
-    }
-
-    double simplex() {
-      while (true) {
-        int e = 0, l = 0;
-        for (e = 1; e <= n; e++)
-          if (c[e] > (double)0) break;
-        if (e == n + 1) return v;  // At this point v is the optimal solution
-        double mn = INF;
-        for (int i = 1; i <= m; i++) {
-          if (a[i][e] > (double)0 && mn > b[i] / a[i][e]) {
-            mn = b[i] / a[i][e];  // Find the l most constrained by this e
-            l = i;
+        
+        double simplex() {
+          while (true) {
+            int e = 0, l = 0;
+            for (e = 1; e <= n; e++)
+              if (c[e] > (double)0) break;
+            if (e == n + 1) return v;  // At this point v is the optimal solution
+            double mn = INF;
+            for (int i = 1; i <= m; i++) {
+              if (a[i][e] > (double)0 && mn > b[i] / a[i][e]) {
+                mn = b[i] / a[i][e];  // Find the l most constrained by this e
+                l = i;
+              }
+            }
+            if (mn == INF) return INF;  // unbounded
+            pivot(l, e);                // Pivot l, e
           }
         }
-        if (mn == INF) return INF;  // unbounded
-        pivot(l, e);                // Pivot l, e
-      }
-    }
-
-    int main() {
-      cin.tie(nullptr)->sync_with_stdio(false);
-      cin >> n >> m;
-      for (int i = 1; i <= n; i++) cin >> c[i];
-      for (int i = 1; i <= m; i++) {
-        int s, t;
-        cin >> s >> t;
-        for (int j = s; j <= t; j++) a[i][j] = 1;  // Indicates that the i-th volunteer can serve at time j
-        cin >> b[i];
-      }
-      cout << (int)(simplex() + 0.5);
-    }
-    ```
+        
+        int main() {
+          cin.tie(nullptr)->sync_with_stdio(false);
+          cin >> n >> m;
+          for (int i = 1; i <= n; i++) cin >> c[i];
+          for (int i = 1; i <= m; i++) {
+            int s, t;
+            cin >> s >> t;
+            for (int j = s; j <= t; j++) a[i][j] = 1;  // Indicates that the i-th volunteer can serve at time j
+            cin >> b[i];
+          }
+          cout << (int)(simplex() + 0.5);
+        }
+        ```
 
 ## Practice Problems
 

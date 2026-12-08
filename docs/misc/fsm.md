@@ -1,6 +1,6 @@
 author: CCXXXI, countercurrent-time, Enter-tainer, FFjet, H-J-Granger, Ir1d, mgt, NachtgeistW, orzAtalod, ouuan, SukkaW
 
-Prerequisite knowledge: [Languages and Decision Problems](./cc-basic.md#problem)
+Prerequisite knowledge: [Languages and Decision Problems](./cc-basic.md#computability)
 
 A **Finite State Automaton** (FSM, also referred to as an automaton in this article) is the simplest class of computational models, characterized by extremely limited descriptive power and resources. Automata are widely used in OI and computer science, and their core ideas are involved in many string algorithms. Therefore, it is recommended to learn automata before studying certain string algorithms ([KMP](../string/kmp.md), [AC Automaton](../string/ac-automaton.md), [SAM](../string/sam.md)).
 
@@ -277,227 +277,227 @@ This section introduces how to practically apply the Myhill–Nerode theorem thr
     Can we perform operations $n$ times, each time replacing three consecutive digits with their corresponding operation value, such that the final result of the operation is $1$? Provide a construction plan, or determine that it is impossible.
     
     $1 \le 2n+1 \le 10^5, ~ \sum(2n+1) \le 3 \times 10^5$.
-
-??? note "Solution"
-    The set of 01-strings that can be reduced to $1$ is a regular language (i.e., there exists a DFA capable of determining whether a 01-string can be reduced to $1$) [^prove-regular-language]. Therefore, consider using the Myhill–Nerode theorem. Since the conditions are relatively simple, through experimentation, it suffices to partition 01-strings of length $\le 9$ into equivalence classes; to determine whether two strings are equivalent, it suffices to enumerate suffixes of length $\le 6$, append them to the strings, and determine the outcome. As long as two strings, when appended with any suffix of length $\le 6$, either both can reduce to our desired string or neither can reduce to our desired string, then these two strings are equivalent.
     
-    Each transition is equivalent to appending a new 01-character to the current string, and then transforming this new string into the string of minimum length within its equivalence class. Design an automaton based on the above transitions. This automaton can determine in $O(n)$ time whether there exists a way of evaluation for a string of length $n$ such that the result is $1$. At the same time, the number of states in the automaton is very small.
+    ??? note "Solution"
+        The set of 01-strings that can be reduced to $1$ is a regular language (i.e., there exists a DFA capable of determining whether a 01-string can be reduced to $1$) [^prove-regular-language]. Therefore, consider using the Myhill–Nerode theorem. Since the conditions are relatively simple, through experimentation, it suffices to partition 01-strings of length $\le 9$ into equivalence classes; to determine whether two strings are equivalent, it suffices to enumerate suffixes of length $\le 6$, append them to the strings, and determine the outcome. As long as two strings, when appended with any suffix of length $\le 6$, either both can reduce to our desired string or neither can reduce to our desired string, then these two strings are equivalent.
+        
+        Each transition is equivalent to appending a new 01-character to the current string, and then transforming this new string into the string of minimum length within its equivalence class. Design an automaton based on the above transitions. This automaton can determine in $O(n)$ time whether there exists a way of evaluation for a string of length $n$ such that the result is $1$. At the same time, the number of states in the automaton is very small.
+        
+        For convenience, we will build $6$ automata, which respectively represent whether we can reduce the string to $0, 1, 00, 01, 10, 11$ through some evaluation process. For all possible operation tables, the maximum number of states for the automata is $47$.
+        
+        Using the automata and appropriate preprocessing, we can consider using binary lifting or Cat Tree to implement static range queries: determining whether a range can be evaluated to $1$. The former query takes $O(\log n)$ time, while the latter takes $O(1)$ time.
+        
+        Consider using divide and conquer to solve the construction problem. Let $f(l, r, t)$ represent the construction plan for range $[l, r]$ to evaluate to $t \in \{0, 1, 00, 01, 10, 11\}$. Here, we use heuristic splitting, maintaining two pointers $i$ and $j$ scanning from left to right and right to left respectively, to enumerate the split point $\textit{mid}$ as $i$ or $j$. For $t \in \{0, 1\}$, we enumerate how $t$ is split into left and right parts, where one part has length $2$ and the other has length $1$. (For example, for the median operation table $s = 00010111$, $1$ can be split into $01$ and $1$.) For $t \in \{00, 01, 10, 11\}$, $t$ is directly split into left and right parts.
+        
+        If the left and right parts are $t_1$ and $t_2$ respectively, we further check whether $[l, \textit{mid}]$ can generate $t_1$ and $[\textit{mid}+1, r]$ can generate $t_2$. If so, we recursively continue the divide and conquer. If $O(1)$ Cat Tree queries are used, the complexity of this heuristic splitting construction is $O(n \log n)$; otherwise, using binary lifting for checking, the construction complexity is $O(n \log^2 n)$.
+        
+        If a Cat Tree is used, the total complexity is $O(n|Q|\log n + n\log n)$, where $|Q| \le 47$. For convenience, the reference code uses binary lifting and reduces the constant factor via bottom-level blocking (chunking), leading to a total complexity of $O(n|Q|\log n + n\log^2 n)$.
     
-    For convenience, we will build $6$ automata, which respectively represent whether we can reduce the string to $0, 1, 00, 01, 10, 11$ through some evaluation process. For all possible operation tables, the maximum number of states for the automata is $47$.
-    
-    Using the automata and appropriate preprocessing, we can consider using binary lifting or Cat Tree to implement static range queries: determining whether a range can be evaluated to $1$. The former query takes $O(\log n)$ time, while the latter takes $O(1)$ time.
-    
-    Consider using divide and conquer to solve the construction problem. Let $f(l, r, t)$ represent the construction plan for range $[l, r]$ to evaluate to $t \in \{0, 1, 00, 01, 10, 11\}$. Here, we use heuristic splitting, maintaining two pointers $i$ and $j$ scanning from left to right and right to left respectively, to enumerate the split point $\textit{mid}$ as $i$ or $j$. For $t \in \{0, 1\}$, we enumerate how $t$ is split into left and right parts, where one part has length $2$ and the other has length $1$. (For example, for the median operation table $s = 00010111$, $1$ can be split into $01$ and $1$.) For $t \in \{00, 01, 10, 11\}$, $t$ is directly split into left and right parts.
-    
-    If the left and right parts are $t_1$ and $t_2$ respectively, we further check whether $[l, \textit{mid}]$ can generate $t_1$ and $[\textit{mid}+1, r]$ can generate $t_2$. If so, we recursively continue the divide and conquer. If $O(1)$ Cat Tree queries are used, the complexity of this heuristic splitting construction is $O(n \log n)$; otherwise, using binary lifting for checking, the construction complexity is $O(n \log^2 n)$.
-    
-    If a Cat Tree is used, the total complexity is $O(n|Q|\log n + n\log n)$, where $|Q| \le 47$. For convenience, the reference code uses binary lifting and reduces the constant factor via bottom-level blocking (chunking), leading to a total complexity of $O(n|Q|\log n + n\log^2 n)$.
-
-??? note "Reference Code"
-    ```cpp
-    #include <array>
-    #include <iostream>
-    #include <unordered_map>
-    #include <vector>
-
-    constexpr int L = 3;
-    std::array<int, 1 << L> op;
-    constexpr int X = (1 << L) - 2;
-
-    // Build a DFA that accepts binary strings which evaluate to a given string.
-    //   0b000 → "00"
-    //   0b001 → "01"
-    //   0b010 → "10"
-    //   0b011 → "11"
-    //   0b100 → "0"
-    //   0b101 → "1"
-    DFA build(int x) {
-      constexpr int L1 = 9, L2 = 6;
-      // The result for string `st` of length `len` is stored at (1 << len) | st.
-      const auto idx = [](int len, int st) -> int { return (1 << len) | st; };
-
-      // Compute which bit strings are accepted using dynamic programming.
-      std::vector<bool> acc(1 << (L1 + L2 + 1));
-      acc[(x >> 2) ? idx(1, x & 1) : idx(2, x)] = true;
-
-      for (int len = (x >> 2) ? 3 : 4; len <= L1 + L2; len += 2) {
-        for (int st = 0; st < (1 << len); ++st) {
-          for (int i = 0; i + L <= len; ++i) {
-            // Replace st[i..i+2] using the op[] rule, and check if the result is
-            // accepted. Result = st[0..i-1] + op[st[i..i+2]] + st[i+3..end]
-            int pr =
-                ((((st >> (i + L)) << 1) | op[(st >> i) & ((1 << L) - 1)]) << i) |
-                (st & ((1 << i) - 1));
-            if (acc[idx(len - 2, pr)]) {
-              acc[idx(len, st)] = true;
-              break;
+    ??? note "Reference Code"
+        ```cpp
+        #include <array>
+        #include <iostream>
+        #include <unordered_map>
+        #include <vector>
+        
+        constexpr int L = 3;
+        std::array<int, 1 << L> op;
+        constexpr int X = (1 << L) - 2;
+        
+        // Build a DFA that accepts binary strings which evaluate to a given string.
+        //   0b000 → "00"
+        //   0b001 → "01"
+        //   0b010 → "10"
+        //   0b011 → "11"
+        //   0b100 → "0"
+        //   0b101 → "1"
+        DFA build(int x) {
+          constexpr int L1 = 9, L2 = 6;
+          // The result for string `st` of length `len` is stored at (1 << len) | st.
+          const auto idx = [](int len, int st) -> int { return (1 << len) | st; };
+        
+          // Compute which bit strings are accepted using dynamic programming.
+          std::vector<bool> acc(1 << (L1 + L2 + 1));
+          acc[(x >> 2) ? idx(1, x & 1) : idx(2, x)] = true;
+        
+          for (int len = (x >> 2) ? 3 : 4; len <= L1 + L2; len += 2) {
+            for (int st = 0; st < (1 << len); ++st) {
+              for (int i = 0; i + L <= len; ++i) {
+                // Replace st[i..i+2] using the op[] rule, and check if the result is
+                // accepted. Result = st[0..i-1] + op[st[i..i+2]] + st[i+3..end]
+                int pr =
+                    ((((st >> (i + L)) << 1) | op[(st >> i) & ((1 << L) - 1)]) << i) |
+                    (st & ((1 << i) - 1));
+                if (acc[idx(len - 2, pr)]) {
+                  acc[idx(len, st)] = true;
+                  break;
+                }
+              }
+            }
+          }
+        
+          // Construct a DFA using the Myhill-Nerode theorem.
+          DFA dfa(2);
+          std::unordered_map<std::vector<bool>, int>
+              mp;                // Maps characteristic vectors to state IDs.
+          std::vector<int> sts;  // Representative 01 strings for each state.
+          std::vector<int> ids(1 << (L1 + 1));  // Maps 01 strings to DFA state IDs.
+        
+          for (int len = 0; len <= L1; ++len) {
+            for (int st = (1 << len); st < (2 << len); ++st) {
+              // Construct characteristic vector for this prefix.
+              std::vector<bool> key(1 << (L2 + 1));
+              for (int nxt = 0; nxt <= L2; ++nxt)
+                std::copy(acc.begin() + (st << nxt), acc.begin() + ((st + 1) << nxt),
+                          key.begin() + (1 << nxt));
+              if (!mp.count(key)) {
+                mp[key] = dfa.n++;
+                sts.push_back(st);
+                dfa.acc.push_back(key[idx(0, 0)]);
+              }
+              ids[st] = mp[key];
+            }
+          }
+        
+          // Build transitions.
+          for (int c = 0; c < 2; ++c) {
+            dfa.trans[c].resize(dfa.n);
+            for (int i = 0; i < dfa.n; ++i) dfa.trans[c][i] = ids[(sts[i] << 1) | c];
+          }
+        
+          return dfa;
+        }
+        
+        std::vector<DFA> dfa;
+        
+        // Initialize the DFA's.
+        void init() {
+          std::string s;
+          std::cin >> s;
+          for (int i = 0; i < (1 << L); ++i) op[i] = s[i] - '0';
+          std::swap(op[1], op[4]);
+          std::swap(op[3], op[6]);
+          for (int x = 0; x < X; ++x) dfa.push_back(build(x));
+        }
+        
+        std::string s;
+        constexpr int B = 5;  // Block size is 2^B.
+        std::vector<std::vector<std::array<std::vector<int>, X>>> pre;
+        
+        void precompute() {
+          int n = s.size();
+          for (int i = 0; i < n; ++i) s[i] -= '0';
+          int nn = ((n - 1) >> B) + 1;
+          pre.clear();
+        
+          // Compute transitions over single blocks (2^B characters) for each DFA.
+          pre.emplace_back(nn);
+          for (int i = 0; i < nn; ++i) {
+            for (int x = 0; x < X; ++x) {
+              pre[0][i][x].resize(dfa[x].n);
+              for (int j = 0; j < dfa[x].n; ++j) {
+                int cr = j;
+                for (int ii = (i << B); ii < ((i + 1) << B) && ii < n; ++ii)
+                  cr = dfa[x].trans[s[ii]][cr];
+                pre[0][i][x][j] = cr;
+              }
+            }
+          }
+        
+          // Build higher-level transitions using binary lifting.
+          for (int d = 1; (1 << d) <= nn; ++d) {
+            pre.emplace_back(nn - (1 << d) + 1);
+            for (int i = 0; i <= nn - (1 << d); ++i) {
+              for (int x = 0; x < X; ++x) {
+                pre[d][i][x].resize(dfa[x].n);
+                for (int j = 0; j < dfa[x].n; ++j)
+                  pre[d][i][x][j] =
+                      pre[d - 1][i + (1 << (d - 1))][x][pre[d - 1][i][x][j]];
+              }
             }
           }
         }
-      }
-
-      // Construct a DFA using the Myhill-Nerode theorem.
-      DFA dfa(2);
-      std::unordered_map<std::vector<bool>, int>
-          mp;                // Maps characteristic vectors to state IDs.
-      std::vector<int> sts;  // Representative 01 strings for each state.
-      std::vector<int> ids(1 << (L1 + 1));  // Maps 01 strings to DFA state IDs.
-
-      for (int len = 0; len <= L1; ++len) {
-        for (int st = (1 << len); st < (2 << len); ++st) {
-          // Construct characteristic vector for this prefix.
-          std::vector<bool> key(1 << (L2 + 1));
-          for (int nxt = 0; nxt <= L2; ++nxt)
-            std::copy(acc.begin() + (st << nxt), acc.begin() + ((st + 1) << nxt),
-                      key.begin() + (1 << nxt));
-          if (!mp.count(key)) {
-            mp[key] = dfa.n++;
-            sts.push_back(st);
-            dfa.acc.push_back(key[idx(0, 0)]);
+        
+        // Check if the x-th DFA accepts s[l...r].
+        bool check(int l, int r, int x) {
+          if (l > r) return false;
+          int cr = dfa[x].q0;
+          if ((l >> B) == (r >> B)) {
+            for (; l <= r; ++l) cr = dfa[x].trans[s[l]][cr];
+          } else {
+            for (; (l & ((1 << B) - 1)) && (l <= r); ++l) cr = dfa[x].trans[s[l]][cr];
+            int d = (r >> B) - (l >> B);
+            for (int z = 0; z < (int)pre.size(); ++z)
+              if ((d >> z) & 1) {
+                cr = pre[z][l >> B][x][cr];
+                l += 1 << (z + B);
+              }
+            for (; l <= r; ++l) cr = dfa[x].trans[s[l]][cr];
           }
-          ids[st] = mp[key];
+          return dfa[x].acc[cr];
         }
-      }
-
-      // Build transitions.
-      for (int c = 0; c < 2; ++c) {
-        dfa.trans[c].resize(dfa.n);
-        for (int i = 0; i < dfa.n; ++i) dfa.trans[c][i] = ids[(sts[i] << 1) | c];
-      }
-
-      return dfa;
-    }
-
-    std::vector<DFA> dfa;
-
-    // Initialize the DFA's.
-    void init() {
-      std::string s;
-      std::cin >> s;
-      for (int i = 0; i < (1 << L); ++i) op[i] = s[i] - '0';
-      std::swap(op[1], op[4]);
-      std::swap(op[3], op[6]);
-      for (int x = 0; x < X; ++x) dfa.push_back(build(x));
-    }
-
-    std::string s;
-    constexpr int B = 5;  // Block size is 2^B.
-    std::vector<std::vector<std::array<std::vector<int>, X>>> pre;
-
-    void precompute() {
-      int n = s.size();
-      for (int i = 0; i < n; ++i) s[i] -= '0';
-      int nn = ((n - 1) >> B) + 1;
-      pre.clear();
-
-      // Compute transitions over single blocks (2^B characters) for each DFA.
-      pre.emplace_back(nn);
-      for (int i = 0; i < nn; ++i) {
-        for (int x = 0; x < X; ++x) {
-          pre[0][i][x].resize(dfa[x].n);
-          for (int j = 0; j < dfa[x].n; ++j) {
-            int cr = j;
-            for (int ii = (i << B); ii < ((i + 1) << B) && ii < n; ++ii)
-              cr = dfa[x].trans[s[ii]][cr];
-            pre[0][i][x][j] = cr;
-          }
-        }
-      }
-
-      // Build higher-level transitions using binary lifting.
-      for (int d = 1; (1 << d) <= nn; ++d) {
-        pre.emplace_back(nn - (1 << d) + 1);
-        for (int i = 0; i <= nn - (1 << d); ++i) {
-          for (int x = 0; x < X; ++x) {
-            pre[d][i][x].resize(dfa[x].n);
-            for (int j = 0; j < dfa[x].n; ++j)
-              pre[d][i][x][j] =
-                  pre[d - 1][i + (1 << (d - 1))][x][pre[d - 1][i][x][j]];
-          }
-        }
-      }
-    }
-
-    // Check if the x-th DFA accepts s[l...r].
-    bool check(int l, int r, int x) {
-      if (l > r) return false;
-      int cr = dfa[x].q0;
-      if ((l >> B) == (r >> B)) {
-        for (; l <= r; ++l) cr = dfa[x].trans[s[l]][cr];
-      } else {
-        for (; (l & ((1 << B) - 1)) && (l <= r); ++l) cr = dfa[x].trans[s[l]][cr];
-        int d = (r >> B) - (l >> B);
-        for (int z = 0; z < (int)pre.size(); ++z)
-          if ((d >> z) & 1) {
-            cr = pre[z][l >> B][x][cr];
-            l += 1 << (z + B);
-          }
-        for (; l <= r; ++l) cr = dfa[x].trans[s[l]][cr];
-      }
-      return dfa[x].acc[cr];
-    }
-
-    // Construct expression for s[l...r].
-    void calc(int l, int r, int x) {
-      if (l == r) return (void)(std::cout << (x & 1));
-      if (x >> 2) {
-        for (int i = l, j = r; i <= j; i += 2, j -= 2) {
-          for (int k = 0; k < (1 << L); ++k) {
-            if (op[k] != (x & 1)) continue;
-            if (check(l, i, (k >> 2) | 4) && check(i + 1, r, k & 3)) {
-              std::cout << '(';
-              calc(l, i, (k >> 2) | 4);
-              calc(i + 1, r, k & 3);
-              std::cout << ')';
-              return;
+        
+        // Construct expression for s[l...r].
+        void calc(int l, int r, int x) {
+          if (l == r) return (void)(std::cout << (x & 1));
+          if (x >> 2) {
+            for (int i = l, j = r; i <= j; i += 2, j -= 2) {
+              for (int k = 0; k < (1 << L); ++k) {
+                if (op[k] != (x & 1)) continue;
+                if (check(l, i, (k >> 2) | 4) && check(i + 1, r, k & 3)) {
+                  std::cout << '(';
+                  calc(l, i, (k >> 2) | 4);
+                  calc(i + 1, r, k & 3);
+                  std::cout << ')';
+                  return;
+                }
+                if (check(l, j - 1, k >> 1) && check(j, r, (k & 1) | 4)) {
+                  std::cout << '(';
+                  calc(l, j - 1, k >> 1);
+                  calc(j, r, (k & 1) | 4);
+                  std::cout << ')';
+                  return;
+                }
+              }
             }
-            if (check(l, j - 1, k >> 1) && check(j, r, (k & 1) | 4)) {
-              std::cout << '(';
-              calc(l, j - 1, k >> 1);
-              calc(j, r, (k & 1) | 4);
-              std::cout << ')';
-              return;
+          } else {
+            for (int i = l, j = r; i <= j; i += 2, j -= 2) {
+              if (check(l, i, (x >> 1) | 4) && (check(i + 1, r, (x & 1) | 4))) {
+                calc(l, i, (x >> 1) | 4);
+                calc(i + 1, r, (x & 1) | 4);
+                return;
+              }
+              if (check(l, j - 1, (x >> 1) | 4) && check(j, r, (x & 1) | 4)) {
+                calc(l, j - 1, (x >> 1) | 4);
+                calc(j, r, (x & 1) | 4);
+                return;
+              }
             }
           }
         }
-      } else {
-        for (int i = l, j = r; i <= j; i += 2, j -= 2) {
-          if (check(l, i, (x >> 1) | 4) && (check(i + 1, r, (x & 1) | 4))) {
-            calc(l, i, (x >> 1) | 4);
-            calc(i + 1, r, (x & 1) | 4);
+        
+        void solve() {
+          std::cin >> s;
+          int n = s.size();
+          precompute();
+          if (!check(0, n - 1, 0b101)) {
+            std::cout << -1 << '\n';
             return;
           }
-          if (check(l, j - 1, (x >> 1) | 4) && check(j, r, (x & 1) | 4)) {
-            calc(l, j - 1, (x >> 1) | 4);
-            calc(j, r, (x & 1) | 4);
-            return;
-          }
+          calc(0, n - 1, 0b101);
+          std::cout << '\n';
         }
-      }
-    }
-
-    void solve() {
-      std::cin >> s;
-      int n = s.size();
-      precompute();
-      if (!check(0, n - 1, 0b101)) {
-        std::cout << -1 << '\n';
-        return;
-      }
-      calc(0, n - 1, 0b101);
-      std::cout << '\n';
-    }
-
-    int main() {
-      init();
-      int q;
-      std::cin >> q;
-      for (; q; --q) {
-        solve();
-      }
-      return 0;
-    }
-    ```
+        
+        int main() {
+          init();
+          int q;
+          std::cin >> q;
+          for (; q; --q) {
+            solve();
+          }
+          return 0;
+        }
+        ```
 
 ### Practice Problems
 
@@ -678,72 +678,72 @@ This section introduces how to apply DFA minimization techniques in practice thr
     Now, for each $i = 1 \ldots n$, we need to find the number of "good" complete sequences under the premise that $a_i = 0$ is forced. Specifically, when $a_i = 1$, the answer is $0$.
     
     $1\le n\le 10^5,~1\le k\le 20,~0\le r<2^k$. Output the answer modulo $998244353$.
-
-??? note "Solution"
-    Consider naive DP. Let $f_{i,j}$ be the number of ways starting from $x=0$, after operations in $[1,i]$, such that the current number is $j$. Let $g_{i,j}$ be the number of ways starting from $x=j$, after operations in $[i,n]$, such that the final $x \in [0, r]$. The answer when $a_i=0$ is forced is $\sum_j f_{i-1,j}g_{i+1,j - \text{lowbit}(j)}$. The time complexity is $O(n2^k)$.
     
-    We can directly build a DFA for the transitions of $j$, run DFA minimization, and then perform DP.
-
-??? note "Reference Code"
-    ```cpp
-    #include <iostream>
-    #include <string>
-    #include <vector>
-
-    int main() {
-      constexpr int M = 998244353;
-      // Initialize the DFA.
-      const auto lowbit = [](int x) { return x & -x; };
-      int n, k, r;
-      std::cin >> n >> k >> r;
-      DFA raw_dfa(2, 1 << k);
-      for (int x = 0; x < (1 << k); ++x) {
-        raw_dfa.trans[0][x] = x - lowbit(x);
-        raw_dfa.trans[1][x] = x + lowbit((1 << k) - 1 - x);
-        if (x <= r) raw_dfa.acc[x] = 1;
-      }
-      // DFA minimization.
-      auto dfa = raw_dfa.hopcroft_minimize();
-      // DP.
-      std::string s;
-      std::cin >> s;
-      for (int i = 0; i < n; ++i) s[i] -= '0';
-      std::vector<std::vector<int>> f(n + 1, std::vector<int>(dfa.n, 0));
-      f[0][dfa.q0] = 1;
-      for (int i = 0; i < n; ++i) {
-        for (int c = 0; c < 2; ++c) {
-          if (s[i] != 1 - c) {
-            for (int j = 0; j < dfa.n; ++j) {
-              (f[i + 1][dfa.trans[c][j]] += f[i][j]) %= M;
+    ??? note "Solution"
+        Consider naive DP. Let $f_{i,j}$ be the number of ways starting from $x=0$, after operations in $[1,i]$, such that the current number is $j$. Let $g_{i,j}$ be the number of ways starting from $x=j$, after operations in $[i,n]$, such that the final $x \in [0, r]$. The answer when $a_i=0$ is forced is $\sum_j f_{i-1,j}g_{i+1,j - \text{lowbit}(j)}$. The time complexity is $O(n2^k)$.
+        
+        We can directly build a DFA for the transitions of $j$, run DFA minimization, and then perform DP.
+    
+    ??? note "Reference Code"
+        ```cpp
+        #include <iostream>
+        #include <string>
+        #include <vector>
+        
+        int main() {
+          constexpr int M = 998244353;
+          // Initialize the DFA.
+          const auto lowbit = [](int x) { return x & -x; };
+          int n, k, r;
+          std::cin >> n >> k >> r;
+          DFA raw_dfa(2, 1 << k);
+          for (int x = 0; x < (1 << k); ++x) {
+            raw_dfa.trans[0][x] = x - lowbit(x);
+            raw_dfa.trans[1][x] = x + lowbit((1 << k) - 1 - x);
+            if (x <= r) raw_dfa.acc[x] = 1;
+          }
+          // DFA minimization.
+          auto dfa = raw_dfa.hopcroft_minimize();
+          // DP.
+          std::string s;
+          std::cin >> s;
+          for (int i = 0; i < n; ++i) s[i] -= '0';
+          std::vector<std::vector<int>> f(n + 1, std::vector<int>(dfa.n, 0));
+          f[0][dfa.q0] = 1;
+          for (int i = 0; i < n; ++i) {
+            for (int c = 0; c < 2; ++c) {
+              if (s[i] != 1 - c) {
+                for (int j = 0; j < dfa.n; ++j) {
+                  (f[i + 1][dfa.trans[c][j]] += f[i][j]) %= M;
+                }
+              }
             }
           }
-        }
-      }
-      std::vector<std::vector<int>> g(n + 1, std::vector<int>(dfa.n, 0));
-      for (int j = 0; j < dfa.n; ++j) {
-        if (dfa.acc[j]) g[n][j] = 1;
-      }
-      for (int i = n - 1; i >= 0; --i) {
-        for (int c = 0; c < 2; ++c) {
-          if (s[i] != 1 - c) {
-            for (int j = 0; j < dfa.n; ++j) {
-              (g[i][j] += g[i + 1][dfa.trans[c][j]]) %= M;
-            }
-          }
-        }
-      }
-      for (int i = 0; i < n; ++i) {
-        long long res = 0;
-        if (s[i] != 1) {
+          std::vector<std::vector<int>> g(n + 1, std::vector<int>(dfa.n, 0));
           for (int j = 0; j < dfa.n; ++j) {
-            (res += (long long)f[i][j] * g[i + 1][dfa.trans[0][j]]) %= M;
+            if (dfa.acc[j]) g[n][j] = 1;
           }
+          for (int i = n - 1; i >= 0; --i) {
+            for (int c = 0; c < 2; ++c) {
+              if (s[i] != 1 - c) {
+                for (int j = 0; j < dfa.n; ++j) {
+                  (g[i][j] += g[i + 1][dfa.trans[c][j]]) %= M;
+                }
+              }
+            }
+          }
+          for (int i = 0; i < n; ++i) {
+            long long res = 0;
+            if (s[i] != 1) {
+              for (int j = 0; j < dfa.n; ++j) {
+                (res += (long long)f[i][j] * g[i + 1][dfa.trans[0][j]]) %= M;
+              }
+            }
+            std::cout << res << '\n';
+          }
+          return 0;
         }
-        std::cout << res << '\n';
-      }
-      return 0;
-    }
-    ```
+        ```
 
 ???+ example "[Minimal Subset Difference](https://codeforces.com/contest/956/problem/F)"
     Define $f(n)$ as the minimum possible absolute value obtained by inserting plus or minus signs between all digits of a decimal number $n$.
@@ -751,108 +751,108 @@ This section introduces how to apply DFA minimization techniques in practice thr
     There are $T$ queries. Each query gives $l, r, k$, and asks for the number of $m$ such that $l \le m \le r$ and $f(m) \le k$.
     
     $1 \le T \le 5\times 10^4$, $1 \le l \le r \le 10^{18}$, $0 \le k \le 9$.
-
-??? note "Solution"
-    First, we present a greedy method to compute $f(n)$. Consider a number from most significant digit to least significant digit. Initially, let the sum of the obtained numbers be $0$. When processing a certain digit, if the currently synthesized number is less than or equal to $0$, add the current digit; otherwise, subtract the current digit. Handled this way, the absolute value of the greedily computed result is guaranteed to be less than or equal to $9$. Therefore, the absolute value of the true $f(n)$ is also guaranteed to be less than or equal to $9$.
     
-    Thinking further, what is the maximum possible intermediate value that can be synthesized during the process to produce the final answer? Since the answer is at most $9$, and there are at most $19$ digits, with each step adding or subtracting at most $9$, the numbers that can be synthesized during the process must be no greater than $90$; otherwise, they could not be canceled out in the end. In fact, this upper bound can be even lower[^upper-bound].
+    ??? note "Solution"
+        First, we present a greedy method to compute $f(n)$. Consider a number from most significant digit to least significant digit. Initially, let the sum of the obtained numbers be $0$. When processing a certain digit, if the currently synthesized number is less than or equal to $0$, add the current digit; otherwise, subtract the current digit. Handled this way, the absolute value of the greedily computed result is guaranteed to be less than or equal to $9$. Therefore, the absolute value of the true $f(n)$ is also guaranteed to be less than or equal to $9$.
+        
+        Thinking further, what is the maximum possible intermediate value that can be synthesized during the process to produce the final answer? Since the answer is at most $9$, and there are at most $19$ digits, with each step adding or subtracting at most $9$, the numbers that can be synthesized during the process must be no greater than $90$; otherwise, they could not be canceled out in the end. In fact, this upper bound can be even lower[^upper-bound].
+        
+        Consider DP of DP. First, think about how the inner DP determines the answer for a number: define $g_{i,c}$ as whether the number can synthesize $c$ using only its first $i$ digits. According to the preceding discussion, $c$ only needs to include numbers less than or equal to $90$. If the current digit filled is $v$, the transition is:
+        
+        $$
+        g_{i+1,c+v}\gets g_{i+1,c+v}\lor g_{i,c},~
+        g_{i+1,|c-v|}\gets g_{i+1,|c-v|}\lor g_{i,c}.
+        $$
+        
+        The outer DP considers digit DP. Difference the queries. Let the state be $f_{\textit{len},\textit{lim},\textit{sta}}$, where the indices represent that we have considered the first $\textit{len}$ digits, whether there is an upper bound restriction, and whether the current automaton state is at $\textit{sta}$, etc.
+        
+        Unlike standard DFAs, we need to record the corresponding answer for each state of the automaton. Running a brute-force search reveals that the number of inner DP states is only $19564$. Then, running DFA minimization directly reduces the number of states to $715$.
+        
+        At this point, we preprocess the digit DP answers for $\textit{lim}=0$, so that for multiple queries we only need to handle the $\textit{lim}=1$ cases, allowing us to find the answers very quickly.
+        
+        Time complexity is $O(|S||\Sigma|\log |S|+(|Q||\Sigma|+T)|\Sigma|\log_{10} V)$ ($|S|=19564$, $|Q|=715$).
     
-    Consider DP of DP. First, think about how the inner DP determines the answer for a number: define $g_{i,c}$ as whether the number can synthesize $c$ using only its first $i$ digits. According to the preceding discussion, $c$ only needs to include numbers less than or equal to $90$. If the current digit filled is $v$, the transition is:
-    
-    $$
-    g_{i+1,c+v}\gets g_{i+1,c+v}\lor g_{i,c},~
-    g_{i+1,|c-v|}\gets g_{i+1,|c-v|}\lor g_{i,c}.
-    $$
-    
-    The outer DP considers digit DP. Difference the queries. Let the state be $f_{\textit{len},\textit{lim},\textit{sta}}$, where the indices represent that we have considered the first $\textit{len}$ digits, whether there is an upper bound restriction, and whether the current automaton state is at $\textit{sta}$, etc.
-    
-    Unlike standard DFAs, we need to record the corresponding answer for each state of the automaton. Running a brute-force search reveals that the number of inner DP states is only $19564$. Then, running DFA minimization directly reduces the number of states to $715$.
-    
-    At this point, we preprocess the digit DP answers for $\textit{lim}=0$, so that for multiple queries we only need to handle the $\textit{lim}=1$ cases, allowing us to find the answers very quickly.
-    
-    Time complexity is $O(|S||\Sigma|\log |S|+(|Q||\Sigma|+T)|\Sigma|\log_{10} V)$ ($|S|=19564$, $|Q|=715$).
-
-??? note "Reference Code"
-    ```cpp
-    #include <bitset>
-    #include <cmath>
-    #include <iostream>
-    #include <unordered_map>
-    #include <vector>
-
-    constexpr int B = 10, L = 91;
-
-    using state = std::bitset<L>;
-    DFA raw_dfa(B), dfa(B);
-    std::unordered_map<state, int> ids;
-
-    // Construct a DFA by DFS.
-    int dfs(const state& cr) {
-      if (ids.count(cr)) return ids[cr];
-      int id = ids[cr] = raw_dfa.n++;
-      // Check if accepted.
-      for (int i = 0; i < B; ++i) {
-        if (cr[i]) {
-          raw_dfa.acc.push_back(i);
-          break;
-        }
-      }
-      // Construct transitions recursively.
-      for (int c = 0; c < B; ++c) {
-        raw_dfa.trans[c].push_back(0);
-      }
-      for (int c = 0; c < B; ++c) {
-        state nt;
-        for (int i = 0; i < L; ++i) {
-          if (cr[i]) {
-            if (i + c < L) nt[i + c] = true;
-            nt[std::abs(i - c)] = true;
+    ??? note "Reference Code"
+        ```cpp
+        #include <bitset>
+        #include <cmath>
+        #include <iostream>
+        #include <unordered_map>
+        #include <vector>
+        
+        constexpr int B = 10, L = 91;
+        
+        using state = std::bitset<L>;
+        DFA raw_dfa(B), dfa(B);
+        std::unordered_map<state, int> ids;
+        
+        // Construct a DFA by DFS.
+        int dfs(const state& cr) {
+          if (ids.count(cr)) return ids[cr];
+          int id = ids[cr] = raw_dfa.n++;
+          // Check if accepted.
+          for (int i = 0; i < B; ++i) {
+            if (cr[i]) {
+              raw_dfa.acc.push_back(i);
+              break;
+            }
           }
+          // Construct transitions recursively.
+          for (int c = 0; c < B; ++c) {
+            raw_dfa.trans[c].push_back(0);
+          }
+          for (int c = 0; c < B; ++c) {
+            state nt;
+            for (int i = 0; i < L; ++i) {
+              if (cr[i]) {
+                if (i + c < L) nt[i + c] = true;
+                nt[std::abs(i - c)] = true;
+              }
+            }
+            raw_dfa.trans[c][id] = dfs(nt);
+          }
+          return id;
+        };
+        
+        // DP.
+        std::vector<long long> memo;
+        std::vector<int> nums;
+        
+        long long sol(int x, int len, bool lim, int k) {
+          if (!len) return dfa.acc[x] <= k;
+          auto key = (x * 20 + len) * B + k;
+          if (!lim && memo[key] != -1) return memo[key];
+          long long res = 0;
+          for (int c = 0; c <= (lim ? nums[len - 1] : B - 1); ++c)
+            res += sol(dfa.trans[c][x], len - 1, lim && c == nums[len - 1], k);
+          return lim ? res : memo[key] = res;
+        };
+        
+        long long calc(long long n, int k) {
+          nums.clear();
+          for (; n; n /= B) nums.push_back(n % B);
+          return sol(dfa.q0, nums.size(), true, k);
+        };
+        
+        int main() {
+          // Construct a DFA.
+          for (int c = 0; c < B; ++c) raw_dfa.trans[c].reserve(20000);
+          dfs(1);
+          // DFA minimization.
+          dfa = raw_dfa.hopcroft_minimize();
+          memo.assign(dfa.n * 20 * B, -1);
+          // Queries.
+          int t;
+          std::cin >> t;
+          for (; t; --t) {
+            long long l, r;
+            int k;
+            std::cin >> l >> r >> k;
+            std::cout << (calc(r, k) - calc(l - 1, k)) << '\n';
+          }
+          return 0;
         }
-        raw_dfa.trans[c][id] = dfs(nt);
-      }
-      return id;
-    };
-
-    // DP.
-    std::vector<long long> memo;
-    std::vector<int> nums;
-
-    long long sol(int x, int len, bool lim, int k) {
-      if (!len) return dfa.acc[x] <= k;
-      auto key = (x * 20 + len) * B + k;
-      if (!lim && memo[key] != -1) return memo[key];
-      long long res = 0;
-      for (int c = 0; c <= (lim ? nums[len - 1] : B - 1); ++c)
-        res += sol(dfa.trans[c][x], len - 1, lim && c == nums[len - 1], k);
-      return lim ? res : memo[key] = res;
-    };
-
-    long long calc(long long n, int k) {
-      nums.clear();
-      for (; n; n /= B) nums.push_back(n % B);
-      return sol(dfa.q0, nums.size(), true, k);
-    };
-
-    int main() {
-      // Construct a DFA.
-      for (int c = 0; c < B; ++c) raw_dfa.trans[c].reserve(20000);
-      dfs(1);
-      // DFA minimization.
-      dfa = raw_dfa.hopcroft_minimize();
-      memo.assign(dfa.n * 20 * B, -1);
-      // Queries.
-      int t;
-      std::cin >> t;
-      for (; t; --t) {
-        long long l, r;
-        int k;
-        std::cin >> l >> r >> k;
-        std::cout << (calc(r, k) - calc(l - 1, k)) << '\n';
-      }
-      return 0;
-    }
-    ```
+        ```
 
 ### Practice Problems
 

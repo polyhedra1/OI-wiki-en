@@ -410,7 +410,7 @@ Without operations like link and cut, the time complexity of a single query usin
 
 As discussed earlier, reducing the LCA problem to an RMQ problem relies on the Euler sequence, where the bottleneck lies in the RMQ. If we can solve RMQ in $O(n) \sim O(1)$ time, we can also solve LCA in $O(n) \sim O(1)$ time.
 
-Notice that the difference between adjacent numbers in the Euler sequence is always 1 or -1, so we can use [±1 RMQ](../topic/rmq.md#加减-1-rmq).
+Notice that the difference between adjacent numbers in the Euler sequence is always 1 or -1, so we can use [±1 RMQ](../topic/rmq.md#pm-1-rmq).
 
 Time complexity: $O(n) \sim O(1)$, space complexity: $O(n)$, supports online queries, with a relatively large constant factor.
 

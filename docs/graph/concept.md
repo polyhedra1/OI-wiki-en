@@ -262,7 +262,7 @@ For example, a forest can be defined as the sum of several trees.
 
 For an undirected graph $G=(V, E)$, if $V'\subseteq V$ and for all $v\in(V\setminus V')$ there exists an edge $(u, v)\in E$ such that $u\in V'$, then $V'$ is a **dominating set** of graph $G$.
 
-The size of the minimum dominating set of an undirected graph $G$ is denoted as $\gamma(G)$. Finding the minimum dominating set of a graph is [NP-hard](../misc/cc-basic.md#np-hard).
+The size of the minimum dominating set of an undirected graph $G$ is denoted as $\gamma(G)$. Finding the minimum dominating set of a graph is [NP-hard](../misc/cc-basic.md#p-vs-np-mathsfpmathsfnp).
 
 For a directed graph $G=(V, E)$, if $V'\subseteq V$ and for all $v\in(V\setminus V')$ there exists an edge $(u, v)\in E$ such that $u\in V'$, then $V'$ is an **out-dominating set** of graph $G$. Similarly, one can define an **in-dominating set** for a directed graph.
 
@@ -272,13 +272,13 @@ The size of the minimum out-dominating set of a directed graph $G$ is denoted as
 
 For a graph $G=(V, E)$, if $E'\subseteq E$ and for all $e\in(E\setminus E')$ there exists an edge in $E'$ that shares a common vertex with $e$, then $E'$ is an **edge dominating set** of graph $G$.
 
-Finding the minimum edge dominating set of a graph is [NP-hard](../misc/cc-basic.md#np-hard).
+Finding the minimum edge dominating set of a graph is [NP-hard](../misc/cc-basic.md#p-vs-np-mathsfpmathsfnp).
 
 ### Independent Set
 
 For a graph $G=(V, E)$, if $V'\subseteq V$ and no two vertices in $V'$ are adjacent, then $V'$ is an **independent set** of graph $G$.
 
-The size of the maximum independent set of a graph $G$ is denoted as $\alpha(G)$. Finding the maximum independent set of a graph is [NP-hard](../misc/cc-basic.md#np-hard).
+The size of the maximum independent set of a graph $G$ is denoted as $\alpha(G)$. Finding the maximum independent set of a graph is [NP-hard](../misc/cc-basic.md#p-vs-np-mathsfpmathsfnp).
 
 [^ref1]: This refers to subdivision of edges.
 
@@ -294,7 +294,7 @@ If a matching is such that adding any other edge would violate the matching prop
 
 If every vertex in a graph is matched in a matching, it is a **perfect matching**. If exactly one vertex is unmatched in a matching, it is a **near-perfect matching**.
 
-Counting the number of matchings or perfect matchings in a general graph or bipartite graph is [#P-complete](../misc/cc-basic.md#p_1).
+Counting the number of matchings or perfect matchings in a general graph or bipartite graph is [#P-complete](../misc/cc-basic.md#p).
 
 For a matching $M$, a path is called an **alternating path** if it starts at an unmatched vertex and its edges alternate between being in $M$ and not in $M$. An alternating path that ends at an unmatched vertex is called an **augmenting path**.
 
@@ -308,7 +308,7 @@ For a graph $G=(V, E)$, if $V'\subseteq V$ such that $\forall e\in E$, at least 
 
 In a graph without isolated vertices, a vertex cover must be a dominating set, but a minimal vertex cover is not necessarily a minimal dominating set.
 
-A set of vertices is a vertex cover if and only if its complement is an independent set; therefore, the complement of a minimum vertex cover is a maximum independent set. Finding the minimum vertex cover of a graph is [NP-hard](../misc/cc-basic.md#np-hard).
+A set of vertices is a vertex cover if and only if its complement is an independent set; therefore, the complement of a minimum vertex cover is a maximum independent set. Finding the minimum vertex cover of a graph is [NP-hard](../misc/cc-basic.md#p-vs-np-mathsfpmathsfnp).
 
 The size of any matching in a graph does not exceed the size of any vertex cover. For a complete bipartite graph $K_{n, m}$, the sizes of both the maximum matching and the minimum vertex cover are $\min(n, m)$.
 
@@ -332,7 +332,7 @@ For a graph $G=(V, E)$, if $V'\subseteq V$ such that any two distinct vertices i
 
 If a clique is such that adding any other vertex would violate the clique property, it is a **maximal clique**.
 
-The size of the maximum clique of a graph is denoted by $\omega(G)$. The size of the maximum clique is equal to the size of the maximum independent set of its complement graph, i.e., $\omega(G)=\alpha(\bar{G})$. Finding the maximum clique of a graph is [NP-hard](../misc/cc-basic.md#np-hard).
+The size of the maximum clique of a graph is denoted by $\omega(G)$. The size of the maximum clique is equal to the size of the maximum independent set of its complement graph, i.e., $\omega(G)=\alpha(\bar{G})$. Finding the maximum clique of a graph is [NP-hard](../misc/cc-basic.md#p-vs-np-mathsfpmathsfnp).
 
 ## References
 

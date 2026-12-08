@@ -11,7 +11,7 @@ A **primality test** is an algorithm used to determine whether a given natural n
 There are two main types of primality tests:
 
 1. Deterministic tests: Absolutely determine whether a number is prime. Common examples include trial division, the Lucas–Lehmer test, and elliptic curve primality proving.
-2. Probabilistic tests: Usually much faster than deterministic tests, but carry a small probability of incorrectly identifying a [composite number](./basic.md#素数与合数) as prime (though the converse never happens). Therefore, numbers that pass a probabilistic primality test are called **probable primes** until their primality can be determined with certainty. Numbers that pass the test but are actually composite are called **pseudoprimes**. There are many specific types of pseudoprimes, the most common being Fermat pseudoprimes, which are composite numbers that satisfy Fermat's Little Theorem. Common examples of probabilistic tests include the Miller–Rabin test.
+2. Probabilistic tests: Usually much faster than deterministic tests, but carry a small probability of incorrectly identifying a [composite number](./basic.md#prime-and-composite-numbers) as prime (though the converse never happens). Therefore, numbers that pass a probabilistic primality test are called **probable primes** until their primality can be determined with certainty. Numbers that pass the test but are actually composite are called **pseudoprimes**. There are many specific types of pseudoprimes, the most common being Fermat pseudoprimes, which are composite numbers that satisfy Fermat's Little Theorem. Common examples of probabilistic tests include the Miller–Rabin test.
 
 ### Trial Division
 
@@ -73,7 +73,7 @@ Since $1$ is definitely a divisor, we do not need to test it.
 
 The **Fermat primality test** is the simplest probabilistic primality test.
 
-We can derive an idea for testing primality based on [Fermat's Little Theorem](./fermat.md#fermat-s-little-theorem):
+We can derive an idea for testing primality based on [Fermat's Little Theorem](./fermat.md#fermats-little-theorem):
 
 The basic idea is to repeatedly choose a base $a$ in the range $[2, n-1]$ and check whether $a^{n-1} \equiv 1 \pmod n$ holds every time.
 
@@ -120,9 +120,9 @@ To address the challenge brought by Carmichael numbers, the Miller–Rabin prima
 
 ???+ note "Secondary Inspection Theorem (Witness Theorem)"
     If $p$ is an odd prime, the solutions to $x^2 \equiv 1 \pmod p$ are $x \equiv 1 \pmod p$ or $x \equiv p - 1 \pmod p$.
-
-??? note "Proof"
-    It is easy to verify that when $p$ is an odd prime, both $x\equiv 1\pmod p$ and $x\equiv p-1\pmod p$ satisfy the above equation. According to [Lagrange's Theorem](./congruence-equation.md#congruence-equations-with-prime-modulus), these are all the solutions to the equation.
+    
+    ??? note "Proof"
+        It is easy to verify that when $p$ is an odd prime, both $x\equiv 1\pmod p$ and $x\equiv p-1\pmod p$ satisfy the above equation. According to [Lagrange's Theorem](./congruence-equation.md#congruence-equations-modulo-primes), these are all the solutions to the equation.
 
 Combining Fermat's Little Theorem and the Secondary Inspection Theorem gives us the Miller–Rabin primality test:
 
@@ -224,7 +224,7 @@ It can be proven [^millerrabinproof] that for any odd composite number $n > 9$, 
     
     **Step 2**: Calculate the size of $|S'|$.
     
-    Assume $n$ has the prime factorization $n = p_1^{e_1}p_2^{e_2}\cdots p_k^{e_k}$. By the [Chinese Remainder Theorem](./crt.md), the condition $a^{u2^{\ell - 1}} \equiv 1 \pmod n$ is equivalent to $a^{u2^{\ell - 1}} \equiv 1 \pmod{p_i^{e_i}}$ holding for all $p_i^{e_i}$. Since [primitive roots](./primitive-root.md#primitive-roots) modulo odd prime powers $p_i^{e_i}$ always exist, the [number of solutions](./residue.md#properties) to the congruence equation $a^{u2^{\ell - 1}} \equiv 1 \pmod{p_i^{e_i}}$ is
+    Assume $n$ has the prime factorization $n = p_1^{e_1}p_2^{e_2}\cdots p_k^{e_k}$. By the [Chinese Remainder Theorem](./crt.md), the condition $a^{u2^{\ell - 1}} \equiv 1 \pmod n$ is equivalent to $a^{u2^{\ell - 1}} \equiv 1 \pmod{p_i^{e_i}}$ holding for all $p_i^{e_i}$. Since [primitive roots](./primitive-root.md#primitive-root) modulo odd prime powers $p_i^{e_i}$ always exist, the [number of solutions](./residue.md#properties) to the congruence equation $a^{u2^{\ell - 1}} \equiv 1 \pmod{p_i^{e_i}}$ is
     
     $$
     \gcd(u2^{\ell-1},p_i^{e_i-1}(p_i-1)) = \gcd(u2^{\ell-1},p_i-1) = 2^{\ell-1}\gcd(u,p_i-1).
@@ -276,7 +276,9 @@ It can be proven [^millerrabinproof] that for any odd composite number $n > 9$, 
     
     Combining all cases, we conclude that $|S'| \le \varphi(n)/4$ holds.
     
-    Combining the above three steps, we obtain $|S| \le |
+    Combining the above three steps, we obtain $|S| \le |S'| \le \varphi(n)/4$.
+
+Under the Generalized Riemann Hypothesis, testing all bases $a \le 2(\ln n)^2$ is sufficient to make the Miller–Rabin test deterministic [^deterministic-proof]. In competitive programming, for $32$-bit integers ($n < 2^{32}$) it suffices to test the bases $\{2, 7, 61\}$, and for $64$-bit integers ($n < 2^{64}$) it suffices to test $\{2, 325, 9375, 28178, 450775, 9780504, 1795265022\}$ [^witnesses].
 
 ## Highly Composite Number
 
@@ -338,89 +340,89 @@ Then, we can continuously enumerate exponents layer by layer inside the DFS and 
 
 ???+ example "[Codeforces 27E. A number with a given number of divisors](https://codeforces.com/problemset/problem/27/E)"
     Find the smallest natural number with a given number of divisors. The answer is guaranteed not to exceed $10^{18}$.
-
-??? note "Solution"
-    For this type of problem, we simply use the number of divisors as the return condition for the DFS, continuously updating the minimum value found.
-
-??? note "Reference Code"
-    ```cpp
-    #include <iostream>
-    constexpr int p[15] = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47};
-    // The product of primes in p exceeds 1e18
-
-    int n;
-    long long ans = 2e18;
-
-    // u: index of the currently considered prime in p
-    // num: currently formed value
-    // cnt: number of divisors of the current value
-    // pre: power of the previous factor, limiting the power chosen this time
-    void dfs(int u, long long num, long long cnt, int pre) {
-      if (cnt > n || u >= 15) return;
-      if (cnt == n) return ans = std::min(ans, num), void();
-      for (int i = 1; i <= pre; ++i) {
-        if (num * p[u] > ans) break;  // Pruning
-        dfs(u + 1, num *= p[u], cnt * (i + 1), i);
-      }
-    }
-
-    int main() {
-      std::cin >> n;
-      dfs(0, 1, 1, 59);  // floor(log2(1e18))=19
-      std::cout << ans << std::endl;
-      return 0;
-    }
-    ```
+    
+    ??? note "Solution"
+        For this type of problem, we simply use the number of divisors as the return condition for the DFS, continuously updating the minimum value found.
+    
+    ??? note "Reference Code"
+        ```cpp
+        #include <iostream>
+        constexpr int p[15] = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47};
+        // The product of primes in p exceeds 1e18
+        
+        int n;
+        long long ans = 2e18;
+        
+        // u: index of the currently considered prime in p
+        // num: currently formed value
+        // cnt: number of divisors of the current value
+        // pre: power of the previous factor, limiting the power chosen this time
+        void dfs(int u, long long num, long long cnt, int pre) {
+          if (cnt > n || u >= 15) return;
+          if (cnt == n) return ans = std::min(ans, num), void();
+          for (int i = 1; i <= pre; ++i) {
+            if (num * p[u] > ans) break;  // Pruning
+            dfs(u + 1, num *= p[u], cnt * (i + 1), i);
+          }
+        }
+        
+        int main() {
+          std::cin >> n;
+          dfs(0, 1, 1, 59);  // floor(log2(1e18))=19
+          std::cout << ans << std::endl;
+          return 0;
+        }
+        ```
 
 ???+ example "[ZOJ 2562 More Divisors](https://pintia.cn/problem-sets/91827364500/exam/problems/type/7?problemSetProblemId=91827366061)"
     Find the number with the most divisors among all numbers not exceeding $n$.
-
-??? note "Solution"
-    The idea is the same as above, except that the return condition of the DFS needs to be adjusted. Pay attention to the data range for such problems, as 32-bit integers may overflow.
-
-??? note "Reference Code"
-    ```cpp
-    #include <iostream>
-
-    int p[16] = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53};
-    unsigned long long n;
-    unsigned long long ans,
-        ans_num;  // ans is the maximum highly composite number within n (continuously updated), ans_sum is
-                  // the number of divisors of ans.
-
-    // depth: currently enumerating the prime number at this index
-    // temp: the value when the current number of divisors is num
-    // num: current number of divisors
-    // up: power of the previous prime, limiting the upper bound of the current prime's power
-    void dfs(int depth, unsigned long long temp, unsigned long long num, int up) {
-      if (depth >= 16 || temp > n) return;
-      if (num > ans_num) {  // Update answer
-        ans = temp;
-        ans_num = num;
-      }
-      if (num == ans_num && ans > temp) ans = temp;  // Update answer
-      for (int i = 1; i <= up; i++) {
-        if (temp * p[depth] > n)
-          break;  // Pruning: if adding this multiplier results in a value larger than ans, it is definitely not the best solution
-        dfs(depth + 1, temp *= p[depth], num * (i + 1),
-            i);  // Take one of this multiplier and search for the next multiplier
-      }
-      return;
-    }
-
-    using std::cin;
-    using std::cout;
-
-    int main() {
-      cin.tie(nullptr)->sync_with_stdio(false);
-      while (cin >> n) {
-        ans_num = 0;
-        dfs(0, 1, 1, 60);
-        cout << ans << '\n';
-      }
-      return 0;
-    }
-    ```
+    
+    ??? note "Solution"
+        The idea is the same as above, except that the return condition of the DFS needs to be adjusted. Pay attention to the data range for such problems, as 32-bit integers may overflow.
+    
+    ??? note "Reference Code"
+        ```cpp
+        #include <iostream>
+        
+        int p[16] = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53};
+        unsigned long long n;
+        unsigned long long ans,
+            ans_num;  // ans is the maximum highly composite number within n (continuously updated), ans_sum is
+                      // the number of divisors of ans.
+        
+        // depth: currently enumerating the prime number at this index
+        // temp: the value when the current number of divisors is num
+        // num: current number of divisors
+        // up: power of the previous prime, limiting the upper bound of the current prime's power
+        void dfs(int depth, unsigned long long temp, unsigned long long num, int up) {
+          if (depth >= 16 || temp > n) return;
+          if (num > ans_num) {  // Update answer
+            ans = temp;
+            ans_num = num;
+          }
+          if (num == ans_num && ans > temp) ans = temp;  // Update answer
+          for (int i = 1; i <= up; i++) {
+            if (temp * p[depth] > n)
+              break;  // Pruning: if adding this multiplier results in a value larger than ans, it is definitely not the best solution
+            dfs(depth + 1, temp *= p[depth], num * (i + 1),
+                i);  // Take one of this multiplier and search for the next multiplier
+          }
+          return;
+        }
+        
+        using std::cin;
+        using std::cout;
+        
+        int main() {
+          cin.tie(nullptr)->sync_with_stdio(false);
+          while (cin >> n) {
+            ans_num = 0;
+            dfs(0, 1, 1, 60);
+            cout << ans << '\n';
+          }
+          return 0;
+        }
+        ```
 
 ## References and Notes
 

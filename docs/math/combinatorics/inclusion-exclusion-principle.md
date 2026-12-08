@@ -391,7 +391,7 @@ The complexity of calculating the above is $O(n^2)$.
 
 ## Min-Max Inclusion-Exclusion
 
-For a sequence $\{x_i\}$ of length $n$ that satisfies a [total order](../order-theory.md#partially-ordered-sets) and where elements support addition and subtraction, let $S = \{1, 2, 3, \dots, n\}$. Then:
+For a sequence $\{x_i\}$ of length $n$ that satisfies a [total order](../order-theory.md#posets) and where elements support addition and subtraction, let $S = \{1, 2, 3, \dots, n\}$. Then:
 
 $$
 \max_{i\in S}{x_i}=\sum_{T\subseteq S}{(-1)^{|T|-1}\min_{j\in T}{x_j}}

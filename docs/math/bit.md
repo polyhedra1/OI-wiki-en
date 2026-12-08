@@ -2,7 +2,7 @@ Bitwise operations refer to unary and binary operations performed on the binary 
 
 ## Integers and Bit Sequences
 
-See also: [Integer Types](../lang/var.md#整数类型), [Two's Complement](./numeral-sys/base.md)
+See also: [Integer Types](../lang/var.md#integer-types), [Two's Complement](./numeral-sys/base.md)
 
 We call a fixed-length sequence consisting only of `0`s and `1`s a bit sequence. The leftmost bit is called the most significant bit (MSB), and the rightmost bit is called the least significant bit (LSB).
 
@@ -39,7 +39,7 @@ Converting a bit sequence back to an integer is also straightforward: no special
 
 ## Bitwise Operations
 
-Bitwise operations refer to operations that apply certain [Boolean functions](./boolean-algebra.md#布尔函数) to a bit sequence bit by bit. Formally, for a Boolean function $f:\mathbf{B}^k\to \mathbf{B}$, a bitwise operation is a function of the form:
+Bitwise operations refer to operations that apply certain [Boolean functions](./boolean-algebra.md#boolean-functions) to a bit sequence bit by bit. Formally, for a Boolean function $f:\mathbf{B}^k\to \mathbf{B}$, a bitwise operation is a function of the form:
 
 $$
 \begin{aligned}
@@ -60,7 +60,7 @@ Generally, we consider **bitwise NOT**, **bitwise AND**, **bitwise OR**, and **b
 | Bitwise XOR | $\oplus, \operatorname{XOR}$ | $\oplus$ | `^` | $1$ only if the two corresponding bits are different |
 
 ???+ warning "Warning"
- Be careful to distinguish between bitwise operations and Boolean functions.
+    Be careful to distinguish between bitwise operations and Boolean functions.
 
 For example:
 
@@ -100,7 +100,7 @@ In the following text, the prefix "bitwise" will be omitted where it does not ca
 
 ## Bit Shifts
 
-See also: [C++ Bitwise Operators](../lang/op.md#位操作符).
+See also: [C++ Bitwise Operators](../lang/op.md#bitwise-operators).
 
 Bit shifting is a type of binary operation that "moves" a bit sequence left or right. The first parameter is the bit sequence, and the second parameter is generally a non-negative integer. Moving to the left is called **left shift**, and moving to the right is called **right shift**. Based on how the vacated positions are filled, shift operations can be classified into **arithmetic shift**, **logical shift**, and **circular shift**. Among these:
 
@@ -119,7 +119,7 @@ For example, for an 8-bit sequence `10 01 01 10`:
 | Circular left shift by 2 | `01 01 10 10` |
 | Circular right shift by 2 | `10 10 01 01` |
 
-In C++, we use `a << b` for left shift and `a >> b` for right shift. For the specific rules adopted, see [C++ Bitwise Operators](../lang/op.md#位操作符).
+In C++, we use `a << b` for left shift and `a >> b` for right shift. For the specific rules adopted, see [C++ Bitwise Operators](../lang/op.md#bitwise-operators).
 
 We can implement circular shifts using the following code:
 
@@ -146,7 +146,7 @@ We can implement circular shifts using the following code:
 
 Bitwise operations generally serve three purposes:
 
-1. Performing certain operations efficiently, replacing other less efficient methods. See [Compiler Optimization #Strength Reduction](../lang/optimizations.md#Strength reduction-strength-reduction).
+1. Performing certain operations efficiently, replacing other less efficient methods. See [Compiler Optimization #Strength Reduction](../lang/optimizations.md#strength-reduction).
 2. [Representing sets](./binary-set.md) (often used in [Bitmask DP](../dp/state.md)).
 3. The problem explicitly requires bitwise operations.
 
@@ -181,7 +181,7 @@ Multiplying (or dividing) a number by a non-negative integer power of 2:
     ```
 
 ??? warning "Warning"
- The division we typically use rounds towards $0$, whereas the right shift operation here rounds towards negative infinity (note the difference). That is, when the number is greater than or equal to $0$, both methods are equivalent; when the number is less than $0$, they differ. For example, the value of `-1 / 2` is `0`, while the value of `-1 >> 1` is `-1`.
+    The division we typically use rounds towards $0$, whereas the right shift operation here rounds towards negative infinity (note the difference). That is, when the number is greater than or equal to $0$, both methods are equivalent; when the number is less than $0$, they differ. For example, the value of `-1 / 2` is `0`, while the value of `-1 >> 1` is `-1`.
 
 ### Absolute Value
 
@@ -255,9 +255,9 @@ On some machines, this is more efficient than `a > b? a: b`.
 ### Swapping Two Numbers
 
 ???+ note "This method has limitations"
- This approach can only be used to swap two integers and has a limited scope of application.
- 
- For general swap operations, it is recommended to call the `std::swap` function from the `algorithm` library directly.
+    This approach can only be used to swap two integers and has a limited scope of application.
+    
+    For general swap operations, it is recommended to call the `std::swap` function from the `algorithm` library directly.
 
 ```cpp
 void swap(int& a, int& b) { a ^= b ^= a ^= b; }

@@ -235,22 +235,22 @@ Let $N(x)$ be the set of neighbors of $x$ that appear after $x$ in the PEO. The 
 There are at most $n$ maximal cliques. We can check if $\{x\} \cup N(x)$ is maximal by comparing it with other sets.
 
 ???+ note "Reference Implementation"
-```cpp
-for (int i = 1; i <= n; i++) {
-  cur = 0;
-  for (vector<int>::iterator it = G[p[i]].begin(); it != G[p[i]].end(); it++)
-    if (rnk[p[i]] < rnk[*it]) {
-      s[++cur] = *it;
-      if (rnk[s[cur]] < rnk[s[1]]) swap(s[1], s[cur]);
+    ```cpp
+    for (int i = 1; i <= n; i++) {
+      cur = 0;
+      for (vector<int>::iterator it = G[p[i]].begin(); it != G[p[i]].end(); it++)
+        if (rnk[p[i]] < rnk[*it]) {
+          s[++cur] = *it;
+          if (rnk[s[cur]] < rnk[s[1]]) swap(s[1], s[cur]);
+        }
+      fst[p[i]] = s[1];
+      N[p[i]] = cur;
     }
-  fst[p[i]] = s[1];
-  N[p[i]] = cur;
-}
-for (int i = 1; i <= n; i++) {
-  if (!vis[p[i]]) ans++;
-  if (N[p[i]] >= N[fst[p[i]]] + 1) vis[fst[p[i]]] = true;
-}
-```
+    for (int i = 1; i <= n; i++) {
+      if (!vis[p[i]]) ans++;
+      if (N[p[i]] >= N[fst[p[i]]] + 1) vis[fst[p[i]]] = true;
+    }
+    ```
 
 ## Chromatic Number / Clique Number of Chordal Graphs
 
@@ -259,9 +259,9 @@ Constructive method: Color vertices in reverse order of the PEO, assigning each 
 The chromatic number $\chi(G)$ equals the clique number $\omega(G)$, which is $\max |\{x\} \cup N(x)|$.
 
 ???+ note "Reference Implementation"
-```cpp
-for (int i = 1; i <= n; i++) ans = max(ans, deg[i] + 1);
-```
+    ```cpp
+    for (int i = 1; i <= n; i++) ans = max(ans, deg[i] + 1);
+    ```
 
 ## Maximum Independent Set / Minimum Clique Cover
 
@@ -270,14 +270,14 @@ Maximum Independent Set: Iterate through the PEO, selecting a vertex if it has n
 Minimum Clique Cover: If the maximum independent set is $\{v_1, v_2, \ldots, v_t\}$, the set of cliques $\{\{v_i\} \cup N(v_i) \mid i=1 \dots t\}$ forms a minimum clique cover. Time complexity: $O(n+m)$.
 
 ???+ note "Reference Implementation"
-```cpp
-for (int i = 1; i <= n; i++)
-  if (!vis[p[i]]) {
-    ans++;
-    for (vector<int>::iterator it = G[p[i]].begin(); it != G[p[i]].end(); it++)
-      vis[*it] = true;
-  }
-```
+    ```cpp
+    for (int i = 1; i <= n; i++)
+      if (!vis[p[i]]) {
+        ans++;
+        for (vector<int>::iterator it = G[p[i]].begin(); it != G[p[i]].end(); it++)
+          vis[*it] = true;
+      }
+    ```
 
 ## Practice Problems
 

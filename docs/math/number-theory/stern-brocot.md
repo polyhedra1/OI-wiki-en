@@ -219,7 +219,7 @@ The implementation of the naive fraction-finding algorithm is as follows:
 
 The complexity of the algorithm is $O(p+q)$, making it impractical in competitive programming.
 
-In the Stern–Brocot number system, every positive irrational number corresponds to a unique infinite string. This string can be constructed using the same algorithm. Each prefix of this infinite string corresponds to a rational simplest fraction. Arranging these simplest fractions in a sequence, the denominators of the fractions in the sequence are strictly increasing, and the limit of the sequence is that irrational number. Therefore, the Stern–Brocot tree can be used to find rational approximations of any precision for a given irrational number. However, it should be noted that the gap between this rational number sequence and the irrational number is not strictly decreasing. For the rigorous theory of rational approximation, one should refer to the [Diophantine Approximation](./continued-fraction.md#丢番图逼近) section of the continued fraction page. When practically applying the Stern–Brocot tree to find the best approximation of a real number within a certain denominator range, one should finally pay attention to comparing the distances from the left and right interval endpoints to the real number.
+In the Stern–Brocot number system, every positive irrational number corresponds to a unique infinite string. This string can be constructed using the same algorithm. Each prefix of this infinite string corresponds to a rational simplest fraction. Arranging these simplest fractions in a sequence, the denominators of the fractions in the sequence are strictly increasing, and the limit of the sequence is that irrational number. Therefore, the Stern–Brocot tree can be used to find rational approximations of any precision for a given irrational number. However, it should be noted that the gap between this rational number sequence and the irrational number is not strictly decreasing. For the rigorous theory of rational approximation, one should refer to the [Diophantine Approximation](./continued-fraction.md#diophantine-approximation) section of the continued fraction page. When practically applying the Stern–Brocot tree to find the best approximation of a real number within a certain denominator range, one should finally pay attention to comparing the distances from the left and right interval endpoints to the real number.
 
 #### Fast Algorithm
 
@@ -298,7 +298,7 @@ $$
 \dfrac{p_k}{q_k} = \dfrac{t_kp_{k-1}+p_{k-2}}{t_kq_{k-1}+q_{k-2}}.
 $$
 
-According to the [recurrence relation](./continued-fraction.md#递推关系) of continued fractions, we know that the endpoint
+According to the [recurrence relation](./continued-fraction.md#recurrence-relations) of continued fractions, we know that the endpoint
 
 $$
 \dfrac{p_k}{q_k} = [t_0,t_1,\cdots,t_k].
@@ -310,7 +310,7 @@ $$
 \dfrac{p}{q} = \dfrac{p_n+p_{n-1}}{q_n+q_{n-1}} = [t_0,t_1,\cdots,t_{n-1},t_n,1].
 $$
 
-Therefore, in the [continued fraction representation](./continued-fraction.md#简单连分数) of the target fraction ending with a one, excluding the final one, the preceding terms encode the path from the root node to the current node on the Stern–Brocot tree. Among them, even-indexed terms (with indices starting from $0$) are edges to the right child, and odd-indexed terms are edges to the left child.
+Therefore, in the [continued fraction representation](./continued-fraction.md#simple-continued-fractions) of the target fraction ending with a one, excluding the final one, the preceding terms encode the path from the root node to the current node on the Stern–Brocot tree. Among them, even-indexed terms (with indices starting from $0$) are edges to the right child, and odd-indexed terms are edges to the left child.
 
 The continued fraction representation of a rational number can be obtained via the Euclidean algorithm, so the complexity of the fraction-finding algorithm based on continued fraction representation is $O(\log\min\{p,q\})$.
 
@@ -481,7 +481,7 @@ $$
 \end{aligned}
 $$
 
-Here, $\varphi(n)$ is [Euler's totient function](./euler-totient.md). Using a [linear sieve](./sieve.md#euler-totient-function-with-linear-sieve), this formula can be computed in $O(n)$ time, while using [Jejiao Sieve (Du's Sieve)](./hyperbola.md#du-sieve) can reduce the time complexity to $O(n^{2/3})$.
+Here, $\varphi(n)$ is [Euler's totient function](./euler-totient.md). Using a [linear sieve](./sieve.md#sieving-eulers-totient-function), this formula can be computed in $O(n)$ time, while using [Jejiao Sieve (Du's Sieve)](./hyperbola.md#dus-sieve) can reduce the time complexity to $O(n^{2/3})$.
 
 More commonly than directly finding the length of the sequence, one needs to find the rank (index) of a specific fraction $r=\dfrac{p}{q}$ in the sequence $F_n$. This is equivalent to evaluating
 
@@ -497,7 +497,7 @@ Conversely, given the rank to find the fraction, one needs to perform a binary s
 
 If the fractions $\dfrac{a}{b}$ and $\dfrac{c}{d}$ are adjacent in some Farey sequence, they are called **Farey neighbors**, or a **Farey pair**.
 
-Let $\dfrac{a}{b}<\dfrac{c}{d}$. From the construction process of Farey sequences, the later-added fraction between two adjacent fractions must be the mediant of the other fraction and its previous neighbor. Therefore, Farey neighbors are also adjacent in some order of the Stern–Brocot sequence. According to the conclusion proved in [Simplicity](#simplicity), we must also have
+Let $\dfrac{a}{b}<\dfrac{c}{d}$. From the construction process of Farey sequences, the later-added fraction between two adjacent fractions must be the mediant of the other fraction and its previous neighbor. Therefore, Farey neighbors are also adjacent in some order of the Stern–Brocot sequence. According to the conclusion proved in [Simplicity](#irreducibility-simplicity), we must also have
 
 $$
 bc-ad=1.
@@ -531,7 +531,7 @@ Each of the two equations has a unique set of positive integer solutions satisfy
 
 Of course, the fraction $\dfrac{a}{b}<\dfrac{c}{d}$ found in this process are precisely its left and right neighbors when $\dfrac{p}{q}$ is inserted into the sequence. Therefore, they are inherently Farey neighbors and $\dfrac{p}{q}$ is their mediant. Let $\dfrac{p}{q}=[t_0,t_1,\cdots,t_n,1]$, then these two Farey neighbors with smaller denominators are $[t_0,t_1,\cdots,t_n]$ and $[t_0,t_1,\cdots,t_{n-1}]$ respectively.
 
-To compute other Farey neighbors of the current fraction $\dfrac{p}{q}$, we only need to use the [Extended Euclidean Algorithm](./bezouts.md#two-variable-case) to find all solutions meeting the conditions.
+To compute other Farey neighbors of the current fraction $\dfrac{p}{q}$, we only need to use the [Extended Euclidean Algorithm](./bezouts.md#case-of-two-variables) to find all solutions meeting the conditions.
 
 ### Recurrence Relation
 

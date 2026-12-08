@@ -20,94 +20,94 @@ Finally, the time complexity of the calculation part is $\Theta(n^2\cdot q^{\fra
     Given an $n\times m$ matrix where each element is an integer, there are $q$ queries. Each query asks for the weight of a submatrix. The weight of a matrix is defined as follows: for an integer $x$, if it appears $p$ times in the matrix, it contributes $p^2$ to the weight of the matrix.
     
     Data constraints: $1\leq n,\ m\leq 200$, $0\leq q\leq 10^5$, $|$ matrix element value $| \leq 2\times 10^9$.
-
-??? note "Solution"
-    First, perform coordinate compression. During 2D Mo's Algorithm, use an array to record the current frequency of each number.
-
-??? note "Reference Code"
-    ```cpp
-    #include <algorithm>
-    #include <cmath>
-    #include <iostream>
-    using namespace std;
-
-    int n, m, q, a[201][201];
-    long long ans[100001];
-    int disc[250001], cntdisc;  // For discretization
-
-    int blocklen, counts[40001];
-    long long now;
-
-    struct Question {
-      int x1, y1, x2, y2, qid;
-
-      bool operator<(Question tmp) const {
-        if (x1 / blocklen != tmp.x1 / blocklen) return x1 < tmp.x1;
-        if (y1 / blocklen != tmp.y1 / blocklen) return y1 < tmp.y1;
-        if (x2 / blocklen != tmp.x2 / blocklen) return x2 < tmp.x2;
-        return y2 < tmp.y2;
-      }
-    } Q[100001];
-
-    int Qcnt;
-
-    void mo_algo_row(int id, int val, int Y1, int Y2) {
-      for (int i = Y1; i <= Y2; i++)
-        now -= (long long)counts[a[id][i]] * counts[a[id][i]],
-            counts[a[id][i]] += val,
-            now += (long long)counts[a[id][i]] * counts[a[id][i]];
-    }
-
-    void mo_algo_column(int id, int val, int X1, int X2) {
-      for (int i = X1; i <= X2; i++)
-        now -= (long long)counts[a[i][id]] * counts[a[i][id]],
-            counts[a[i][id]] += val,
-            now += (long long)counts[a[i][id]] * counts[a[i][id]];
-    }
-
-    void mo_algo() {
-      blocklen = pow(n * m, 0.5) / pow(q, 0.25);
-      if (blocklen < 1) blocklen = 1;
-      sort(Q + 1, Q + 1 + Qcnt);
-
-      int X1 = 1, Y1 = 1, X2 = 0, Y2 = 0;
-      for (int i = 1; i <= Qcnt; i++) {
-        while (X1 > Q[i].x1) mo_algo_row(--X1, 1, Y1, Y2);
-        while (X2 < Q[i].x2) mo_algo_row(++X2, 1, Y1, Y2);
-        while (Y1 > Q[i].y1) mo_algo_column(--Y1, 1, X1, X2);
-        while (Y2 < Q[i].y2) mo_algo_column(++Y2, 1, X1, X2);
-        while (X1 < Q[i].x1) mo_algo_row(X1++, -1, Y1, Y2);
-        while (X2 > Q[i].x2) mo_algo_row(X2--, -1, Y1, Y2);
-        while (Y1 < Q[i].y1) mo_algo_column(Y1++, -1, X1, X2);
-        while (Y2 > Q[i].y2) mo_algo_column(Y2--, -1, X1, X2);
-        ans[Q[i].qid] = now;
-      }
-    }
-
-    int main() {
-      cin.tie(nullptr)->sync_with_stdio(false);
-      cin >> n >> m;
-      for (int i = 1; i <= n; i++)
-        for (int j = 1; j <= m; j++) cin >> a[i][j], disc[++cntdisc] = a[i][j];
-      sort(disc + 1, disc + 1 + cntdisc);
-      cntdisc = unique(disc + 1, disc + cntdisc + 1) - disc - 1;
-      for (int i = 1; i <= n; i++)
-        for (int j = 1; j <= m; j++)
-          a[i][j] = lower_bound(disc + 1, disc + 1 + cntdisc, a[i][j]) - disc;
-      cin >> q;
-      for (int i = 1; i <= q; i++) {
-        int x1, y1, x2, y2;
-        cin >> x1 >> y1 >> x2 >> y2;
-        if (x1 > x2) swap(x1, x2);
-        if (y1 > y2) swap(y1, y2);
-        Q[++Qcnt] = {x1, y1, x2, y2, i};
-      }
-
-      mo_algo();
-      for (int i = 1; i <= q; ++i) cout << ans[i] << '\n';
-      return 0;
-    }
-    ```
+    
+    ??? note "Solution"
+        First, perform coordinate compression. During 2D Mo's Algorithm, use an array to record the current frequency of each number.
+    
+    ??? note "Reference Code"
+        ```cpp
+        #include <algorithm>
+        #include <cmath>
+        #include <iostream>
+        using namespace std;
+        
+        int n, m, q, a[201][201];
+        long long ans[100001];
+        int disc[250001], cntdisc;  // For discretization
+        
+        int blocklen, counts[40001];
+        long long now;
+        
+        struct Question {
+          int x1, y1, x2, y2, qid;
+        
+          bool operator<(Question tmp) const {
+            if (x1 / blocklen != tmp.x1 / blocklen) return x1 < tmp.x1;
+            if (y1 / blocklen != tmp.y1 / blocklen) return y1 < tmp.y1;
+            if (x2 / blocklen != tmp.x2 / blocklen) return x2 < tmp.x2;
+            return y2 < tmp.y2;
+          }
+        } Q[100001];
+        
+        int Qcnt;
+        
+        void mo_algo_row(int id, int val, int Y1, int Y2) {
+          for (int i = Y1; i <= Y2; i++)
+            now -= (long long)counts[a[id][i]] * counts[a[id][i]],
+                counts[a[id][i]] += val,
+                now += (long long)counts[a[id][i]] * counts[a[id][i]];
+        }
+        
+        void mo_algo_column(int id, int val, int X1, int X2) {
+          for (int i = X1; i <= X2; i++)
+            now -= (long long)counts[a[i][id]] * counts[a[i][id]],
+                counts[a[i][id]] += val,
+                now += (long long)counts[a[i][id]] * counts[a[i][id]];
+        }
+        
+        void mo_algo() {
+          blocklen = pow(n * m, 0.5) / pow(q, 0.25);
+          if (blocklen < 1) blocklen = 1;
+          sort(Q + 1, Q + 1 + Qcnt);
+        
+          int X1 = 1, Y1 = 1, X2 = 0, Y2 = 0;
+          for (int i = 1; i <= Qcnt; i++) {
+            while (X1 > Q[i].x1) mo_algo_row(--X1, 1, Y1, Y2);
+            while (X2 < Q[i].x2) mo_algo_row(++X2, 1, Y1, Y2);
+            while (Y1 > Q[i].y1) mo_algo_column(--Y1, 1, X1, X2);
+            while (Y2 < Q[i].y2) mo_algo_column(++Y2, 1, X1, X2);
+            while (X1 < Q[i].x1) mo_algo_row(X1++, -1, Y1, Y2);
+            while (X2 > Q[i].x2) mo_algo_row(X2--, -1, Y1, Y2);
+            while (Y1 < Q[i].y1) mo_algo_column(Y1++, -1, X1, X2);
+            while (Y2 > Q[i].y2) mo_algo_column(Y2--, -1, X1, X2);
+            ans[Q[i].qid] = now;
+          }
+        }
+        
+        int main() {
+          cin.tie(nullptr)->sync_with_stdio(false);
+          cin >> n >> m;
+          for (int i = 1; i <= n; i++)
+            for (int j = 1; j <= m; j++) cin >> a[i][j], disc[++cntdisc] = a[i][j];
+          sort(disc + 1, disc + 1 + cntdisc);
+          cntdisc = unique(disc + 1, disc + cntdisc + 1) - disc - 1;
+          for (int i = 1; i <= n; i++)
+            for (int j = 1; j <= m; j++)
+              a[i][j] = lower_bound(disc + 1, disc + 1 + cntdisc, a[i][j]) - disc;
+          cin >> q;
+          for (int i = 1; i <= q; i++) {
+            int x1, y1, x2, y2;
+            cin >> x1 >> y1 >> x2 >> y2;
+            if (x1 > x2) swap(x1, x2);
+            if (y1 > y2) swap(y1, y2);
+            Q[++Qcnt] = {x1, y1, x2, y2, i};
+          }
+        
+          mo_algo();
+          for (int i = 1; i <= q; ++i) cout << ans[i] << '\n';
+          return 0;
+        }
+        ```
 
 ## Example 2
 
@@ -118,7 +118,7 @@ Finally, the time complexity of the calculation part is $\Theta(n^2\cdot q^{\fra
 
 First, just like the previous problem, we need to coordinate compress the entire matrix. However, note that in this problem, besides blocking the spatial coordinates, we also need to block the value domain in order to find the answer.
 
-Here, we also need to use parity-based sorting optimization; for details, please refer to [Standard Mo's Algorithm Optimizations](../misc/mo-algo.md#modifications-and-optimizations-of-mos-algorithm).
+Here, we also need to use parity-based sorting optimization; for details, please refer to [Standard Mo's Algorithm Optimizations](../misc/mo-algo.md#optimizations-for-standard-mos-algorithm).
 
 In this problem, the time limit is relatively tight, so pay attention to constant factor optimizations in the code. The calculated optimal block size is generally small; when $n$ and $q$ take their maximum values, the block size is around $11$, so it can be set directly as a constant to save running time.
 

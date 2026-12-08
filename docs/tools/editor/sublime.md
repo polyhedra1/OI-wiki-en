@@ -107,7 +107,7 @@ If you want ST to start in command mode, you can add the following to `Preferenc
 "vintage_start_in_command_mode": true,
 ```
 
-You can also set entering command mode to any key via key bindings (for details, see [Setting Key Bindings](#setting-key-bindings)).
+You can also set entering command mode to any key via key bindings (for details, see [Setting Key Bindings](#setting-keyboard-shortcuts)).
 
 #### Differences from Vi
 

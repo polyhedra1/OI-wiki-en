@@ -35,14 +35,14 @@ The case of odd prime power moduli is relatively simple. In fact, for all cases 
 
 ## Roots of Unity
 
-As a special case of $k$-th roots, this section discusses the concept of $k$-th (primitive) roots of unity. It can be seen as the counterpart of the $k$-th [roots of unity](../complex.md#单位根) in the complex field $\mathbf C$ within the reduced residue system modulo $m$, denoted as $\mathbf Z_m^*$. When the modulus $m$ is appropriate, replacing the complex roots $\omega_k$ with primitive $k$-th roots of unity modulo $m$ can accelerate computations.
+As a special case of $k$-th roots, this section discusses the concept of $k$-th (primitive) roots of unity. It can be seen as the counterpart of the $k$-th [roots of unity](../complex.md#roots-of-unity) in the complex field $\mathbf C$ within the reduced residue system modulo $m$, denoted as $\mathbf Z_m^*$. When the modulus $m$ is appropriate, replacing the complex roots $\omega_k$ with primitive $k$-th roots of unity modulo $m$ can accelerate computations.
 
 Similar to the case of the complex field, we have the following definition:
 
 ???+ abstract "$k$-th Roots of Unity Modulo $m$"
     For a modulus $m$, an element $x$ such that $x^k \equiv 1 \pmod m$ is called a **$k$-th root of unity modulo $m$**. In particular, if $x$ is a $k$-th root of unity modulo $m$ and is not a $k'$-th root of unity modulo $m$ for any $k' < k$, then $x$ is also called a **primitive $k$-th root of unity modulo $m$**.
 
-Comparing this with the [definition of a primitive root](./primitive-root.md#原根), we see that a primitive root $g$ is simply a primitive $\varphi(m)$-th root of unity modulo $m$, where $\varphi(m)$ is the [Euler's totient function](./euler-totient.md).
+Comparing this with the [definition of a primitive root](./primitive-root.md#primitive-root), we see that a primitive root $g$ is simply a primitive $\varphi(m)$-th root of unity modulo $m$, where $\varphi(m)$ is the [Euler's totient function](./euler-totient.md).
 
 When a primitive $k$-th root of unity modulo $m$ exists, its algebraic properties are consistent with those of the primitive complex $k$-th root of unity $\omega_k$, allowing it to replace $\omega_k$ in various computations. For example, applying it in the [Fast Fourier Transform](../poly/fft.md) yields the [Number Theoretic Transform](../poly/ntt.md) over finite fields[^fnnt].
 
@@ -53,41 +53,41 @@ In the complex field, (primitive) roots of unity of any order always exist. Howe
 ???+ note "Properties"
     For a modulus $m$, let $\lambda(m)$ be its [Carmichael function](./primitive-root.md#carmichael-function). Then:
     
-    1.  All integers $a$ coprime to $m$ are primitive $\delta_m(a)$-th roots of unity modulo $m$, where $\delta_m(a)$ is the [order](./primitive-root.md#阶) of $a$ modulo $m$.
+    1.  All integers $a$ coprime to $m$ are primitive $\delta_m(a)$-th roots of unity modulo $m$, where $\delta_m(a)$ is the [order](./primitive-root.md#order) of $a$ modulo $m$.
     2.  If an element $a$ is a $k$-th root of unity modulo $m$, and $k'$ is any multiple of $k$, then $a$ is also a $k'$-th root of unity modulo $m$.
     3.  If an element $a$ is a $k$-th (primitive) root of unity modulo $m$, then the element $a^\ell$ is a $\dfrac{k}{\gcd(k,\ell)}$-th (primitive, respectively) root of unity modulo $m$.
     4.  As $k'$ ranges over the divisors of $k$, the primitive $k'$-th roots of unity modulo $m$ form a partition of the $k$-th roots of unity modulo $m$. Furthermore, for $\ell \perp k$, the mapping $x \mapsto x^\ell$ gives a bijection between the $k$-th roots of unity, and it preserves the aforementioned partition: it maps primitive $k'\mid k$-th roots of unity to primitive $k'$-th roots of unity.
     5.  A primitive $k$-th root of unity modulo $m$ exists if and only if $k \mid \lambda(m)$. In particular, a primitive $\lambda(m)$-th root of unity modulo $m$ always exists, which is called a **$\lambda$-primitive root modulo $m$**.
     6.  An element $a$ is a primitive $k$-th root of unity modulo $m$ if and only if $a^k \equiv 1 \pmod m$ and for every prime factor $p \mid k$, $a^{k/p} \not\equiv 1 \pmod m$.
-
-??? note "Proof"
-    By the definition of order, all integers $a$ coprime to $m$ are primitive $\delta_m(a)$-th roots of unity modulo $m$, where $\delta_m(a)$ is the order of $a$ modulo $m$. Conversely, if $a$ is a $k$-th root of unity modulo $m$, then $\gcd(a^k, m) = 1$, which implies $\gcd(a, m) = 1$. Therefore, $a$ is a (primitive) root of unity modulo $m$ if and only if $a$ is coprime to $m$. This proves Property 1.
     
-    Verifying the definition directly, as long as $k \mid k'$, $a^k \equiv 1 \pmod m$ implies $a^{k'} \equiv 1 \pmod m$, which is Property 2. According to the [properties of order](./primitive-root.md#幂的循环结构), we know that
-    
-    $$
-    \delta_m(a^\ell) = \dfrac{\delta_m(a)}{\gcd(\delta_m(a),\ell)}.
-    $$
-    
-    If $a$ is a primitive $k$-th root of unity modulo $m$, then $\delta_m(a) = k$. Substituting this directly into the above formula shows that $a^\ell$ is a primitive $\dfrac{k}{\gcd(k,\ell)}$-th root of unity modulo $m$. If $a$ is merely a $k$-th root of unity modulo $m$, let it be a primitive $k'$-th root of unity for some $k' \mid k$. Thus $a^\ell$ is a primitive $\dfrac{k'}{\gcd(k',\ell)}$-th root of unity modulo $m$. Since $k' \mid k$, we have
-    
-    $$
-    \dfrac{k'}{\gcd(k',\ell)} \mid \dfrac{k}{\gcd(k,\ell)},
-    $$
-    
-    By Property 2, $a^\ell$ is a $k$-th root of unity modulo $m$. This proves Property 3.
-    
-    For $k' \mid k$, by Property 2, primitive $k'$-th roots of unity modulo $m$ are necessarily $k$-th roots of unity modulo $m$. Conversely, every $k$-th root of unity $a$ modulo $m$ is a primitive $\delta_m(a)$-th root of unity with $\delta_m(a) \mid k$. These sets are pairwise disjoint and thus form a partition. For $\ell \perp k$, we always have $\ell \perp k'$. Hence, for any primitive $k'$-th root of unity $a$ modulo $m$, $a^\ell$ is also a primitive $k'$-th root of unity modulo $m$. Taking $\ell' = \ell^{-1} \bmod k$, one can verify that $x \mapsto x^\ell$ and $x \mapsto x^{\ell'}$ are inverse mappings of each other, making $x \mapsto x^\ell$ a bijection. This proves Property 4.
-    
-    By the properties of the Carmichael function, a primitive $\lambda(m)$-th root of unity modulo $m$ always exists. Let it be $a$, so $\delta_m(a) = \lambda(m)$. For $k \mid \lambda(m)$, let $k' = \dfrac{\lambda(m)}{k}$. We always have
-    
-    $$
-    \delta_m(a^{k'}) = \dfrac{\lambda(m)}{\gcd(\lambda(m),k')} = \dfrac{\lambda(m)}{k'} = k.
-    $$
-    
-    Therefore, $a^{k'}$ is a primitive $k$-th root of unity. By the definition of the Carmichael function, the orders of all $x \perp m$ divide $\lambda(m)$. This gives Property 5.
-    
-    By almost repeating the proof of the [primitivity test theorem](./primitive-root.md#原根判定定理), we obtain Property 6. This test effectively verifies whether $\delta_m(a) = k$.
+    ??? note "Proof"
+        By the definition of order, all integers $a$ coprime to $m$ are primitive $\delta_m(a)$-th roots of unity modulo $m$, where $\delta_m(a)$ is the order of $a$ modulo $m$. Conversely, if $a$ is a $k$-th root of unity modulo $m$, then $\gcd(a^k, m) = 1$, which implies $\gcd(a, m) = 1$. Therefore, $a$ is a (primitive) root of unity modulo $m$ if and only if $a$ is coprime to $m$. This proves Property 1.
+        
+        Verifying the definition directly, as long as $k \mid k'$, $a^k \equiv 1 \pmod m$ implies $a^{k'} \equiv 1 \pmod m$, which is Property 2. According to the [properties of order](./primitive-root.md#cyclic-structure-of-powers), we know that
+        
+        $$
+        \delta_m(a^\ell) = \dfrac{\delta_m(a)}{\gcd(\delta_m(a),\ell)}.
+        $$
+        
+        If $a$ is a primitive $k$-th root of unity modulo $m$, then $\delta_m(a) = k$. Substituting this directly into the above formula shows that $a^\ell$ is a primitive $\dfrac{k}{\gcd(k,\ell)}$-th root of unity modulo $m$. If $a$ is merely a $k$-th root of unity modulo $m$, let it be a primitive $k'$-th root of unity for some $k' \mid k$. Thus $a^\ell$ is a primitive $\dfrac{k'}{\gcd(k',\ell)}$-th root of unity modulo $m$. Since $k' \mid k$, we have
+        
+        $$
+        \dfrac{k'}{\gcd(k',\ell)} \mid \dfrac{k}{\gcd(k,\ell)},
+        $$
+        
+        By Property 2, $a^\ell$ is a $k$-th root of unity modulo $m$. This proves Property 3.
+        
+        For $k' \mid k$, by Property 2, primitive $k'$-th roots of unity modulo $m$ are necessarily $k$-th roots of unity modulo $m$. Conversely, every $k$-th root of unity $a$ modulo $m$ is a primitive $\delta_m(a)$-th root of unity with $\delta_m(a) \mid k$. These sets are pairwise disjoint and thus form a partition. For $\ell \perp k$, we always have $\ell \perp k'$. Hence, for any primitive $k'$-th root of unity $a$ modulo $m$, $a^\ell$ is also a primitive $k'$-th root of unity modulo $m$. Taking $\ell' = \ell^{-1} \bmod k$, one can verify that $x \mapsto x^\ell$ and $x \mapsto x^{\ell'}$ are inverse mappings of each other, making $x \mapsto x^\ell$ a bijection. This proves Property 4.
+        
+        By the properties of the Carmichael function, a primitive $\lambda(m)$-th root of unity modulo $m$ always exists. Let it be $a$, so $\delta_m(a) = \lambda(m)$. For $k \mid \lambda(m)$, let $k' = \dfrac{\lambda(m)}{k}$. We always have
+        
+        $$
+        \delta_m(a^{k'}) = \dfrac{\lambda(m)}{\gcd(\lambda(m),k')} = \dfrac{\lambda(m)}{k'} = k.
+        $$
+        
+        Therefore, $a^{k'}$ is a primitive $k$-th root of unity. By the definition of the Carmichael function, the orders of all $x \perp m$ divide $\lambda(m)$. This gives Property 5.
+        
+        By almost repeating the proof of the [primitivity test theorem](./primitive-root.md#primitive-root-primality-test), we obtain Property 6. This test effectively verifies whether $\delta_m(a) = k$.
 
 From these properties, it can be seen that compared to the case where primitive roots exist, the $\lambda$-primitive root modulo $m$ plays a similar foundational role. Unlike primitive roots, the powers of a $\lambda$-primitive root cannot be used to generate all roots of unity modulo $m$. Nonetheless, since the density of $\lambda$-primitive roots is not low[^lambda-density], if one indeed needs to find a primitive $k$-th root of unity, one can first find a $\lambda$-primitive root using randomized methods, and then obtain a primitive $k$-th root of unity by exponentiation.
 
@@ -95,9 +95,9 @@ If a $k$-th root of $a$ modulo $m$ is known, all $k$-th roots of $a$ modulo $m$ 
 
 ???+ note "Theorem"
     Let $x$ be a $k$-th root of $a$ modulo $m$. As $r$ ranges over all $k$-th roots of unity modulo $m$, $xr$ ranges over all $k$-th roots of $a$ modulo $m$.
-
-??? note "Proof"
-    For any two $k$-th roots $x, y$ of $a$ modulo $m$, let $r = x^{-1}y \bmod m$. Then $r$ satisfies $r^k \equiv 1 \pmod m$, meaning $r$ is a $k$-th root of unity modulo $m$. Conversely, as long as $r$ is a $k$-th root of unity modulo $m$, we have $(xr)^k = x^k r^k \equiv a \pmod m$, which means $xr$ is a $k$-th root of $a$ modulo $m$.
+    
+    ??? note "Proof"
+        For any two $k$-th roots $x, y$ of $a$ modulo $m$, let $r = x^{-1}y \bmod m$. Then $r$ satisfies $r^k \equiv 1 \pmod m$, meaning $r$ is a $k$-th root of unity modulo $m$. Conversely, as long as $r$ is a $k$-th root of unity modulo $m$, we have $(xr)^k = x^k r^k \equiv a \pmod m$, which means $xr$ is a $k$-th root of $a$ modulo $m$.
 
 Using $k$-th roots of unity to generate all $k$-th roots is analogous to using the solutions of a homogeneous linear system to generate the general solution of a non-homogeneous linear system.
 
@@ -105,35 +105,35 @@ The preceding discussion applies to the general case. When primitive roots exist
 
 ???+ note "Theorem"
     For a modulus $m$, suppose a primitive root modulo $m$ exists, and let $a$ be a primitive $k$-th root of unity modulo $m$. Then $b$ is a $k$-th root of unity modulo $m$ if and only if it can be expressed as a power of $a$.
+    
+    ??? note "Proof"
+        Let $g$ be a primitive root modulo $m$. Then all elements coprime to $m$ can be expressed as powers of $g$. Let $a$ be a primitive $k$-th root of unity modulo $m$, which is equivalent to saying
+        
+        $$
+        \delta_m(a) = \delta_m(g^{\operatorname{ind}_ga}) = \dfrac{\varphi(m)}{\gcd(\varphi(m),\operatorname{ind}_ga)} = k.
+        $$
+        
+        Similarly, $b$ is a $k$-th root of unity modulo $m$ if and only if
+        
+        $$
+        \delta_m(b) = \delta_m(g^{\operatorname{ind}_gb}) = \dfrac{\varphi(m)}{\gcd(\varphi(m),\operatorname{ind}_gb)} = k' \mid k.
+        $$
+        
+        Therefore, we have
+        
+        $$
+        \gcd(\varphi(m),\operatorname{ind}_ga) \mid \gcd(\varphi(m),\operatorname{ind}_gb)\mid \operatorname{ind}_gb.
+        $$
+        
+        According to the [analysis](./linear-equation.md) of linear congruences, this condition is equivalent to the equation
+        
+        $$
+        (\operatorname{ind}_ga) x \equiv \operatorname{ind}_gb \pmod{\varphi(m)}
+        $$
+        
+        having a solution. Exponentiating $g$ with this condition yields $a^x \equiv b \pmod m$, meaning $b$ can be expressed as a power of $a$.
 
-??? note "Proof"
-    Let $g$ be a primitive root modulo $m$. Then all elements coprime to $m$ can be expressed as powers of $g$. Let $a$ be a primitive $k$-th root of unity modulo $m$, which is equivalent to saying
-    
-    $$
-    \delta_m(a) = \delta_m(g^{\operatorname{ind}_ga}) = \dfrac{\varphi(m)}{\gcd(\varphi(m),\operatorname{ind}_ga)} = k.
-    $$
-    
-    Similarly, $b$ is a $k$-th root of unity modulo $m$ if and only if
-    
-    $$
-    \delta_m(b) = \delta_m(g^{\operatorname{ind}_gb}) = \dfrac{\varphi(m)}{\gcd(\varphi(m),\operatorname{ind}_gb)} = k' \mid k.
-    $$
-    
-    Therefore, we have
-    
-    $$
-    \gcd(\varphi(m),\operatorname{ind}_ga) \mid \gcd(\varphi(m),\operatorname{ind}_gb)\mid \operatorname{ind}_gb.
-    $$
-    
-    According to the [analysis](./linear-equation.md) of linear congruences, this condition is equivalent to the equation
-    
-    $$
-    (\operatorname{ind}_ga) x \equiv \operatorname{ind}_gb \pmod{\varphi(m)}
-    $$
-    
-    having a solution. Exponentiating $g$ with this condition yields $a^x \equiv b \pmod m$, meaning $b$ can be expressed as a power of $a$.
-
-This theorem shows that when primitive roots exist, all $k$-th roots of unity exhibit the structure of a [cyclic group](../algebra/group-theory.md#循环群), and the primitive $k$-th roots of unity are the generators of this cyclic group. As we will see shortly, the Tonelli-Shanks algorithm exploits this fact to accelerate the discrete logarithm part of square root computations.
+This theorem shows that when primitive roots exist, all $k$-th roots of unity exhibit the structure of a [cyclic group](../algebra/group-theory.md#cyclic-groups), and the primitive $k$-th roots of unity are the generators of this cyclic group. As we will see shortly, the Tonelli-Shanks algorithm exploits this fact to accelerate the discrete logarithm part of square root computations.
 
 ## Extracting Roots Modulo $
 
@@ -834,4 +834,4 @@ The reference implementation for finding all $k$-th roots under any modulus is a
 
 [^fnnt]: In fact, the modulus $m$ does not necessarily have to be a prime. As long as $a$ is a $k=2^e$-th primitive root of unity modulo $m$, it can be used for the Fast Number Theoretic Transform modulo $m$. However, because the $2^e$ typically needed is relatively large, this implies that every prime factor in the modulus $m$ is of the form $c2^e+1$. Consequently, individual prime factors are large, and the modulus $m$ is usually even larger. Thus, the general modulus case is not as commonly used as the prime modulus case.
 
-[^lambda-density]: According to the [conclusions regarding the number of primitive roots](./primitive-root.md#原根个数), the number of $\lambda$-primitive roots is precisely $\varphi(\lambda(m))$, where $\varphi(\cdot)$ and $\lambda(\cdot)$ are Euler's totient function and Carmichael's function, respectively. Since for almost all integers $m$, we have $\lambda(m)/m = \exp(-(1+o(1))\log\log m\log\log\log m)$, and there exists $C > 0$ such that for integers $m > 2$, $\varphi(m)/m \ge C / \log\log m$, it follows that for almost all integers $m$, $\varphi(\lambda(m))/m = \exp(-(1+o(1))\log\log m\log\log\log m)$. Here, the $o(1)$ term
+[^lambda-density]: According to the [conclusions regarding the number of primitive roots](./primitive-root.md#number-of-primitive-roots), the number of $\lambda$-primitive roots is precisely $\varphi(\lambda(m))$, where $\varphi(\cdot)$ and $\lambda(\cdot)$ are Euler's totient function and Carmichael's function, respectively. Since for almost all integers $m$, we have $\lambda(m)/m = \exp(-(1+o(1))\log\log m\log\log\log m)$, and there exists $C > 0$ such that for integers $m > 2$, $\varphi(m)/m \ge C / \log\log m$, it follows that for almost all integers $m$, $\varphi(\lambda(m))/m = \exp(-(1+o(1))\log\log m\log\log\log m)$. Here, the $o(1)$ term

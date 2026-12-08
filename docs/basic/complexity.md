@@ -126,7 +126,7 @@ If the input values $n$ and $m$ are taken as the data scale, the time complexity
 
 ### DFS
 
-When performing a [DFS](../graph/dfs.md) on a [connected graph](../graph/concept.md#connectedness) with $n$ vertices and $m$ edges stored using an adjacency list, since each node and each edge is visited only a constant number of times, the complexity is $\Theta(n+m)$.
+When performing a [DFS](../graph/dfs.md) on a [connected graph](../graph/concept.md#connectivity) with $n$ vertices and $m$ edges stored using an adjacency list, since each node and each edge is visited only a constant number of times, the complexity is $\Theta(n+m)$.
 
 ## What Quantities are Constants?
 

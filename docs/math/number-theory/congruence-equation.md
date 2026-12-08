@@ -141,7 +141,7 @@ Let $p\in\mathbf{P}$, and $f(x)=\sum_{i=0}^na_ix^i$ be a polynomial with integer
     For a prime $p$:
     
     -   $(\forall x\in\mathbf{Z}),~~x^{p-1}-1 \equiv \prod_{i=1}^{p-1}(x-i)\pmod p$.
-    -   ([Wilson's Theorem](./factorial.md#wilson-定理)) $(p-1)! \equiv -1 \pmod p$.
+    -   ([Wilson's Theorem](./factorial.md#wilsons-theorem)) $(p-1)! \equiv -1 \pmod p$.
 
 ???+ note "Theorem 3 (Lagrange's Theorem)"
     Equation $(6)$ has at most $n$ distinct solutions.

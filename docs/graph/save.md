@@ -108,7 +108,7 @@ Space complexity: $O(m)$.
 
 Since edge lists have low traversal efficiency, they are generally not used for graph traversal.
 
-In [Kruskal's Algorithm](./mst.md#kruskal-algorithm), edges need to be sorted by their weights, making edge lists necessary.
+In [Kruskal's Algorithm](./mst.md#kruskals-algorithm), edges need to be sorted by their weights, making edge lists necessary.
 
 Some problems require building multiple graphs (such as the original graph and its transpose graph). You can either use multiple data structures to store each graph separately, or store all edges directly and build the graphs from them when needed.
 

@@ -49,10 +49,10 @@ The functional programming language Haskell provides a functional implementation
 
 ???+ note "[POJ 1738 An old Stone Game](http://poj.org/problem?id=1738)"
     There is an old stone game. At the beginning of the game, a player arranges $n$ ($1 \leq n \leq 50000$) piles of stones in a row. The goal is to merge the stones into a single pile following these rules: in each step of the game, a player can merge two adjacent piles into a new pile. The score is the total number of stones in the new pile. Please calculate the minimum possible total score.
-
-??? note "Solution"
-    Stone merging is a classic problem. Generally, we can solve it using interval DP. However, when the data scale is large—such as $n$ up to $50000$ in this problem—using the Garsia–Wachs algorithm is much more efficient: First, initialize an array $\mathit{num}$ of size $n$, where $\mathit{num}[0] = \mathit{num}[n+1] = \infty$. Second, in each step, find the smallest $i$ such that $\mathit{num}[i-1] \leq \mathit{num}[i+1]$, and merge $\mathit{num}[i-1]$ and $\mathit{num}[i]$ into $\mathit{temp}$; then find the largest preceding $j$ such that $\mathit{num}[j] > \mathit{temp}$, and move $\mathit{temp}$ right after $j$. Repeat this step until only $1$ pile remains.
-    Regarding the requirement that only adjacent stone piles can be merged: since $\mathit{num}[j]\geq \mathit{num}[i-1] + \mathit{num}[i]$, we can view $\mathit{num}[j+1]$ through $\mathit{num}[i-2]$ as a unified $\mathit{num}[mid]$ block, meaning they must be merged first. Therefore, the problem requirements are not violated.
+    
+    ??? note "Solution"
+        Stone merging is a classic problem. Generally, we can solve it using interval DP. However, when the data scale is large—such as $n$ up to $50000$ in this problem—using the Garsia–Wachs algorithm is much more efficient: First, initialize an array $\mathit{num}$ of size $n$, where $\mathit{num}[0] = \mathit{num}[n+1] = \infty$. Second, in each step, find the smallest $i$ such that $\mathit{num}[i-1] \leq \mathit{num}[i+1]$, and merge $\mathit{num}[i-1]$ and $\mathit{num}[i]$ into $\mathit{temp}$; then find the largest preceding $j$ such that $\mathit{num}[j] > \mathit{temp}$, and move $\mathit{temp}$ right after $j$. Repeat this step until only $1$ pile remains.
+        Regarding the requirement that only adjacent stone piles can be merged: since $\mathit{num}[j]\geq \mathit{num}[i-1] + \mathit{num}[i]$, we can view $\mathit{num}[j+1]$ through $\mathit{num}[i-2]$ as a unified $\mathit{num}[mid]$ block, meaning they must be merged first. Therefore, the problem requirements are not violated.
 
 ???+ note "[ATCODER N-Slimes](https://atcoder.jp/contests/dp/tasks/dp_n)"
     $N$ slimes are lined up in a row. Initially, the size of the $i$-th slime from the left is $a_{i}$. Taro tries to combine all the slimes into a single larger slime. He repeatedly performs the following operation until only one slime remains:

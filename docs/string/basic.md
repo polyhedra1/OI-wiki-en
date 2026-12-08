@@ -4,7 +4,7 @@ author: Ir1d, ouuan, qinggniq, i-Yirannn, minghu6
 
 ### Character Set
 
-A **character set** $\Sigma$ is a set equipped with a [total order](../math/order-theory.md#partially-ordered-set) relation. That is, any two distinct elements $\alpha$ and $\beta$ in $\Sigma$ can be compared, and either $\alpha<\beta$ or $\beta<\alpha$ holds. Elements in the character set $\Sigma$ are called characters.
+A **character set** $\Sigma$ is a set equipped with a [total order](../math/order-theory.md#posets) relation. That is, any two distinct elements $\alpha$ and $\beta$ in $\Sigma$ can be compared, and either $\alpha<\beta$ or $\beta<\alpha$ holds. Elements in the character set $\Sigma$ are called characters.
 
 ### String
 

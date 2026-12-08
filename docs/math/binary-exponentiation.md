@@ -192,7 +192,7 @@ The second implementation method is non-recursive. It accumulates the power corr
 
 ???+ warning "Note"
     - The modulus is usually greater than 1. In very special cases where the modulus $p$ might be 1, the case $b=0$ needs special consideration.
-    - When the exponent is very large, use the [Extended Euler Theorem](./number-theory/fermat.md#extended-euler-theorem) to reduce the exponent before calculation.
+    - When the exponent is very large, use the [Extended Euler Theorem](./number-theory/fermat.md#extended-eulers-theorem) to reduce the exponent before calculation.
 
 ### Calculating Fibonacci Numbers
 
@@ -318,7 +318,7 @@ When the base $a$ is fixed, we can use the [Square Root Decomposition](../ds/dec
 
 Assuming the range of the exponent $b$ is $[0, n]$, the block size $s$ is often chosen as $\sqrt{n}$ or a power of 2 close to it. Choosing $\sqrt{n}$ yields an optimal preprocessing complexity of $O(\sqrt{n})$, while choosing a power of 2 allows for bitwise operations to simplify calculations.
 
-Specifically, for power calculations modulo $m$, a fixed base $a$ implies that the modulus $m$ must also be the same. Due to the [Extended Euler Theorem](./number-theory/fermat.md#extended-euler-theorem), for any modulus $m$, the upper bound for the precomputed exponent range is $n = 2\varphi(m)$; for a prime modulus $p$, the upper bound is $n = p - 1$. In both cases, the preprocessing complexity is $O(\sqrt{m})$.
+Specifically, for power calculations modulo $m$, a fixed base $a$ implies that the modulus $m$ must also be the same. Due to the [Extended Euler Theorem](./number-theory/fermat.md#extended-eulers-theorem), for any modulus $m$, the upper bound for the precomputed exponent range is $n = 2\varphi(m)$; for a prime modulus $p$, the upper bound is $n = p - 1$. In both cases, the preprocessing complexity is $O(\sqrt{m})$.
 
 ???+ example "Reference Code"
     ```cpp

@@ -376,7 +376,7 @@ f_n &= \sum_{j = 0}^{n}\sum_{i = j}^{n}\binom{n}{i}\binom{i}{j} (-1)^{n-i}f_j \\
 \end{aligned}
 $$
 
-Using formula (11) from ["Properties of Combination Counts | Binomial Corollaries"](#组合数性质--二项式推论):
+Using formula (11) from ["Properties of Combination Counts | Binomial Corollaries"](#properties-of-combination-counts-binomial-corollaries):
 
 $$
 \begin{aligned}
@@ -391,7 +391,7 @@ $$
 f_n = \sum_{j = 0}^{n}\binom{n}{j}f_j\sum_{k = 0}^{n - j}\binom{n - j}{k} (-1)^{n-j-k}1^{k}
 $$
 
-Using formula (5) from ["Properties of Combination Counts | Binomial Corollaries"](#组合数性质--二项式推论):
+Using formula (5) from ["Properties of Combination Counts | Binomial Corollaries"](#properties-of-combination-counts-binomial-corollaries):
 
 $$
 f_n = \sum_{j = 0}^{n}\binom{n}{j}f_j[n = j] = f_n

@@ -195,8 +195,8 @@ $$
 where $O(n \log n)$ is the complexity of sorting, and $O(n f(n))$ is the complexity of checking independence one by one.
 
 ???+ note "Note"
- - In graphic matroids, [Disjoint Set Union (DSU)](../ds/dsu.md) can be used to efficiently detect if a cycle is formed, making $f(n)$ close to constant time.
- - In linear matroids, independence testing usually involves matrix operations, the complexity of which depends on the specific implementation.
+    - In graphic matroids, [Disjoint Set Union (DSU)](../ds/dsu.md) can be used to efficiently detect if a cycle is formed, making $f(n)$ close to constant time.
+    - In linear matroids, independence testing usually involves matrix operations, the complexity of which depends on the specific implementation.
 
 **Proof of Correctness**:
 
@@ -234,7 +234,7 @@ To formalize the Minimum Spanning Tree problem as a matroid problem, we can cons
 
 **Greedy Algorithm**:
 
-Within the framework of graphic matroids, [Kruskal's Algorithm](../graph/mst.md#kruskal-算法) is a typical greedy algorithm based on matroid theory that can be used to construct a Minimum Spanning Tree. Although [Prim's Algorithm](../graph/mst.md#prim-算法) is also an effective greedy algorithm that can find a Minimum Spanning Tree, it does not strictly rely on the greedy property of matroids. Therefore, in the discussion of matroid theory, Kruskal's algorithm is the primary instance of a greedy algorithm.
+Within the framework of graphic matroids, [Kruskal's Algorithm](../graph/mst.md#kruskals-algorithm) is a typical greedy algorithm based on matroid theory that can be used to construct a Minimum Spanning Tree. Although [Prim's Algorithm](../graph/mst.md#prims-algorithm) is also an effective greedy algorithm that can find a Minimum Spanning Tree, it does not strictly rely on the greedy property of matroids. Therefore, in the discussion of matroid theory, Kruskal's algorithm is the primary instance of a greedy algorithm.
 
 - **Kruskal's Algorithm**:
  1. **Edge Sorting**: Sort all edges by weight in ascending order.
@@ -306,7 +306,7 @@ Given an undirected graph $G = (V, E)$, each edge $e \in E$ has a weight $w(e)$.
 - Template problem: [Luogu P3366 [Template] Minimum Spanning Tree](https://www.luogu.com.cn/problem/P3366).
 
 ??? note "Solution Approach"
- Use Kruskal's algorithm: sort all edges by weight in non-decreasing order, then greedily select edges. If adding an edge does not form a cycle, include it in the spanning tree. The resulting spanning tree is the Minimum Spanning Tree.
+    Use Kruskal's algorithm: sort all edges by weight in non-decreasing order, then greedily select edges. If adding an edge does not form a cycle, include it in the spanning tree. The resulting spanning tree is the Minimum Spanning Tree.
 
 **Colorful Graph**:
 
@@ -316,11 +316,11 @@ Given an undirected graph $G = (V, E)$ where each edge has a color attribute, fi
 2. The number of edges of each color does not exceed $k$ (where $k$ is a given positive integer).
 
 ??? note "Solution Approach"
- 1. **Matroid Modeling**:
- 
- - **Graphic Matroid ($M_1$)**: Defined by all edge sets that do not form a cycle; the independent set family $\mathcal{I}_1$ contains all edge sets that are acyclic.
- - **Partition Matroid ($M_2$)**: Defined by edge sets where the number of edges of each color does not exceed $k$; the independent set family $\mathcal{I}_2$ contains all edge sets satisfying the color count constraint $\leq k$.
- 2. **Solving Matroid Intersection**: By solving $M = M_1 \cap M_2$, find the largest edge set that is both acyclic and satisfies the color count constraints.
+    1. **Matroid Modeling**:
+    
+    - **Graphic Matroid ($M_1$)**: Defined by all edge sets that do not form a cycle; the independent set family $\mathcal{I}_1$ contains all edge sets that are acyclic.
+    - **Partition Matroid ($M_2$)**: Defined by edge sets where the number of edges of each color does not exceed $k$; the independent set family $\mathcal{I}_2$ contains all edge sets satisfying the color count constraint $\leq k$.
+    2. **Solving Matroid Intersection**: By solving $M = M_1 \cap M_2$, find the largest edge set that is both acyclic and satisfies the color count constraints.
 
 **Constrained Resource Allocation Problem**:
 
@@ -329,11 +329,11 @@ In a resource allocation problem, there is a set of resources $R = \{r_1, r_2, \
 **Goal**: Find a resource allocation scheme that satisfies all project requirements without exceeding resource supplies.
 
 ??? note "Solution Approach"
- 1. **Matroid Modeling**:
- 
- - **Demand Matroid ($M_1$)**: Defined by allocation schemes that satisfy the resource requirements of each project; the independent set family $\mathcal{I}_1$ contains all resource allocation sets that meet project demands.
- - **Supply Matroid ($M_2$)**: Defined by allocation schemes that do not exceed the supply of each resource; the independent set family $\mathcal{I}_2$ contains all resource allocation sets that satisfy the resource supply limits.
- 2. **Solving Matroid Intersection**: By solving $M = M_1 \cap M_2$, find a resource allocation scheme that both satisfies all project requirements and stays within resource supply limits.
+    1. **Matroid Modeling**:
+    
+    - **Demand Matroid ($M_1$)**: Defined by allocation schemes that satisfy the resource requirements of each project; the independent set family $\mathcal{I}_1$ contains all resource allocation sets that meet project demands.
+    - **Supply Matroid ($M_2$)**: Defined by allocation schemes that do not exceed the supply of each resource; the independent set family $\mathcal{I}_2$ contains all resource allocation sets that satisfy the resource supply limits.
+    2. **Solving Matroid Intersection**: By solving $M = M_1 \cap M_2$, find a resource allocation scheme that both satisfies all project requirements and stays within resource supply limits.
 
 ## References and Notes
 

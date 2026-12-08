@@ -275,7 +275,7 @@ Using the above conclusions, we can obtain a fast method to calculate the Pisano
     }
     ```
 
-The period obtained this way might only be a multiple of the Pisano period. To obtain the exact Pisano period, one can further examine the factors of this period; alternatively, it can be calculated directly using the [BSGS algorithm](../number-theory/discrete-logarithm.md#baby-step-giant-step) in $O(\sqrt{m})$ time complexity.
+The period obtained this way might only be a multiple of the Pisano period. To obtain the exact Pisano period, one can further examine the factors of this period; alternatively, it can be calculated directly using the [BSGS algorithm](../number-theory/discrete-logarithm.md#baby-step-giant-step-algorithm) in $O(\sqrt{m})$ time complexity.
 
 ### Proof
 
@@ -289,7 +289,7 @@ $$
 A^k = \begin{pmatrix} 1&1\\1&0 \end{pmatrix}^k \equiv I \pmod{m}.
 $$
 
-That is, it is actually the [order](../algebra/group-theory.md#阶) of the matrix $A$ modulo $m$[^mod-m].
+That is, it is actually the [order](../algebra/group-theory.md#order) of the matrix $A$ modulo $m$[^mod-m].
 
 For the case of prime power moduli $m=p^e$, one can relate it to the corresponding prime modulus case through a classic lifting argument. Let $k=\pi(p^e)$; then there exists a $2 \times 2$ matrix $\Lambda$ such that
 
@@ -297,13 +297,13 @@ $$
 A^k = p^e\Lambda + I 
 $$
 
-holds. Thus, by the [Binomial Theorem](./combination.md#二项式定理), we have
+holds. Thus, by the [Binomial Theorem](./combination.md#binomial-theorem), we have
 
 $$
 A^{kp} = (p^e\Lambda + I)^p = I + \sum_{i=1}^p\binom{p}{i}(p^e\Lambda)^i \equiv I\pmod{p^{e+1}}. 
 $$
 
-Therefore, by the [properties of order](../number-theory/primitive-root.md#幂的循环结构), we have $\pi(p^{e+1})\mid kp = p\pi(p^e)$. By induction on $e$, it follows that $\pi(p^e)\mid p^{e-1}\pi(p)$ always holds.
+Therefore, by the [properties of order](../number-theory/primitive-root.md#cyclic-structure-of-powers), we have $\pi(p^{e+1})\mid kp = p\pi(p^e)$. By induction on $e$, it follows that $\pi(p^e)\mid p^{e-1}\pi(p)$ always holds.
 
 For the case of prime modulus $p$, this article discusses two methods of proof.
 
@@ -331,7 +331,7 @@ For the case of prime modulus $p$, this article discusses two methods of proof.
         \end{aligned}
         $$
     
-        In the simplification process, we use the following conclusions: by [Lucas's Theorem](../number-theory/lucas.md), for $0 < k < p$, $\dbinom{p}{k}\equiv 0\pmod{p}$, and for $1 < k < p$, $\dbinom{p+1}{k}\equiv 0\pmod{p}$; by [Fermat's Little Theorem](../number-theory/fermat.md#费马小定理), $2^{p-1}\equiv 5^{p-1}\equiv 1\pmod{p}$; for $p\equiv 1,4\pmod{5}$, $p$ is a quadratic residue modulo $5$, and using the [Law of Quadratic Reciprocity](../number-theory/quad-residue.md#二次互反律), $5$ is a quadratic residue modulo $p$, so $5^{(p-1)/2} \equiv 1\pmod{p}$. Thus, $(F_p,F_{p+1}) \equiv (F_1,F_2) \pmod{p}$, so $(p-1)$ is a period modulo $p$. Therefore, $\pi(p)\mid(p-1)$.
+        In the simplification process, we use the following conclusions: by [Lucas's Theorem](../number-theory/lucas.md), for $0 < k < p$, $\dbinom{p}{k}\equiv 0\pmod{p}$, and for $1 < k < p$, $\dbinom{p+1}{k}\equiv 0\pmod{p}$; by [Fermat's Little Theorem](../number-theory/fermat.md#fermats-little-theorem), $2^{p-1}\equiv 5^{p-1}\equiv 1\pmod{p}$; for $p\equiv 1,4\pmod{5}$, $p$ is a quadratic residue modulo $5$, and using the [Law of Quadratic Reciprocity](../number-theory/quad-residue.md#quadratic-reciprocity-law), $5$ is a quadratic residue modulo $p$, so $5^{(p-1)/2} \equiv 1\pmod{p}$. Thus, $(F_p,F_{p+1}) \equiv (F_1,F_2) \pmod{p}$, so $(p-1)$ is a period modulo $p$. Therefore, $\pi(p)\mid(p-1)$.
     -   If $p\equiv 2,3\pmod{5}$, then
     
         $$
@@ -346,7 +346,7 @@ For the case of prime modulus $p$, this article discusses two methods of proof.
     This completes the proof. The limitation of this method is that it relies heavily on the closed-form formula of the Fibonacci sequence, making it difficult to generalize directly to the general case.
 
 === "Using Field Extensions"
-    Another proof method is to attempt to calculate the order of the matrix $A=\begin{pmatrix}1&1\\1&0\end{pmatrix}$ directly. Its [characteristic polynomial](../linear-algebra/char-poly.md) is $f(x) = x^2-x-1$, with discriminant $\Delta = 5$. For the modulus $p=5$, $\Delta\equiv 0\pmod{5}$, the matrix $A$ has two identical eigenvalues $\lambda=3$ and is not diagonalizable, requiring separate calculation. For moduli $p\equiv 1,4\pmod{5}$, by the Law of Quadratic Reciprocity, the discriminant $\Delta=5$ is a quadratic residue modulo $p$, so the matrix $A$ has two distinct eigenvalues $\lambda_1\neq\lambda_2$ in the field $\mathbf F_p$. The order of matrix $A$ is $\operatorname{lcm}(\operatorname{ord}(\lambda_1),\operatorname{ord}(\lambda_2))$, which must divide $|\mathbf F_p^\times|=p-1$. For moduli $p\equiv 2,3\pmod{5}$, by the Law of Quadratic Reciprocity, the discriminant $\Delta=5$ is a quadratic non-residue modulo $p$, so the matrix $A$ has no eigenvalues in $\mathbf F_p$, but has two distinct eigenvalues $\lambda_1\neq\lambda_2$ in the [extension field](../algebra/field-theory.md#域的扩张) $\mathbf F_p[\sqrt{5}]$. Since the Frobenius endomorphism $x\mapsto x^p$ swaps the two roots, we have $\lambda_2=\lambda_1^p$, so $\lambda_1^{p+1}=\lambda_2^{p+1}=\lambda_1\lambda_2=-1$, which implies $\lambda_1^{2(p+1)}=\lambda_2^{2(p+1)}=1$. Thus, the order of matrix $A$ is $\operatorname{lcm}(\operatorname{ord}(\lambda_1),\operatorname{ord}(\lambda_2))$, which must divide $2(p+1)$. This yields the same conclusion as the previous method.
+    Another proof method is to attempt to calculate the order of the matrix $A=\begin{pmatrix}1&1\\1&0\end{pmatrix}$ directly. Its [characteristic polynomial](../linear-algebra/char-poly.md) is $f(x) = x^2-x-1$, with discriminant $\Delta = 5$. For the modulus $p=5$, $\Delta\equiv 0\pmod{5}$, the matrix $A$ has two identical eigenvalues $\lambda=3$ and is not diagonalizable, requiring separate calculation. For moduli $p\equiv 1,4\pmod{5}$, by the Law of Quadratic Reciprocity, the discriminant $\Delta=5$ is a quadratic residue modulo $p$, so the matrix $A$ has two distinct eigenvalues $\lambda_1\neq\lambda_2$ in the field $\mathbf F_p$. The order of matrix $A$ is $\operatorname{lcm}(\operatorname{ord}(\lambda_1),\operatorname{ord}(\lambda_2))$, which must divide $|\mathbf F_p^\times|=p-1$. For moduli $p\equiv 2,3\pmod{5}$, by the Law of Quadratic Reciprocity, the discriminant $\Delta=5$ is a quadratic non-residue modulo $p$, so the matrix $A$ has no eigenvalues in $\mathbf F_p$, but has two distinct eigenvalues $\lambda_1\neq\lambda_2$ in the [extension field](../algebra/field-theory.md#field-extensions) $\mathbf F_p[\sqrt{5}]$. Since the Frobenius endomorphism $x\mapsto x^p$ swaps the two roots, we have $\lambda_2=\lambda_1^p$, so $\lambda_1^{p+1}=\lambda_2^{p+1}=\lambda_1\lambda_2=-1$, which implies $\lambda_1^{2(p+1)}=\lambda_2^{2(p+1)}=1$. Thus, the order of matrix $A$ is $\operatorname{lcm}(\operatorname{ord}(\lambda_1),\operatorname{ord}(\lambda_2))$, which must divide $2(p+1)$. This yields the same conclusion as the previous method.
 
 In summary, for different cases, we have:
 

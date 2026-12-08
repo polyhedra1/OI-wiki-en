@@ -3,14 +3,14 @@ In mathematical logic, Boolean algebra is a branch of algebra. In elementary alg
 ## Boolean Functions
 
 ???+ abstract "Definition"
- A **Boolean function** is a function of the form $f:\mathbf{B}^k\to \mathbf{B}$, where $\mathbf{B}=\{0,1\}$ is the **Boolean domain**, and the non-negative integer $k$ is the **arity** of the Boolean function. A Boolean function with $k=1$ is a unary function, and so on. When $k=0$, we consider the function to degenerate into a constant in $\mathbf{B}$.
+    A **Boolean function** is a function of the form $f:\mathbf{B}^k\to \mathbf{B}$, where $\mathbf{B}=\{0,1\}$ is the **Boolean domain**, and the non-negative integer $k$ is the **arity** of the Boolean function. A Boolean function with $k=1$ is a unary function, and so on. When $k=0$, we consider the function to degenerate into a constant in $\mathbf{B}$.
 
 We generally only study unary and binary Boolean functions. Unless otherwise specified, the Boolean functions discussed below are limited to these two types.
 
 In addition to the general functional representation, we can also represent Boolean functions using **truth tables**, **logic gates**, and [Venn diagrams](https://en.wikipedia.org/wiki/Venn_diagram).
 
 ???+ abstract "Truth Table"
- For a Boolean function, we enumerate all possible inputs and list the inputs and their corresponding outputs in a table; this table is called a truth table.
+    For a Boolean function, we enumerate all possible inputs and list the inputs and their corresponding outputs in a table; this table is called a truth table.
 
 An $n$-ary Boolean function can also be represented by a **propositional formula** containing $n$ variables. Propositional formulas $p$ and $q$ are **logically equivalent** if and only if they describe the same Boolean function, denoted as $p\iff q$.
 
@@ -39,7 +39,7 @@ Corresponding truth table (From [Wikipedia](https://commons.wikimedia.org/wiki/F
 
 ![](./images/logical-connectives-table.svg)
 
-Corresponding Venn diagrams and [Hasse diagrams](./order-theory.md#偏序集的可视化表示hasse-图) (using set inclusion $\subseteq$ as the partial order, From [Wikipedia](https://en.wikipedia.org/wiki/File:Logical_connectives_Hasse_diagram.svg), slightly modified):
+Corresponding Venn diagrams and [Hasse diagrams](./order-theory.md#visual-representation-of-posets-hasse-diagrams) (using set inclusion $\subseteq$ as the partial order, From [Wikipedia](https://en.wikipedia.org/wiki/File:Logical_connectives_Hasse_diagram.svg), slightly modified):
 
 ![](./images/logical-connectives-hasse-diagram.svg)
 
@@ -47,7 +47,7 @@ Since an $n$-ary Boolean function has $2^n$ possible inputs, there are $2\uparro
 
 We call combinations of logical operators **logical expressions**.
 
-If we view $\mathbf{B}$ as a [residue class](./number-theory/basic.md#同余类与剩余系) modulo $2$, then XOR is equivalent to addition modulo $2$, and AND is equivalent to multiplication modulo $2$; therefore, we sometimes use $\mathbf{Z}_2$ to represent the Boolean domain.
+If we view $\mathbf{B}$ as a [residue class](./number-theory/basic.md#congruence-classes-and-residue-systems) modulo $2$, then XOR is equivalent to addition modulo $2$, and AND is equivalent to multiplication modulo $2$; therefore, we sometimes use $\mathbf{Z}_2$ to represent the Boolean domain.
 
 ### Precedence
 
@@ -55,35 +55,35 @@ Unary logical operators have higher precedence than binary logical operators; th
 
 There are various conventions regarding the precedence among binary logical operators. Some sources consider $\land$, $\lor$, and $\oplus$ to have higher precedence than $\to$, $\gets$, and $\leftrightarrow$, while others hold the opposite view. Therefore, it is recommended to use parentheses liberally to clarify the order of operations.
 
-For the conventions in C++, refer to the [C++ Operator Precedence Table](../lang/op.md#c-运算符优先级总表).
+For the conventions in C++, refer to the [C++ Operator Precedence Table](../lang/op.md#c-operator-precedence-table).
 
 ### Sole Sufficient Operators and Functionally Complete Sets
 
 In practice, we can express all other logical operators using only NAND or NOR, which is the foundation upon which CPUs are built. However, because the four logical operators **AND, OR, NOT, and XOR** have more convenient properties, we generally only use these four functions when studying Boolean algebra.
 
 ??? example "How to express other logical operators using NAND and NOR respectively"
- We have:
- 
- - $\lnot p=p\bar{\land} p=p\bar{\lor} p$,
- - $p\land q=(p\bar{\land}q)\bar{\land}(p\bar{\land}q)=(p\bar{\lor}p)\bar{\lor}(q\bar{\lor}q)$,
- - $p\lor q=(p\bar{\land}p)\bar{\land}(q\bar{\land}q)=(p\bar{\lor}q)\bar{\lor}(p\bar{\lor}q)$,
- - $p\to q=p\bar{\land} (q\bar{\land} q)=((p\bar{\lor}p)\bar{\lor}q)\bar{\lor}((p\bar{\lor}p)\bar{\lor}q)$.
- 
- Additionally:
- 
- - $p=\lnot\lnot p$,
- - $p\nleftrightarrow q=p\oplus q=(p\lor q)\land\lnot (p\land q)$,
- - $p\leftrightarrow q=p\odot q=\lnot(p\oplus q)$,
- - $p\nrightarrow q=\lnot(p\to q)$,
- - $p\gets q=q\to p$,
- - $p\nleftarrow q=\lnot(p\gets q)$.
+    We have:
+    
+    - $\lnot p=p\bar{\land} p=p\bar{\lor} p$,
+    - $p\land q=(p\bar{\land}q)\bar{\land}(p\bar{\land}q)=(p\bar{\lor}p)\bar{\lor}(q\bar{\lor}q)$,
+    - $p\lor q=(p\bar{\land}p)\bar{\land}(q\bar{\land}q)=(p\bar{\lor}q)\bar{\lor}(p\bar{\lor}q)$,
+    - $p\to q=p\bar{\land} (q\bar{\land} q)=((p\bar{\lor}p)\bar{\lor}q)\bar{\lor}((p\bar{\lor}p)\bar{\lor}q)$.
+    
+    Additionally:
+    
+    - $p=\lnot\lnot p$,
+    - $p\nleftrightarrow q=p\oplus q=(p\lor q)\land\lnot (p\land q)$,
+    - $p\leftrightarrow q=p\odot q=\lnot(p\oplus q)$,
+    - $p\nrightarrow q=\lnot(p\to q)$,
+    - $p\gets q=q\to p$,
+    - $p\nleftarrow q=\lnot(p\gets q)$.
 
 Can we describe all logical operators using a specified set of logical operators? This leads to the definition of a functionally complete set.
 
 ???+ abstract "Definition"
- For a given set of logical operators, if all logical operators can be described using only the functions in this set, the set is called a **functionally complete operator set**. Specifically, if all logical operators can be described using only a single logical operator, that operator is called a **sole sufficient operator** or a **Sheffer function**.
- 
- If removing any element from a functionally complete set results in a set that can no longer describe all logical operators, the set is called a **minimal functionally complete operator set**.
+    For a given set of logical operators, if all logical operators can be described using only the functions in this set, the set is called a **functionally complete operator set**. Specifically, if all logical operators can be described using only a single logical operator, that operator is called a **sole sufficient operator** or a **Sheffer function**.
+    
+    If removing any element from a functionally complete set results in a set that can no longer describe all logical operators, the set is called a **minimal functionally complete operator set**.
 
 It can be proven that among logical operators, only $\bar{\land}$ and $\bar{\lor}$ are sole sufficient operators.
 
@@ -101,8 +101,8 @@ The following are common minimal functionally complete operator sets[^vaughan194
 
 First, properties related to algebraic structures:
 
-- AND and OR form [commutative monoids](./algebra/basic.md#group) over $\mathbf{B}$. That is, both AND and OR operations satisfy commutativity, associativity, and have an identity element ($x\land 1=x\lor 0=x$).
-- XOR and XNOR form [groups](./algebra/basic.md#group) over $\mathbf{B}$. That is, both XOR and XNOR operations satisfy commutativity, associativity, have an identity element ($x\oplus 0=x\odot 1=x$), and have an inverse element ($x\oplus x=0$, $x\odot x=1$).
+- AND and OR form [commutative monoids](./algebra/basic.md#groups) over $\mathbf{B}$. That is, both AND and OR operations satisfy commutativity, associativity, and have an identity element ($x\land 1=x\lor 0=x$).
+- XOR and XNOR form [groups](./algebra/basic.md#groups) over $\mathbf{B}$. That is, both XOR and XNOR operations satisfy commutativity, associativity, have an identity element ($x\oplus 0=x\odot 1=x$), and have an inverse element ($x\oplus x=0$, $x\odot x=1$).
 - NAND and NOR do not satisfy associativity, so they do not form semigroups.
 
 For $\land$ and $\lor$, we have:
@@ -118,7 +118,7 @@ For $\land$ and $\lor$, we have:
  - $a \land b \iff \lnot((a \to \lnot b) \lor (b \to \lnot a))$.
 
 ???+ abstract "Monotonicity of Boolean Functions"
- For a Boolean function $f(x_1,\dots,x_n)$ and two elements $(a_1,\dots,a_n), (b_1,\dots,b_n)$ in $\mathbf{B}^n$, if $f(a_1,\dots,a_n)\leq f(b_1,\dots,b_n)$ always holds whenever $a_i\leq b_i$ for all $i=1,\dots,n$, then the Boolean function is said to be monotonic.
+    For a Boolean function $f(x_1,\dots,x_n)$ and two elements $(a_1,\dots,a_n), (b_1,\dots,b_n)$ in $\mathbf{B}^n$, if $f(a_1,\dots,a_n)\leq f(b_1,\dots,b_n)$ always holds whenever $a_i\leq b_i$ for all $i=1,\dots,n$, then the Boolean function is said to be monotonic.
 
 We also have the following properties:
 
@@ -133,17 +133,17 @@ We also have the following properties:
 Based on the properties above, logical expressions can be transformed into equivalent forms that conform to specific normal forms, which can be used for automated theorem proving. Common standardized normal forms include **Conjunctive Normal Form (CNF)**, **Disjunctive Normal Form (DNF)**, and **Algebraic Normal Form (ANF)**.
 
 ???+ abstract "Conjunctive and Disjunctive Normal Forms"
- We define these recursively as follows:
- 
- 1. **Literal**: For a variable $x$, $x$ and $\lnot x$ are literals.
- 2. Clause (for DNF/CNF):
- - A literal is a clause.
- - If $A$ is a literal and $B$ is a clause, then $A\lor B$ is a clause (for DNF).
- 3. Conjunctive Normal Form:
- - If $A$ is a clause, then $(A)$ is a CNF.
- - If $A$ is a clause and $B$ is a CNF, then $(A)\land B$ is a CNF.
- 
- Similarly, swapping $\land$ and $\lor$ in the definition above yields the definition of Disjunctive Normal Form.
+    We define these recursively as follows:
+    
+    1. **Literal**: For a variable $x$, $x$ and $\lnot x$ are literals.
+    2. Clause (for DNF/CNF):
+    - A literal is a clause.
+    - If $A$ is a literal and $B$ is a clause, then $A\lor B$ is a clause (for DNF).
+    3. Conjunctive Normal Form:
+    - If $A$ is a clause, then $(A)$ is a CNF.
+    - If $A$ is a clause and $B$ is a CNF, then $(A)\land B$ is a CNF.
+    
+    Similarly, swapping $\land$ and $\lor$ in the definition above yields the definition of Disjunctive Normal Form.
 
 For example, the following logical expressions are all in DNF:
 
@@ -179,16 +179,16 @@ $$
 To obtain the CNF of an expression $X$, simply obtain the DNF of $\lnot X$, negate it, and apply De Morgan's laws.
 
 ???+ abstract "Algebraic Normal Form"
- First, we define a term recursively:
- 
- - A variable $x$ is a term.
- - If $A$ is a term and $x$ is a variable, then $x\land A$ is a term.
- 
- A logical expression is in Algebraic Normal Form if it satisfies one of the following three forms:
- 
- 1. $1$, $0$,
- 2. The XOR sum of several non-equivalent terms, such as $a\oplus b\oplus(a\land b)\oplus(a\land b\land c)$,
- 3. The XOR sum of several non-equivalent terms with a unique $1$, such as $1\oplus a\oplus b\oplus(a\land b)\oplus(a\land b\land c)$.
+    First, we define a term recursively:
+    
+    - A variable $x$ is a term.
+    - If $A$ is a term and $x$ is a variable, then $x\land A$ is a term.
+    
+    A logical expression is in Algebraic Normal Form if it satisfies one of the following three forms:
+    
+    1. $1$, $0$,
+    2. The XOR sum of several non-equivalent terms, such as $a\oplus b\oplus(a\land b)\oplus(a\land b\land c)$,
+    3. The XOR sum of several non-equivalent terms with a unique $1$, such as $1\oplus a\oplus b\oplus(a\land b)\oplus(a\land b\land c)$.
 
 Note that Algebraic Normal Form corresponds one-to-one with polynomials over $\mathbf{Z}_2$, so ANF is also called **Zhegalkin polynomial**.
 

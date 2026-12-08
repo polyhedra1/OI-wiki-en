@@ -38,266 +38,266 @@ In practical applications, we usually use a function `solve(l,r)` to process poi
 
 ???+ example "[Three-Dimensional Partial Order](https://www.luogu.com.cn/problem/P3810)"
     Given a sequence where each point has three attributes $a_i, b_i, c_i$, find: how many point pairs $(i,j)$ in this sequence satisfy $a_j \leq a_i$, $b_j \leq b_i$, $c_j \leq c_i$, and $j \ne i$.
-
-??? note "Solution"
-    Three-dimensional partial order is a classic problem for CDQ Divide and Conquer.
     
-    The problem asks us to count the number of point pairs in the sequence, so let's try using CDQ Divide and Conquer.
+    ??? note "Solution"
+        Three-dimensional partial order is a classic problem for CDQ Divide and Conquer.
+        
+        The problem asks us to count the number of point pairs in the sequence, so let's try using CDQ Divide and Conquer.
+        
+        First, sort the sequence by $a$.
+        
+        Suppose we have already written `solve(l,r)`, which recursively handles `solve(l,mid)` and `solve(mid+1,r)`. Now what we need to do is count how many point pairs $(i,j)$ with $l \leq i \leq mid$ and $mid+1 \leq j \leq r$ also satisfy the constraint conditions $a_{i} \leq a_{j}$, $b_{i} \leq b_{j}$, and $c_{i} \leq c_{j}$.
+        
+        A little thought reveals that the constraint $a_{i} \leq a_{j}$ is already satisfied: since $i \leq mid$ and $j > mid$, $i$ is naturally less than $j$; and since we already sorted the sequence by $a$, $a_{i} \leq a_{j}$ always holds. The remaining constraint conditions are $b_{i} \leq b_{j}$ and $c_{i} \leq c_{j}$. Based on these constraints, we can iterate over $j$ and find how many valid $i$ satisfy the conditions.
+        
+        To facilitate iteration, sort all points in $(l,mid)$ and $(mid+1,r)$ in ascending order of their $b$ values. Then, sequentially iterate through each $j$, and insert all points $i$ with $b_{i} \leq b_{j}$ into a data structure (here we choose a [Fenwick Tree](../ds/fenwick.md)). At this point, querying the Fenwick Tree for the number of points with $c$ values less than or equal to $c_{j}$ gives the number of valid $i$ that can be matched with point $j$.
+        
+        When we insert a point whose $c$ value is equal to $x$, we perform a point addition of $1$ at position $x$ in the Fenwick Tree. Querying how many points in the Fenwick Tree are less than or equal to $x$ is essentially calculating a [Prefix Sum](../basic/prefix-sum.md). As long as we [discretize](../misc/discrete.md) all $c$ values in advance, our time complexity will be correct.
+        
+        For each $j$, we need to insert all points $i$ with $b_{i} \leq b_{j}$ into the Fenwick Tree. Since all $i$ and $j$ have been pre-sorted by their $b$ values, using a two-pointer approach to insert points into the Fenwick Tree reduces the total number of insertions from $O(n^2)$ to $O(n)$.
+        
+        Through this algorithmic workflow, we process the information regarding the second category of point pairs in $O(n\log n)$ time. The overall time complexity of the algorithm is $T(n)=T(\lfloor \frac{n}{2} \rfloor)+T(\lceil \frac{n}{2} \rceil)+O(n\log n)=O(n\log^2n)$.
     
-    First, sort the sequence by $a$.
-    
-    Suppose we have already written `solve(l,r)`, which recursively handles `solve(l,mid)` and `solve(mid+1,r)`. Now what we need to do is count how many point pairs $(i,j)$ with $l \leq i \leq mid$ and $mid+1 \leq j \leq r$ also satisfy the constraint conditions $a_{i} \leq a_{j}$, $b_{i} \leq b_{j}$, and $c_{i} \leq c_{j}$.
-    
-    A little thought reveals that the constraint $a_{i} \leq a_{j}$ is already satisfied: since $i \leq mid$ and $j > mid$, $i$ is naturally less than $j$; and since we already sorted the sequence by $a$, $a_{i} \leq a_{j}$ always holds. The remaining constraint conditions are $b_{i} \leq b_{j}$ and $c_{i} \leq c_{j}$. Based on these constraints, we can iterate over $j$ and find how many valid $i$ satisfy the conditions.
-    
-    To facilitate iteration, sort all points in $(l,mid)$ and $(mid+1,r)$ in ascending order of their $b$ values. Then, sequentially iterate through each $j$, and insert all points $i$ with $b_{i} \leq b_{j}$ into a data structure (here we choose a [Fenwick Tree](../ds/fenwick.md)). At this point, querying the Fenwick Tree for the number of points with $c$ values less than or equal to $c_{j}$ gives the number of valid $i$ that can be matched with point $j$.
-    
-    When we insert a point whose $c$ value is equal to $x$, we perform a point addition of $1$ at position $x$ in the Fenwick Tree. Querying how many points in the Fenwick Tree are less than or equal to $x$ is essentially calculating a [Prefix Sum](../basic/prefix-sum.md). As long as we [discretize](../misc/discrete.md) all $c$ values in advance, our time complexity will be correct.
-    
-    For each $j$, we need to insert all points $i$ with $b_{i} \leq b_{j}$ into the Fenwick Tree. Since all $i$ and $j$ have been pre-sorted by their $b$ values, using a two-pointer approach to insert points into the Fenwick Tree reduces the total number of insertions from $O(n^2)$ to $O(n)$.
-    
-    Through this algorithmic workflow, we process the information regarding the second category of point pairs in $O(n\log n)$ time. The overall time complexity of the algorithm is $T(n)=T(\lfloor \frac{n}{2} \rfloor)+T(\lceil \frac{n}{2} \rceil)+O(n\log n)=O(n\log^2n)$.
-
-??? note "Reference Code"
-    ```cpp
-    #include <algorithm>
-    #include <iostream>
-
-    constexpr int MAXN = 1e5 + 10;
-    constexpr int MAXK = 2e5 + 10;
-
-    int n, k;
-
-    struct Element {
-      int a, b, c;
-      int cnt;
-      int res;
-
-      bool operator!=(Element other) const {
-        if (a != other.a) return true;
-        if (b != other.b) return true;
-        if (c != other.c) return true;
-        return false;
-      }
-    };
-
-    Element e[MAXN];
-    Element ue[MAXN];
-    int m, t;
-    int res[MAXN];
-
-    struct BinaryIndexedTree {
-      int node[MAXK];
-
-      int lowbit(int x) { return x & -x; }
-
-      void Add(int pos, int val) {
-        while (pos <= k) {
-          node[pos] += val;
-          pos += lowbit(pos);
+    ??? note "Reference Code"
+        ```cpp
+        #include <algorithm>
+        #include <iostream>
+        
+        constexpr int MAXN = 1e5 + 10;
+        constexpr int MAXK = 2e5 + 10;
+        
+        int n, k;
+        
+        struct Element {
+          int a, b, c;
+          int cnt;
+          int res;
+        
+          bool operator!=(Element other) const {
+            if (a != other.a) return true;
+            if (b != other.b) return true;
+            if (c != other.c) return true;
+            return false;
+          }
+        };
+        
+        Element e[MAXN];
+        Element ue[MAXN];
+        int m, t;
+        int res[MAXN];
+        
+        struct BinaryIndexedTree {
+          int node[MAXK];
+        
+          int lowbit(int x) { return x & -x; }
+        
+          void Add(int pos, int val) {
+            while (pos <= k) {
+              node[pos] += val;
+              pos += lowbit(pos);
+            }
+            return;
+          }
+        
+          int Ask(int pos) {
+            int res = 0;
+            while (pos) {
+              res += node[pos];
+              pos -= lowbit(pos);
+            }
+            return res;
+          }
+        } BIT;
+        
+        bool cmpA(Element x, Element y) {
+          if (x.a != y.a) return x.a < y.a;
+          if (x.b != y.b) return x.b < y.b;
+          return x.c < y.c;
         }
-        return;
-      }
-
-      int Ask(int pos) {
-        int res = 0;
-        while (pos) {
-          res += node[pos];
-          pos -= lowbit(pos);
+        
+        bool cmpB(Element x, Element y) {
+          if (x.b != y.b) return x.b < y.b;
+          return x.c < y.c;
         }
-        return res;
-      }
-    } BIT;
-
-    bool cmpA(Element x, Element y) {
-      if (x.a != y.a) return x.a < y.a;
-      if (x.b != y.b) return x.b < y.b;
-      return x.c < y.c;
-    }
-
-    bool cmpB(Element x, Element y) {
-      if (x.b != y.b) return x.b < y.b;
-      return x.c < y.c;
-    }
-
-    void CDQ(int l, int r) {
-      if (l == r) return;
-      int mid = (l + r) / 2;
-      CDQ(l, mid);
-      CDQ(mid + 1, r);
-      std::sort(ue + l, ue + mid + 1, cmpB);
-      std::sort(ue + mid + 1, ue + r + 1, cmpB);
-      int i = l;
-      int j = mid + 1;
-      while (j <= r) {
-        while (i <= mid && ue[i].b <= ue[j].b) {
-          BIT.Add(ue[i].c, ue[i].cnt);
-          i++;
+        
+        void CDQ(int l, int r) {
+          if (l == r) return;
+          int mid = (l + r) / 2;
+          CDQ(l, mid);
+          CDQ(mid + 1, r);
+          std::sort(ue + l, ue + mid + 1, cmpB);
+          std::sort(ue + mid + 1, ue + r + 1, cmpB);
+          int i = l;
+          int j = mid + 1;
+          while (j <= r) {
+            while (i <= mid && ue[i].b <= ue[j].b) {
+              BIT.Add(ue[i].c, ue[i].cnt);
+              i++;
+            }
+            ue[j].res += BIT.Ask(ue[j].c);
+            j++;
+          }
+          for (int k = l; k < i; k++) BIT.Add(ue[k].c, -ue[k].cnt);
+          return;
         }
-        ue[j].res += BIT.Ask(ue[j].c);
-        j++;
-      }
-      for (int k = l; k < i; k++) BIT.Add(ue[k].c, -ue[k].cnt);
-      return;
-    }
-
-    using std::cin;
-    using std::cout;
-
-    int main() {
-      cin.tie(nullptr)->sync_with_stdio(false);
-      cin >> n >> k;
-      for (int i = 1; i <= n; i++) cin >> e[i].a >> e[i].b >> e[i].c;
-      std::sort(e + 1, e + n + 1, cmpA);
-      for (int i = 1; i <= n; i++) {
-        t++;
-        if (e[i] != e[i + 1]) {
-          m++;
-          ue[m].a = e[i].a;
-          ue[m].b = e[i].b;
-          ue[m].c = e[i].c;
-          ue[m].cnt = t;
-          t = 0;
+        
+        using std::cin;
+        using std::cout;
+        
+        int main() {
+          cin.tie(nullptr)->sync_with_stdio(false);
+          cin >> n >> k;
+          for (int i = 1; i <= n; i++) cin >> e[i].a >> e[i].b >> e[i].c;
+          std::sort(e + 1, e + n + 1, cmpA);
+          for (int i = 1; i <= n; i++) {
+            t++;
+            if (e[i] != e[i + 1]) {
+              m++;
+              ue[m].a = e[i].a;
+              ue[m].b = e[i].b;
+              ue[m].c = e[i].c;
+              ue[m].cnt = t;
+              t = 0;
+            }
+          }
+          CDQ(1, m);
+          for (int i = 1; i <= m; i++) res[ue[i].res + ue[i].cnt - 1] += ue[i].cnt;
+          for (int i = 0; i < n; i++) cout << res[i] << '\n';
+          return 0;
         }
-      }
-      CDQ(1, m);
-      for (int i = 1; i <= m; i++) res[ue[i].res + ue[i].cnt - 1] += ue[i].cnt;
-      for (int i = 0; i < n; i++) cout << res[i] << '\n';
-      return 0;
-    }
-    ```
+        ```
 
 ???+ example "[CQOI2011 Dynamic Inversions](https://www.luogu.com.cn/problem/P3157)"
     For a sequence $a$, its number of inversions is defined as the number of elements in the set $\{(i,j)| i < j \wedge a_i > a_j \}$.
     
     Now given a permutation of $1\sim n$, elements are deleted one by one in a certain order. Your task is to calculate the number of inversions in the entire sequence before each element is deleted.
-
-??? note "Reference Code"
-    ```cpp
-    // Careful derivation yields an expression similar to 3D partial order, basically a standard 3D partial order template
-    #include <algorithm>
-    #include <iostream>
-    using namespace std;
-    using ll = long long;
-    int n;
-    int m;
-
-    struct treearray {
-      int ta[200010];
-
-      void ub(int& x) { x += x & (-x); }
-
-      void db(int& x) { x -= x & (-x); }
-
-      void c(int x, int t) {
-        for (; x <= n + 1; ub(x)) ta[x] += t;
-      }
-
-      int sum(int x) {
-        int r = 0;
-        for (; x > 0; db(x)) r += ta[x];
-        return r;
-      }
-    } ta;
-
-    struct data_ {
-      int val;
-      int del;
-      int ans;
-    } a[100010];
-
-    int rv[100010];
-    ll res;
-
-    // Rewrite two comparisons
-    bool cmp1(const data_& a, const data_& b) { return a.val < b.val; }
-
-    bool cmp2(const data_& a, const data_& b) { return a.del < b.del; }
-
-    void solve(int l, int r) {  // Below is the specific formula, applied
-      if (r - l == 1) {
-        return;
-      }
-      int mid = (l + r) / 2;
-      solve(l, mid);
-      solve(mid, r);
-      int i = l + 1;
-      int j = mid + 1;
-      while (i <= mid) {
-        while (a[i].val > a[j].val && j <= r) {
-          ta.c(a[j].del, 1);
-          j++;
+    
+    ??? note "Reference Code"
+        ```cpp
+        // Careful derivation yields an expression similar to 3D partial order, basically a standard 3D partial order template
+        #include <algorithm>
+        #include <iostream>
+        using namespace std;
+        using ll = long long;
+        int n;
+        int m;
+        
+        struct treearray {
+          int ta[200010];
+        
+          void ub(int& x) { x += x & (-x); }
+        
+          void db(int& x) { x -= x & (-x); }
+        
+          void c(int x, int t) {
+            for (; x <= n + 1; ub(x)) ta[x] += t;
+          }
+        
+          int sum(int x) {
+            int r = 0;
+            for (; x > 0; db(x)) r += ta[x];
+            return r;
+          }
+        } ta;
+        
+        struct data_ {
+          int val;
+          int del;
+          int ans;
+        } a[100010];
+        
+        int rv[100010];
+        ll res;
+        
+        // Rewrite two comparisons
+        bool cmp1(const data_& a, const data_& b) { return a.val < b.val; }
+        
+        bool cmp2(const data_& a, const data_& b) { return a.del < b.del; }
+        
+        void solve(int l, int r) {  // Below is the specific formula, applied
+          if (r - l == 1) {
+            return;
+          }
+          int mid = (l + r) / 2;
+          solve(l, mid);
+          solve(mid, r);
+          int i = l + 1;
+          int j = mid + 1;
+          while (i <= mid) {
+            while (a[i].val > a[j].val && j <= r) {
+              ta.c(a[j].del, 1);
+              j++;
+            }
+            a[i].ans += ta.sum(m + 1) - ta.sum(a[i].del);
+            i++;
+          }
+          i = l + 1;
+          j = mid + 1;
+          while (i <= mid) {
+            while (a[i].val > a[j].val && j <= r) {
+              ta.c(a[j].del, -1);
+              j++;
+            }
+            i++;
+          }
+          i = mid;
+          j = r;
+          while (j > mid) {
+            while (a[j].val < a[i].val && i > l) {
+              ta.c(a[i].del, 1);
+              i--;
+            }
+            a[j].ans += ta.sum(m + 1) - ta.sum(a[j].del);
+            j--;
+          }
+          i = mid;
+          j = r;
+          while (j > mid) {
+            while (a[j].val < a[i].val && i > l) {
+              ta.c(a[i].del, -1);
+              i--;
+            }
+            j--;
+          }
+          sort(a + l + 1, a + r + 1, cmp1);
+          return;
         }
-        a[i].ans += ta.sum(m + 1) - ta.sum(a[i].del);
-        i++;
-      }
-      i = l + 1;
-      j = mid + 1;
-      while (i <= mid) {
-        while (a[i].val > a[j].val && j <= r) {
-          ta.c(a[j].del, -1);
-          j++;
+        
+        int main() {
+          cin.tie(nullptr)->sync_with_stdio(false);
+          cin >> n >> m;
+          for (int i = 1; i <= n; i++) {
+            cin >> a[i].val;
+            rv[a[i].val] = i;
+          }
+          for (int i = 1; i <= m; i++) {
+            int p;
+            cin >> p;
+            a[rv[p]].del = i;
+          }
+          for (int i = 1; i <= n; i++) {
+            if (a[i].del == 0) a[i].del = m + 1;
+          }
+          for (int i = 1; i <= n; i++) {
+            res += ta.sum(n + 1) - ta.sum(a[i].val);
+            ta.c(a[i].val, 1);
+          }
+          for (int i = 1; i <= n; i++) {
+            ta.c(a[i].val, -1);
+          }
+          solve(0, n);
+          sort(a + 1, a + n + 1, cmp2);
+          for (int i = 1; i <= m; i++) {
+            cout << res << '\n';
+            res -= a[i].ans;
+          }
+          return 0;
         }
-        i++;
-      }
-      i = mid;
-      j = r;
-      while (j > mid) {
-        while (a[j].val < a[i].val && i > l) {
-          ta.c(a[i].del, 1);
-          i--;
-        }
-        a[j].ans += ta.sum(m + 1) - ta.sum(a[j].del);
-        j--;
-      }
-      i = mid;
-      j = r;
-      while (j > mid) {
-        while (a[j].val < a[i].val && i > l) {
-          ta.c(a[i].del, -1);
-          i--;
-        }
-        j--;
-      }
-      sort(a + l + 1, a + r + 1, cmp1);
-      return;
-    }
-
-    int main() {
-      cin.tie(nullptr)->sync_with_stdio(false);
-      cin >> n >> m;
-      for (int i = 1; i <= n; i++) {
-        cin >> a[i].val;
-        rv[a[i].val] = i;
-      }
-      for (int i = 1; i <= m; i++) {
-        int p;
-        cin >> p;
-        a[rv[p]].del = i;
-      }
-      for (int i = 1; i <= n; i++) {
-        if (a[i].del == 0) a[i].del = m + 1;
-      }
-      for (int i = 1; i <= n; i++) {
-        res += ta.sum(n + 1) - ta.sum(a[i].val);
-        ta.c(a[i].val, 1);
-      }
-      for (int i = 1; i <= n; i++) {
-        ta.c(a[i].val, -1);
-      }
-      solve(0, n);
-      sort(a + 1, a + n + 1, cmp2);
-      for (int i = 1; i <= m; i++) {
-        cout << res << '\n';
-        res -= a[i].ans;
-      }
-      return 0;
-    }
-    ```
+        ```
 
 ## CDQ Divide and Conquer to Optimize 1D/1D Dynamic Programming Transitions
 
-Related topic: [CDQ Divide and Conquer Optimization for DP](../dp/opt/dp-opt.md#cdq-divide-and-conquer-optimization-for-dp)
+Related topic: [CDQ Divide and Conquer Optimization for DP](../dp/opt/dp-opt.md#cdq-divide-and-conquer-optimized-dp)
 
 1D/1D Dynamic Programming refers to a specific class of DP problems characterized by a 1D DP array and $O(n)$ transitions. Under favorable conditions, CDQ Divide and Conquer can sometimes reduce their time complexity from $O(n^2)$ to $O(n\log^2n)$.
 
@@ -553,19 +553,19 @@ Note that if the various modifications are **independent**, we do not need to pr
 
 ???+ example "Rectangle Addition and Rectangle Sum Query"
     Maintain a 2D array, supporting additions of a number within a rectangular region, and queries for the sum of elements within a rectangular region at each step.
-
-??? note "Solution"
-    For the static version of this problem—namely "given a 2D array, query the sum of a rectangular region multiple times"—there is a classic approach combining sweep-line and Segment Tree. The specific method is to first decompose each rectangle into two operations (insertion and deletion), then decompose each query into the form of subtracting 2D prefix sums, and finally process them offline. However, the original problem contains modifications, so this approach cannot be applied directly.
     
-    Let's try applying CDQ Divide and Conquer. We offline all query and modification operations. These operations form a sequence, and there are $O(N^2)$ modification-query pairs. Following the general flow of CDQ Divide and Conquer, we divide all relationships into three categories, process only the modification-query relationships crossing $mid$ in the current level of division, and recursively solve the remaining modification-query relationships.
-    
-    We observe that all modifications are completed before the queries. At this point, the original problem is equivalent to "there are static rectangles on a plane, and we continuously query the sum of a rectangular region."
-    
-    Using a sweep-line algorithm, we can process all modification-query relationships crossing $mid$ in $O(n\log n)$ time. The remaining work is to recursively divide the left and right parts of the modification-query relationships.
-    
-    In CDQ Divide and Conquer implemented this way, the same query is processed $O(\log n)$ times. However, this is fine because the modifications contributing to this query each time are mutually disjoint. The time complexity of the entire process is $T(n)=T(\lfloor \frac{n}{2} \rfloor)+T(\lceil \frac{n}{2} \rceil)+ O(n\log n)=O(n\log^2n)$ .
-    
-    Observing the above algorithm workflow, we find that initially we could only solve the static rectangle addition and rectangle sum problem, but by simply using CDQ Divide and Conquer, we can offline-solve a dynamic rectangle addition and rectangle sum problem. The essence of converting a dynamic problem into a static problem is that CDQ Divide and Conquer processes only the modification and query relationships crossing a certain point at each step, allowing us to consider the simpler problem where "all queries happen after modifications." It is precisely because of this point that CDQ Divide and Conquer is known as a "tool for converting dynamic problems into static problems."
+    ??? note "Solution"
+        For the static version of this problem—namely "given a 2D array, query the sum of a rectangular region multiple times"—there is a classic approach combining sweep-line and Segment Tree. The specific method is to first decompose each rectangle into two operations (insertion and deletion), then decompose each query into the form of subtracting 2D prefix sums, and finally process them offline. However, the original problem contains modifications, so this approach cannot be applied directly.
+        
+        Let's try applying CDQ Divide and Conquer. We offline all query and modification operations. These operations form a sequence, and there are $O(N^2)$ modification-query pairs. Following the general flow of CDQ Divide and Conquer, we divide all relationships into three categories, process only the modification-query relationships crossing $mid$ in the current level of division, and recursively solve the remaining modification-query relationships.
+        
+        We observe that all modifications are completed before the queries. At this point, the original problem is equivalent to "there are static rectangles on a plane, and we continuously query the sum of a rectangular region."
+        
+        Using a sweep-line algorithm, we can process all modification-query relationships crossing $mid$ in $O(n\log n)$ time. The remaining work is to recursively divide the left and right parts of the modification-query relationships.
+        
+        In CDQ Divide and Conquer implemented this way, the same query is processed $O(\log n)$ times. However, this is fine because the modifications contributing to this query each time are mutually disjoint. The time complexity of the entire process is $T(n)=T(\lfloor \frac{n}{2} \rfloor)+T(\lceil \frac{n}{2} \rceil)+ O(n\log n)=O(n\log^2n)$ .
+        
+        Observing the above algorithm workflow, we find that initially we could only solve the static rectangle addition and rectangle sum problem, but by simply using CDQ Divide and Conquer, we can offline-solve a dynamic rectangle addition and rectangle sum problem. The essence of converting a dynamic problem into a static problem is that CDQ Divide and Conquer processes only the modification and query relationships crossing a certain point at each step, allowing us to consider the simpler problem where "all queries happen after modifications." It is precisely because of this point that CDQ Divide and Conquer is known as a "tool for converting dynamic problems into static problems."
 
 ???+ example "[\[Ynoi2016\] Insects in the Mirror](https://www.luogu.com.cn/problem/P4690)"
     Maintain a sequence $a_i$ of length $n$, with $m$ operations.
@@ -574,13 +574,13 @@ Note that if the various modifications are **independent**, we do not need to pr
     2.  Query how many distinct numbers appear in the range $[l, r]$, meaning that if the same number appears multiple times, it is counted only once.
     
     One-sentence problem statement: Range assignment and range distinct color counting.
-
-??? note "Solution"
-    Maintain the position of the first identical color point to the left of each position, denoted as $pre_{i}$. Range distinct color counting is then transformed into a classic 2D range counting problem.
     
-    Treating a consecutive segment of the same color as a single point, it can be proven that the total change in $pre$ is $O(n+m)$, meaning a single operation causes only $O(1)$ changes in $pre$ values. Thus, we can use CDQ Divide and Conquer to solve the dynamic point-addition rectangle-sum problem.
-    
-    The specific changes in the $pre$ array can be handled using `std::set`. This technique of using a set to maintain consecutive intervals is also known as an [old driver tree](./odt.md).
+    ??? note "Solution"
+        Maintain the position of the first identical color point to the left of each position, denoted as $pre_{i}$. Range distinct color counting is then transformed into a classic 2D range counting problem.
+        
+        Treating a consecutive segment of the same color as a single point, it can be proven that the total change in $pre$ is $O(n+m)$, meaning a single operation causes only $O(1)$ changes in $pre$ values. Thus, we can use CDQ Divide and Conquer to solve the dynamic point-addition rectangle-sum problem.
+        
+        The specific changes in the $pre$ array can be handled using `std::set`. This technique of using a set to maintain consecutive intervals is also known as an [old driver tree](./odt.md).
 
 ??? note "Sample Code"
     ```cpp
@@ -832,38 +832,38 @@ Note that if the various modifications are **independent**, we do not need to pr
     Louis wants to build the minimum number of roads to connect all cities in the country. However, due to certain factors, the cost required to build roads between cities changes over time. Louis will continuously receive news about changes in the construction costs of certain roads. He wants to know the total minimum cost to connect the cities immediately after receiving each piece of news. Louis decides to ask for your help to accomplish this task.
     
     One-sentence problem statement: Given a graph supporting dynamic edge weight modifications, output the minimum cost sum of the minimum spanning tree of the graph after each edge weight modification.
-
-??? note "Solution"
-    In fact, there is an approach combining Segment Tree divide and conquer with Link-Cut Tree (LCT) to solve this problem, but the constant factor of this implementation is too large, and delicate constant-factor optimization tricks may be required to pass this problem. Therefore, we might consider CDQ Divide and Conquer to solve it.
     
-    Unlike problems usually solved by CDQ Divide and Conquer, in this case, there are no explicit modification-query relationships to let us divide because we cannot independently consider "what contribution modifying a single edge makes to the minimum spanning tree of the entire graph." The traditional CDQ Divide and Conquer mindset does not seem very applicable here.
-    
-    As seen from the previous example problem, CDQ Divide and Conquer has a special connection with Segment Trees: CDQ Divide and Conquer implicitly builds a Segment Tree (because the recursion tree of CDQ Divide and Conquer is a Segment Tree). Traditional CDQ considers the relationships between the left and right children of a Segment Tree. This problem, however, requires considering the relationship between a parent and its children; in other words, when processing the interval `solve(l,r)`, if we can find a way to make the scale of the graph proportional to the length of the interval, we can solve the problem.
-    
-    So how specifically should we design the algorithm?
-    
-    Suppose we are constructing the minimum spanning tree edge set for the interval $(l, r)$, and we already know the minimum spanning tree edge set of its parent. We assign edge weights of $+ \infty$ and $-\infty$ to the edges that change within the interval $(l, r)$ respectively, run Kruskal's algorithm twice, and find the edges that belong to the minimum spanning trees.
-    
-    For any given edge:
-    
-    -   If all modified edge weights in the minimum spanning tree are assigned $+\infty$, and this edge does not appear in the tree, it proves that it cannot possibly appear in the minimum spanning trees for queries in $(l, r)$. Thus, we only add the tree edges of this minimum spanning tree into the edge set for $(l, r)$.
-    -   If all modified edge weights in the minimum spanning tree are assigned $-\infty$, and this edge appears in the tree, it proves that it will definitely appear in the minimum spanning tree of the interval $(l, r)$. We can then use a DSU to contract the vertices connected by these edges and add the weights of these edges to the answer.
-    
-    This way, we construct the edge set for the interval $(l, r)$. The minimum spanning tree found using these edges is equivalent to the minimum spanning tree of the original graph.
-    
-    Why is our time complexity correct?
-    
-    First, modified edges are guaranteed to be added to our edge set, and the number of these edges is at the $O(len)$ level.
-    
-    Next, we need to prove that there are not too many unmodified edges in the edge set. We only add tree edges of the minimum spanning tree where all edge weights are set to $+\infty$, so the number of added edges will not exceed the number of vertices in the current graph.
-    
-    Now we only need to prove that the number of vertices in the graph at each recursive level is at the $O(len)$ level to show that the number of edges in the graph is at the $O(len)$ level.
-    
-    Proving that the number of vertices is at the $O(len)$ level becomes very simple. The edges we contract when recursing downward are unmodified edges that appear in the $-\infty$ spanning tree. Conversely, this means we cut off all modified edges that appear in the $-\infty$ spanning tree. Obviously, we cut at most $len$ edges, and the entire graph splits into at most $O(len)$ connected components, making the number of vertices in the new graph at the $O(len)$ level. Thus, we have proven that the graph we use to run Kruskal's algorithm at each level has $O(len)$ vertices and edges, so the time complexity of each level is $O(n\log n)$.
-    
-    The time complexity is $T(n)=T(\lfloor \frac{n}{2} \rfloor)+T(\lceil \frac{n}{2} \rceil)+ O(n\log n)=O(n\log^2n)$.
-    
-    The code implementation may be somewhat difficult. Note that path compression cannot be used in the DSU, otherwise rollback operations are not supported. When contracting vertices, we do not need to actually perform vertex contraction; instead, Kruskal's algorithm at each level can be executed directly within the DSU of the previous level.
+    ??? note "Solution"
+        In fact, there is an approach combining Segment Tree divide and conquer with Link-Cut Tree (LCT) to solve this problem, but the constant factor of this implementation is too large, and delicate constant-factor optimization tricks may be required to pass this problem. Therefore, we might consider CDQ Divide and Conquer to solve it.
+        
+        Unlike problems usually solved by CDQ Divide and Conquer, in this case, there are no explicit modification-query relationships to let us divide because we cannot independently consider "what contribution modifying a single edge makes to the minimum spanning tree of the entire graph." The traditional CDQ Divide and Conquer mindset does not seem very applicable here.
+        
+        As seen from the previous example problem, CDQ Divide and Conquer has a special connection with Segment Trees: CDQ Divide and Conquer implicitly builds a Segment Tree (because the recursion tree of CDQ Divide and Conquer is a Segment Tree). Traditional CDQ considers the relationships between the left and right children of a Segment Tree. This problem, however, requires considering the relationship between a parent and its children; in other words, when processing the interval `solve(l,r)`, if we can find a way to make the scale of the graph proportional to the length of the interval, we can solve the problem.
+        
+        So how specifically should we design the algorithm?
+        
+        Suppose we are constructing the minimum spanning tree edge set for the interval $(l, r)$, and we already know the minimum spanning tree edge set of its parent. We assign edge weights of $+ \infty$ and $-\infty$ to the edges that change within the interval $(l, r)$ respectively, run Kruskal's algorithm twice, and find the edges that belong to the minimum spanning trees.
+        
+        For any given edge:
+        
+        -   If all modified edge weights in the minimum spanning tree are assigned $+\infty$, and this edge does not appear in the tree, it proves that it cannot possibly appear in the minimum spanning trees for queries in $(l, r)$. Thus, we only add the tree edges of this minimum spanning tree into the edge set for $(l, r)$.
+        -   If all modified edge weights in the minimum spanning tree are assigned $-\infty$, and this edge appears in the tree, it proves that it will definitely appear in the minimum spanning tree of the interval $(l, r)$. We can then use a DSU to contract the vertices connected by these edges and add the weights of these edges to the answer.
+        
+        This way, we construct the edge set for the interval $(l, r)$. The minimum spanning tree found using these edges is equivalent to the minimum spanning tree of the original graph.
+        
+        Why is our time complexity correct?
+        
+        First, modified edges are guaranteed to be added to our edge set, and the number of these edges is at the $O(len)$ level.
+        
+        Next, we need to prove that there are not too many unmodified edges in the edge set. We only add tree edges of the minimum spanning tree where all edge weights are set to $+\infty$, so the number of added edges will not exceed the number of vertices in the current graph.
+        
+        Now we only need to prove that the number of vertices in the graph at each recursive level is at the $O(len)$ level to show that the number of edges in the graph is at the $O(len)$ level.
+        
+        Proving that the number of vertices is at the $O(len)$ level becomes very simple. The edges we contract when recursing downward are unmodified edges that appear in the $-\infty$ spanning tree. Conversely, this means we cut off all modified edges that appear in the $-\infty$ spanning tree. Obviously, we cut at most $len$ edges, and the entire graph splits into at most $O(len)$ connected components, making the number of vertices in the new graph at the $O(len)$ level. Thus, we have proven that the graph we use to run Kruskal's algorithm at each level has $O(len)$ vertices and edges, so the time complexity of each level is $O(n\log n)$.
+        
+        The time complexity is $T(n)=T(\lfloor \frac{n}{2} \rfloor)+T(\lceil \frac{n}{2} \rceil)+ O(n\log n)=O(n\log^2n)$.
+        
+        The code implementation may be somewhat difficult. Note that path compression cannot be used in the DSU, otherwise rollback operations are not supported. When contracting vertices, we do not need to actually perform vertex contraction; instead, Kruskal's algorithm at each level can be executed directly within the DSU of the previous level.
 
 ??? note "Sample Code"
     ```cpp

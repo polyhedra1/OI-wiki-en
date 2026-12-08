@@ -259,10 +259,10 @@ Note that `const_cast`, `static_cast`, `dynamic_cast`, `reinterpret_cast`, `type
 
 ## References and Notes
 
-[^note1]: Before C++20, if the original value was of a signed type and the result after shifting could be represented by the unsigned version of the original type, the result was [converted](../lang/var.md#type-conversion) to the corresponding signed value; otherwise, the behavior was undefined. For unsigned numbers, left shifting discarded the bits shifted out of the result type. Since C++20, `a << b` is defined as the value of $a\cdot 2^b$ modulo $2^N$ (where $N$ is the bit width of the result type). That is, for both signed and unsigned numbers, left shifting simply discards the bits shifted out of the result type (i.e., [Arithmetic/Logical Left Shift](../math/bit.md#shift)).
+[^note1]: Before C++20, if the original value was of a signed type and the result after shifting could be represented by the unsigned version of the original type, the result was [converted](../lang/var.md#type-conversion) to the corresponding signed value; otherwise, the behavior was undefined. For unsigned numbers, left shifting discarded the bits shifted out of the result type. Since C++20, `a << b` is defined as the value of $a\cdot 2^b$ modulo $2^N$ (where $N$ is the bit width of the result type). That is, for both signed and unsigned numbers, left shifting simply discards the bits shifted out of the result type (i.e., [Arithmetic/Logical Left Shift](../math/bit.md#bit-shifts)).
 
 [^note2]: Before C++20. For behavior since C++20, see [^note1].
 
-[^note3]: That is, [Logical Right Shift](../math/bit.md#shift).
+[^note3]: That is, [Logical Right Shift](../math/bit.md#bit-shifts).
 
-[^note4]: That is, [Arithmetic Right Shift](../math/bit.md#shift). Before C++20, signed right shift was implementation-defined, though most implementations used arithmetic right shift. Since C++20, `a >> b` is defined as $\lfloor a/2^b\rfloor$, so the right shift operation for signed numbers is arithmetic right shift.
+[^note4]: That is, [Arithmetic Right Shift](../math/bit.md#bit-shifts). Before C++20, signed right shift was implementation-defined, though most implementations used arithmetic right shift. Since C++20, `a >> b` is defined as $\lfloor a/2^b\rfloor$, so the right shift operation for signed numbers is arithmetic right shift.

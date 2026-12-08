@@ -189,25 +189,25 @@ After obtaining the orbit $\beta^G$ and the coset representative set $T$, Schrei
     $$
     
     is a generating set for the subgroup $H$. Its elements are called **Schreier generators** of the subgroup $H$.
-
-??? note "Proof"
-    First, by the definition of coset representatives, $ts(\overline{ts})^{-1} \in H$ holds for all $t \in T, s \in S$, so $\langle U \rangle \subseteq H$.
     
-    Conversely, for any $h \in H$, since $S$ is a generating set for $G \ge H$, there must exist a sequence $s_i \in S \cup S^{-1}$ such that
-    
-    $$
-    h=s_1s_2\cdots s_r
-    $$
-    
-    holds. Let $t_1 = e$, and define $t_{i+1} = \overline{t_i s_i} \in T$ recursively. Then, we have
-    
-    $$
-    \begin{aligned}
-    h&=\left(t_1s_1t_2^{-1}\right)\left(t_2s_2t_3^{-1}\right)\cdots\left(t_rs_rt_{r+1}^{-1}\right)t_{r+1}.
-    \end{aligned}
-    $$
-    
-    For each $i = 1, 2, \dots, r$, we have $t_i s_i t_{i+1}^{-1} = t_i s_i (\overline{t_i s_i})^{-1} \in U \cup U^{-1} \subseteq H$, thus $t_{r+1} \in H$. However, $H \cap T = \{e\}$, so $t_{r+1} = e$. This shows that any $h \in H$ can be written as a product of elements $u_i = t_i s_i t_{i+1}^{-1} \in U \cup U^{-1}$, meaning $U$ generates $H$.
+    ??? note "Proof"
+        First, by the definition of coset representatives, $ts(\overline{ts})^{-1} \in H$ holds for all $t \in T, s \in S$, so $\langle U \rangle \subseteq H$.
+        
+        Conversely, for any $h \in H$, since $S$ is a generating set for $G \ge H$, there must exist a sequence $s_i \in S \cup S^{-1}$ such that
+        
+        $$
+        h=s_1s_2\cdots s_r
+        $$
+        
+        holds. Let $t_1 = e$, and define $t_{i+1} = \overline{t_i s_i} \in T$ recursively. Then, we have
+        
+        $$
+        \begin{aligned}
+        h&=\left(t_1s_1t_2^{-1}\right)\left(t_2s_2t_3^{-1}\right)\cdots\left(t_rs_rt_{r+1}^{-1}\right)t_{r+1}.
+        \end{aligned}
+        $$
+        
+        For each $i = 1, 2, \dots, r$, we have $t_i s_i t_{i+1}^{-1} = t_i s_i (\overline{t_i s_i})^{-1} \in U \cup U^{-1} \subseteq H$, thus $t_{r+1} \in H$. However, $H \cap T = \{e\}$, so $t_{r+1} = e$. This shows that any $h \in H$ can be written as a product of elements $u_i = t_i s_i t_{i+1}^{-1} \in U \cup U^{-1}$, meaning $U$ generates $H$.
 
 Since the subgroup corresponding to the coset representative set $T$ is the stabilizer $G_\beta$, computing $T$ and combining it with the generating set $S$ of $G$ yields a generating set for $G_\beta$.
 

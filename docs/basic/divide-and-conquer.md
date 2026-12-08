@@ -235,25 +235,25 @@ Recursion is a programming technique and a way of thinking about problem-solving
       TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
     };
     ```
-
-??? note "Reference Code"
-    ```cpp
-    #include "divide-and-conquer_2.h"
-
-    // Count paths starting from node, extending downwards with a weight sum of sum.
-    int count(TreeNode *node, int sum) {
-      if (node == nullptr) return 0;
-      return (node->val == sum) + count(node->left, sum - node->val) +
-             count(node->right, sum - node->val);
-    }
-
-    // Count paths originating from the current node and lying entirely within the left or right subtree.
-    int pathSum(TreeNode *root, int sum) {
-      if (root == nullptr) return 0;
-      return count(root, sum) + pathSum(root->left, sum) +
-             pathSum(root->right, sum);
-    }
-    ```
+    
+    ??? note "Reference Code"
+        ```cpp
+        #include "divide-and-conquer_2.h"
+        
+        // Count paths starting from node, extending downwards with a weight sum of sum.
+        int count(TreeNode *node, int sum) {
+          if (node == nullptr) return 0;
+          return (node->val == sum) + count(node->left, sum - node->val) +
+                 count(node->right, sum - node->val);
+        }
+        
+        // Count paths originating from the current node and lying entirely within the left or right subtree.
+        int pathSum(TreeNode *root, int sum) {
+          if (root == nullptr) return 0;
+          return count(root, sum) + pathSum(root->left, sum) +
+                 pathSum(root->right, sum);
+        }
+        ```
 
 ??? note "Problem Analysis"
     The problem looks complex, but the code is extremely concise.

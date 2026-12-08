@@ -8,7 +8,7 @@ $$
 \binom{n}{k} = \dfrac{n!}{k!(n-k)!}.
 $$
 
-When the problem size is small, combinations can be computed using the [recurrence formula](../combinatorics/combination.md#组合数性质--二项式推论) in $O(nk)$ time; or, under a sufficiently large prime modulus $p>n$, by computing the factorials of the numerator and denominator in $O(n)$ time. However, when the problem size is very large ($n\sim 10^{18}$), these methods are no longer applicable.
+When the problem size is small, combinations can be computed using the [recurrence formula](../combinatorics/combination.md#properties-of-combination-counts-binomial-corollaries) in $O(nk)$ time; or, under a sufficiently large prime modulus $p>n$, by computing the factorials of the numerator and denominator in $O(n)$ time. However, when the problem size is very large ($n\sim 10^{18}$), these methods are no longer applicable.
 
 Based on Lucas's theorem and its generalization, this article discusses a method for computing combinations when the modulus is not too large ($m \sim 10^6$). More precisely, this method can be used whenever the sum of all prime powers in the unique factorization of the modulus $m=\prod p_i^{e_i}$ (i.e., $\sum p_i^{e_i}$) is on the order of $10^6$, because the preprocessing of the algorithm is roughly of this scale.
 
@@ -38,7 +38,7 @@ First, we consider the case where the modulus is a prime $p$. In this case, we h
     \binom{p}{n} \equiv [n=0\lor n=p] \pmod p.
     $$
     
-    Let $f(x) = ax^n + bx^m$. In general, by the [binomial expansion](../combinatorics/combination.md#二项式定理) and [Fermat's little theorem](./fermat.md#费马小定理), we have
+    Let $f(x) = ax^n + bx^m$. In general, by the [binomial expansion](../combinatorics/combination.md#binomial-theorem) and [Fermat's little theorem](./fermat.md#fermats-little-theorem), we have
     
     $$
     \begin{aligned}
@@ -77,7 +77,7 @@ First, we consider the case where the modulus is a prime $p$. In this case, we h
     Equating the coefficients on both sides yields Lucas's theorem.
 
 ??? note "Proof Using Modular Factorial Results"
-    Here we provide a proof based on results from [modular factorial](./factorial.md#素数模的情形), to make it easier to connect with the exLucas method discussed later. Given the binomial coefficient
+    Here we provide a proof based on results from [modular factorial](./factorial.md#case-of-prime-modulus), to make it easier to connect with the exLucas method discussed later. Given the binomial coefficient
     
     $$
     \binom{n}{k} = \dfrac{n!}{k!(n-k)!}.
@@ -239,7 +239,7 @@ $$
 \binom{n}{k} = p^{\nu_p(n!)-\nu_p(k!)-\nu_p((n-k)!)}\dfrac{(n!)_p}{(k!)_p((n-k)!)_p}.
 $$
 
-In this formula, terms like $\nu_p(n!)$ can be computed using [Legendre's formula](./factorial.md#legendre-公式), and terms like $(n!)_p$ can be computed using the [recurrence relation](./factorial.md#素数幂模的情形). Because the latter are coprime to $p^\alpha$, the modular inverse of the product in the denominator can be computed using the [extended Euclidean algorithm](./inverse.md#扩展欧几里得算法). The problem is thus solved.
+In this formula, terms like $\nu_p(n!)$ can be computed using [Legendre's formula](./factorial.md#legendres-formula), and terms like $(n!)_p$ can be computed using the [recurrence relation](./factorial.md#case-of-prime-power-modulus). Because the latter are coprime to $p^\alpha$, the modular inverse of the product in the denominator can be computed using the [extended Euclidean algorithm](./inverse.md#extended-euclidean-algorithm). The problem is thus solved.
 
 Note that if the exponent satisfies $\nu_p(n!)-\nu_p(k!)-\nu_p((n-k)!)\ge\alpha$, the remainder must be zero, and no further computation is necessary.
 

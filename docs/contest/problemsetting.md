@@ -92,7 +92,7 @@ In general OI competitions, cognitive difficulty should account for the main par
 ### Using LaTeX for Formulas
 There are many LaTeX tutorials online, such as:
 
-- [LaTeX Introduction](../tools/latex.md#charts)
+- [LaTeX Introduction](../tools/latex.md#figures)
 - [Comprehensive Guide to LaTeX Mathematical Formulas](https://www.luogu.com.cn/blog/IowaBattleship/latex-gong-shi-tai-quan)
 - [LaTeX Commands and Symbols](https://blog.csdn.net/anxiaoxi45/article/details/39449445)
 
@@ -171,18 +171,18 @@ If there are multiple valid answers, output any one of them.
 ```
 
 ???+ note "Generating input data using a random number generator within the contestant's code"
- Some problems require contestants to generate data within their code using a provided data generator instead of reading from standard input or files, often because the input data is too large and reading it would take too long.
- 
- This approach should be considered with caution because it has many drawbacks:
- 
- - It may introduce randomness that is not required by the correct solution, or make constructing test cases difficult.
- - It may increase the difficulty of understanding the input format.
- - If the random number generator is poorly encapsulated, understanding how to use it might be difficult.
- - If the contestant does not use the language recommended by the setter, they might need to write their own data generator.
- 
- This approach is generally used to prevent long I/O times. A possible alternative is to provide a high-performance [I/O optimization](./io.md) template to ensure that everyone's I/O time is consistent, so that even if I/O takes a long time, it does not create a performance gap between contestants. Another solution is to package the problem as a function-call-style (rather than I/O-style) interactive problem. Even if there is no interaction during the algorithm, interactive problems can unify I/O times. The IOI uses this approach for all problems. However, both of these solutions impose restrictions on the languages used by contestants and require the setter to manually support every allowed language.
- 
- Returning to the root of the problem, one should also consider whether such large input data is necessary, whether smaller input data could achieve the same goal, and whether it is necessary to hack solutions that are slightly less efficient than the optimal complexity.
+    Some problems require contestants to generate data within their code using a provided data generator instead of reading from standard input or files, often because the input data is too large and reading it would take too long.
+    
+    This approach should be considered with caution because it has many drawbacks:
+    
+    - It may introduce randomness that is not required by the correct solution, or make constructing test cases difficult.
+    - It may increase the difficulty of understanding the input format.
+    - If the random number generator is poorly encapsulated, understanding how to use it might be difficult.
+    - If the contestant does not use the language recommended by the setter, they might need to write their own data generator.
+    
+    This approach is generally used to prevent long I/O times. A possible alternative is to provide a high-performance [I/O optimization](./io.md) template to ensure that everyone's I/O time is consistent, so that even if I/O takes a long time, it does not create a performance gap between contestants. Another solution is to package the problem as a function-call-style (rather than I/O-style) interactive problem. Even if there is no interaction during the algorithm, interactive problems can unify I/O times. The IOI uses this approach for all problems. However, both of these solutions impose restrictions on the languages used by contestants and require the setter to manually support every allowed language.
+    
+    Returning to the root of the problem, one should also consider whether such large input data is necessary, whether smaller input data could achieve the same goal, and whether it is necessary to hack solutions that are slightly less efficient than the optimal complexity.
 
 ### Data Constraints
 
@@ -201,13 +201,13 @@ Common omissions in data constraints:
 You must ensure that the standard solution can pass **any set of data** that satisfies the constraints described in the problem.
 
 ???+ note "Regarding 'guaranteeing randomly generated data'"
- In some problems, it is "guaranteed that data is randomly generated." Often, such a restriction is not the optimal solution because "randomly generated" does not clearly define the constraints on the data, making it difficult to determine specific data ranges or provide hack cases.
- 
- Generally, "guaranteeing randomly generated data" can be replaced by the specific data properties required by the solution. For example, randomly generating a tree can often be replaced by limiting the height of the tree.
- 
- If you must guarantee that data is randomly generated, you should specify the exact operation for random generation. For example, whether generating a tree involves randomly selecting a parent node or randomly generating a Prüfer sequence.
- 
- Note that non-deterministic algorithms are different from algorithms that rely on data randomness. The former can achieve the correct solution with high probability for any data, while the latter can achieve the correct solution for most data but cannot for certain specific data.
+    In some problems, it is "guaranteed that data is randomly generated." Often, such a restriction is not the optimal solution because "randomly generated" does not clearly define the constraints on the data, making it difficult to determine specific data ranges or provide hack cases.
+    
+    Generally, "guaranteeing randomly generated data" can be replaced by the specific data properties required by the solution. For example, randomly generating a tree can often be replaced by limiting the height of the tree.
+    
+    If you must guarantee that data is randomly generated, you should specify the exact operation for random generation. For example, whether generating a tree involves randomly selecting a parent node or randomly generating a Prüfer sequence.
+    
+    Note that non-deterministic algorithms are different from algorithms that rely on data randomness. The former can achieve the correct solution with high probability for any data, while the latter can achieve the correct solution for most data but cannot for certain specific data.
 
 ### Samples
 

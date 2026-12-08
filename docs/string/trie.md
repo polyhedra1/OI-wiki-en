@@ -116,14 +116,14 @@ Here is a template encapsulated in a struct:
 The most basic application of a Trie is to check whether a string has appeared in the "dictionary".
 
 ???+ note "[And Then His Wrong Roll Call Began](https://www.luogu.com.cn/problem/P2580)"
- You are given $n$ name strings, followed by $m$ roll-call queries. For each query, you need to output one of three responses: "Name does not exist", "Called this name for the first time", or "Already called this name".
- 
- $1\le n\le 10^4$, $1\le m\le 10^5$, and the length of all strings does not exceed $50$.
- 
-??? note "Solution"
- Build a Trie for all names. Then query the Trie to check if the string exists and whether it has been called before. Mark it as called upon the first successful query.
- 
-??? note "Reference Code"
+    You are given $n$ name strings, followed by $m$ roll-call queries. For each query, you need to output one of three responses: "Name does not exist", "Called this name for the first time", or "Already called this name".
+    
+    $1\le n\le 10^4$, $1\le m\le 10^5$, and the length of all strings does not exceed $50$.
+    
+    ??? note "Solution"
+        Build a Trie for all names. Then query the Trie to check if the string exists and whether it has been called before. Mark it as called upon the first successful query.
+    
+    ??? note "Reference Code"
         ```cpp
         #include <cstdio>
         using namespace std;
@@ -179,20 +179,20 @@ A Trie is a fundamental component of an [Aho-Corasick Automaton](./ac-automaton.
 By treating the binary representation of numbers as strings, we can build a Trie with a character set of $\{0,1\}$.
 
 ???+ note "[BZOJ1954 Longest XOR Path](https://hydro.ac/p/bzoj-P1954)"
- You are given a weighted tree, and you need to find a pair $(u, v)$ such that the XOR sum of edge weights on the path from $u$ to $v$ is maximized, and output this maximum value. The XOR sum here refers to the XOR sum of all edge weights on the path.
- 
- The number of nodes does not exceed $10^5$, and edge weights are within $[0,2^{31})$.
- 
-??? note "Solution"
- Arbitrarily designate a root $root$, and let $T(u, v)$ denote the XOR sum of edge weights on the path between $u$ and $v$. Then $T(u,v)=T(root, u)\oplus T(root,v)$, because the portion above their [LCA](../graph/lca.md) is XORed twice and thus cancels out.
- 
- If we insert all $T(root, u)$ into a Trie, we can quickly find the $T(root, v)$ that maximizes the XOR sum with any given $T(root, u)$:
- 
- Starting from the root of the Trie, if we can move to a subtree whose current bit is different from the corresponding bit of $T(root, u)$, we move there; otherwise, we have no choice.
- 
- Correctness of the greedy strategy: Moving this way ensures that the current bit becomes $1$; otherwise, it would become $0$. Since higher bits take precedence, we always try to maximize them first.
- 
-??? note "Reference Code"
+    You are given a weighted tree, and you need to find a pair $(u, v)$ such that the XOR sum of edge weights on the path from $u$ to $v$ is maximized, and output this maximum value. The XOR sum here refers to the XOR sum of all edge weights on the path.
+    
+    The number of nodes does not exceed $10^5$, and edge weights are within $[0,2^{31})$.
+    
+    ??? note "Solution"
+        Arbitrarily designate a root $root$, and let $T(u, v)$ denote the XOR sum of edge weights on the path between $u$ and $v$. Then $T(u,v)=T(root, u)\oplus T(root,v)$, because the portion above their [LCA](../graph/lca.md) is XORed twice and thus cancels out.
+        
+        If we insert all $T(root, u)$ into a Trie, we can quickly find the $T(root, v)$ that maximizes the XOR sum with any given $T(root, u)$:
+        
+        Starting from the root of the Trie, if we can move to a subtree whose current bit is different from the corresponding bit of $T(root, u)$, we move there; otherwise, we have no choice.
+        
+        Correctness of the greedy strategy: Moving this way ensures that the current bit becomes $1$; otherwise, it would become $0$. Since higher bits take precedence, we always try to maximize them first.
+    
+    ??? note "Reference Code"
         ```cpp
         #include <algorithm>
         #include <iostream>
@@ -424,22 +424,22 @@ int merge(int a, int b) {
 In fact, any Trie can be merged. In other words, Trie merging is not limited to 01-tries.
 
 ???+ note "[[luogu-P6018] [Ynoi2010] Fusion tree](https://www.luogu.com.cn/problem/P6018)"
- You are given a tree with $n$ nodes, where each node has a weight. There are $m$ operations.
- You need to support the following operations:
- 
- - Increment the weights of all nodes at a distance of $1$ from a given node $x$ by $1$. The distance between two points on a tree is defined as the number of edges on the shortest path from one point to the other.
- 
- - Decrease the weight at node $x$ by $v$.
- 
- - Query the XOR sum of the weights of all nodes at a distance of $1$ from a given node $x$.
- For $100\%$ of the data, $1\le n \le 5\times 10^5$, $1\le m \le 5\times 10^5$, $0\le a_i \le 10^5$, $1 \le x \le n$, $opt\in\{1,2,3\}$.
- It is guaranteed that the weight of each node is non-negative at any time.
- 
-??? note "Solution"
- Build a Trie at each node to maintain the weights of its children. The Trie should support global increment by one.
- We can use lazy tags set at each node to track the increase in children's weights.
- 
-??? note "Reference Code"
+    You are given a tree with $n$ nodes, where each node has a weight. There are $m$ operations.
+    You need to support the following operations:
+    
+    - Increment the weights of all nodes at a distance of $1$ from a given node $x$ by $1$. The distance between two points on a tree is defined as the number of edges on the shortest path from one point to the other.
+    
+    - Decrease the weight at node $x$ by $v$.
+    
+    - Query the XOR sum of the weights of all nodes at a distance of $1$ from a given node $x$.
+    For $100\%$ of the data, $1\le n \le 5\times 10^5$, $1\le m \le 5\times 10^5$, $0\le a_i \le 10^5$, $1 \le x \le n$, $opt\in\{1,2,3\}$.
+    It is guaranteed that the weight of each node is non-negative at any time.
+    
+    ??? note "Solution"
+        Build a Trie at each node to maintain the weights of its children. The Trie should support global increment by one.
+        We can use lazy tags set at each node to track the increase in children's weights.
+    
+    ??? note "Reference Code"
         ```cpp
         #include <iostream>
         using namespace std;
@@ -569,17 +569,17 @@ In fact, any Trie can be merged. In other words, Trie merging is not limited to 
         ```
 
 ???+ note "[[luogu-P6623] [Provincial Selection Joint Exam 2020 Volume A] Tree](https://www.luogu.com.cn/problem/P6623)"
- Given a rooted tree $T$ with $n$ nodes, numbered from $1$ with node $1$ as the root, each node has a positive integer weight $v_i$.
- Let the nodes in the subtree of node $x$ (including $x$ itself) be $c_1, c_2, \dots, c_k$. Define the value of $x$ as: 
- $val(x)=(v_{c_1}+d(c_1,x)) \oplus (v_{c_2}+d(c_2,x)) \oplus \cdots \oplus (v_{c_k}+d(c_k, x))$ where $d(x,y)$ 
- represents the number of edges on the unique simple path between node $x$ and node $y$ on the tree, and $d(x,x) = 0$. $\oplus$ denotes the XOR operation.
- Please calculate the result of $\sum\limits_{i=1}^n val(i)$.
- 
-??? note "Solution"
- Consider the contribution of each node to all of its ancestors.
- Build a Trie for each node, initially storing only that node's weight. Then bottom-up merge the Tries of all child nodes, perform a global increment by one, and aggregate the answer once completed.
- 
-??? note "Reference Code"
+    Given a rooted tree $T$ with $n$ nodes, numbered from $1$ with node $1$ as the root, each node has a positive integer weight $v_i$.
+    Let the nodes in the subtree of node $x$ (including $x$ itself) be $c_1, c_2, \dots, c_k$. Define the value of $x$ as: 
+    $val(x)=(v_{c_1}+d(c_1,x)) \oplus (v_{c_2}+d(c_2,x)) \oplus \cdots \oplus (v_{c_k}+d(c_k, x))$ where $d(x,y)$ 
+    represents the number of edges on the unique simple path between node $x$ and node $y$ on the tree, and $d(x,x) = 0$. $\oplus$ denotes the XOR operation.
+    Please calculate the result of $\sum\limits_{i=1}^n val(i)$.
+    
+    ??? note "Solution"
+        Consider the contribution of each node to all of its ancestors.
+        Build a Trie for each node, initially storing only that node's weight. Then bottom-up merge the Tries of all child nodes, perform a global increment by one, and aggregate the answer once completed.
+    
+    ??? note "Reference Code"
         ```cpp
         constexpr int _ = 526010;
         int n;

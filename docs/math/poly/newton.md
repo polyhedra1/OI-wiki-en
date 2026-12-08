@@ -100,7 +100,7 @@ $$
 T\left(n\right)=T\left(\frac{n}{2}\right)+O\left(n\log{n}\right)=O\left(n\log{n}\right)
 $$
 
-### [Polynomial Exponential](./elementary-func.md#polynomial-logarithm-and-exponential)
+### [Polynomial Exponential](./elementary-func.md)
 
 Let the given function be $h\left(x\right)$, and we have:
 
@@ -219,26 +219,26 @@ This section extends the previous discussion, using the language of abstract alg
 ### Proof of Existence
 
 ???+ note "Lemma 1"
-    Let a [Integral Domain](../algebra/ring-theory.md#integral-domain) $R$ have a polynomial or [Formal Power Series Ring](../algebra/ring-theory.md#formal-power-series-ring) $f(X) = \sum_{i\geq 0}a_iX^i$ and $r, p\in R$ such that $f(r)\in Rp$ (i.e., $r$ is a root of $f(X)$ modulo $p$) and $f'(r)\in R$ is invertible modulo $p$. Here $f'(X) := \sum_{i\geq 0}(i+1)a_{i+1}X^i$ is the **formal derivative** of $f(X)$. Then $f\left(r-\dfrac{f(r)}{f'(r)}\right) \equiv 0\pmod {p^2}$.
-
-??? note "Proof"
-    For all $s\in R$,
+    Let a [Integral Domain](../algebra/ring-theory.md#integral-domains) $R$ have a polynomial or [Formal Power Series Ring](../algebra/ring-theory.md#formal-power-series-rings) $f(X) = \sum_{i\geq 0}a_iX^i$ and $r, p\in R$ such that $f(r)\in Rp$ (i.e., $r$ is a root of $f(X)$ modulo $p$) and $f'(r)\in R$ is invertible modulo $p$. Here $f'(X) := \sum_{i\geq 0}(i+1)a_{i+1}X^i$ is the **formal derivative** of $f(X)$. Then $f\left(r-\dfrac{f(r)}{f'(r)}\right) \equiv 0\pmod {p^2}$.
     
-    $$
-    \begin{aligned}
-    f(r+sp) &= \sum_{i\geq 0}a_i(r+sp)^i \\
-    &= \sum_{i\geq 0}a_ir^i + sp\sum_{i\geq 1}ia_ir^{i-1} + s^2p^2\left(\ldots\right) \\
-    &= f(r) + spf'(r) + s^2p^2\left(\frac{f''(r)}{2!} + \cdots\right),
-    \end{aligned}
-    $$
-    
-    therefore
-    
-    $$
-    f(r+sp) \in Rp^2 \iff f(r)+f'(r)sp \in Rp^2
-    $$
-    
-    Since $f(r)\in Rp$ and $f'(r)$ is invertible, we can choose $sp = -\dfrac{f(r)}{f'(r)}$, where $\dfrac{1}{f'(r)}$ is the inverse modulo $p^2$. Since $f'(r)$ is invertible modulo $p$, it must also have an inverse modulo $p^2$: suppose there exist $a,b,c\in R$ such that $af'(r) = bp+1$ and $f(r)=cp$, then $\left(a^2f'(r)-2a\right)f'(r) = b^2p^2-1$, so we can choose $s=c(a^2f'(r)-2a)$.
+    ??? note "Proof"
+        For all $s\in R$,
+        
+        $$
+        \begin{aligned}
+        f(r+sp) &= \sum_{i\geq 0}a_i(r+sp)^i \\
+        &= \sum_{i\geq 0}a_ir^i + sp\sum_{i\geq 1}ia_ir^{i-1} + s^2p^2\left(\ldots\right) \\
+        &= f(r) + spf'(r) + s^2p^2\left(\frac{f''(r)}{2!} + \cdots\right),
+        \end{aligned}
+        $$
+        
+        therefore
+        
+        $$
+        f(r+sp) \in Rp^2 \iff f(r)+f'(r)sp \in Rp^2
+        $$
+        
+        Since $f(r)\in Rp$ and $f'(r)$ is invertible, we can choose $sp = -\dfrac{f(r)}{f'(r)}$, where $\dfrac{1}{f'(r)}$ is the inverse modulo $p^2$. Since $f'(r)$ is invertible modulo $p$, it must also have an inverse modulo $p^2$: suppose there exist $a,b,c\in R$ such that $af'(r) = bp+1$ and $f(r)=cp$, then $\left(a^2f'(r)-2a\right)f'(r) = b^2p^2-1$, so we can choose $s=c(a^2f'(r)-2a)$.
 
 For the polynomial ring $k[X]$ over a field $k$, given $G(X, Y)\in k[X, Y]$ and $f_n\in k[X]$ such that $G(X, f_n(X))\in k[X]X^n$, applying Lemma 1 yields
 
@@ -261,11 +261,11 @@ As for the initial condition of the doubling, we only need $f_1\in k$ such that 
     $$
     \forall x\in R,\qquad p^2\mid f(x)\wedge p\mid (x-r) \implies x\equiv r-\dfrac{f(r)}{f'(r)} \pmod {p^2}
     $$
-
-??? note "Proof"
-    Let $s = -\dfrac{f(r)}{f'(r)p}$ and $u = r+sp$. Lemma 1 guarantees that $u$ satisfies both conditions, and $f(r) + f'(r)sp \in Rp^{2}$.
-    Let $v$ be a value satisfying the above conditions, then $v = r+tp$ and $f(r) + f'(r)tp \in Rp^{2}$.
-    Hence we have $f'(r)(t-s)p\in Rp^{2}$ and $v-u\in Rp^{2}$.
+    
+    ??? note "Proof"
+        Let $s = -\dfrac{f(r)}{f'(r)p}$ and $u = r+sp$. Lemma 1 guarantees that $u$ satisfies both conditions, and $f(r) + f'(r)sp \in Rp^{2}$.
+        Let $v$ be a value satisfying the above conditions, then $v = r+tp$ and $f(r) + f'(r)tp \in Rp^{2}$.
+        Hence we have $f'(r)(t-s)p\in Rp^{2}$ and $v-u\in Rp^{2}$.
 
 Newton's method guarantees finding all solutions modulo $X^{2^n}$. Assuming $G(X, h)\equiv 0\pmod {X^{2^n}}$, let $h_{2^i} := h\pmod {X^{2^i}}$, then take $f_1 = h_1$ and apply Newton's method. According to Lemma 2, we have $f_{2^i} \equiv h_{2^i}\pmod {X^{2^i}}$, and thus $f_{2^n} = h$ must hold.
 

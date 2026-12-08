@@ -62,29 +62,29 @@ The converse of Fermat's Little Theorem is not true. Even if $a^{n-1}\equiv 1\pm
 
 ???+ note "Euler's Theorem"
     For an integer $m>0$ and an integer $a$ such that $\gcd(a,m)=1$, we have $a^{\varphi(m)}\equiv 1\pmod{m}$, where $\varphi(\cdot)$ is the [Euler's Totient Function](./euler-totient.md).
+    
+    ??? note "Proof"
+        Similar to the first proof of Fermat's Little Theorem, we take a sequence coprime to $m$ and perform operations. Consider the set
+        
+        $$
+        R = \{r\in\mathbf N : 0 < r < m,~\gcd(r,m)=1\}.
+        $$
+        
+        This is a [Reduced Residue System](./basic.md#congruence-classes-and-residue-systems) modulo $m$. According to the definition of Euler's totient function, $|R|=\varphi(m)$. Similar to the above, multiplying them by $a$ is equivalent to permuting the set:
+        
+        $$
+        R = \{ar\bmod m: r\in R\}.
+        $$
+        
+        This is because it is easy to verify that $\gcd(ar,m)=1$ and that for distinct $r_1,r_2\in R$, $ar_1\bmod m$ and $ar_2\bmod m$ must also be distinct. Therefore, we have
+        
+        $$
+        \prod_{r\in R}r \equiv \prod_{r\in R}ar = a^{\varphi(m)}\prod_{r\in R}r. \pmod{m}
+        $$
+        
+        Repeating the previous argument and canceling $\prod_{r\in R}r$, we obtain $a^{\varphi(m)}\equiv 1\pmod m$.
 
-??? note "Proof"
-    Similar to the first proof of Fermat's Little Theorem, we take a sequence coprime to $m$ and perform operations. Consider the set
-    
-    $$
-    R = \{r\in\mathbf N : 0 < r < m,~\gcd(r,m)=1\}.
-    $$
-    
-    This is a [Reduced Residue System](./basic.md#congruence-classes-and-residue-systems) modulo $m$. According to the definition of Euler's totient function, $|R|=\varphi(m)$. Similar to the above, multiplying them by $a$ is equivalent to permuting the set:
-    
-    $$
-    R = \{ar\bmod m: r\in R\}.
-    $$
-    
-    This is because it is easy to verify that $\gcd(ar,m)=1$ and that for distinct $r_1,r_2\in R$, $ar_1\bmod m$ and $ar_2\bmod m$ must also be distinct. Therefore, we have
-    
-    $$
-    \prod_{r\in R}r \equiv \prod_{r\in R}ar = a^{\varphi(m)}\prod_{r\in R}r. \pmod{m}
-    $$
-    
-    Repeating the previous argument and canceling $\prod_{r\in R}r$, we obtain $a^{\varphi(m)}\equiv 1\pmod m$.
-
-For a prime $p$, $\varphi(p)=p-1$, so Fermat's Little Theorem is a special case of Euler's Theorem. Additionally, the exponent $\varphi(m)$ in Euler's Theorem is not necessarily the smallest exponent that satisfies the equation in general. It can be improved to $\lambda(m)$, where $\lambda(\cdot)$ is the [Carmichael Function](./primitive-root.md#carmichael-function). For the algebraic background of related conclusions, refer to the [Multiplicative Group of Integer Congruence Classes](../algebra/ring-theory.md#application-multiplicative-group-of-integer-congruence-classes) section.
+For a prime $p$, $\varphi(p)=p-1$, so Fermat's Little Theorem is a special case of Euler's Theorem. Additionally, the exponent $\varphi(m)$ in Euler's Theorem is not necessarily the smallest exponent that satisfies the equation in general. It can be improved to $\lambda(m)$, where $\lambda(\cdot)$ is the [Carmichael Function](./primitive-root.md#carmichael-function). For the algebraic background of related conclusions, refer to the [Multiplicative Group of Integer Congruence Classes](../algebra/ring-theory.md#applications-multiplicative-group-of-integers-modulo-n) section.
 
 ## Extended Euler's Theorem
 
@@ -188,58 +188,58 @@ This section uses an example problem to demonstrate a classic application of the
     $$
     
     Define $0^0=1$.
-
-??? note "Solution"
-    Calculate recursively using the definition of $A\uparrow\uparrow B$. To calculate $(A\uparrow\uparrow B)\bmod M$, simply apply the Extended Euler Theorem to calculate $(A\uparrow\uparrow(B-1))\bmod\varphi(M)$. Since $\varphi(\varphi(n)) \le n/2$ holds for all $n\ge 2$, the recursion is guaranteed to terminate within $O(\log M)$ steps. When applying the Extended Euler Theorem, it is necessary to distinguish whether the current calculation result is strictly less than the current modulus. To do this, simply add an extra check during the modulo operation. Additionally, be careful with boundary conditions.
-
-??? note "Reference Code"
-    ```cpp
-    #include <iostream>
-
-    // Calculate Euler's totient for n.
-    int phi(int n) {
-      int res = n;
-      for (int i = 2; i * i <= n; ++i) {
-        if (n % i == 0) {
-          res = res / i * (i - 1);
-          while (n % i == 0) n /= i;
+    
+    ??? note "Solution"
+        Calculate recursively using the definition of $A\uparrow\uparrow B$. To calculate $(A\uparrow\uparrow B)\bmod M$, simply apply the Extended Euler Theorem to calculate $(A\uparrow\uparrow(B-1))\bmod\varphi(M)$. Since $\varphi(\varphi(n)) \le n/2$ holds for all $n\ge 2$, the recursion is guaranteed to terminate within $O(\log M)$ steps. When applying the Extended Euler Theorem, it is necessary to distinguish whether the current calculation result is strictly less than the current modulus. To do this, simply add an extra check during the modulo operation. Additionally, be careful with boundary conditions.
+    
+    ??? note "Reference Code"
+        ```cpp
+        #include <iostream>
+        
+        // Calculate Euler's totient for n.
+        int phi(int n) {
+          int res = n;
+          for (int i = 2; i * i <= n; ++i) {
+            if (n % i == 0) {
+              res = res / i * (i - 1);
+              while (n % i == 0) n /= i;
+            }
+          }
+          if (n > 1) res = res / n * (n - 1);
+          return res;
         }
-      }
-      if (n > 1) res = res / n * (n - 1);
-      return res;
-    }
-
-    // Find remainder as in the exponent of extended Euler theorem.
-    int mod(long long v, int m) { return v >= m ? v % m + m : v; }
-
-    // Modular power.
-    int pow(int a, int b, int m) {
-      long long res = 1, po = a;
-      for (; b; b >>= 1) {
-        if (b & 1) res = mod(res * po, m);
-        po = mod(po * po, m);
-      }
-      return res;
-    }
-
-    // Modular tetration.
-    int tetra(int a, int b, int m) {
-      if (a == 0) return !(b & 1);
-      if (b == 0 || m == 1) return 1;
-      if (b == 1) return mod(a, m);
-      return pow(a, tetra(a, b - 1, phi(m)), m);
-    }
-
-    int main() {
-      int t;
-      std::cin >> t;
-      for (; t; --t) {
-        int a, b, m;
-        std::cin >> a >> b >> m;
-        std::cout << (tetra(a, b, m) % m) << std::endl;
-      }
-    }
-    ```
+        
+        // Find remainder as in the exponent of extended Euler theorem.
+        int mod(long long v, int m) { return v >= m ? v % m + m : v; }
+        
+        // Modular power.
+        int pow(int a, int b, int m) {
+          long long res = 1, po = a;
+          for (; b; b >>= 1) {
+            if (b & 1) res = mod(res * po, m);
+            po = mod(po * po, m);
+          }
+          return res;
+        }
+        
+        // Modular tetration.
+        int tetra(int a, int b, int m) {
+          if (a == 0) return !(b & 1);
+          if (b == 0 || m == 1) return 1;
+          if (b == 1) return mod(a, m);
+          return pow(a, tetra(a, b - 1, phi(m)), m);
+        }
+        
+        int main() {
+          int t;
+          std::cin >> t;
+          for (; t; --t) {
+            int a, b, m;
+            std::cin >> a >> b >> m;
+            std::cout << (tetra(a, b, m) % m) << std::endl;
+          }
+        }
+        ```
 
 ??? warning "Correctness Proof of the Modulo Trick"
     This implementation uses

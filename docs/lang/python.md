@@ -393,7 +393,7 @@ We introduced list comprehensions before explaining loops because Python is a hi
 #### Using NumPy
 
 ??? note "What is NumPy"
-    [NumPy](https://numpy.org/) is a famous Python scientific computing library that provides high-performance numerical and matrix operations. When testing algorithm prototypes, you can use NumPy to avoid writing sorting or extremum-finding algorithms from scratch. NumPy's core data structure is `ndarray`, or n-dimensional array, which is stored contiguously in memory and has a fixed length. Furthermore, the core of NumPy is written in C, making it highly efficient. However, note that it is not part of the standard library. You can install it using `pip install numpy`, but it is not guaranteed to be available in the OI competition environment (see [Python versions provided by some platforms](#Provided by some platforms-python-Version) at the beginning of the article).
+    [NumPy](https://numpy.org/) is a famous Python scientific computing library that provides high-performance numerical and matrix operations. When testing algorithm prototypes, you can use NumPy to avoid writing sorting or extremum-finding algorithms from scratch. NumPy's core data structure is `ndarray`, or n-dimensional array, which is stored contiguously in memory and has a fixed length. Furthermore, the core of NumPy is written in C, making it highly efficient. However, note that it is not part of the standard library. You can install it using `pip install numpy`, but it is not guaranteed to be available in the OI competition environment (see [Python versions provided by some platforms](#python-versions-provided-by-some-platforms) at the beginning of the article).
 
 The following code introduces how to create and access multi-dimensional arrays using NumPy.
 
@@ -533,7 +533,7 @@ for i in range(4):  # Assuming 4 lines of input
 print(u, v, w)
 ```
 
-It is important to note that the `for` loop in Python differs significantly from that in C/C++. Its function is similar to the ["range-based for loop"](./new.md#Range-based-for-loop) introduced in C++11, which essentially iterates over elements in a sequence. For example, to iterate through array indices, you need to iterate over `range(len(lst))` rather than defining explicit start and end conditions, so it is not as flexible as in C/C++.
+It is important to note that the `for` loop in Python differs significantly from that in C/C++. Its function is similar to the ["range-based for loop"](./new.md#range-based-for-loop) introduced in C++11, which essentially iterates over elements in a sequence. For example, to iterate through array indices, you need to iterate over `range(len(lst))` rather than defining explicit start and end conditions, so it is not as flexible as in C/C++.
 
 The following uses a `while` loop to demonstrate how to handle input with an unknown number of lines:
 

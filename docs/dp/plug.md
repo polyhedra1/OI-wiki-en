@@ -1064,7 +1064,7 @@ In this problem, if viewed as a coloring model, we not only need to additionally
     oxo
     ooo
 
-Therefore, we use a path model, transforming it into [a single loop](#a-single-loop) to handle.
+Therefore, we use a path model, transforming it into [a single loop](#a-single-circuit) to handle.
 
 We perform DP along the grid intersections (thus the width and height need to be increased by $1$). During each transition, we need to ensure that all `x` are outside the loop and all `o` are inside the loop. Thus, we also need to maintain whether the current position is inside the loop. We can either add a dimension to the state to record this information, or directly count the parity of the number of down-plugs that appeared up to this position (ray-casting algorithm).
 

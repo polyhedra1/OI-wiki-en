@@ -2,7 +2,7 @@ Before we begin, all members of the **OI Wiki** project team warmly welcome you 
 
 This page lists the recommended formatting specifications and editorial guidelines to be used during the writing process of **OI Wiki**. Please read the following content carefully before drafting or editing Wiki pages to help you produce higher-quality content.
 
-If you can't wait and want to get started quickly, we recommend reading the [TL;DR](#tl-dr) and [Image Examples](#graphical-examples) sections first.
+If you can't wait and want to get started quickly, we recommend reading the [TL;DR](#tldr-version) and [Image Examples](#illustrations) sections first.
 
 ??? abstract "Changelog"
     **Note**: Only records changes related to writing, reviewing, etc., and excludes formatting fixes and similar changes.
@@ -133,7 +133,7 @@ When you intend to contribute content to a specific section, you should thorough
 
 -   <span id="SAVE-6">SAVE-6</span>: Please ensure the stability of reference links in your document. **It is not recommended** to reference resources from **self-hosted** services (such as problems on a self-hosted OJ). It is recommended to also archive the external link using a web archive service[^webarchive] when adding it, to prevent irreplaceable links from breaking.
 
--   <span id="SAVE-7">SAVE-7</span>: For internal site links, remove the domain name and use relative paths to link the corresponding `.md` files. For example, to link to the Miscellaneous Introduction (`misc`) from this page (`intro/format`), you should use `[Miscellaneous Introduction](../misc/index.md)`. You can add a hash to the link to point to a specific section, such as [`[Pull Request Information Format Specification](./htc.md#pull-request-information-format-specification)`](./htc.md#pull-request-information-format-specification). The hash value can be obtained from the button on the right side of each heading or the links in the table of contents on the right side of the web page.
+-   <span id="SAVE-7">SAVE-7</span>: For internal site links, remove the domain name and use relative paths to link the corresponding `.md` files. For example, to link to the Miscellaneous Introduction (`misc`) from this page (`intro/format`), you should use `[Miscellaneous Introduction](../misc/index.md)`. You can add a hash to the link to point to a specific section, such as [`[Pull Request Information Format Specification](./htc.md#pull-request-message-format-specifications)`](./htc.md#pull-request-message-format-specifications). The hash value can be obtained from the button on the right side of each heading or the links in the table of contents on the right side of the web page.
 
 ### Document Rationality
 
@@ -157,7 +157,7 @@ When you intend to contribute content to a specific section, you should thorough
 
         Example Page: [WSL (Windows 10)](../tools/wsl.md)
 
-Except for cases where the quality of existing content is very low, it is recommended to contribute primarily from a **supplementary** perspective rather than directly overwriting existing content. If you are unsure, you can refer to the section [Communication Methods for This Project](./about.md#communication-methods) and contact the **OI Wiki** project team.
+Except for cases where the quality of existing content is very low, it is recommended to contribute primarily from a **supplementary** perspective rather than directly overwriting existing content. If you are unsure, you can refer to the section [Communication Methods for This Project](./about.md#communication-channels) and contact the **OI Wiki** project team.
 
 ### Basic Document Formatting Requirements
 

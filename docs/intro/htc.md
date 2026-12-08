@@ -4,7 +4,7 @@ This article primarily describes the writing process for participating in **OI W
 
 ## Contribution Guidelines
 
-Before editing, please check the [OI Wiki Contribution Guidelines](https://github.com/OI-wiki/OI-wiki/blob/master/.github/CONTRIBUTING.md) and [Project Policies](./about.md#project-policies) to better collaborate and communicate with community contributors.
+Before editing, please check the [OI Wiki Contribution Guidelines](https://github.com/OI-wiki/OI-wiki/blob/master/.github/CONTRIBUTING.md) and [Project Policies](./about.md#project-guidelines) to better collaborate and communicate with community contributors.
 
 ## Participating in Collaboration
 

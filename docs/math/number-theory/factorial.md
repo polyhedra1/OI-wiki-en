@@ -2,7 +2,7 @@ author: aofall, c-forrest, CoelacanthusHex, Early0v0, Enter-tainer, Great-design
 
 ## Introduction
 
-This article discusses conclusions related to factorial calculation under a certain modulus and provides a method with a time complexity linear to the size of the modulus. Therefore, this method is primarily suitable for cases where the modulus is not too large ($\sim 10^6$). In addition to the method introduced here, depending on the scenario, [Polynomial Techniques](../poly/shift.md#factorial-modulo-prime) can also be applied for fast calculation.
+This article discusses conclusions related to factorial calculation under a certain modulus and provides a method with a time complexity linear to the size of the modulus. Therefore, this method is primarily suitable for cases where the modulus is not too large ($\sim 10^6$). In addition to the method introduced here, depending on the scenario, [Polynomial Techniques](../poly/shift.md#factorials-modulo-a-prime) can also be applied for fast calculation.
 
 According to the [Chinese Remainder Theorem](./crt.md), the problem of factorial modulo $m$ can be transformed into the case where the modulus is a prime power $p^\alpha$. When dealing with such problems, it is often necessary to extract all factors $p$ from the factorial $n!$ for a prime $p$ and a positive integer $n$, leading to the decomposition:
 
@@ -22,19 +22,19 @@ Wilson's Theorem provides a necessary and sufficient condition for determining w
 
 ???+ note "Wilson's Theorem"
     For a natural number $n > 1$, $n$ is prime if and only if $(n-1)! \equiv -1 \pmod n$.
-
-??? note "Proof"
-    First, we prove that for a prime $p$, $(p-1)! \equiv -1 \pmod p$. This can be proven concisely using [Congruence Equations](./congruence-equation.md#prime-modulus-congruence-equation) or [Primitive Roots](./primitive-root.md), which we omit here. Below is a proof requiring fewer prerequisites:
     
-    When $p=2$, the proposition is clearly true. Now assume $p \geq 3$, and we want to prove that the product of all non-zero elements (i.e., congruence classes) in $\mathbf{Z}_p$ is $\overline{-1}$. Since every non-zero element $\overline{a}$ in $\mathbf{Z}_p$ has an inverse $\overline{a}^{-1}$, the product of mutually inverse elements in $\mathbf{Z}_p$ is $\overline{1}$. However, note that $\overline{a}$ and $\overline{a}^{-1}$ may be equal: $\overline{a} = \overline{a}^{-1}$ if and only if $a^2 \equiv 1 \pmod p$, i.e.,
-    
-    $$
-    0\equiv a^2-1\equiv (a+1)(a-1)\pmod p,
-    $$
-    
-    Thus, $a \equiv 1 \pmod p$ or $a \equiv -1 \pmod p$. This shows that the product of all elements in $\mathbf{Z}_p \setminus \{\overline{0}, \overline{1}, \overline{-1}\}$ is $\overline{1}$, and consequently, the product of all non-zero elements in $\mathbf{Z}_p$ is $\overline{-1}$.
-    
-    Conversely, for the case of a composite number $n$, we want to prove $(n-1)! \not\equiv -1 \pmod n$. Using proof by contradiction, assume $(n-1)! \equiv -1 \pmod n$, which means there exists an integer $k$ such that $(n-1)! = kn - 1$. Since $n$ is composite, there must exist a prime $p < n$ such that $n = pm$, so $(n-1)! = kpm - 1 \equiv -1 \pmod p$. However, the product $(n-1)!$ must already contain $p$, so we must have $(n-1)! \equiv 0 \pmod p$. This contradiction shows that $(n-1)! \not\equiv -1 \pmod n$.
+    ??? note "Proof"
+        First, we prove that for a prime $p$, $(p-1)! \equiv -1 \pmod p$. This can be proven concisely using [Congruence Equations](./congruence-equation.md#congruence-equations-modulo-primes) or [Primitive Roots](./primitive-root.md), which we omit here. Below is a proof requiring fewer prerequisites:
+        
+        When $p=2$, the proposition is clearly true. Now assume $p \geq 3$, and we want to prove that the product of all non-zero elements (i.e., congruence classes) in $\mathbf{Z}_p$ is $\overline{-1}$. Since every non-zero element $\overline{a}$ in $\mathbf{Z}_p$ has an inverse $\overline{a}^{-1}$, the product of mutually inverse elements in $\mathbf{Z}_p$ is $\overline{1}$. However, note that $\overline{a}$ and $\overline{a}^{-1}$ may be equal: $\overline{a} = \overline{a}^{-1}$ if and only if $a^2 \equiv 1 \pmod p$, i.e.,
+        
+        $$
+        0\equiv a^2-1\equiv (a+1)(a-1)\pmod p,
+        $$
+        
+        Thus, $a \equiv 1 \pmod p$ or $a \equiv -1 \pmod p$. This shows that the product of all elements in $\mathbf{Z}_p \setminus \{\overline{0}, \overline{1}, \overline{-1}\}$ is $\overline{1}$, and consequently, the product of all non-zero elements in $\mathbf{Z}_p$ is $\overline{-1}$.
+        
+        Conversely, for the case of a composite number $n$, we want to prove $(n-1)! \not\equiv -1 \pmod n$. Using proof by contradiction, assume $(n-1)! \equiv -1 \pmod n$, which means there exists an integer $k$ such that $(n-1)! = kn - 1$. Since $n$ is composite, there must exist a prime $p < n$ such that $n = pm$, so $(n-1)! = kpm - 1 \equiv -1 \pmod p$. However, the product $(n-1)!$ must already contain $p$, so we must have $(n-1)! \equiv 0 \pmod p$. This contradiction shows that $(n-1)! \not\equiv -1 \pmod n$.
 
 Using the notation in this article, Wilson's Theorem can be written as $(p!)_p \equiv -1 \pmod p$.
 
@@ -49,44 +49,44 @@ Wilson's Theorem can be generalized to the case of general moduli.
     \prod_{1\le k<m,\ k\perp m} k \equiv \pm 1 \pmod{m}.
     $$
     
-    Moreover, the $\pm 1$ in the remainder is $-1$ if and only if a [primitive root exists](./primitive-root.md#existence-of-primitive-roots) modulo $m$, i.e., $m = 2, 4, p^\alpha, 2p^\alpha$, where $p$ is an odd prime and $\alpha$ is a positive integer.
-
-??? note "Proof"
-    This theorem can be easily proven using the structure of the [multiplicative group of integers modulo $m$](../algebra/ring-theory.md#application-multiplicative-group-of-integer-congruence-classes). Here, we provide a proof that is similar in logic but more elementary.
+    Moreover, the $\pm 1$ in the remainder is $-1$ if and only if a [primitive root exists](./primitive-root.md#primitive-root-existence-theorem) modulo $m$, i.e., $m = 2, 4, p^\alpha, 2p^\alpha$, where $p$ is an odd prime and $\alpha$ is a positive integer.
     
-    For the case $m=2$, $1! = 1 \equiv -1 \pmod 2$. For other cases where a primitive root exists, let the primitive root be $g$. Then all positive integers $k < m$ that are coprime to $m$ can be uniquely represented as $g^i \bmod m$, where $0 \le i < \varphi(m)$ and $\varphi(m)$ is the [Euler's Totient Function](./euler-totient.md). It can be verified directly that $\varphi(m)$ is always even. Since $g^i$ and $g^{\varphi(m)-i}$ are multiplicative inverses of each other, pairing them up in the product gives:
-    
-    $$
-    \prod_{1\le k<m,\ k\perp m} k \equiv \prod_{i=0}^{\varphi(m)-1}g^i = g^{\varphi(m)/2}\prod_{i=1}^{\varphi(m)/2-1}g^{i}g^{\varphi(m)-i} \equiv g^{\varphi(m)/2} \pmod{m}.
-    $$
-    
-    Since $g^{\varphi(m)/2} \bmod m$ is the unique element that is not $1 \bmod m$ and is its own multiplicative inverse, it equals $-1 \bmod m$. This shows that the remainder is $-1$ in these cases.
-    
-    For cases where a primitive root modulo $m$ does not exist, we want to prove the remainder is $1$. To this end, first perform prime factorization $m = p_1^{e_1} p_2^{e_2} \cdots p_s^{e_s}$, and then apply the [Chinese Remainder Theorem](./crt.md) to see that we only need to prove
-    
-    $$
-    \prod_{1\le k<m,\ k\perp m} k\equiv 1\pmod{p_j^{e_j}}
-    $$
-    
-    holds for all factors $p_j^{e_j}$. The Chinese Remainder Theorem states that every possible combination of remainders $(r_1, r_2, \cdots, r_s)$, where $1 \le r_j < p_j^{e_j}$ and $p_j \perp r_j$, corresponds uniquely to a $1 \le k < m$ with $k \perp m$ such that $k \equiv r_j \pmod{p_j^{e_j}}$. Therefore, for each remainder $r_j$, there are exactly $\varphi(m)/\varphi(p_j^{e_j})$ values of $k$ such that $k \equiv r_j \pmod{p_j^{e_j}}$. Using this, we can group the product:
-    
-    $$
-    \prod_{1\le k<m,\ k\perp m} k\equiv\left(\prod_{1\le r_j<p_j^{e_j},\ r_j\perp p_j} r_j\right)^{{\varphi(m)}/{\varphi(p_j^{e_j})}}\pmod{p_j^{e_j}}.
-    $$
-    
-    For the exponent $\varphi(m)/\varphi(p_j^{e_j}) = \varphi(m/p_j^{e_j})$ to be odd, it is necessary that $m/p_j^{e_j} = 1, 2$, because the Euler totient function $\varphi(n)$ is even for $n \ge 3$. If $p_j$ is an odd prime, since no primitive root exists modulo $m$, we must have $m/p_j^{e_j} \neq 1, 2$; if $p_j^{e_j} = 2, 4$, since no primitive root exists modulo $m$, $m/p_j^{e_j}$ must contain an odd prime factor, thus being greater than $2$: in both cases, the exponent $\varphi(m)/\varphi(p_j^{e_j})$ is even. Since the term in the parentheses has been proven to be $-1 \pmod{p_j^{e_j}}$, this power modulo $p_j^{e_j}$ must be $1$. The only remaining case is $p_j = 2$ and $e_j > 2$. For this case, we can directly prove:
-    
-    $$
-    \prod_{1\le r_j<2^{e_j},\ r_j\perp 2}r_j \equiv 1\pmod{2^{e_j}}.
-    $$
-    
-    Following the previous proof logic, all odd $r_j$ with $1 \le r_j < 2^{e_j}$ can be paired and cancelled out, except for those that are solutions to $x^2 \equiv 1 \pmod{2^{e_j}}$. This equation implies $2^{e_j} \mid (x-1)(x+1)$. Letting $x=2y+1$, we must have $2^{e_j-2} \mid y(y+1)$. Since $y$ and $y+1$ have opposite parity, $y = t2^{e_j-2}$ or $y = t2^{e_j-2}-1$. Thus, $x = t2^{e_j-1} \pm 1$ for some integer $t$. Among the remainders modulo $2^{e_j}$, only $\pm 1$ and $2^{e_j-1} \pm 1$ satisfy this. Therefore:
-    
-    $$
-    \prod_{1\le r_j<2^{e_j},\ r_j\perp 2}r_j \equiv (-1)(2^{e_j-1}-1)(2^{e_j-1}+1) \equiv 1\pmod{2^{e_j}}.
-    $$
-    
-    This completes the proof for all cases.
+    ??? note "Proof"
+        This theorem can be easily proven using the structure of the [multiplicative group of integers modulo $m$](../algebra/ring-theory.md#applications-multiplicative-group-of-integers-modulo-n). Here, we provide a proof that is similar in logic but more elementary.
+        
+        For the case $m=2$, $1! = 1 \equiv -1 \pmod 2$. For other cases where a primitive root exists, let the primitive root be $g$. Then all positive integers $k < m$ that are coprime to $m$ can be uniquely represented as $g^i \bmod m$, where $0 \le i < \varphi(m)$ and $\varphi(m)$ is the [Euler's Totient Function](./euler-totient.md). It can be verified directly that $\varphi(m)$ is always even. Since $g^i$ and $g^{\varphi(m)-i}$ are multiplicative inverses of each other, pairing them up in the product gives:
+        
+        $$
+        \prod_{1\le k<m,\ k\perp m} k \equiv \prod_{i=0}^{\varphi(m)-1}g^i = g^{\varphi(m)/2}\prod_{i=1}^{\varphi(m)/2-1}g^{i}g^{\varphi(m)-i} \equiv g^{\varphi(m)/2} \pmod{m}.
+        $$
+        
+        Since $g^{\varphi(m)/2} \bmod m$ is the unique element that is not $1 \bmod m$ and is its own multiplicative inverse, it equals $-1 \bmod m$. This shows that the remainder is $-1$ in these cases.
+        
+        For cases where a primitive root modulo $m$ does not exist, we want to prove the remainder is $1$. To this end, first perform prime factorization $m = p_1^{e_1} p_2^{e_2} \cdots p_s^{e_s}$, and then apply the [Chinese Remainder Theorem](./crt.md) to see that we only need to prove
+        
+        $$
+        \prod_{1\le k<m,\ k\perp m} k\equiv 1\pmod{p_j^{e_j}}
+        $$
+        
+        holds for all factors $p_j^{e_j}$. The Chinese Remainder Theorem states that every possible combination of remainders $(r_1, r_2, \cdots, r_s)$, where $1 \le r_j < p_j^{e_j}$ and $p_j \perp r_j$, corresponds uniquely to a $1 \le k < m$ with $k \perp m$ such that $k \equiv r_j \pmod{p_j^{e_j}}$. Therefore, for each remainder $r_j$, there are exactly $\varphi(m)/\varphi(p_j^{e_j})$ values of $k$ such that $k \equiv r_j \pmod{p_j^{e_j}}$. Using this, we can group the product:
+        
+        $$
+        \prod_{1\le k<m,\ k\perp m} k\equiv\left(\prod_{1\le r_j<p_j^{e_j},\ r_j\perp p_j} r_j\right)^{{\varphi(m)}/{\varphi(p_j^{e_j})}}\pmod{p_j^{e_j}}.
+        $$
+        
+        For the exponent $\varphi(m)/\varphi(p_j^{e_j}) = \varphi(m/p_j^{e_j})$ to be odd, it is necessary that $m/p_j^{e_j} = 1, 2$, because the Euler totient function $\varphi(n)$ is even for $n \ge 3$. If $p_j$ is an odd prime, since no primitive root exists modulo $m$, we must have $m/p_j^{e_j} \neq 1, 2$; if $p_j^{e_j} = 2, 4$, since no primitive root exists modulo $m$, $m/p_j^{e_j}$ must contain an odd prime factor, thus being greater than $2$: in both cases, the exponent $\varphi(m)/\varphi(p_j^{e_j})$ is even. Since the term in the parentheses has been proven to be $-1 \pmod{p_j^{e_j}}$, this power modulo $p_j^{e_j}$ must be $1$. The only remaining case is $p_j = 2$ and $e_j > 2$. For this case, we can directly prove:
+        
+        $$
+        \prod_{1\le r_j<2^{e_j},\ r_j\perp 2}r_j \equiv 1\pmod{2^{e_j}}.
+        $$
+        
+        Following the previous proof logic, all odd $r_j$ with $1 \le r_j < 2^{e_j}$ can be paired and cancelled out, except for those that are solutions to $x^2 \equiv 1 \pmod{2^{e_j}}$. This equation implies $2^{e_j} \mid (x-1)(x+1)$. Letting $x=2y+1$, we must have $2^{e_j-2} \mid y(y+1)$. Since $y$ and $y+1$ have opposite parity, $y = t2^{e_j-2}$ or $y = t2^{e_j-2}-1$. Thus, $x = t2^{e_j-1} \pm 1$ for some integer $t$. Among the remainders modulo $2^{e_j}$, only $\pm 1$ and $2^{e_j-1} \pm 1$ satisfy this. Therefore:
+        
+        $$
+        \prod_{1\le r_j<2^{e_j},\ r_j\perp 2}r_j \equiv (-1)(2^{e_j-1}-1)(2^{e_j-1}+1) \equiv 1\pmod{2^{e_j}}.
+        $$
+        
+        This completes the proof for all cases.
 
 In calculations, the case where the modulus is a prime power is particularly important:
 
@@ -137,64 +137,64 @@ Generalizing the recursive structure from this example, we obtain the following 
     $$
     (n!)_p \equiv (-1)^{\left\lfloor n/p\right\rfloor}\cdot (n\bmod p)!\cdot\left(\left\lfloor n/p\right\rfloor!\right)_p\pmod{p}.
     $$
-
-??? note "Proof"
-    Let $(n)_p$ denote the result of removing all powers of $p$ from the prime factorization of $n$. Then, we have:
     
-    $$
-    \begin{aligned}
-    (n!)_p &= \prod_{k=1}^n(k)_p = \left(\prod_{1\le k\le n,\ k\perp p}(k)_p\right)\left(\prod_{1\le k\le\lfloor n/p\rfloor}(pk)_p\right) \\
-    &= \left(\prod_{i=0}^{\lfloor n/p\rfloor-1}\prod_{j=1}^{p-1}(ip+j)\right)\left(\prod_{j=1}^{n\bmod p}(\lfloor n/p\rfloor p+j)\right)\left(\prod_{1\le k\le\lfloor n/p\rfloor}(k)_p\right) \\
-    &\equiv\left(\prod_{j=1}^{p-1}j\right)^{\lfloor n/p\rfloor}\left(\prod_{j=1}^{n\bmod p}j\right)(\lfloor n/p\rfloor!)_p \\
-    &\equiv (-1)^{\lfloor n/p\rfloor}\cdot(n\bmod p)!\cdot(\lfloor n/p\rfloor!)_p \pmod p.
-    \end{aligned}
-    $$
-    
-    This completes the proof. Below is a specific explanation for this form.
-    
-    To calculate the value of $(n!)_p \bmod p$, following the example above, we have:
-    
-    $$
-    \begin{aligned}
-    (n!)_p &= 1 \cdot 2 \cdot 3 \cdot \ldots \cdot (p-2) \cdot (p-1) \cdot \underbrace{1}_{p} \cdot (p+1) \cdot (p+2) \cdot \ldots \cdot (2p-1) \cdot \underbrace{2}_{2p} \\
-    &\quad \cdot (2p+1) \cdot \ldots \cdot (p^2-1) \cdot \underbrace{1}_{p^2} \cdot (p^2 +1) \cdot \ldots \cdot n \\
-    &\equiv 1 \cdot 2 \cdot 3 \cdot \ldots \cdot (p-2) \cdot (p-1) \cdot \underbrace{1}_{p} \cdot 1 \cdot 2 \cdot \ldots \cdot (p-1) \cdot \underbrace{2}_{2p} \cdot 1 \cdot 2 \\
-    &\quad \cdot \ldots \cdot (p-1) \cdot \underbrace{1}_{p^2} \cdot 1 \cdot 2 \cdot \ldots \cdot (n \bmod p) \pmod{p}.
-    \end{aligned}
-    $$
-    
-    It can be clearly seen that, except for the last block, the factorial is divided into several complete blocks of the same length.
-    
-    $$
-    \begin{aligned}
-    (n!)_p&\equiv \underbrace{1 \cdot 2 \cdot 3 \cdot \ldots \cdot (p-2) \cdot (p-1) \cdot 1}_{1\text{st}} \cdot \underbrace{1 \cdot 2 \cdot 3 \cdot \ldots \cdot (p-2) \cdot (p-1) \cdot 2}_{2\text{nd}} \cdot \ldots \\
-    &\quad \cdot \underbrace{1 \cdot 2 \cdot 3 \cdot \ldots \cdot (p-2) \cdot (p-1) \cdot 1}_{p\text{th}} \cdot \ldots \cdot \quad \underbrace{1 \cdot 2 \cdot \ldots \cdot (n \bmod p)}_{\text{tail}} \pmod{p}.
-    \end{aligned}
-    $$
-    
-    Except for the last element of the blocks, the main part of the complete blocks $(p-1)! \bmod p$ is easy to calculate by applying Wilson's Theorem:
-    
-    $$
-    (p-1)!\equiv -1\pmod p.
-    $$
-    
-    There are a total of $\left\lfloor \dfrac{n}{p} \right\rfloor$ complete blocks, so $\left\lfloor \dfrac{n}{p} \right\rfloor$ needs to be written as the exponent of $-1$.
-    
-    The value of the final partial block is $(n \bmod p)! \bmod p$, which can be calculated separately.
-    
-    What remains is the last element of each block. If we hide the already processed elements, we can see the following pattern:
-    
-    $$
-    (n!)_p = \underbrace{ \ldots \cdot 1 } \cdot \underbrace{ \ldots \cdot 2} \cdot \ldots \cdot \underbrace{ \ldots \cdot (p-1)} \cdot \underbrace{ \ldots \cdot 1 } \cdot \underbrace{ \ldots \cdot 1} \cdot \underbrace{ \ldots \cdot 2} \cdots
-    $$
-    
-    This is also a modified factorial, just much shorter in length. It is:
-    
-    $$
-    \left(\left\lfloor \frac{n}{p} \right\rfloor !\right)_p.
-    $$
-    
-    Multiplying these parts together yields the recurrence relation above.
+    ??? note "Proof"
+        Let $(n)_p$ denote the result of removing all powers of $p$ from the prime factorization of $n$. Then, we have:
+        
+        $$
+        \begin{aligned}
+        (n!)_p &= \prod_{k=1}^n(k)_p = \left(\prod_{1\le k\le n,\ k\perp p}(k)_p\right)\left(\prod_{1\le k\le\lfloor n/p\rfloor}(pk)_p\right) \\
+        &= \left(\prod_{i=0}^{\lfloor n/p\rfloor-1}\prod_{j=1}^{p-1}(ip+j)\right)\left(\prod_{j=1}^{n\bmod p}(\lfloor n/p\rfloor p+j)\right)\left(\prod_{1\le k\le\lfloor n/p\rfloor}(k)_p\right) \\
+        &\equiv\left(\prod_{j=1}^{p-1}j\right)^{\lfloor n/p\rfloor}\left(\prod_{j=1}^{n\bmod p}j\right)(\lfloor n/p\rfloor!)_p \\
+        &\equiv (-1)^{\lfloor n/p\rfloor}\cdot(n\bmod p)!\cdot(\lfloor n/p\rfloor!)_p \pmod p.
+        \end{aligned}
+        $$
+        
+        This completes the proof. Below is a specific explanation for this form.
+        
+        To calculate the value of $(n!)_p \bmod p$, following the example above, we have:
+        
+        $$
+        \begin{aligned}
+        (n!)_p &= 1 \cdot 2 \cdot 3 \cdot \ldots \cdot (p-2) \cdot (p-1) \cdot \underbrace{1}_{p} \cdot (p+1) \cdot (p+2) \cdot \ldots \cdot (2p-1) \cdot \underbrace{2}_{2p} \\
+        &\quad \cdot (2p+1) \cdot \ldots \cdot (p^2-1) \cdot \underbrace{1}_{p^2} \cdot (p^2 +1) \cdot \ldots \cdot n \\
+        &\equiv 1 \cdot 2 \cdot 3 \cdot \ldots \cdot (p-2) \cdot (p-1) \cdot \underbrace{1}_{p} \cdot 1 \cdot 2 \cdot \ldots \cdot (p-1) \cdot \underbrace{2}_{2p} \cdot 1 \cdot 2 \\
+        &\quad \cdot \ldots \cdot (p-1) \cdot \underbrace{1}_{p^2} \cdot 1 \cdot 2 \cdot \ldots \cdot (n \bmod p) \pmod{p}.
+        \end{aligned}
+        $$
+        
+        It can be clearly seen that, except for the last block, the factorial is divided into several complete blocks of the same length.
+        
+        $$
+        \begin{aligned}
+        (n!)_p&\equiv \underbrace{1 \cdot 2 \cdot 3 \cdot \ldots \cdot (p-2) \cdot (p-1) \cdot 1}_{1\text{st}} \cdot \underbrace{1 \cdot 2 \cdot 3 \cdot \ldots \cdot (p-2) \cdot (p-1) \cdot 2}_{2\text{nd}} \cdot \ldots \\
+        &\quad \cdot \underbrace{1 \cdot 2 \cdot 3 \cdot \ldots \cdot (p-2) \cdot (p-1) \cdot 1}_{p\text{th}} \cdot \ldots \cdot \quad \underbrace{1 \cdot 2 \cdot \ldots \cdot (n \bmod p)}_{\text{tail}} \pmod{p}.
+        \end{aligned}
+        $$
+        
+        Except for the last element of the blocks, the main part of the complete blocks $(p-1)! \bmod p$ is easy to calculate by applying Wilson's Theorem:
+        
+        $$
+        (p-1)!\equiv -1\pmod p.
+        $$
+        
+        There are a total of $\left\lfloor \dfrac{n}{p} \right\rfloor$ complete blocks, so $\left\lfloor \dfrac{n}{p} \right\rfloor$ needs to be written as the exponent of $-1$.
+        
+        The value of the final partial block is $(n \bmod p)! \bmod p$, which can be calculated separately.
+        
+        What remains is the last element of each block. If we hide the already processed elements, we can see the following pattern:
+        
+        $$
+        (n!)_p = \underbrace{ \ldots \cdot 1 } \cdot \underbrace{ \ldots \cdot 2} \cdot \ldots \cdot \underbrace{ \ldots \cdot (p-1)} \cdot \underbrace{ \ldots \cdot 1 } \cdot \underbrace{ \ldots \cdot 1} \cdot \underbrace{ \ldots \cdot 2} \cdots
+        $$
+        
+        This is also a modified factorial, just much shorter in length. It is:
+        
+        $$
+        \left(\left\lfloor \frac{n}{p} \right\rfloor !\right)_p.
+        $$
+        
+        Multiplying these parts together yields the recurrence relation above.
 
 Using this recurrence for calculation, the recursion depth is $O(\log_p n)$. If the middle term is recomputed each time, the complexity per layer is $O(p)$, and the total time complexity is $O(p \log_p n)$. If $n! \bmod p$ is precomputed for all $n=1, 2, \dots, p-1$, the preprocessing complexity is $O(p)$, the complexity per layer is $O(1)$, and the total time complexity is $O(p + \log_p n)$.
 
@@ -235,19 +235,19 @@ For the case of prime power modulus, the problem can be solved similarly to the 
     $$
     
     where the value of $\pm 1$ is as defined in the [Generalization of Wilson's Theorem](#generalization).
-
-??? note "Proof"
-    The proof idea is exactly the same as in the prime modulus case. Let $(k)_p$ denote the result of removing all powers of $p$ from the prime factorization of $k$. Then:
     
-    $$
-    \begin{aligned}
-    (n!)_p
-    &= \prod_{1\le k\le n}(k)_p = \left(\prod_{1\le k\le n,\ k\perp p}(k)_p\right)\left(\prod_{1\le k\le\lfloor n/p\rfloor}(pk)_p\right) \\
-    &= \left(\prod_{i=0}^{\lfloor n/p^\alpha\rfloor-1}\prod_{1\le j\le p^\alpha,\ j\perp p}(ip^\alpha+j)_p\right)\left(\prod_{1\le j\le (n\bmod p^\alpha),\ j\perp p}(\lfloor n/p^\alpha\rfloor p^\alpha+j)_p\right)\left(\prod_{1\le k\le\lfloor n/p\rfloor}(k)_p\right)\\
-    &\equiv \left(\prod_{1\le j\le p^\alpha,\ j\perp p}j\right)^{\lfloor n/p^\alpha\rfloor}\cdot\left(\prod_{1\le j\le (n\bmod p^\alpha),\ j\perp p}j\right)\cdot(\lfloor n/p\rfloor!)_p\\
-    &\equiv (\pm 1)^{\lfloor n/p^\alpha\rfloor}\cdot\left(\prod_{1\le j\le (n\bmod p^\alpha),\ j\perp p}j\right)\cdot(\lfloor n/p\rfloor!)_p \pmod{p^\alpha}.
-    \end{aligned}
-    $$
+    ??? note "Proof"
+        The proof idea is exactly the same as in the prime modulus case. Let $(k)_p$ denote the result of removing all powers of $p$ from the prime factorization of $k$. Then:
+        
+        $$
+        \begin{aligned}
+        (n!)_p
+        &= \prod_{1\le k\le n}(k)_p = \left(\prod_{1\le k\le n,\ k\perp p}(k)_p\right)\left(\prod_{1\le k\le\lfloor n/p\rfloor}(pk)_p\right) \\
+        &= \left(\prod_{i=0}^{\lfloor n/p^\alpha\rfloor-1}\prod_{1\le j\le p^\alpha,\ j\perp p}(ip^\alpha+j)_p\right)\left(\prod_{1\le j\le (n\bmod p^\alpha),\ j\perp p}(\lfloor n/p^\alpha\rfloor p^\alpha+j)_p\right)\left(\prod_{1\le k\le\lfloor n/p\rfloor}(k)_p\right)\\
+        &\equiv \left(\prod_{1\le j\le p^\alpha,\ j\perp p}j\right)^{\lfloor n/p^\alpha\rfloor}\cdot\left(\prod_{1\le j\le (n\bmod p^\alpha),\ j\perp p}j\right)\cdot(\lfloor n/p\rfloor!)_p\\
+        &\equiv (\pm 1)^{\lfloor n/p^\alpha\rfloor}\cdot\left(\prod_{1\le j\le (n\bmod p^\alpha),\ j\perp p}j\right)\cdot(\lfloor n/p\rfloor!)_p \pmod{p^\alpha}.
+        \end{aligned}
+        $$
 
 The difference from the prime modulus case, besides the potential replacement of $-1$ with $\pm 1$, is the need to be aware of different precomputed data. For the prime power modulus case, one needs to precompute the product of all positive integers up to $n$ that are not multiples of $p$ for all $n$ up to $p^\alpha$, i.e.,
 
@@ -339,41 +339,41 @@ The exponent of a prime $p$ in the factorial $n!$ can be calculated via Legendre
     $$
     
     where $S_p(n)$ is the sum of the digits of $n$ in base $p$. Specifically, the exponent of $2$ in a factorial is $\nu_2(n!) = n - S_2(n)$.
-
-??? note "Proof"
-    Because
     
-    $$
-    n! = 1\times 2\times \cdots \times p\times \cdots \times 2p\times \cdots \times \lfloor n/p\rfloor p\times \cdots \times n.
-    $$
-    
-    where the product of multiples of $p$ is $p \times 2p \times \dots \times \lfloor n/p \rfloor p = p^{\lfloor n/p \rfloor} \lfloor n/p \rfloor!$, and $\lfloor n/p \rfloor!$ may continue to contain multiples of $p$. Therefore, for the exponent, we have the recurrence relation:
-    
-    $$
-    \nu_p(n!) = \lfloor n/p\rfloor + \nu_p(\lfloor n/p\rfloor!).
-    $$
-    
-    Expanding this yields Legendre's Formula.
-    
-    To prove the second equality, first expand $n$ in base $p$, which is equivalent to writing it as the following sum:
-    
-    $$
-    n = n_\ell p^{\ell} + \cdots + n_1 p + n_0 = \sum_{k=0}^\ell n_kp^k.
-    $$
-    
-    Therefore, we have:
-    
-    $$
-    \begin{aligned}
-    \nu_p(n!)
-    &= \sum_{i=1}^{\ell}\left\lfloor\dfrac{n}{p^i}\right\rfloor 
-    = \sum_{i=1}^\ell\sum_{k=i}^{\ell}n_kp^{k-i}
-    = \sum_{k=1}^\ell n_k\sum_{i=1}^kp^{k-i} \\
-    &= \sum_{k=1}^\ell n_k\dfrac{p^k-1}{p-1} 
-    = \dfrac{\sum_{k=0}^\ell n_kp^k - \sum_{k=0}^\ell n_k}{p-1} 
-    = \dfrac{n - S_p(n)}{p-1}.
-    \end{aligned}
-    $$
+    ??? note "Proof"
+        Because
+        
+        $$
+        n! = 1\times 2\times \cdots \times p\times \cdots \times 2p\times \cdots \times \lfloor n/p\rfloor p\times \cdots \times n.
+        $$
+        
+        where the product of multiples of $p$ is $p \times 2p \times \dots \times \lfloor n/p \rfloor p = p^{\lfloor n/p \rfloor} \lfloor n/p \rfloor!$, and $\lfloor n/p \rfloor!$ may continue to contain multiples of $p$. Therefore, for the exponent, we have the recurrence relation:
+        
+        $$
+        \nu_p(n!) = \lfloor n/p\rfloor + \nu_p(\lfloor n/p\rfloor!).
+        $$
+        
+        Expanding this yields Legendre's Formula.
+        
+        To prove the second equality, first expand $n$ in base $p$, which is equivalent to writing it as the following sum:
+        
+        $$
+        n = n_\ell p^{\ell} + \cdots + n_1 p + n_0 = \sum_{k=0}^\ell n_kp^k.
+        $$
+        
+        Therefore, we have:
+        
+        $$
+        \begin{aligned}
+        \nu_p(n!)
+        &= \sum_{i=1}^{\ell}\left\lfloor\dfrac{n}{p^i}\right\rfloor 
+        = \sum_{i=1}^\ell\sum_{k=i}^{\ell}n_kp^{k-i}
+        = \sum_{k=1}^\ell n_k\sum_{i=1}^kp^{k-i} \\
+        &= \sum_{k=1}^\ell n_k\dfrac{p^k-1}{p-1} 
+        = \dfrac{\sum_{k=0}^\ell n_kp^k - \sum_{k=0}^\ell n_k}{p-1} 
+        = \dfrac{n - S_p(n)}{p-1}.
+        \end{aligned}
+        $$
 
 The reference implementation for calculating the exponent of a prime in a factorial is as follows:
 
@@ -406,26 +406,26 @@ If we analyze it carefully, whether a prime $p$ divides a binomial coefficient i
     $$
     
     In particular, the exponent of $2$ in a binomial coefficient is $\nu_2\left(\dbinom{m}{n}\right)=S_2(n)+S_2(m-n)-S_2(m)$.
-
-??? note "Proof"
-    First, we prove the expression above. To do this, we use Legendre's formula:
     
-    $$
-    \begin{aligned}
-    \nu_p\left(\dbinom{m}{n}\right)
-    &=\nu_p(m!)-\nu_p(n!)-\nu_p((m-n)!)\\
-    &=\sum_{i=1}^\infty\left(\left\lfloor\dfrac{m}{p^i}\right\rfloor-\left\lfloor\dfrac{n}{p^i}\right\rfloor-\left\lfloor\dfrac{m-n}{p^i}\right\rfloor\right)\\
-    &=\frac{S_p(n)+S_p(m-n)-S_p(m)}{p-1}.
-    \end{aligned}
-    $$
-    
-    This expression can be interpreted as the number of borrows when subtracting $n$ from $m$ in base $p$. If a borrow occurs when calculating the $i$-th digit (where the lowest digit index is $1$), then the value $\left\lfloor\dfrac{m-n}{p^i}\right\rfloor$ is equal to the value of the digits of $m$ before the $i$-th position, $\left\lfloor\dfrac{m}{p^i}\right\rfloor$, minus one (the borrowed value), and then minus the digits of $n$ before the $i$-th position, $\left\lfloor\dfrac{n}{p^i}\right\rfloor$. Therefore, the difference
-    
-    $$
-    \left\lfloor\dfrac{m}{p^i}\right\rfloor-\left\lfloor\dfrac{n}{p^i}\right\rfloor-\left\lfloor\dfrac{m-n}{p^i}\right\rfloor = 1
-    $$
-    
-    is $1$ if and only if a borrow occurred; otherwise, the difference is $0$. Thus, the summation in the expression above can be interpreted as the number of borrows that occurred. This completes the proof of the verbal statement of Kummer's Theorem.
+    ??? note "Proof"
+        First, we prove the expression above. To do this, we use Legendre's formula:
+        
+        $$
+        \begin{aligned}
+        \nu_p\left(\dbinom{m}{n}\right)
+        &=\nu_p(m!)-\nu_p(n!)-\nu_p((m-n)!)\\
+        &=\sum_{i=1}^\infty\left(\left\lfloor\dfrac{m}{p^i}\right\rfloor-\left\lfloor\dfrac{n}{p^i}\right\rfloor-\left\lfloor\dfrac{m-n}{p^i}\right\rfloor\right)\\
+        &=\frac{S_p(n)+S_p(m-n)-S_p(m)}{p-1}.
+        \end{aligned}
+        $$
+        
+        This expression can be interpreted as the number of borrows when subtracting $n$ from $m$ in base $p$. If a borrow occurs when calculating the $i$-th digit (where the lowest digit index is $1$), then the value $\left\lfloor\dfrac{m-n}{p^i}\right\rfloor$ is equal to the value of the digits of $m$ before the $i$-th position, $\left\lfloor\dfrac{m}{p^i}\right\rfloor$, minus one (the borrowed value), and then minus the digits of $n$ before the $i$-th position, $\left\lfloor\dfrac{n}{p^i}\right\rfloor$. Therefore, the difference
+        
+        $$
+        \left\lfloor\dfrac{m}{p^i}\right\rfloor-\left\lfloor\dfrac{n}{p^i}\right\rfloor-\left\lfloor\dfrac{m-n}{p^i}\right\rfloor = 1
+        $$
+        
+        is $1$ if and only if a borrow occurred; otherwise, the difference is $0$. Thus, the summation in the expression above can be interpreted as the number of borrows that occurred. This completes the proof of the verbal statement of Kummer's Theorem.
 
 ## Example Problem
 
@@ -435,64 +435,64 @@ If we analyze it carefully, whether a prime $p$ divides a binomial coefficient i
     $$
     \sum_{k=1}^n\left\lfloor\frac{(3k+6)!+1}{3k+7}-\left\lfloor\frac{(3k+6)!}{3k+7}\right\rfloor\right\rfloor
     $$
-
-??? note "Solution"
-    If $3k+7$ is a prime number, then by Wilson's Theorem:
     
-    $$
-    (3k+6)!\equiv-1\pmod{3k+7}
-    $$
+    ??? note "Solution"
+        If $3k+7$ is a prime number, then by Wilson's Theorem:
+        
+        $$
+        (3k+6)!\equiv-1\pmod{3k+7}
+        $$
+        
+        Let $(3k+6)!+1=m(3k+7)$.
+        
+        Then
+        
+        $$
+        \left\lfloor\frac{(3k+6)!+1}{3k+7}-\left\lfloor\frac{(3k+6)!}{3k+7}\right\rfloor\right\rfloor=\left\lfloor m-\left\lfloor m-\frac{1}{3k+7}\right\rfloor\right\rfloor=1
+        $$
+        
+        If $3k+7$ is not a prime number, then it is a composite number greater than $4$, so $(3k+7)\mid(3k+6)!$, which means
+        
+        $$
+        (3k+6)!\equiv 0\pmod{3k+7}
+        $$
+        
+        Let $(3k+6)!=m(3k+7)$. Then
+        
+        $$
+        \left\lfloor\frac{(3k+6)!+1}{3k+7}-\left\lfloor\frac{(3k+6)!}{3k+7}\right\rfloor\right\rfloor=\left\lfloor m+\frac{1}{3k+7}-m\right\rfloor=0
+        $$
+        
+        Therefore
+        
+        $$
+        \sum_{k=1}^n\left\lfloor\frac{(3k+6)!+1}{3k+7}-\left\lfloor\frac{(3k+6)!}{3k+7}\right\rfloor\right\rfloor=\sum_{k=1}^n[3k+7\text{ is prime}]
+        $$
     
-    Let $(3k+6)!+1=m(3k+7)$.
-    
-    Then
-    
-    $$
-    \left\lfloor\frac{(3k+6)!+1}{3k+7}-\left\lfloor\frac{(3k+6)!}{3k+7}\right\rfloor\right\rfloor=\left\lfloor m-\left\lfloor m-\frac{1}{3k+7}\right\rfloor\right\rfloor=1
-    $$
-    
-    If $3k+7$ is not a prime number, then it is a composite number greater than $4$, so $(3k+7)\mid(3k+6)!$, which means
-    
-    $$
-    (3k+6)!\equiv 0\pmod{3k+7}
-    $$
-    
-    Let $(3k+6)!=m(3k+7)$. Then
-    
-    $$
-    \left\lfloor\frac{(3k+6)!+1}{3k+7}-\left\lfloor\frac{(3k+6)!}{3k+7}\right\rfloor\right\rfloor=\left\lfloor m+\frac{1}{3k+7}-m\right\rfloor=0
-    $$
-    
-    Therefore
-    
-    $$
-    \sum_{k=1}^n\left\lfloor\frac{(3k+6)!+1}{3k+7}-\left\lfloor\frac{(3k+6)!}{3k+7}\right\rfloor\right\rfloor=\sum_{k=1}^n[3k+7\text{ is prime}]
-    $$
-
-??? example "Reference Code"
-    ```cpp
-    #include <iostream>
-
-    constexpr int M = 1e6 + 5, N = 3 * M + 7;
-
-    bool not_prime[N];
-    int sum[M];
-
-    int main() {
-      for (int i = 2; i < N; ++i)
-        if (!not_prime[i])
-          for (int j = 2; j * i < N; ++j) not_prime[j * i] = true;
-      for (int i = 1; i < M; ++i) sum[i] = sum[i - 1] + !not_prime[3 * i + 7];
-
-      int t;
-      std::cin >> t;
-      while (t--) {
-        int n;
-        std::cin >> n;
-        std::cout << sum[n] << std::endl;
-      }
-    }
-    ```
+    ??? example "Reference Code"
+        ```cpp
+        #include <iostream>
+        
+        constexpr int M = 1e6 + 5, N = 3 * M + 7;
+        
+        bool not_prime[N];
+        int sum[M];
+        
+        int main() {
+          for (int i = 2; i < N; ++i)
+            if (!not_prime[i])
+              for (int j = 2; j * i < N; ++j) not_prime[j * i] = true;
+          for (int i = 1; i < M; ++i) sum[i] = sum[i - 1] + !not_prime[3 * i + 7];
+        
+          int t;
+          std::cin >> t;
+          while (t--) {
+            int n;
+            std::cin >> n;
+            std::cout << sum[n] << std::endl;
+          }
+        }
+        ```
 
 ## References
 

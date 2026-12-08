@@ -6,60 +6,60 @@ Bézout's identity reveals the profound connection between the greatest common d
 
 ???+ note "Bézout's Identity"
     Let $a$ and $b$ be integers that are not both zero. Then, for any integers $x$ and $y$, $\gcd(a,b) \mid ax+by$ holds; furthermore, there exist integers $x$ and $y$ such that $ax+by = \gcd(a,b)$ holds.
-
-??? note "Proof"
-    Let $d = \gcd(a,b)$. Since $d \mid a$ and $d \mid b$, there exist integers $u$ and $v$ such that $a = du$ and $b = dv$. Therefore, we always have
     
-    $$
-    ax + by = d(ux+vy).
-    $$
-    
-    This shows that $d \mid ax+by$.
-    
-    Conversely, we need to show that there exist $x, y$ such that the equality holds. Since $\gcd(a,b) = \gcd(-a,b) = \gcd(a,-b)$, we can assume without loss of generality that $a$ and $b$ are non-negative. If one of them is $0$, say $b=0$, then their greatest common divisor is $d=a$, and clearly $(x,y)=(1,0)$ satisfies the equation. Next, consider the case where both $a$ and $b$ are non-zero, in which case they are both positive.
-    
-    Consider the process of the Euclidean algorithm:
-    
-    $$
-    \begin{aligned}
-    a   &= q_1b   + r_1, && 0\le r_1 < b,\\
-    b   &= q_2r_1 + r_2, && 0\le r_2 < r_1,\\
-    r_1 &= q_3r_2 + r_3, && 0\le r_3 < r_2,\\
-        & \cdots \\
-    r_{n-3} &= q_{n-1}r_{n-2} + r_{n-1}, && 0\le r_{n-1} < r_{n-2},\\
-    r_{n-2} &= q_nr_{n-1} + r_n,         && 0\le r_n     < r_{n-1},\\
-    r_{n-1} &= q_{n+1}r_n.
-    \end{aligned}
-    $$
-    
-    Since the greatest common divisor is $d$, in the final step of the Euclidean algorithm, we must have $r_n = d$. Thus, the second-to-last equation can be written as
-    
-    $$
-    d = r_n = r_{n-2} - q_nr_{n-1}.
-    $$
-    
-    Solve for $r_{n-1}$ from the third-to-last equation:
-    
-    $$
-    r_{n-1} = r_{n-3} - q_{n-1}r_{n-2}
-    $$
-    
-    Substituting this into the equation above allows us to eliminate $r_{n-1}$:
-    
-    $$
-    \begin{aligned}
-    d &= r_{n-2} - q_n(r_{n-3} - q_{n-1}r_{n-2}) \\
-    &= (1 + q_nq_{n-1})r_{n-2} - q_nr_{n-3}.
-    \end{aligned}
-    $$
-    
-    Similarly, we can gradually eliminate all $r_{n-2}, r_{n-3}, \dots, r_2, r_1$, eventually obtaining
-    
-    $$
-    d = xa + yb.
-    $$
-    
-    This proves that there exist $x, y$ such that $ax+by=d$. Based on the previous analysis, this also proves the original proposition.
+    ??? note "Proof"
+        Let $d = \gcd(a,b)$. Since $d \mid a$ and $d \mid b$, there exist integers $u$ and $v$ such that $a = du$ and $b = dv$. Therefore, we always have
+        
+        $$
+        ax + by = d(ux+vy).
+        $$
+        
+        This shows that $d \mid ax+by$.
+        
+        Conversely, we need to show that there exist $x, y$ such that the equality holds. Since $\gcd(a,b) = \gcd(-a,b) = \gcd(a,-b)$, we can assume without loss of generality that $a$ and $b$ are non-negative. If one of them is $0$, say $b=0$, then their greatest common divisor is $d=a$, and clearly $(x,y)=(1,0)$ satisfies the equation. Next, consider the case where both $a$ and $b$ are non-zero, in which case they are both positive.
+        
+        Consider the process of the Euclidean algorithm:
+        
+        $$
+        \begin{aligned}
+        a   &= q_1b   + r_1, && 0\le r_1 < b,\\
+        b   &= q_2r_1 + r_2, && 0\le r_2 < r_1,\\
+        r_1 &= q_3r_2 + r_3, && 0\le r_3 < r_2,\\
+            & \cdots \\
+        r_{n-3} &= q_{n-1}r_{n-2} + r_{n-1}, && 0\le r_{n-1} < r_{n-2},\\
+        r_{n-2} &= q_nr_{n-1} + r_n,         && 0\le r_n     < r_{n-1},\\
+        r_{n-1} &= q_{n+1}r_n.
+        \end{aligned}
+        $$
+        
+        Since the greatest common divisor is $d$, in the final step of the Euclidean algorithm, we must have $r_n = d$. Thus, the second-to-last equation can be written as
+        
+        $$
+        d = r_n = r_{n-2} - q_nr_{n-1}.
+        $$
+        
+        Solve for $r_{n-1}$ from the third-to-last equation:
+        
+        $$
+        r_{n-1} = r_{n-3} - q_{n-1}r_{n-2}
+        $$
+        
+        Substituting this into the equation above allows us to eliminate $r_{n-1}$:
+        
+        $$
+        \begin{aligned}
+        d &= r_{n-2} - q_n(r_{n-3} - q_{n-1}r_{n-2}) \\
+        &= (1 + q_nq_{n-1})r_{n-2} - q_nr_{n-3}.
+        \end{aligned}
+        $$
+        
+        Similarly, we can gradually eliminate all $r_{n-2}, r_{n-3}, \dots, r_2, r_1$, eventually obtaining
+        
+        $$
+        d = xa + yb.
+        $$
+        
+        This proves that there exist $x, y$ such that $ax+by=d$. Based on the previous analysis, this also proves the original proposition.
 
 Here, the proof of existence is constructive, providing a method for calculating these coefficients. This calculation method is the [Extended Euclidean Algorithm](./gcd.md#extended-euclidean-algorithm).
 
@@ -74,33 +74,33 @@ Bézout's identity can be generalized to the case of multiple integers.
 
 ???+ note "Theorem"
     Let $a_1, a_2, \dots, a_n$ be integers that are not all zero. Then, for any integers $x_1, x_2, \dots, x_n$, $\gcd(a_1, a_2, \dots, a_n) \mid a_1x_1 + a_2x_2 + \dots + a_nx_n$ holds; furthermore, there exist integers $x_1, x_2, \dots, x_n$ such that $\gcd(a_1, a_2, \dots, a_n) = a_1x_1 + a_2x_2 + \dots + a_nx_n$ holds.
-
-??? note "Proof"
-    Using the fact that $\gcd(a_1, a_2, \dots, a_n) = \gcd(\gcd(a_1, a_2, \dots, a_{n-1}), a_n)$, the result follows by induction on $n$.
+    
+    ??? note "Proof"
+        Using the fact that $\gcd(a_1, a_2, \dots, a_n) = \gcd(\gcd(a_1, a_2, \dots, a_{n-1}), a_n)$, the result follows by induction on $n$.
 
 ### Example Problem
 
 ???+ example "[Codeforces 510 D. Fox And Jumping](https://codeforces.com/problemset/problem/510/D)"
     You are given $n \le 300$ cards, each with a value $l_i$ and a cost $c_i$. On an infinitely long tape, you can choose to pay $c_i$ to purchase card $i$, which allows you to jump $l_i$ units to the left or right any number of times. What is the minimum cost to be able to reach every position on the tape? If it is impossible, output $-1$.
-
-??? note "Solution"
-    Analyzing the problem, we find that to reach every grid, the chosen numbers $l_{i_1}, \dots, l_{i_k}$ must be able to produce an absolute value of $1$ through several additions or subtractions. That is, there exist integers $x_1, \dots, x_k$ such that $l_{i_1} x_1 + \dots + l_{i_k} x_k = 1$. By the generalized Bézout's identity, this is equivalent to choosing a subset of numbers from $l_1, \dots, l_n$ such that their greatest common divisor is $1$, while minimizing the sum of their costs.
     
-    **Method 1**: Treat the minimum cost sum as a shortest path problem, which can be solved using Dijkstra's algorithm. The vertices of the graph store the current greatest common divisor. The starting point is $0$, and the target is $1$. For each step, starting from the current vertex $x$, traverse an edge of length $c_i$ to reach the vertex $\gcd(x, l_i)$. The time complexity of this algorithm is $O(n^2 \log n)$.
-    
-    **Method 2**: Choosing a subset of numbers from $l_1, \dots, l_n$ such that their greatest common divisor is $1$ and the cost is minimized suggests a 0-1 Knapsack problem.
-    
-    Let $f_{i, j}$ be the minimum cost considering the first $i$ numbers with a greatest common divisor of $j$. The transition equation is:
-    
-    $$
-    f_{i, j} = \min\left\{f_{i - 1, j},~\min_{\gcd(k, l_i) = j}\{f_{i - 1, k} + c_i\}\right\}.
-    $$
-    
-    After DP, the total cost is $f_{n, 1}$.
-    
-    Like a standard 0-1 Knapsack problem, we can use a rolling array to optimize space by removing the first dimension. Since the possible greatest common divisors $j$ formed by 300 numbers are sparse, we can use a hash map for storage.
-    
-    In fact, the graph constructed in Method 1 is the state transition graph of the DP in Method 2. Method 2 is equivalent to finding the shortest path in a Directed Acyclic Graph (DAG) using DP. Therefore, Method 1 and Method 2 are equivalent. However, Method 2 does not need to store the entire graph, and the time complexity of the DP is $O(n + m)$ (where $m$ is the number of edges in the state transition graph), which is lower than Dijkstra's algorithm, making Method 2 superior in both time and space.
+    ??? note "Solution"
+        Analyzing the problem, we find that to reach every grid, the chosen numbers $l_{i_1}, \dots, l_{i_k}$ must be able to produce an absolute value of $1$ through several additions or subtractions. That is, there exist integers $x_1, \dots, x_k$ such that $l_{i_1} x_1 + \dots + l_{i_k} x_k = 1$. By the generalized Bézout's identity, this is equivalent to choosing a subset of numbers from $l_1, \dots, l_n$ such that their greatest common divisor is $1$, while minimizing the sum of their costs.
+        
+        **Method 1**: Treat the minimum cost sum as a shortest path problem, which can be solved using Dijkstra's algorithm. The vertices of the graph store the current greatest common divisor. The starting point is $0$, and the target is $1$. For each step, starting from the current vertex $x$, traverse an edge of length $c_i$ to reach the vertex $\gcd(x, l_i)$. The time complexity of this algorithm is $O(n^2 \log n)$.
+        
+        **Method 2**: Choosing a subset of numbers from $l_1, \dots, l_n$ such that their greatest common divisor is $1$ and the cost is minimized suggests a 0-1 Knapsack problem.
+        
+        Let $f_{i, j}$ be the minimum cost considering the first $i$ numbers with a greatest common divisor of $j$. The transition equation is:
+        
+        $$
+        f_{i, j} = \min\left\{f_{i - 1, j},~\min_{\gcd(k, l_i) = j}\{f_{i - 1, k} + c_i\}\right\}.
+        $$
+        
+        After DP, the total cost is $f_{n, 1}$.
+        
+        Like a standard 0-1 Knapsack problem, we can use a rolling array to optimize space by removing the first dimension. Since the possible greatest common divisors $j$ formed by 300 numbers are sparse, we can use a hash map for storage.
+        
+        In fact, the graph constructed in Method 1 is the state transition graph of the DP in Method 2. Method 2 is equivalent to finding the shortest path in a Directed Acyclic Graph (DAG) using DP. Therefore, Method 1 and Method 2 are equivalent. However, Method 2 does not need to store the entire graph, and the time complexity of the DP is $O(n + m)$ (where $m$ is the number of edges in the state transition graph), which is lower than Dijkstra's algorithm, making Method 2 superior in both time and space.
 
 ## Linear Diophantine Equations
 

@@ -41,9 +41,9 @@ An important property of plane graphs is **Euler's formula**. It gives the relat
     $$
     |V| - |E| + |F| = 2.
     $$
-
-??? note "Proof"
-    We apply mathematical induction on the number of faces $|F|$. The base case is $|F|=1$. In this case, the plane graph has exactly one external face, and all edges are cut edges. Therefore, the graph $G$ is a tree, which must satisfy $|E|=|V|-1$. Substituting this into Euler's formula shows it holds. Assume Euler's formula holds for plane graphs with $|F|=k$ faces. For a plane graph $G$ with $|F|=k+1$ faces, there must exist a non-cut edge $e$ that is a common edge between two different faces. Removing edge $e$ from the graph results in a graph $G-e$ with $|V|$ vertices, $|E|-1$ edges, and $|F|-1$ faces. By the inductive hypothesis, Euler's formula holds for $G-e$, i.e., $|V|-(|E|-1)+(|F|-1)=2$. Rearranging this yields Euler's formula for graph $G$. Thus, by mathematical induction, Euler's formula holds for all plane graphs.
+    
+    ??? note "Proof"
+        We apply mathematical induction on the number of faces $|F|$. The base case is $|F|=1$. In this case, the plane graph has exactly one external face, and all edges are cut edges. Therefore, the graph $G$ is a tree, which must satisfy $|E|=|V|-1$. Substituting this into Euler's formula shows it holds. Assume Euler's formula holds for plane graphs with $|F|=k$ faces. For a plane graph $G$ with $|F|=k+1$ faces, there must exist a non-cut edge $e$ that is a common edge between two different faces. Removing edge $e$ from the graph results in a graph $G-e$ with $|V|$ vertices, $|E|-1$ edges, and $|F|-1$ faces. By the inductive hypothesis, Euler's formula holds for $G-e$, i.e., $|V|-(|E|-1)+(|F|-1)=2$. Rearranging this yields Euler's formula for graph $G$. Thus, by mathematical induction, Euler's formula holds for all plane graphs.
 
 ???+ note "Corollary"
     For a plane graph $G$ with $k$ connected components, we have
@@ -51,9 +51,9 @@ An important property of plane graphs is **Euler's formula**. It gives the relat
     $$
     |V| - |E| + |F| = k + 1.
     $$
-
-??? note "Proof"
-    Each connected component of graph $G$ is a plane graph, but these components share the same external face. Therefore, applying Euler's formula directly to these connected components and summing them up, the total number of vertices and edges is correct, but the total number of faces is increased by $(k-1)$ because the unique external face is counted $k$ times in total. Taking this correction into account, we get $|V|-|E|+|F| = 2k - (k-1) = k+1$.
+    
+    ??? note "Proof"
+        Each connected component of graph $G$ is a plane graph, but these components share the same external face. Therefore, applying Euler's formula directly to these connected components and summing them up, the total number of vertices and edges is correct, but the total number of faces is increased by $(k-1)$ because the unique external face is counted $k$ times in total. Taking this correction into account, we get $|V|-|E|+|F| = 2k - (k-1) = k+1$.
 
 From this, we can derive the relationship between the number of edges and vertices in a plane graph.
 
@@ -63,19 +63,19 @@ From this, we can derive the relationship between the number of edges and vertic
     $$
     |E| \le \dfrac{l}{l-2}(|V|-k-1).
     $$
-
-??? note "Proof"
-    Since the degree of each face of $G$ is at least $l$, the sum of the degrees of all faces is at least $l|F|$, i.e., $2|E| \ge l|F|$. Substituting this into the corollary of Euler's formula $|V| - |E| + |F| = k + 1$, we get
     
-    $$
-    2|E| \ge l(k + 1 - |V| + |E|).
-    $$
-    
-    Using $l \ge 3$ to solve for $|E|$, we obtain
-    
-    $$
-    |E| \le \dfrac{l}{l-2}(|V|-k-1).
-    $$
+    ??? note "Proof"
+        Since the degree of each face of $G$ is at least $l$, the sum of the degrees of all faces is at least $l|F|$, i.e., $2|E| \ge l|F|$. Substituting this into the corollary of Euler's formula $|V| - |E| + |F| = k + 1$, we get
+        
+        $$
+        2|E| \ge l(k + 1 - |V| + |E|).
+        $$
+        
+        Using $l \ge 3$ to solve for $|E|$, we obtain
+        
+        $$
+        |E| \le \dfrac{l}{l-2}(|V|-k-1).
+        $$
 
 ???+ note "Corollary"
     Let $G$ be a simple planar graph with $|V| \ge 3$. Then
@@ -83,16 +83,16 @@ From this, we can derive the relationship between the number of edges and vertic
     $$
     |E| \le 3|V|-6.
     $$
-
-??? note "Proof"
-    When $G$ is connected, all face degrees are at least 3. In the theorem above, taking $k=1$ and $l=3$ yields $|E| \le 3|V|-6$.
     
-    When $G$ is disconnected, there are two cases:
-    
-    -   If there exists a connected component with at least 3 vertices, then for these components, we can establish the inequality $|E_i| \le 3|V_i|-6$. For connected components with fewer than 3 vertices, we must have $|E_i| \le |V_i| \le 3|V_i|$. Summing the inequalities for all connected components yields $|E| \le 3|V|-6$.
-    -   If all connected components have fewer than 3 vertices, then overall we must have $|E| \le |V|$. Since $|V| \ge 3$ implies $|V| \le 3|V|-6$, the inequality $|E| \le 3|V|-6$ still holds.
-    
-    In summary, the proposition is proven.
+    ??? note "Proof"
+        When $G$ is connected, all face degrees are at least 3. In the theorem above, taking $k=1$ and $l=3$ yields $|E| \le 3|V|-6$.
+        
+        When $G$ is disconnected, there are two cases:
+        
+        -   If there exists a connected component with at least 3 vertices, then for these components, we can establish the inequality $|E_i| \le 3|V_i|-6$. For connected components with fewer than 3 vertices, we must have $|E_i| \le |V_i| \le 3|V_i|$. Summing the inequalities for all connected components yields $|E| \le 3|V|-6$.
+        -   If all connected components have fewer than 3 vertices, then overall we must have $|E| \le |V|$. Since $|V| \ge 3$ implies $|V| \le 3|V|-6$, the inequality $|E| \le 3|V|-6$ still holds.
+        
+        In summary, the proposition is proven.
 
 This corollary shows that simple planar graphs are sparse graphs.
 
@@ -111,11 +111,11 @@ The graph $G^*$ obtained in this way is called the **dual graph** of $G$.
 
 ???+ note "Theorem"
     Let $G^*$ be the dual graph of a plane graph $G$. Then $G^*$ is a connected plane graph. Furthermore, $G^{**}$ is isomorphic to $G$ if and only if $G$ is a connected graph.
-
-??? note "Proof"
-    The construction of $G^*$ guarantees that it is a plane graph. We also need to prove that $G^*$ is connected. For any two vertices $v^*_i, v^*_j$ in $G^*$, let the line segment connecting $v^*_i$ and $v^*_j$ in the plane pass through faces and edges of $G$ in the sequence $f_i, e_{s_1}, f_{s_1}, \dots, f_{s_{r-1}}, e_{s_r}, f_j$. These correspond to vertices and edges $v_i^*, e_{s_1}^*, v^*_{s_1}, \dots, v^*_{s_{r-1}}, e^*_{s_r}, v^*_j$ in the dual graph. From the construction of $G^*$, adjacent vertices and edges in the sequence are incident, so this describes a path in $G^*$. Thus, $G^*$ is connected.
     
-    $G^{**}$ is the dual graph of $G^*$, which must be connected. Therefore, for $G$ to be isomorphic to $G^{**}$, a necessary condition is that $G$ is connected. Next, we prove this condition is also sufficient. To do this, we only need to show that when $G$ is connected, $G$ satisfies the construction requirements of the dual graph of $G^*$. Since the edges of $G^*$ and $G$ are naturally in correspondence, we only need to show that each face of $G^*$ contains exactly one vertex of $G$. For any face $f^*$ of $G^*$, let $e^*$ be an edge on its boundary; then one of the endpoints of the corresponding edge $e$ in $G$ must be inside face $f^*$. Therefore, there is at least one vertex of $G$ in face $f^*$. Since both $G^*$ and $G$ are connected, Euler's formula holds. Since $G$ and $G^*$ have the same number of edges, and the number of faces of $G$ equals the number of vertices of $G^*$, the number of vertices of $G$ must equal the number of faces of $G^*$. Thus, each face of $G^*$ contains exactly one vertex of $G$. The proposition is proven.
+    ??? note "Proof"
+        The construction of $G^*$ guarantees that it is a plane graph. We also need to prove that $G^*$ is connected. For any two vertices $v^*_i, v^*_j$ in $G^*$, let the line segment connecting $v^*_i$ and $v^*_j$ in the plane pass through faces and edges of $G$ in the sequence $f_i, e_{s_1}, f_{s_1}, \dots, f_{s_{r-1}}, e_{s_r}, f_j$. These correspond to vertices and edges $v_i^*, e_{s_1}^*, v^*_{s_1}, \dots, v^*_{s_{r-1}}, e^*_{s_r}, v^*_j$ in the dual graph. From the construction of $G^*$, adjacent vertices and edges in the sequence are incident, so this describes a path in $G^*$. Thus, $G^*$ is connected.
+        
+        $G^{**}$ is the dual graph of $G^*$, which must be connected. Therefore, for $G$ to be isomorphic to $G^{**}$, a necessary condition is that $G$ is connected. Next, we prove this condition is also sufficient. To do this, we only need to show that when $G$ is connected, $G$ satisfies the construction requirements of the dual graph of $G^*$. Since the edges of $G^*$ and $G$ are naturally in correspondence, we only need to show that each face of $G^*$ contains exactly one vertex of $G$. For any face $f^*$ of $G^*$, let $e^*$ be an edge on its boundary; then one of the endpoints of the corresponding edge $e$ in $G$ must be inside face $f^*$. Therefore, there is at least one vertex of $G$ in face $f^*$. Since both $G^*$ and $G$ are connected, Euler's formula holds. Since $G$ and $G^*$ have the same number of edges, and the number of faces of $G$ equals the number of vertices of $G^*$, the number of vertices of $G$ must equal the number of faces of $G^*$. Thus, each face of $G^*$ contains exactly one vertex of $G$. The proposition is proven.
 
 There are many correspondences between the structure of a plane graph and its dual graph:
 
@@ -142,11 +142,11 @@ A common misconception is to claim that the minimum cut of a planar graph equals
 
 ???+ note "Theorem"
     For two vertices $s, t$ of a planar graph $G=(V, E)$, there exists a planar embedding of $G$ such that $s$ and $t$ are on the same face if and only if $(V, E \cup \{(s, t)\})$ is a planar graph.
-
-??? note "Proof"
-    If there exists a planar embedding of $G$ such that $s$ and $t$ are on the same face, then an edge $(s, t)$ can be added within that face while maintaining the planarity of the graph.
     
-    If $(V, E \cup \{(s, t)\})$ is a planar graph, then for any planar embedding of it, $s$ and $t$ are both on the face containing edge $(s, t)$. After removing $(s, t)$, $s$ and $t$ remain on the same face. The proposition is proven.
+    ??? note "Proof"
+        If there exists a planar embedding of $G$ such that $s$ and $t$ are on the same face, then an edge $(s, t)$ can be added within that face while maintaining the planarity of the graph.
+        
+        If $(V, E \cup \{(s, t)\})$ is a planar graph, then for any planar embedding of it, $s$ and $t$ are both on the face containing edge $(s, t)$. After removing $(s, t)$, $s$ and $t$ remain on the same face. The proposition is proven.
 
 For example, in the figure below, adding the edge $(s, t)$ results in the non-planar graph $K_5$, so it does not have such a planar embedding, and the transformation above is not applicable.
 
@@ -182,15 +182,15 @@ First, $K_5$ and $K_{3,3}$ are not planar graphs.
 
 ???+ note "Theorem"
     $K_5$ and $K_{3,3}$ are not planar graphs.
-
-??? note "Proof"
-    As stated earlier, a simple connected planar graph with $|V|\ge 3$ must satisfy
     
-    $$
-    |E| \le \dfrac{l}{l-2}(|V|-2).
-    $$
-    
-    where $l$ is the minimum face degree. For $K_5$, $l=3, |V|=5, |E|=10$, so $K_5$ cannot be drawn as a planar graph. For $K_{3,3}$, $l=4, |V|=6, |E|=9$, so $K_{3,3}$ cannot be drawn as a planar graph.
+    ??? note "Proof"
+        As stated earlier, a simple connected planar graph with $|V|\ge 3$ must satisfy
+        
+        $$
+        |E| \le \dfrac{l}{l-2}(|V|-2).
+        $$
+        
+        where $l$ is the minimum face degree. For $K_5$, $l=3, |V|=5, |E|=10$, so $K_5$ cannot be drawn as a planar graph. For $K_{3,3}$, $l=4, |V|=6, |E|=9$, so $K_{3,3}$ cannot be drawn as a planar graph.
 
 In fact, these are the minimal structures that make a graph non-planar. That is, as long as a graph does not contain these two graphs as sub-structures (in a certain sense), the graph must be planar.
 
@@ -226,19 +226,19 @@ For a simple planar graph $G$, if adding an edge between any two non-adjacent ve
 
 ???+ note "Theorem"
     A maximal planar graph $G$ must be connected. Furthermore, when $|V|\ge 3$, the graph $G$ has no cut edges.
-
-??? note "Proof"
-    If a planar graph $G$ is disconnected, then for any planar embedding, one can choose two vertices belonging to different connected components and connect them within the outer face. The resulting graph is clearly still planar, which means $G$ is not a maximal planar graph. Therefore, a maximal planar graph must be connected.
     
-    If a planar graph $G$ has $|V|\ge 3$ and has a cut edge $e=(u,v)$, then the graph $G-e$ has exactly two connected components, with $u$ and $v$ belonging to different components. Suppose the component containing $v$ has at least two vertices. Then, one can first draw the component $G_1$ containing $u$ on the plane, select any face $f$ of $G_1$ whose boundary contains $u$, and draw the other component $G_2$ inside face $f$. Since $G_2$ is a simple graph, the boundary of its outer face cannot be a self-loop, so there must exist at least another vertex $w\neq u,v$. Connecting $v$ and $w$ to $u$ respectively yields a planar graph containing $G$ as a subgraph. Thus, $G$ is not a maximal planar graph. Therefore, a maximal planar graph with $|V|\ge 3$ must have no cut edges.
+    ??? note "Proof"
+        If a planar graph $G$ is disconnected, then for any planar embedding, one can choose two vertices belonging to different connected components and connect them within the outer face. The resulting graph is clearly still planar, which means $G$ is not a maximal planar graph. Therefore, a maximal planar graph must be connected.
+        
+        If a planar graph $G$ has $|V|\ge 3$ and has a cut edge $e=(u,v)$, then the graph $G-e$ has exactly two connected components, with $u$ and $v$ belonging to different components. Suppose the component containing $v$ has at least two vertices. Then, one can first draw the component $G_1$ containing $u$ on the plane, select any face $f$ of $G_1$ whose boundary contains $u$, and draw the other component $G_2$ inside face $f$. Since $G_2$ is a simple graph, the boundary of its outer face cannot be a self-loop, so there must exist at least another vertex $w\neq u,v$. Connecting $v$ and $w$ to $u$ respectively yields a planar graph containing $G$ as a subgraph. Thus, $G$ is not a maximal planar graph. Therefore, a maximal planar graph with $|V|\ge 3$ must have no cut edges.
 
 The structure of maximal planar graphs can be described more precisely.
 
 ???+ note "Theorem"
     For a planar graph $G$ with $|V|\ge 3$, it is a maximal planar graph if and only if it is a simple graph and every face has degree $3$.
-
-??? note "Proof"
-    The sufficiency of the condition is obvious. We only need to prove the necessity: in a maximal planar graph $G$ with $|V|\ge 3$, every face has degree $3$. Since $G$ is a connected simple planar graph and $|V|\ge 3$, all face degrees are at least $3$. Thus, if the proposition were false, there would exist a face $f$ with boundary length at least $4$. Since $G$ has no cut edges, this boundary must be a cycle. Let this cycle be $v_1v_2v_3v_4\cdots v_1$. If $v_1$ and $v_3$ are not adjacent, connecting $v_1$ and $v_3$ inside face $f$ would not violate planarity, contradicting the maximality of $G$. Thus, $v_1$ and $v_3$ must be adjacent. Similarly, $v_2$ and $v_4$ must be adjacent. However, the edges $(v_1,v_3)$ and $(v_2,v_4)$ cannot both appear inside face $f$. This means that the two edges must lie outside face $f$. But this is impossible: no matter how they are drawn, these two edges must intersect. Therefore, there are no faces of degree greater than $3$ in $G$. The original proposition is proven.
+    
+    ??? note "Proof"
+        The sufficiency of the condition is obvious. We only need to prove the necessity: in a maximal planar graph $G$ with $|V|\ge 3$, every face has degree $3$. Since $G$ is a connected simple planar graph and $|V|\ge 3$, all face degrees are at least $3$. Thus, if the proposition were false, there would exist a face $f$ with boundary length at least $4$. Since $G$ has no cut edges, this boundary must be a cycle. Let this cycle be $v_1v_2v_3v_4\cdots v_1$. If $v_1$ and $v_3$ are not adjacent, connecting $v_1$ and $v_3$ inside face $f$ would not violate planarity, contradicting the maximality of $G$. Thus, $v_1$ and $v_3$ must be adjacent. Similarly, $v_2$ and $v_4$ must be adjacent. However, the edges $(v_1,v_3)$ and $(v_2,v_4)$ cannot both appear inside face $f$. This means that the two edges must lie outside face $f$. But this is impossible: no matter how they are drawn, these two edges must intersect. Therefore, there are no faces of degree greater than $3$ in $G$. The original proposition is proven.
 
 ???+ note "Corollary"
     For a maximal planar graph $G$ with $|V|\ge 3$, we always have $|E|=3|V|-6$ and $|F|=2|V|-4$.
@@ -260,21 +260,21 @@ For outerplanar graphs, we can also discuss the concept of maximal outerplanar g
 
 ???+ note "Theorem"
     For a maximal outerplanar graph $G$ with $|V|\ge 3$ where all vertices lie on the boundary of the outer face, the graph $G$ has exactly $|V|-2$ internal faces.
-
-??? note "Proof"
-    Apply mathematical induction on $|V|$. The base case is $|V|=3$. In this case, $G$ is a $3$-cycle and has only $1$ internal face, so the proposition holds. Assume the proposition holds for $|V|=k$. Now we prove that it holds for $|V|=k+1$.
     
-    First, $G$ must have a vertex of degree $2$. Otherwise, except for vertices adjacent on the boundary of the outer face, all vertices would need to be connected to a third vertex. Let the vertices on the boundary of the outer face be numbered sequentially, and for each $i = 1,2,\cdots,k+1$, define $f(i)$ as the smallest index of a vertex connected to vertex $i$ that is not adjacent to it. Consider the possible values of $f(i)$. First, $1 < f(1)$. Since vertex $1$ is already connected to $f(1)$, the line between vertex $2$ and $f(2)$ cannot cross the edge $(1,f(1))$, so we must have $1 < 2 < f(2) < f(1)$. Similarly, $2 < 3 < f(3) < f(2)$. Since there are a finite number of vertices, this shrinking process must terminate in finite steps. Let $i^*$ be the maximum index $i$ satisfying $1 < \cdots < i-1 < i < f(i) < f(i-1) < \cdots < f(1)$. Since vertex $i^*$ and $f(i^*)$ are not adjacent, we must have $i^* < i^* + 1 < f(i^*)$. Repeating the previous argument, we should still have $i^* < i^*+1 < f(i^*+1) < f(i^*)$, which contradicts the maximality of $i^*$. This contradiction shows that $G$ must have a vertex of degree $2$.
-    
-    Let $v$ be a vertex of degree $2$. Deleting this vertex from $G$ yields an outerplanar graph $G-v$ with $k$ vertices. It must be a maximal outerplanar graph; otherwise, a method to validly add an edge to it would also apply to $G$. By the inductive hypothesis, $G-v$ has exactly $k-2$ internal faces, and deleting vertex $v$ reduces the number of internal faces of $G$ by exactly one. Thus, the number of internal faces of $G$ is $k-1$. The proposition is proven.
+    ??? note "Proof"
+        Apply mathematical induction on $|V|$. The base case is $|V|=3$. In this case, $G$ is a $3$-cycle and has only $1$ internal face, so the proposition holds. Assume the proposition holds for $|V|=k$. Now we prove that it holds for $|V|=k+1$.
+        
+        First, $G$ must have a vertex of degree $2$. Otherwise, except for vertices adjacent on the boundary of the outer face, all vertices would need to be connected to a third vertex. Let the vertices on the boundary of the outer face be numbered sequentially, and for each $i = 1,2,\cdots,k+1$, define $f(i)$ as the smallest index of a vertex connected to vertex $i$ that is not adjacent to it. Consider the possible values of $f(i)$. First, $1 < f(1)$. Since vertex $1$ is already connected to $f(1)$, the line between vertex $2$ and $f(2)$ cannot cross the edge $(1,f(1))$, so we must have $1 < 2 < f(2) < f(1)$. Similarly, $2 < 3 < f(3) < f(2)$. Since there are a finite number of vertices, this shrinking process must terminate in finite steps. Let $i^*$ be the maximum index $i$ satisfying $1 < \cdots < i-1 < i < f(i) < f(i-1) < \cdots < f(1)$. Since vertex $i^*$ and $f(i^*)$ are not adjacent, we must have $i^* < i^* + 1 < f(i^*)$. Repeating the previous argument, we should still have $i^* < i^*+1 < f(i^*+1) < f(i^*)$, which contradicts the maximality of $i^*$. This contradiction shows that $G$ must have a vertex of degree $2$.
+        
+        Let $v$ be a vertex of degree $2$. Deleting this vertex from $G$ yields an outerplanar graph $G-v$ with $k$ vertices. It must be a maximal outerplanar graph; otherwise, a method to validly add an edge to it would also apply to $G$. By the inductive hypothesis, $G-v$ has exactly $k-2$ internal faces, and deleting vertex $v$ reduces the number of internal faces of $G$ by exactly one. Thus, the number of internal faces of $G$ is $k-1$. The proposition is proven.
 
 ???+ note "Theorem"
     For an outerplanar graph $G$ with $|V|\ge 3$ where all vertices lie on the boundary of the outer face, $G$ is a maximal outerplanar graph if and only if the boundary of the outer face of $G$ is a cycle of length $|V|$, and all internal face boundaries are cycles of length $3$.
-
-??? note "Proof"
-    The sufficiency is obvious. In fact, consider connecting two non-adjacent vertices on the boundary of the outer face. If the connection occurs within the outer face, then not all vertices can appear on the boundary of a single face; otherwise, their connection must intersect the boundary of an internal face.
     
-    Next, we prove the necessity. Suppose the boundary of the outer face $v_1v_2v_3\cdots v_nv_1~(n = |V|)$ is not a cycle. Then it must pass through a vertex multiple times, i.e., there exist $i\neq j$ with $i-j\neq\pm 1\pmod{n}$ such that $v_i=v_j$. Assume $1 < i < j < n$. At this point, edges associated with $v_{i-1}$ can only appear inside the bounded region enclosed by the circuit $v_jv_{j+1}\cdots v_nv_1\cdots v_{i-1}v_i$, and edges associated with $v_{i+1}$ can only appear inside the bounded region enclosed by the circuit $v_iv_{i+1}\cdots v_{j-1}v_{j}$, so $v_{i-1}$ and $v_{i+1}$ cannot be adjacent. We can add an edge $e$ connecting $v_{i-1}$ and $v_{i+1}$ in the outer face to obtain $G+e$. This is clearly also a planar graph, and all vertices are contained on the boundary of the outer face. This contradicts the maximal outerplanarity of $G$. Therefore, the outer face of $G$ must be a cycle of length $|V|$. The reason why all internal face boundaries of $G$ are cycles of length $3$ is consistent with the case of maximal planar graphs and will not be repeated.
+    ??? note "Proof"
+        The sufficiency is obvious. In fact, consider connecting two non-adjacent vertices on the boundary of the outer face. If the connection occurs within the outer face, then not all vertices can appear on the boundary of a single face; otherwise, their connection must intersect the boundary of an internal face.
+        
+        Next, we prove the necessity. Suppose the boundary of the outer face $v_1v_2v_3\cdots v_nv_1~(n = |V|)$ is not a cycle. Then it must pass through a vertex multiple times, i.e., there exist $i\neq j$ with $i-j\neq\pm 1\pmod{n}$ such that $v_i=v_j$. Assume $1 < i < j < n$. At this point, edges associated with $v_{i-1}$ can only appear inside the bounded region enclosed by the circuit $v_jv_{j+1}\cdots v_nv_1\cdots v_{i-1}v_i$, and edges associated with $v_{i+1}$ can only appear inside the bounded region enclosed by the circuit $v_iv_{i+1}\cdots v_{j-1}v_{j}$, so $v_{i-1}$ and $v_{i+1}$ cannot be adjacent. We can add an edge $e$ connecting $v_{i-1}$ and $v_{i+1}$ in the outer face to obtain $G+e$. This is clearly also a planar graph, and all vertices are contained on the boundary of the outer face. This contradicts the maximal outerplanarity of $G$. Therefore, the outer face of $G$ must be a cycle of length $|V|$. The reason why all internal face boundaries of $G$ are cycles of length $3$ is consistent with the case of maximal planar graphs and will not be repeated.
 
 ???+ note "Corollary"
     For a maximal outerplanar graph $G$ with $|V|\ge 3$:

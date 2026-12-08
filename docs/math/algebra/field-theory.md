@@ -53,9 +53,9 @@ The degree of field extensions satisfies the multiplicative property.
 
 ???+ note "Theorem"
     Let $F \subseteq K \subseteq E$ be fields. Then the degrees of these extensions satisfy $[E:F] = [E:K][K:F]$.
-
-??? note "Proof"
-    For the case where the degree is infinite, this is trivial; otherwise, if $\{\alpha_i\}$ is a basis for $E$ as a vector space over $K$, and $\{\beta_j\}$ is a basis for $K$ as a vector space over $F$, then one can verify that $\{\alpha_i\beta_j\}$ is a basis for $E$ as a vector space over $F$.
+    
+    ??? note "Proof"
+        For the case where the degree is infinite, this is trivial; otherwise, if $\{\alpha_i\}$ is a basis for $E$ as a vector space over $K$, and $\{\beta_j\}$ is a basis for $K$ as a vector space over $F$, then one can verify that $\{\alpha_i\beta_j\}$ is a basis for $E$ as a vector space over $F$.
 
 This article primarily discusses finite extensions of fields.
 
@@ -89,9 +89,9 @@ Fields of finite characteristic and fields of zero characteristic often have dif
     
     1.  In the additive group of $F$, the order of every non-zero element is $p$, i.e., $px = 0$ for all $x \in F$;
     2.  The "freshman's dream": $(x+y)^p = x^p + y^p$ for all $x, y \in F$. Furthermore, the map $x \mapsto x^p$ is an injective endomorphism on $F$, called the **Frobenius endomorphism**.
-
-??? note "Proof"
-    For the first property, simply note that $px = (p \cdot 1)x = 0 \cdot x = 0$. For the second property, note that in the binomial expansion of $(x+y)^p$, all coefficients except those of $x^p$ and $y^p$ are multiples of $p$; thus, by the first property, $(x+y)^p = x^p + y^p$. To verify that $x \mapsto x^p$ is an endomorphism, one only needs to verify $(xy)^p = x^p y^p$, which holds because field multiplication is commutative. Finally, a ring homomorphism between fields that maps unity to unity must be injective.
+    
+    ??? note "Proof"
+        For the first property, simply note that $px = (p \cdot 1)x = 0 \cdot x = 0$. For the second property, note that in the binomial expansion of $(x+y)^p$, all coefficients except those of $x^p$ and $y^p$ are multiples of $p$; thus, by the first property, $(x+y)^p = x^p + y^p$. To verify that $x \mapsto x^p$ is an endomorphism, one only needs to verify $(xy)^p = x^p y^p$, which holds because field multiplication is commutative. Finally, a ring homomorphism between fields that maps unity to unity must be injective.
 
 Of course, for finite fields, the Frobenius endomorphism must also be surjective, making it an automorphism of the field.
 
@@ -156,7 +156,7 @@ The minimal polynomial here is the irreducible polynomial $f(x)$ from the analys
     1.  $\sqrt 2$ is an algebraic element over $\mathbf Q$, and its minimal polynomial is $x^2-2$.
     2.  $\sqrt 2$ is an algebraic element over $\mathbf R$, and its minimal polynomial is $x-\sqrt 2$.
     3.  $\pi$ is a transcendental element over $\mathbf Q$.
-    4.  In general, algebraic elements over $\mathbf Q$ are called **algebraic numbers**, while transcendental elements are called **transcendental numbers**. Specifically, if the minimal polynomial of an algebraic number has integer coefficients, it is called an **algebraic integer**. The set of all algebraic integers in an algebraic extension forms a ring. For example, the algebraic integers in the quadratic field $\mathbf Q(\sqrt{D})$ form the ring of quadratic integers $\mathbf Z[\omega]$. See the [Ring of Quadratic Integers](./ring-theory.md#examples-ring-of-quadratic-integers) page for the meaning of the notation here.
+    4.  In general, algebraic elements over $\mathbf Q$ are called **algebraic numbers**, while transcendental elements are called **transcendental numbers**. Specifically, if the minimal polynomial of an algebraic number has integer coefficients, it is called an **algebraic integer**. The set of all algebraic integers in an algebraic extension forms a ring. For example, the algebraic integers in the quadratic field $\mathbf Q(\sqrt{D})$ form the ring of quadratic integers $\mathbf Z[\omega]$. See the [Ring of Quadratic Integers](./ring-theory.md#example-quadratic-integer-rings) page for the meaning of the notation here.
 
 ???+ abstract "Algebraic and Transcendental Extensions"
     For an extension $E/F$, if every element of the field $E$ is an algebraic element over $F$, then the field $E$ is called an **algebraic extension** of $F$; otherwise, the field $E$ is called a **transcendental extension** of $F$.
@@ -167,9 +167,9 @@ The importance of simple algebraic extensions is also reflected in the following
 
 ???+ note "Theorem"
     A field extension is a finite extension if and only if it is a finitely generated algebraic extension.
-
-??? note "Proof"
-    Let $F$ be a field and $E=F(\alpha_1,\cdots,\alpha_n)$ be a finitely generated algebraic extension over the field, meaning all $\alpha_i$ are algebraic elements over $F$. Let $E_i=F(\alpha_1,\cdots,\alpha_i)$, where $E_0=F$ and $E_n=E$. Note that $\alpha_i$ must be an algebraic element over $E_{i-1}$ because the minimal polynomial of $\alpha_i$ over $F$ is also a polynomial over $E_{i-1}$; furthermore, the degree of the minimal polynomial of $\alpha_i$ over $E_{i-1}$ cannot exceed the degree of the minimal polynomial of $\alpha_i$ over $F$. Thus, $[E_i:E_{i-1}]$ must be finite. According to the multiplicative property of field extension degrees, $[E:F]=\prod_{i=1}^n[E_i:E_{i-1}]$ is also finite. Conversely, starting from $E_0=F$, for an already constructed $E_i$, one can choose an element $\alpha_{i+1}$ from $E\setminus E_i$ to add to $E_i$, obtaining the extension field $E_{i+1}=E_i(\alpha_{i+1})$, until $E_n=E$. Since the degree of the extension is strictly decreasing, this process must terminate in a finite number of steps. Therefore, a finite extension must be a finitely generated algebraic extension.
+    
+    ??? note "Proof"
+        Let $F$ be a field and $E=F(\alpha_1,\cdots,\alpha_n)$ be a finitely generated algebraic extension over the field, meaning all $\alpha_i$ are algebraic elements over $F$. Let $E_i=F(\alpha_1,\cdots,\alpha_i)$, where $E_0=F$ and $E_n=E$. Note that $\alpha_i$ must be an algebraic element over $E_{i-1}$ because the minimal polynomial of $\alpha_i$ over $F$ is also a polynomial over $E_{i-1}$; furthermore, the degree of the minimal polynomial of $\alpha_i$ over $E_{i-1}$ cannot exceed the degree of the minimal polynomial of $\alpha_i$ over $F$. Thus, $[E_i:E_{i-1}]$ must be finite. According to the multiplicative property of field extension degrees, $[E:F]=\prod_{i=1}^n[E_i:E_{i-1}]$ is also finite. Conversely, starting from $E_0=F$, for an already constructed $E_i$, one can choose an element $\alpha_{i+1}$ from $E\setminus E_i$ to add to $E_i$, obtaining the extension field $E_{i+1}=E_i(\alpha_{i+1})$, until $E_n=E$. Since the degree of the extension is strictly decreasing, this process must terminate in a finite number of steps. Therefore, a finite extension must be a finitely generated algebraic extension.
 
 This means that to understand the properties of finite extensions, one only needs to understand simple algebraic extensions, because finite extensions can always be obtained through a finite number of simple algebraic extensions.
 
@@ -284,7 +284,7 @@ $$
 
 As an instance of a simple algebraic extension, one can refer to the [Reference Implementation](#reference-implementation) of finite fields below.
 
-The algorithms described here can only handle cases with relatively low extension degrees in practice, which is sufficient for the vast majority of applications in competitive programming. For cases where the extension degree becomes a bottleneck for complexity, appropriate polynomial techniques (e.g., [Fast Fourier Transform](../poly/fft.md), [Number Theoretic Transform](../poly/ntt.md), [Fast Polynomial Remainder](../poly/elementary-func.md#polynomial-division--modulo), [Polynomial Euclidean Algorithm](../poly/intro.md#factorization-and-euclidean)) should be used to accelerate the operations.
+The algorithms described here can only handle cases with relatively low extension degrees in practice, which is sufficient for the vast majority of applications in competitive programming. For cases where the extension degree becomes a bottleneck for complexity, appropriate polynomial techniques (e.g., [Fast Fourier Transform](../poly/fft.md), [Number Theoretic Transform](../poly/ntt.md), [Fast Polynomial Remainder](../poly/elementary-func.md#polynomial-division-modulo), [Polynomial Euclidean Algorithm](../poly/intro.md#factorization-and-euclidean-algorithm)) should be used to accelerate the operations.
 
 ### Splitting Fields
 
@@ -327,15 +327,15 @@ An algebraic closure is a normal extension of the field. Its construction is ess
 
 ???+ note "Theorem"
     Every field $F$ has an algebraic closure.
-
-??? note "Proof"
-    The difficulty of the proof lies in set theory. Here we cite a proof by Artin.
     
-    The first part of the proof starts from $F$ and constructs an extension $K_1/F$ such that every polynomial over $F$ has at least one root in $K_1$. For the field $F$, consider the multivariate polynomial ring[^multi-poly-ring] $R=F[\cdots,x_f,\cdots]$, where the indices of the indeterminates $x_f$ range over all monic polynomials over $F$. Let $I$ be the ideal generated by all $f(x_f)$. First, $I\neq R$, so there exists a maximal ideal $M\supseteq I$. Otherwise, if $1\in I$, there must exist a finite number of monic polynomials $f_i$ over $F$ and corresponding elements $g_i$ in the ring $R$ such that $g_1f_1(x_{f_1})+\cdots+g_kf_k(x_{f_k})=1$. Let $F(\alpha_1,\cdots,\alpha_k)$ be the algebraic extension obtained by adding the roots $\alpha_i$ of $f_i(x)$ to $F$. By substituting $x_{f_i}$ with $\alpha_i$ in the identity obtained above, and substituting $0$ for all other indeterminates $x_f$ appearing in each $g_i$, we obtain the equality $0=1$ in $F(\alpha_1,\cdots,\alpha_k)$, which is a contradiction. Thus, $I\neq R$, and the construction of the maximal ideal $M$ is valid. The quotient ring $R/M$ is a field, denoted by $K_1$, and every monic polynomial $f(x)$ over $F$ has a root $\overline{x_f}$ in $K_1$.
-    
-    The second part of the proof inductively obtains an algebraically closed field $K$ (see definition below) containing $F$. Repeating the above construction, based on the field $K_i$, one can construct a field $K_{i+1}$ such that polynomials in $K_i$ have at least one root in $K_{i+1}$. Moreover, $K_i$ naturally embeds into $K_{i+1}$, so we can define their union $K=\bigcup_{i=1}^\infty K_i$. It is easy to verify that this is also a field, and the coefficients of any polynomial over $K$ must be contained in some $K_i$, so one of its roots must appear in $K_{i+1}\subseteq K$. This shows that all polynomials over $K$ have at least one root in $K$, so $K$ is an algebraically closed field.
-    
-    Finally, let $\overline F$ be the set of all algebraic elements over $F$ in $K$. It is clearly a field; because for any $\alpha,\beta\in\overline F$, we have $\alpha\pm\beta,\alpha\beta,\alpha/\beta\in F(\alpha,\beta)\subseteq\overline F$. It is also an algebraic extension of $F$ because its elements are all algebraic over $F$. For any polynomial $f(x)$ over $F$, all its roots are algebraic over $F$, so they are also in $\overline F$, and thus it must split into a product of linear factors. This shows that $\overline F$ is the algebraic closure of $F$.
+    ??? note "Proof"
+        The difficulty of the proof lies in set theory. Here we cite a proof by Artin.
+        
+        The first part of the proof starts from $F$ and constructs an extension $K_1/F$ such that every polynomial over $F$ has at least one root in $K_1$. For the field $F$, consider the multivariate polynomial ring[^multi-poly-ring] $R=F[\cdots,x_f,\cdots]$, where the indices of the indeterminates $x_f$ range over all monic polynomials over $F$. Let $I$ be the ideal generated by all $f(x_f)$. First, $I\neq R$, so there exists a maximal ideal $M\supseteq I$. Otherwise, if $1\in I$, there must exist a finite number of monic polynomials $f_i$ over $F$ and corresponding elements $g_i$ in the ring $R$ such that $g_1f_1(x_{f_1})+\cdots+g_kf_k(x_{f_k})=1$. Let $F(\alpha_1,\cdots,\alpha_k)$ be the algebraic extension obtained by adding the roots $\alpha_i$ of $f_i(x)$ to $F$. By substituting $x_{f_i}$ with $\alpha_i$ in the identity obtained above, and substituting $0$ for all other indeterminates $x_f$ appearing in each $g_i$, we obtain the equality $0=1$ in $F(\alpha_1,\cdots,\alpha_k)$, which is a contradiction. Thus, $I\neq R$, and the construction of the maximal ideal $M$ is valid. The quotient ring $R/M$ is a field, denoted by $K_1$, and every monic polynomial $f(x)$ over $F$ has a root $\overline{x_f}$ in $K_1$.
+        
+        The second part of the proof inductively obtains an algebraically closed field $K$ (see definition below) containing $F$. Repeating the above construction, based on the field $K_i$, one can construct a field $K_{i+1}$ such that polynomials in $K_i$ have at least one root in $K_{i+1}$. Moreover, $K_i$ naturally embeds into $K_{i+1}$, so we can define their union $K=\bigcup_{i=1}^\infty K_i$. It is easy to verify that this is also a field, and the coefficients of any polynomial over $K$ must be contained in some $K_i$, so one of its roots must appear in $K_{i+1}\subseteq K$. This shows that all polynomials over $K$ have at least one root in $K$, so $K$ is an algebraically closed field.
+        
+        Finally, let $\overline F$ be the set of all algebraic elements over $F$ in $K$. It is clearly a field; because for any $\alpha,\beta\in\overline F$, we have $\alpha\pm\beta,\alpha\beta,\alpha/\beta\in F(\alpha,\beta)\subseteq\overline F$. It is also an algebraic extension of $F$ because its elements are all algebraic over $F$. For any polynomial $f(x)$ over $F$, all its roots are algebraic over $F$, so they are also in $\overline F$, and thus it must split into a product of linear factors. This shows that $\overline F$ is the algebraic closure of $F$.
 
 ???+ example "Examples"
     1.  The algebraic closure of the field of real numbers $\mathbf R$ is the field of complex numbers $\mathbf C$.
@@ -357,9 +357,9 @@ In fact, it has the following equivalent definitions:
     4.  The field $F$ has no non-trivial algebraic extensions;
     5.  The field $F$ has no non-trivial finite extensions;
     6.  The field $F$ is the algebraic closure of some field.
-
-??? note "Proof"
-    The equivalence of the first five properties is obvious by examining the definitions. For the sixth, an algebraically closed field is clearly its own algebraic closure because it has no non-trivial algebraic extensions; conversely, to prove that the algebraic closure of a field $F$ must be an algebraically closed field: let $\overline F$ be the algebraic closure of $F$, and let $f(x)$ be a polynomial over $\overline F$. Let $\alpha$ be a root of $f(x)$ in the splitting field of $f(x)$, and let $S\subseteq\overline F$ be the set of non-zero coefficients of $f(x)$. Then, because $F(S)(\alpha)=F(S\cup\{\alpha\})$ is a finite extension, $\alpha$ must also be algebraic over $F$. Thus, according to the definition of algebraic closure, the minimal polynomial of $\alpha$ over $F$ splits in the field $\overline F$, so $\alpha\in\overline F$. This shows that any polynomial over $\overline F$ has at least one root.
+    
+    ??? note "Proof"
+        The equivalence of the first five properties is obvious by examining the definitions. For the sixth, an algebraically closed field is clearly its own algebraic closure because it has no non-trivial algebraic extensions; conversely, to prove that the algebraic closure of a field $F$ must be an algebraically closed field: let $\overline F$ be the algebraic closure of $F$, and let $f(x)$ be a polynomial over $\overline F$. Let $\alpha$ be a root of $f(x)$ in the splitting field of $f(x)$, and let $S\subseteq\overline F$ be the set of non-zero coefficients of $f(x)$. Then, because $F(S)(\alpha)=F(S\cup\{\alpha\})$ is a finite extension, $\alpha$ must also be algebraic over $F$. Thus, according to the definition of algebraic closure, the minimal polynomial of $\alpha$ over $F$ splits in the field $\overline F$, so $\alpha\in\overline F$. This shows that any polynomial over $\overline F$ has at least one root.
 
 Finally, the [Fundamental Theorem of Algebra](../poly/fundamental.md) [^fundamental-algebra] states that $\mathbf C$ is an algebraically closed field. Irreducible polynomials over the real field $\mathbf R$ are at most quadratic, or equivalently, its algebraic extensions are at most quadratic extensions, because the largest field obtainable through algebraic extensions is $\mathbf C$.
 
@@ -393,9 +393,9 @@ Furthermore, to check whether a polynomial $f(x)$ and its derivative $Df(x)$ hav
 
 ???+ note "Theorem"
     For a polynomial $f(x)$ over a field $F$, if $f(x)$ has a multiple root $\alpha$, then the derivative $Df(x)$ also has the same root $\alpha$. Furthermore, a polynomial $f(x)$ is separable if and only if $f(x)$ and its derivative $Df(x)$ are coprime, i.e., $\gcd(f(x),Df(x))=1$.
-
-??? note "Proof"
-    First, because division with remainder is preserved in extension fields, the result of the Euclidean algorithm is independent of the choice of extension field, so we only need to discuss their common factors in the splitting field. Thus, let $\alpha$ be a root of $f(x)$ with multiplicity $k>1$. Then in the splitting field, we have the decomposition $f(x)=(x-\alpha)^kg(x)$, so its derivative $Df(x)=k(x-\alpha)^{k-1}g(x)+(x-\alpha)^kDg(x)$ must also have the root $\alpha$. Conversely, if both $f(x)$ and $Df(x)$ have a root $\alpha$, then for the decomposition $f(x)=(x-\alpha)g(x)$ in the splitting field, we have $Df(x)=(x-\alpha)Dg(x)+g(x)$, so $\alpha$ is also a root of $g(x)$, and thus $\alpha$ is a multiple root of $f(x)$. This proves the first part of the theorem. Furthermore, $f(x)$ having a multiple root $\alpha$ is equivalent to $x-\alpha$ being a factor of $\gcd(f(x),Df(x))$. Therefore, $f(x)$ is inseparable if and only if the degree of $\gcd(f(x),Df(x))$ is at least one.
+    
+    ??? note "Proof"
+        First, because division with remainder is preserved in extension fields, the result of the Euclidean algorithm is independent of the choice of extension field, so we only need to discuss their common factors in the splitting field. Thus, let $\alpha$ be a root of $f(x)$ with multiplicity $k>1$. Then in the splitting field, we have the decomposition $f(x)=(x-\alpha)^kg(x)$, so its derivative $Df(x)=k(x-\alpha)^{k-1}g(x)+(x-\alpha)^kDg(x)$ must also have the root $\alpha$. Conversely, if both $f(x)$ and $Df(x)$ have a root $\alpha$, then for the decomposition $f(x)=(x-\alpha)g(x)$ in the splitting field, we have $Df(x)=(x-\alpha)Dg(x)+g(x)$, so $\alpha$ is also a root of $g(x)$, and thus $\alpha$ is a multiple root of $f(x)$. This proves the first part of the theorem. Furthermore, $f(x)$ having a multiple root $\alpha$ is equivalent to $x-\alpha$ being a factor of $\gcd(f(x),Df(x))$. Therefore, $f(x)$ is inseparable if and only if the degree of $\gcd(f(x),Df(x))$ is at least one.
 
 Polynomials over a field can always be decomposed into a product of irreducible polynomials. Because (up to association) different irreducible polynomials always have different roots, the repetition of roots is naturally linked to the repetition of corresponding polynomial factors. So, if there are no repeated irreducible factors in the decomposition of a polynomial, can we determine that the polynomial is separable? In other words, are all irreducible polynomials separable? Unfortunately, in the general case, the answer is no. The problem arises in fields of finite characteristic.
 
@@ -475,9 +475,9 @@ Since the set of all $n$-th roots of unity forms a cyclic group $\langle\zeta_n\
 
 ???+ note "Theorem"
     The cyclotomic field $\mathbf Q(\zeta_n)$ is the splitting field of the polynomial $x^n-1$ over the rational number field $\mathbf Q$.
-
-??? note "Proof"
-    Let $F$ be the splitting field of the polynomial $x^n-1$ over $\mathbf Q$. Since $\mathbf Q(\zeta_n)$ contains all complex roots of $x^n-1$, we have $F\subseteq\mathbf Q(\zeta_n)$. Conversely, since $\zeta_n\in F$, it must be that $\mathbf Q(\zeta_n)=F$. This shows that $F=\mathbf Q(\zeta_n)$.
+    
+    ??? note "Proof"
+        Let $F$ be the splitting field of the polynomial $x^n-1$ over $\mathbf Q$. Since $\mathbf Q(\zeta_n)$ contains all complex roots of $x^n-1$, we have $F\subseteq\mathbf Q(\zeta_n)$. Conversely, since $\zeta_n\in F$, it must be that $\mathbf Q(\zeta_n)=F$. This shows that $F=\mathbf Q(\zeta_n)$.
 
 This can serve as an equivalent definition of a cyclotomic field. In fact, adjoining any primitive $n$-th root of unity to the rational field also yields $\mathbf Q(\zeta_n)$.
 
@@ -501,11 +501,11 @@ The minimal polynomial of the root of unity $\zeta_n$ must be a factor of $\Phi_
 
 ???+ note "Theorem"
     $\Phi_n(x)$ is a monic polynomial with integer coefficients and is irreducible in $\mathbf Z[x]$.
-
-??? note "Proof"
-    By definition, $\Phi_n(x)$ is clearly a monic polynomial. First, we prove $\Phi_n(x)\in\mathbf Z[x]$. According to Gauss's Lemma, the polynomial $x^n-1$ has the same factorization in $\mathbf Z[x]$ and $\mathbf Q[x]$, and each factor is a monic polynomial with integer coefficients. In this factorization, each factor $f(x)$ is irreducible over $\mathbf Q[x]$ and splits in $\mathbf Q(\zeta_n)$; all its roots are $n$-th roots of unity and must have the same order, so these roots must all belong to some $P_d$ and cannot exist in different $P_d$ sets. This means each factor $f(x)$ is a factor of some $\Phi_d(x)$. Thus, $\Phi_n(x)$ can be written as a product of monic polynomials with integer coefficients, and is therefore also a monic polynomial with integer coefficients.
     
-    Next, we prove that $\Phi_n(x)$ is irreducible in $\mathbf Z[x]$. Suppose it has a factorization $f(x)g(x)$, where $f(x)$ is irreducible in $\mathbf Z[x]$. We only need to prove that $f(x)$ contains all primitive $n$-th roots of unity. That is, let $\zeta$ be a root of $f(x)$; we want to prove that for all $k\perp n$, $\zeta^k$ is also a root of $f(x)$. Since $k$ can always be decomposed into a product of primes, it suffices to prove that for all primes $p\perp n$, $\zeta^p$ is a root of $f(x)$. Suppose for the sake of contradiction that $\zeta^p$ is a root of $g(x)$. Then $\zeta$ is a common root of $f(x)$ and $g(x^p)$ in $\mathbf Z[x]$. Since $f(x)$ is the minimal polynomial of $\zeta$ over $\mathbf Q$, $f(x)$ must divide $g(x^p)$; that is, there exists $h(x)\in\mathbf Z[x]$ such that $g(x^p)=f(x)h(x)$. Reducing both sides modulo $p$, we get the equation $\overline{g}(x^p)=\overline{f}(x)\overline{h}(x)$ in $\mathbf F_p[x]$. Using the Frobenius endomorphism, we know $\overline{g}(x)^p=\overline{f}(x)\overline{h}(x)$. Since $\mathbf F_p[x]$ is a unique factorization domain, $\overline{g}(x)$ and $\overline{f}(x)$ must have a non-trivial common factor, so $x^n-\overline 1=\overline{f}(x)\overline{g}(x)$ is not separable over $\mathbf F_p$. However, since $p\perp n$, its formal derivative $nx^{n-1}$ is coprime to the polynomial itself, which contradicts the fact that it is not separable. Thus, $\zeta^p$ must be a root of $f(x)$, and $f(x)$ contains all primitive $n$-th roots of unity, meaning $f(x)=\Phi_n(x)$.
+    ??? note "Proof"
+        By definition, $\Phi_n(x)$ is clearly a monic polynomial. First, we prove $\Phi_n(x)\in\mathbf Z[x]$. According to Gauss's Lemma, the polynomial $x^n-1$ has the same factorization in $\mathbf Z[x]$ and $\mathbf Q[x]$, and each factor is a monic polynomial with integer coefficients. In this factorization, each factor $f(x)$ is irreducible over $\mathbf Q[x]$ and splits in $\mathbf Q(\zeta_n)$; all its roots are $n$-th roots of unity and must have the same order, so these roots must all belong to some $P_d$ and cannot exist in different $P_d$ sets. This means each factor $f(x)$ is a factor of some $\Phi_d(x)$. Thus, $\Phi_n(x)$ can be written as a product of monic polynomials with integer coefficients, and is therefore also a monic polynomial with integer coefficients.
+        
+        Next, we prove that $\Phi_n(x)$ is irreducible in $\mathbf Z[x]$. Suppose it has a factorization $f(x)g(x)$, where $f(x)$ is irreducible in $\mathbf Z[x]$. We only need to prove that $f(x)$ contains all primitive $n$-th roots of unity. That is, let $\zeta$ be a root of $f(x)$; we want to prove that for all $k\perp n$, $\zeta^k$ is also a root of $f(x)$. Since $k$ can always be decomposed into a product of primes, it suffices to prove that for all primes $p\perp n$, $\zeta^p$ is a root of $f(x)$. Suppose for the sake of contradiction that $\zeta^p$ is a root of $g(x)$. Then $\zeta$ is a common root of $f(x)$ and $g(x^p)$ in $\mathbf Z[x]$. Since $f(x)$ is the minimal polynomial of $\zeta$ over $\mathbf Q$, $f(x)$ must divide $g(x^p)$; that is, there exists $h(x)\in\mathbf Z[x]$ such that $g(x^p)=f(x)h(x)$. Reducing both sides modulo $p$, we get the equation $\overline{g}(x^p)=\overline{f}(x)\overline{h}(x)$ in $\mathbf F_p[x]$. Using the Frobenius endomorphism, we know $\overline{g}(x)^p=\overline{f}(x)\overline{h}(x)$. Since $\mathbf F_p[x]$ is a unique factorization domain, $\overline{g}(x)$ and $\overline{f}(x)$ must have a non-trivial common factor, so $x^n-\overline 1=\overline{f}(x)\overline{g}(x)$ is not separable over $\mathbf F_p$. However, since $p\perp n$, its formal derivative $nx^{n-1}$ is coprime to the polynomial itself, which contradicts the fact that it is not separable. Thus, $\zeta^p$ must be a root of $f(x)$, and $f(x)$ contains all primitive $n$-th roots of unity, meaning $f(x)=\Phi_n(x)$.
 
 This shows that it is the minimal polynomial of $\zeta_n$, also called the **$n$-th cyclotomic polynomial**. The definition above indicates that it has $\varphi(n)$ complex roots, and these roots are precisely all the primitive $n$-th roots of unity, where $\varphi(n)$ is the [Euler's Totient Function](../number-theory/euler-totient.md). This also shows that $\mathbf Q(\zeta_n)/\mathbf Q$ is an extension of degree $\varphi(n)$.
 
@@ -567,11 +567,11 @@ Cyclotomic polynomials have many other properties.
     2.  The coefficient of the $x^{\varphi(n)-1}$ term is equal to the Möbius function $-\mu(n)$;
     3.  If $n$ is a prime power $p^k$, then $\Phi_n(1)=p$; otherwise, $\Phi_n(1)=1$;
     4.  Let $b>1$ and $p$ be a prime factor of $\Phi_n(b)$. Then $p\mid n$, or $n$ is the order of $b$ in the multiplicative group $(\mathbf Z/p\mathbf Z)^\times$, and these two cases cannot occur simultaneously.
-
-??? note "Proof"
-    For the first three properties, one only needs to use Möbius inversion. For 1, examine the Möbius inversion form of $\Phi_n(x)$, i.e., $\Phi_n(x)=\prod_{d\mid n}(x^d-1)^{\mu(n/d)}$. For 2, let $f(n)$ be the coefficient of the $x^{\varphi(n)-1}$ term of $\Phi_n(x)$; comparing the coefficients of the $x^{n-1}$ term on both sides of $x^n-1=\prod_{d\mid n}\Phi_d(x)$ gives $\sum_{d\mid n}f(d)=-[n=1]$, then apply Möbius inversion. For 3, divide both sides of $x^n-1=\prod_{d\mid n}\Phi_d(x)$ by $\Phi_1(x)=x-1$, then substitute $x=1$ to get $n=\prod_{d\mid n,d\neq 1}\Phi_d(1)$, then apply Möbius inversion.
     
-    Now we prove the fourth property. First, if $n$ is the order of $b$ in $(\mathbf Z/p\mathbf Z)^\times$, then $n$ is the smallest positive integer such that $p\mid b^n-1$, so $p\mid\Phi_n(b)$. Conversely, if $p\mid\Phi_n(b)$, then $b^n\equiv 1\pmod p$. If $n$ is not the order of $b$ in $(\mathbf Z/p\mathbf Z)^\times$, let $k$ be the order; then $k\mid n$ and $p\mid\Phi_k(b)$. At this point, $\Phi_k(x)$ and $\Phi_n(x)$ have a common root $b$ in the field $\mathbf F_p$, which implies $x^n-1$ has a multiple root $b$. This implies $p\mid n$; otherwise, $x^n-1$ is coprime to its derivative and thus separable over $\mathbf F_p$, meaning it cannot have multiple roots. Therefore, a prime factor $p$ of $\Phi_n(b)$ can only be in one of two cases: $p\mid n$, or $n$ is the order of $b$ in $(\mathbf Z/p\mathbf Z)^\times$. These two cases are mutually exclusive because the latter implies $n\mid p-1$.
+    ??? note "Proof"
+        For the first three properties, one only needs to use Möbius inversion. For 1, examine the Möbius inversion form of $\Phi_n(x)$, i.e., $\Phi_n(x)=\prod_{d\mid n}(x^d-1)^{\mu(n/d)}$. For 2, let $f(n)$ be the coefficient of the $x^{\varphi(n)-1}$ term of $\Phi_n(x)$; comparing the coefficients of the $x^{n-1}$ term on both sides of $x^n-1=\prod_{d\mid n}\Phi_d(x)$ gives $\sum_{d\mid n}f(d)=-[n=1]$, then apply Möbius inversion. For 3, divide both sides of $x^n-1=\prod_{d\mid n}\Phi_d(x)$ by $\Phi_1(x)=x-1$, then substitute $x=1$ to get $n=\prod_{d\mid n,d\neq 1}\Phi_d(1)$, then apply Möbius inversion.
+        
+        Now we prove the fourth property. First, if $n$ is the order of $b$ in $(\mathbf Z/p\mathbf Z)^\times$, then $n$ is the smallest positive integer such that $p\mid b^n-1$, so $p\mid\Phi_n(b)$. Conversely, if $p\mid\Phi_n(b)$, then $b^n\equiv 1\pmod p$. If $n$ is not the order of $b$ in $(\mathbf Z/p\mathbf Z)^\times$, let $k$ be the order; then $k\mid n$ and $p\mid\Phi_k(b)$. At this point, $\Phi_k(x)$ and $\Phi_n(x)$ have a common root $b$ in the field $\mathbf F_p$, which implies $x^n-1$ has a multiple root $b$. This implies $p\mid n$; otherwise, $x^n-1$ is coprime to its derivative and thus separable over $\mathbf F_p$, meaning it cannot have multiple roots. Therefore, a prime factor $p$ of $\Phi_n(b)$ can only be in one of two cases: $p\mid n$, or $n$ is the order of $b$ in $(\mathbf Z/p\mathbf Z)^\times$. These two cases are mutually exclusive because the latter implies $n\mid p-1$.
 
 Cyclotomic polynomials can also be used to solve various number-theoretic and algebraic problems. For example, the length of the repeating period of a fraction in a certain base is closely related to cyclotomic polynomials. For these specific applications, interested readers may refer to the references at the end of the article.
 
@@ -581,19 +581,19 @@ A **finite field**, also known as a **Galois field**, is a field with a finite n
 
 ???+ note "Theorem"
     A field of size $q$ exists if and only if $q$ is of the form $p^n$ for some prime $p$ and positive integer $n$. Furthermore, such a field is unique up to isomorphism and is denoted by $\mathbf F_q$. The prime $p$ is the characteristic of the field $\mathbf F_q$, and the positive integer $n$ is the degree of the field extension $\mathbf F_q/\mathbf F_p$. Finally, $\mathbf F_q$ is the splitting field of the polynomial $x^q-x$ over $\mathbf F_p$, and it contains exactly the $q$ distinct roots of $x^q-x$.
-
-??? note "Proof"
-    Let $F$ be a finite field. The characteristic of $F$ must be finite, denoted by $p$; thus, $F$ has a prime subfield $\mathbf F_p$. Moreover, $F$ must be a finite extension of $\mathbf F_p$, with extension degree $n$. As an $n$-dimensional vector space over $\mathbf F_p$, $F$ has $q=p^n$ elements. The set of all non-zero elements of $F$ forms a group $F^\times$ of order $q-1$, so $x^{q-1}=1$ for all $x \in F^\times$. Therefore, all elements of $F=F^\times\cup\{0\}$ satisfy $x^q=x$, meaning they are the $q$ distinct roots of the polynomial $x^q-x$. Thus, in the field $F$, the polynomial $x^q-x$ has the factor $\prod_{\alpha\in F}(x-\alpha)$. Since this factor has degree $q$ and the leading coefficient is $1$, we have $x^q-x=\prod_{\alpha\in F}(x-\alpha)$. This shows that $x^q-x$ splits in $F$. For any field in which $x^q-x$ splits, since $x^q-x$ has $q$ distinct roots, the field must have at least $q$ elements. This implies that $F$ is the smallest field in which $x^q-x$ splits, i.e., the splitting field of $x^q-x$. In summary, a finite field of size $q$ must be the splitting field of $x^q-x$ over its prime subfield. Since splitting fields are unique up to isomorphism, a field of size $q$ is unique.
     
-    Conversely, given a prime $p$ and its power $q=p^n$, to show that the splitting field of $x^q-x$ over $\mathbf F_p$ has exactly $q$ elements, we show that all fields of order $q=p^n$ exist. Since the splitting field of $x^q-x$ over $\mathbf F_p$ always exists, let $F$ be the set of all roots of $x^q-x$ in this splitting field. We must prove that $F$ is a field, which would make it the splitting field itself. By iterating the Frobenius endomorphism $n$ times, we know that $x\mapsto x^q$ is an endomorphism; thus, for any $\alpha,\beta\in F$, we have $(\alpha\pm\beta)^q=\alpha^q\pm\beta^q$, $(\alpha\beta)^q=\alpha^q\beta^q$, and $(\alpha^{-1})^q=(\alpha^q)^{-1}$. Therefore, the set $F$ is closed under addition, subtraction, multiplication, and division, making it a field. This confirms that $F$ is the splitting field of $x^q-x$ over $\mathbf F_p$.
+    ??? note "Proof"
+        Let $F$ be a finite field. The characteristic of $F$ must be finite, denoted by $p$; thus, $F$ has a prime subfield $\mathbf F_p$. Moreover, $F$ must be a finite extension of $\mathbf F_p$, with extension degree $n$. As an $n$-dimensional vector space over $\mathbf F_p$, $F$ has $q=p^n$ elements. The set of all non-zero elements of $F$ forms a group $F^\times$ of order $q-1$, so $x^{q-1}=1$ for all $x \in F^\times$. Therefore, all elements of $F=F^\times\cup\{0\}$ satisfy $x^q=x$, meaning they are the $q$ distinct roots of the polynomial $x^q-x$. Thus, in the field $F$, the polynomial $x^q-x$ has the factor $\prod_{\alpha\in F}(x-\alpha)$. Since this factor has degree $q$ and the leading coefficient is $1$, we have $x^q-x=\prod_{\alpha\in F}(x-\alpha)$. This shows that $x^q-x$ splits in $F$. For any field in which $x^q-x$ splits, since $x^q-x$ has $q$ distinct roots, the field must have at least $q$ elements. This implies that $F$ is the smallest field in which $x^q-x$ splits, i.e., the splitting field of $x^q-x$. In summary, a finite field of size $q$ must be the splitting field of $x^q-x$ over its prime subfield. Since splitting fields are unique up to isomorphism, a field of size $q$ is unique.
+        
+        Conversely, given a prime $p$ and its power $q=p^n$, to show that the splitting field of $x^q-x$ over $\mathbf F_p$ has exactly $q$ elements, we show that all fields of order $q=p^n$ exist. Since the splitting field of $x^q-x$ over $\mathbf F_p$ always exists, let $F$ be the set of all roots of $x^q-x$ in this splitting field. We must prove that $F$ is a field, which would make it the splitting field itself. By iterating the Frobenius endomorphism $n$ times, we know that $x\mapsto x^q$ is an endomorphism; thus, for any $\alpha,\beta\in F$, we have $(\alpha\pm\beta)^q=\alpha^q\pm\beta^q$, $(\alpha\beta)^q=\alpha^q\beta^q$, and $(\alpha^{-1})^q=(\alpha^q)^{-1}$. Therefore, the set $F$ is closed under addition, subtraction, multiplication, and division, making it a field. This confirms that $F$ is the splitting field of $x^q-x$ over $\mathbf F_p$.
 
 ???+ note "Corollary"
     In a finite field $\mathbf F_q$ ($q>2$), the sum of all non-zero elements is $0$, and their product is $-1$.
+    
+    ??? note "Proof"
+        The non-zero elements of a finite field are exactly the $q-1$ roots of the polynomial $x^{q-1}-1$. Applying Vieta's formulas yields the result.
 
-??? note "Proof"
-    The non-zero elements of a finite field are exactly the $q-1$ roots of the polynomial $x^{q-1}-1$. Applying Vieta's formulas yields the result.
-
-In the prime field $\mathbf F_p$, the conclusion regarding the product is exactly (a part of) [Wilson's Theorem](../number-theory/factorial.md#wilson-定理) in number theory.
+In the prime field $\mathbf F_p$, the conclusion regarding the product is exactly (a part of) [Wilson's Theorem](../number-theory/factorial.md#wilsons-theorem) in number theory.
 
 ### Multiplicative Structure
 
@@ -601,9 +601,9 @@ The multiplicative group of a finite field $\mathbf F_q^\times=\mathbf F_q\setmi
 
 ???+ note "Theorem"
     Any finite subgroup of the multiplicative group of a field $F$ is cyclic.
-
-??? note "Proof"
-    Let $G$ be a subgroup of the multiplicative group of a field $F$ with $|G|=n$. Thus, $G$ is a finite Abelian group. By the Fundamental Theorem of Finite Abelian Groups, $G$ has an invariant factor decomposition $C_{n_1}\times\cdots\times C_{n_s}$ where $n_1\mid\cdots\mid n_s$. Therefore, for all $x \in G$, $x^{n_s}=1$. This means all elements of $G$ are roots of the polynomial $x^{n_s}-1$ over $F$. However, the polynomial $x^{n_s}-1$ has at most $n_s$ distinct roots, so $n\le n_s$. Since $n_s\le n$ is always true, we must have $n_s=n$. This implies $G\cong C_{n_s}$, meaning $G$ is cyclic.
+    
+    ??? note "Proof"
+        Let $G$ be a subgroup of the multiplicative group of a field $F$ with $|G|=n$. Thus, $G$ is a finite Abelian group. By the Fundamental Theorem of Finite Abelian Groups, $G$ has an invariant factor decomposition $C_{n_1}\times\cdots\times C_{n_s}$ where $n_1\mid\cdots\mid n_s$. Therefore, for all $x \in G$, $x^{n_s}=1$. This means all elements of $G$ are roots of the polynomial $x^{n_s}-1$ over $F$. However, the polynomial $x^{n_s}-1$ has at most $n_s$ distinct roots, so $n\le n_s$. Since $n_s\le n$ is always true, we must have $n_s=n$. This implies $G\cong C_{n_s}$, meaning $G$ is cyclic.
 
 ???+ note "Corollary"
     The multiplicative group of a finite field $\mathbf F_q$ is $\mathbf F_q^\times\cong C_{q-1}$.
@@ -617,7 +617,7 @@ The cyclic group $\mathbf F_q^\times$ has $\varphi(q-1)$ generators, which are c
     Although the term "primitive element" is used in both simple extensions and finite fields, they are not the same. A primitive element in a simple extension is a generator of that extension, while a primitive element in a finite field is a generator of the multiplicative group (as a cyclic group). A primitive element of a finite field viewed as a simple extension of its prime subfield is not necessarily a primitive element of the finite field itself. For example, in $\mathbf F_{25}\cong\mathbf F_5[x]/(x^2+x+1)$, $\overline x$ is a primitive element of the field extension, but it is not a primitive element of the field $\mathbf F_{25}$ because its order is $3$.
 
 ??? warning "Primitive elements in $\mathbf F_q$ vs. primitive roots modulo $q$"
-    For a finite field $\mathbf F_q$ of odd characteristic, there always exists a [primitive root](./ring-theory.md#应用整数同余类的乘法群) modulo $q$. However, this should not be confused with a primitive element of the finite field $\mathbf F_q$. Although both are generators of their respective multiplicative structures as cyclic groups, $(\mathbf Z/q\mathbf Z)^\times$ and $\mathbf F_q$ are not the same when $q$ is not prime. For instance, the order of the former is $\varphi(q)$ while the order of the latter is $q-1$; the sizes of the two multiplicative groups are different.
+    For a finite field $\mathbf F_q$ of odd characteristic, there always exists a [primitive root](./ring-theory.md#applications-multiplicative-group-of-integers-modulo-n) modulo $q$. However, this should not be confused with a primitive element of the finite field $\mathbf F_q$. Although both are generators of their respective multiplicative structures as cyclic groups, $(\mathbf Z/q\mathbf Z)^\times$ and $\mathbf F_q$ are not the same when $q$ is not prime. For instance, the order of the former is $\varphi(q)$ while the order of the latter is $q-1$; the sizes of the two multiplicative groups are different.
 
 Let $\alpha$ be a primitive element of the finite field $\mathbf F_q$. Then, for every non-zero element $x\in\mathbf F_q^\times$, there exists a unique natural number $k<q-1$ such that $x=\alpha^k$; this $k$ is called the **discrete logarithm** of $x$ to the base $\alpha$ in $\mathbf F_q$. Consistent with the case in $\mathbf F_p$, the complexity of [algorithms for discrete logarithms](../number-theory/discrete-logarithm.md) is relatively high.
 
@@ -634,11 +634,11 @@ Subfields of finite fields are also finite fields. The inclusion relations betwe
 
 ???+ note "Theorem"
     Let $\mathbf F_q$ and $\mathbf F_r$ be finite fields. Then $\mathbf F_r$ is a subfield of $\mathbf F_q$ if and only if there exists a $k$ such that $q=r^k$. In other words, $\mathbf F_{p^d}$ is a subfield of $\mathbf F_{p^n}$ if and only if $d\mid n$.
-
-??? note "Proof"
-    If $\mathbf F_r$ is a subfield of $\mathbf F_q$, they must have the same characteristic $p$. The field extensions $\mathbf F_q/\mathbf F_r$, $\mathbf F_r/\mathbf F_p$, and $\mathbf F_q/\mathbf F_p$ are all simple algebraic extensions. Let their degrees be $k, d, n$ respectively; then the degrees must satisfy $n=kd$. Furthermore, $r=p^d$ and $q=p^n$, and $q=p^n=p^{kd}=(p^d)^k=r^k$ holds.
     
-    Conversely, to show that for all $d\mid n$, $\mathbf F_{p^d}$ is a subfield of $\mathbf F_{p^n}$, let $r=p^d$ and $q=p^n$. Let $F$ be the set of all roots of the equation $x^r-x=0$ in the finite field $\mathbf F_q$. Using the Frobenius endomorphism, it can be shown that the set $F$ forms a field; the key is to prove that there are exactly $r$ such roots, so $F\cong\mathbf F_r$. Since $d\mid n$, $(p^d-1)\mid(p^n-1)$, so $(x^{p^d-1}-1)\mid(x^{p^n-1}-1)$, which implies $(x^r-x)\mid (x^q-x)$. Thus, $x^r-x$ splits in $\mathbf F_q$, and there are $r$ distinct roots in $\mathbf F_q$. This shows $F\cong\mathbf F_r$ is a subfield of $\mathbf F_q$.
+    ??? note "Proof"
+        If $\mathbf F_r$ is a subfield of $\mathbf F_q$, they must have the same characteristic $p$. The field extensions $\mathbf F_q/\mathbf F_r$, $\mathbf F_r/\mathbf F_p$, and $\mathbf F_q/\mathbf F_p$ are all simple algebraic extensions. Let their degrees be $k, d, n$ respectively; then the degrees must satisfy $n=kd$. Furthermore, $r=p^d$ and $q=p^n$, and $q=p^n=p^{kd}=(p^d)^k=r^k$ holds.
+        
+        Conversely, to show that for all $d\mid n$, $\mathbf F_{p^d}$ is a subfield of $\mathbf F_{p^n}$, let $r=p^d$ and $q=p^n$. Let $F$ be the set of all roots of the equation $x^r-x=0$ in the finite field $\mathbf F_q$. Using the Frobenius endomorphism, it can be shown that the set $F$ forms a field; the key is to prove that there are exactly $r$ such roots, so $F\cong\mathbf F_r$. Since $d\mid n$, $(p^d-1)\mid(p^n-1)$, so $(x^{p^d-1}-1)\mid(x^{p^n-1}-1)$, which implies $(x^r-x)\mid (x^q-x)$. Thus, $x^r-x$ splits in $\mathbf F_q$, and there are $r$ distinct roots in $\mathbf F_q$. This shows $F\cong\mathbf F_r$ is a subfield of $\mathbf F_q$.
 
 This theorem shows that the inclusion relations of finite fields $\mathbf F_{p^n}$ correspond to the divisibility relations of the exponents $n$ in the order $p^n$. The lattice formed by all finite fields $\mathbf F_{p^n}$ of characteristic $p$ is isomorphic to the lattice of integers $n$ under the divisibility relation. Of course, to make operations like intersections of finite fields $\mathbf F_{p^n}$ meaningful, all fields of characteristic $p$ must be embedded into the algebraic closure of $\mathbf F_p$.
 
@@ -647,11 +647,11 @@ This theorem shows that the inclusion relations of finite fields $\mathbf F_{p^n
     
     1.  $F=\bigcup_{n=1}^\infty\mathbf F_{p^n}$, i.e., the algebraic closure of $\mathbf F_p$ is the union of all finite fields of characteristic $p$;
     2.  The lattice formed by all finite fields $\mathbf F_{p^n}$ of characteristic $p$ under inclusion is isomorphic to the lattice of integers $n$ under divisibility. Specifically, the intersection $\mathbf F_{p^n}\cap\mathbf F_{p^m}=\mathbf F_{p^{\gcd(n,m)}}$, and the smallest field containing both $\mathbf F_{p^n}$ and $\mathbf F_{p^m}$ is $\mathbf F_{p^n}\mathbf F_{p^m}=\mathbf F_{p^{\operatorname{lcm}(n,m)}}$.
-
-??? note "Proof"
-    The key is to prove the first part, that $\bigcup_{n=1}^\infty\mathbf F_{p^n}$ is the algebraic closure of $\mathbf F_p$. The second part is a simple corollary of the previous theorem regarding subfields of finite fields.
     
-    Note that for any $\alpha\in\bigcup_{n=1}^\infty\mathbf F_{p^n}$, there exists $n\in\mathbf N_+$ such that $\alpha\in\mathbf F_{p^n}$, so $\alpha$ is algebraic over $\mathbf F_p$; thus, $\bigcup_{n=1}^\infty\mathbf F_{p^n}$ is an algebraic extension of $\mathbf F_p$. For any polynomial $f(x)$ of degree $m$ over $\mathbf F_p$, it has at most $m$ distinct roots $\{\alpha_i\}_{i=1}^m$ in the algebraic closure $F$. Let $n_i$ be the degree of the minimal polynomial of root $\alpha_i$; then $\alpha_i$ must be contained in the field $\mathbf F_{p^{n_i}}$. Thus, all roots of $f(x)$ are in $\bigcup_{n=1}^\infty\mathbf F_{p^n}$, meaning $f(x)$ splits over $\bigcup_{n=1}^\infty\mathbf F_{p^n}$. By the definition of an algebraic closure, $\bigcup_{n=1}^\infty\mathbf F_{p^n}$ is the algebraic closure of $\mathbf F_p$.
+    ??? note "Proof"
+        The key is to prove the first part, that $\bigcup_{n=1}^\infty\mathbf F_{p^n}$ is the algebraic closure of $\mathbf F_p$. The second part is a simple corollary of the previous theorem regarding subfields of finite fields.
+        
+        Note that for any $\alpha\in\bigcup_{n=1}^\infty\mathbf F_{p^n}$, there exists $n\in\mathbf N_+$ such that $\alpha\in\mathbf F_{p^n}$, so $\alpha$ is algebraic over $\mathbf F_p$; thus, $\bigcup_{n=1}^\infty\mathbf F_{p^n}$ is an algebraic extension of $\mathbf F_p$. For any polynomial $f(x)$ of degree $m$ over $\mathbf F_p$, it has at most $m$ distinct roots $\{\alpha_i\}_{i=1}^m$ in the algebraic closure $F$. Let $n_i$ be the degree of the minimal polynomial of root $\alpha_i$; then $\alpha_i$ must be contained in the field $\mathbf F_{p^{n_i}}$. Thus, all roots of $f(x)$ are in $\bigcup_{n=1}^\infty\mathbf F_{p^n}$, meaning $f(x)$ splits over $\bigcup_{n=1}^\infty\mathbf F_{p^n}$. By the definition of an algebraic closure, $\bigcup_{n=1}^\infty\mathbf F_{p^n}$ is the algebraic closure of $\mathbf F_p$.
 
 ### Automorphism Group
 
@@ -661,15 +661,15 @@ Every field of characteristic $p$ possesses the Frobenius endomorphism $\sigma_p
 
 ???+ note "Theorem"
     The automorphism group of a finite field $\mathbf F_q$ is $\operatorname{Aut}(\mathbf F_q)=\langle\sigma_p\rangle$, a cyclic group of order $n$, where the generator $\sigma_p$ is the Frobenius endomorphism $x\mapsto x^p$.
-
-??? note "Proof"
-    First, the Frobenius endomorphism $\sigma_p$ is an automorphism on the finite field $\mathbf F_q$ because an injective map on a finite set is necessarily surjective. Thus, $\sigma_p\in\operatorname{Aut}(\mathbf F_q)$.
     
-    Next, the order of $\sigma_p$ is $n$. This is because for all $x\in\mathbf F_q$, $\sigma_p^n(x)=x^{p^n}=x$, so $\sigma_p^n$ is the identity map; furthermore, for any $k<n$, $\sigma_p^k$ is not the identity map, otherwise all elements of $\mathbf F_q$ would be roots of $x^{p^k}-x$, which is impossible.
-    
-    Finally, $\operatorname{Aut}(\mathbf F_q)$ has at most $n$ elements. Let $\alpha$ be a primitive element of $\mathbf F_q$; then an automorphism $\sigma\in \operatorname{Aut}(\mathbf F_q)$ is uniquely determined by its value $\sigma(\alpha)$ at $\alpha$. However, $\sigma$ must map $\alpha$ to one of its conjugates; otherwise, $\alpha$ and $\sigma(\alpha)$ would no longer be roots of the same minimal polynomial. There are only $n$ such conjugates, which implies that $\operatorname{Aut}(\mathbf F_q)$ has at most $n$ elements.
-    
-    Therefore, the $n$ elements in $\operatorname{Aut}(\mathbf F_q)$ are exactly those in $\langle\sigma_p\rangle$. The theorem is proven.
+    ??? note "Proof"
+        First, the Frobenius endomorphism $\sigma_p$ is an automorphism on the finite field $\mathbf F_q$ because an injective map on a finite set is necessarily surjective. Thus, $\sigma_p\in\operatorname{Aut}(\mathbf F_q)$.
+        
+        Next, the order of $\sigma_p$ is $n$. This is because for all $x\in\mathbf F_q$, $\sigma_p^n(x)=x^{p^n}=x$, so $\sigma_p^n$ is the identity map; furthermore, for any $k<n$, $\sigma_p^k$ is not the identity map, otherwise all elements of $\mathbf F_q$ would be roots of $x^{p^k}-x$, which is impossible.
+        
+        Finally, $\operatorname{Aut}(\mathbf F_q)$ has at most $n$ elements. Let $\alpha$ be a primitive element of $\mathbf F_q$; then an automorphism $\sigma\in \operatorname{Aut}(\mathbf F_q)$ is uniquely determined by its value $\sigma(\alpha)$ at $\alpha$. However, $\sigma$ must map $\alpha$ to one of its conjugates; otherwise, $\alpha$ and $\sigma(\alpha)$ would no longer be roots of the same minimal polynomial. There are only $n$ such conjugates, which implies that $\operatorname{Aut}(\mathbf F_q)$ has at most $n$ elements.
+        
+        Therefore, the $n$ elements in $\operatorname{Aut}(\mathbf F_q)$ are exactly those in $\langle\sigma_p\rangle$. The theorem is proven.
 
 There is a one-to-one correspondence between the subgroups of the automorphism group $\operatorname{Aut}(\mathbf F_q)$ and the subfields of the finite field $\mathbf F_q$.
 
@@ -717,7 +717,7 @@ $$
 \frac1n\sum_{d\mid n}\mu(d)q^{n/d}
 $$
 
-This is exactly the number of non-periodic necklaces of length $n$ that can be formed with $q$ colors (without considering rotations) ([Proof](../combinatorics/polya.md#循环群)), and is therefore also called the necklace polynomial.
+This is exactly the number of non-periodic necklaces of length $n$ that can be formed with $q$ colors (without considering rotations) ([Proof](../combinatorics/polya.md#cyclic-groups)), and is therefore also called the necklace polynomial.
 
 ???+ note "Theorem"
     Irreducible polynomials of any degree exist over a finite field $\mathbf F_q$.
@@ -728,9 +728,9 @@ As mentioned earlier, the roots of an irreducible polynomial over a finite field
 
 ???+ note "Theorem"
     Let $p$ be a prime, $n$ be a positive integer, and $p\perp n$. Let $d$ be the order of the element $p$ in the multiplicative group $(\mathbf Z/n\mathbf Z)^\times$. Then, the cyclotomic polynomial $\Phi_n(x)$ can be factored over the field $\mathbf F_p$ into $\dfrac{\varphi(n)}{d}$ irreducible polynomials of degree $d$ over $\mathbf F_p$; furthermore, these factors are primitive polynomials if and only if $n=p^d-1$. In particular, the cyclotomic polynomial $\Phi_n(x)$ is irreducible over $\mathbf F_p$ if and only if $p$ is a primitive root modulo $n$.
-
-??? note "Proof"
-    If we note that the roots of the $n$-th cyclotomic polynomial are all primitive $n$-th roots of unity in $\mathbf F_p$, and the degree $d$ of the minimal polynomial of a primitive $n$-th root of unity is the number of its conjugates (including itself), which is equal to the length of its orbit under the automorphism group $\langle\sigma_p\rangle$, then we know $d$ is the orbit length of the mapping $\zeta^i\mapsto\zeta^{ip}$ in $\{\zeta^i:i\perp n\}$, which is the order of the element $p$ in the multiplicative group $(\mathbf Z/n\mathbf Z)^\times$. If one does not wish to rely on Galois theory, this can also be proven by showing that $d$ is the smallest positive integer such that $(x^n-1)\mid(x^{p^d-1}-1)$. The remaining conclusions are obvious.
+    
+    ??? note "Proof"
+        If we note that the roots of the $n$-th cyclotomic polynomial are all primitive $n$-th roots of unity in $\mathbf F_p$, and the degree $d$ of the minimal polynomial of a primitive $n$-th root of unity is the number of its conjugates (including itself), which is equal to the length of its orbit under the automorphism group $\langle\sigma_p\rangle$, then we know $d$ is the orbit length of the mapping $\zeta^i\mapsto\zeta^{ip}$ in $\{\zeta^i:i\perp n\}$, which is the order of the element $p$ in the multiplicative group $(\mathbf Z/n\mathbf Z)^\times$. If one does not wish to rely on Galois theory, this can also be proven by showing that $d$ is the smallest positive integer such that $(x^n-1)\mid(x^{p^d-1}-1)$. The remaining conclusions are obvious.
 
 Although irreducible polynomials are important for the implementation of finite fields, there is no efficient deterministic method to find an irreducible polynomial of degree $n$ over a finite field $\mathbf F_q$. Generally, one can generate such irreducible polynomials randomly. Since irreducible polynomials account for a proportion of $\Theta(1/n)$ among all monic polynomials of degree $n$, one can randomly generate a monic polynomial of degree $n$ and check if it is irreducible. This approach expects to find an irreducible polynomial after generating $\Theta(n)$ monic polynomials. Of course, irreducible polynomials generated this way are not necessarily primitive, and their coefficients may not be simple. In practice, if the size of the finite field is predetermined, one can often look up a table [^list-prim-poly] to find primitive polynomials with simple coefficients, which facilitates subsequent calculations.
 
@@ -1043,7 +1043,7 @@ The method for calculating the Fibonacci sequence can certainly be generalized t
 
 ### "Extensions" over Rings
 
-As shown in the previous section, field extensions have various limitations. For the calculation of the Fibonacci sequence, the extension field method only solves the case where the modulus $p$ is prime and $5$ is not a quadratic residue modulo $p$. However, it should be noted that the discussion in the [Algebraic Extension](#algebraic-extension) section indicates that if division is not required in the expanded structure, one can extend rings[^ring-extension]. This section briefly discusses this method using the calculation of the Fibonacci sequence under an arbitrary modulus $m$ as an example. Other common scenarios that do not involve excessive division, such as determinant calculation and Fast Fourier Transform, can also be approached this way when necessary.
+As shown in the previous section, field extensions have various limitations. For the calculation of the Fibonacci sequence, the extension field method only solves the case where the modulus $p$ is prime and $5$ is not a quadratic residue modulo $p$. However, it should be noted that the discussion in the [Algebraic Extension](#algebraic-extensions) section indicates that if division is not required in the expanded structure, one can extend rings[^ring-extension]. This section briefly discusses this method using the calculation of the Fibonacci sequence under an arbitrary modulus $m$ as an example. Other common scenarios that do not involve excessive division, such as determinant calculation and Fast Fourier Transform, can also be approached this way when necessary.
 
 Let $m$ be an arbitrary positive integer, and $f(n)$ be the $n$-th term of the Fibonacci sequence. The problem is to calculate $f(n)\bmod m$. In principle, one needs to perform calculations over $\mathbf Z/m\mathbf Z$. However, as shown in the previous section, the irreducibility of the polynomial $x^2-x-1$ and the existence of multiple roots vary with different moduli, so the closed-form expressions for the Fibonacci sequence can differ significantly. Furthermore, if $\mathbf Z/m\mathbf Z$ is not a field, the elements in the extension often lack valid inverses (for example, modulo $5$, the denominator $\sqrt 5$ is simply zero). Despite these issues, under the condition that coefficients are taken modulo $m$, calculating the remainder:
 
@@ -1071,7 +1071,7 @@ In general, if an expression can be calculated in an extension field of the rati
 
 ### Cipolla's Algorithm
 
-This is a classic example of using an extension of a finite field for calculation. For a quadratic residue $a$ modulo $p \neq 2$, finding its square root means finding $x$ such that $x^2 \equiv a \pmod p$. Although this is a problem over $\mathbf F_p$, [Cipolla's Algorithm](../number-theory/quad-residue.md#cipolla-算法) performs calculations over the finite field $\mathbf F_{p^2}$. This section explains the algorithm using field theory language. For the elementary number theory proof, refer to the provided link.
+This is a classic example of using an extension of a finite field for calculation. For a quadratic residue $a$ modulo $p \neq 2$, finding its square root means finding $x$ such that $x^2 \equiv a \pmod p$. Although this is a problem over $\mathbf F_p$, [Cipolla's Algorithm](../number-theory/quad-residue.md#cipollas-algorithm) performs calculations over the finite field $\mathbf F_{p^2}$. This section explains the algorithm using field theory language. For the elementary number theory proof, refer to the provided link.
 
 Specifically, Cipolla's algorithm first chooses $r$ such that $r^2-a$ is a quadratic non-residue modulo $p$, which means $x^2-(r^2-a)$ is an irreducible polynomial. Thus, letting $u=r^2-a$, we can consider the extension field $\mathbf F_p(\sqrt u)$. Because the Frobenius endomorphism can only map an element to its conjugate, and such a conjugate is unique in a quadratic extension, we have $(r-\sqrt u)^p=r+\sqrt u$. Therefore, $(r-\sqrt u)^{p+1}=(r+\sqrt u)(r-\sqrt u)=r^2-u=a$. Thus, to determine the square root, one only needs to calculate $(r-\sqrt u)^{(p+1)/2}$. This value must lie in $\mathbf F_p$ because the splitting field of $x^2-a$ is $\mathbf F_p$ itself.
 
@@ -1112,7 +1112,7 @@ Finally, here are some problems that directly apply the content of this article 
 
 [^polynomial-universal]: Strictly speaking, this refers to the [universal property](https://en.wikipedia.org/wiki/Polynomial_ring#Polynomial_evaluation) of the polynomial ring $R[x]$.
 
-[^multi-poly-ring]: The polynomial ring here has an infinite number of indeterminates. To define such a polynomial ring, one must first define monomials. Let $X$ be the set of indeterminates; then a monomial over $X$ is a function $\alpha:X\rightarrow\mathbf N$ that is non-zero for only finitely many indeterminates, which can be denoted as $x_{i_1}^{\alpha(i_1)}\cdots x_{i_k}^{\alpha(i_k)}$, where $i_1,\cdots,i_k$ are the indices of the indeterminates for which $\alpha$ is non-zero. A polynomial is a linear combination of a finite number of such monomials. They form a ring under the correspondingly defined addition and multiplication operations. For the case of a finite number of indeterminates, it can be proven that this definition is consistent with the recursive definition given in the [Multivariate Polynomial Ring](./ring-theory.md#多元多项式环) section.
+[^multi-poly-ring]: The polynomial ring here has an infinite number of indeterminates. To define such a polynomial ring, one must first define monomials. Let $X$ be the set of indeterminates; then a monomial over $X$ is a function $\alpha:X\rightarrow\mathbf N$ that is non-zero for only finitely many indeterminates, which can be denoted as $x_{i_1}^{\alpha(i_1)}\cdots x_{i_k}^{\alpha(i_k)}$, where $i_1,\cdots,i_k$ are the indices of the indeterminates for which $\alpha$ is non-zero. A polynomial is a linear combination of a finite number of such monomials. They form a ring under the correspondingly defined addition and multiplication operations. For the case of a finite number of indeterminates, it can be proven that this definition is consistent with the recursive definition given in the [Multivariate Polynomial Ring](./ring-theory.md#multivariate-polynomial-rings) section.
 
 [^fundamental-algebra]: Although it is called the Fundamental Theorem of Algebra, this conclusion is not purely algebraic, because the construction of the real number field requires topological structures.
 

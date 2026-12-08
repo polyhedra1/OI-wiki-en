@@ -47,7 +47,7 @@ int merge(int a, int b, int l, int r) {
 
 ???+ note "[Luogu P4556 [Vani's Playdate] Tails of Rain / [Template] Segment Tree Merge](https://www.luogu.com.cn/problem/P4556)"
     ??? note "Solution"
-    Template problem for segment tree merge. Use difference arrays to convert tree path updates into point updates, and then perform a DFS upwards, merging segment trees to compute the answers.
+        Template problem for segment tree merge. Use difference arrays to convert tree path updates into point updates, and then perform a DFS upwards, merging segment trees to compute the answers.
     
     ??? note "Reference Code"
         ```cpp
@@ -197,12 +197,12 @@ void split(int &p, int &q, int s, int t, int l, int r) {
 
 ???+ note "[Luogu P5494 [Template] Segment Tree Split](https://www.luogu.com.cn/problem/P5494)"
     ??? note "Solution"
-    Template problem for segment tree split, splitting out $[x,y]$.
-    
-    -   Merge tree $t$ into tree $p$: A single merge operation.
-    -   Insert $x$ elements of value $q$ into tree $p$: Point update.
-    -   Query the number of elements in $[x,y]$: Range sum query.
-    -   Query the $k$-th smallest element.
+        Template problem for segment tree split, splitting out $[x,y]$.
+        
+        -   Merge tree $t$ into tree $p$: A single merge operation.
+        -   Insert $x$ elements of value $q$ into tree $p$: Point update.
+        -   Query the number of elements in $[x,y]$: Range sum query.
+        -   Query the $k$-th smallest element.
     
     ??? note "Reference Code"
         ```cpp

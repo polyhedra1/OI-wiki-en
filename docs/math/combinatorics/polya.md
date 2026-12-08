@@ -14,7 +14,7 @@ Pólya Enumeration Theorem is typically used to solve counting problems involvin
 
 ## Burnside's Lemma
 
-Related reading: [Burnside's Lemma](../algebra/group-theory.md#burnside-lemma)
+Related reading: [Burnside's Lemma](../algebra/group-theory.md#burnsides-lemma)
 
 The Pólya Enumeration Theorem is an application and generalization of Burnside's Lemma. Before introducing the Pólya Enumeration Theorem, we must briefly review the content of Burnside's Lemma.
 
@@ -133,25 +133,25 @@ In application, one only needs to list all symmetry operations and provide the n
 
 ???+ example "Cube Coloring"
     Color a cube with three colors and find the number of essentially distinct schemes (two schemes are considered the same if they are identical after a spatial rotation).
-
-??? example "Solution"
-    Since a cube has $6$ faces and each face has $3$ coloring methods, there are $3^6$ total coloring schemes, i.e., $|X| = 3^6$. Let $G$ be the symmetry group of the cube.
     
-    ![](../images/cube.svg)
-    
-    Next, we analyze all operations in $G$, which can be divided into the following categories (for convenience, we refer to the six faces of the cube as front, back, top, bottom, left, and right):
-    
-    -   Identity: The identity transformation. Since all coloring schemes remain unchanged under the identity transformation, it corresponds to $|X^g| = 3^6$.
-    -   $90^\circ$ rotation about an axis connecting the centers of two opposite faces: There are $3$ choices for the opposite faces and $2$ choices for the direction of rotation, so there are $6$ such permutations. If we choose the axis connecting the centers of the front and back faces, the top, bottom, left, and right faces must have the same color to remain unchanged. There are $3$ independently colorable regions, so it corresponds to $|X^g| = 3^3$.
-    -   $180^\circ$ rotation about an axis connecting the centers of two opposite faces: There are $3$ choices for the opposite faces, and the direction of rotation has no effect, so there are $3$ such permutations. If we choose the axis connecting the front and back faces, the top and bottom faces must have the same color, and the left and right faces must have the same color. There are $4$ independently colorable regions, so it corresponds to $|X^g| = 3^4$.
-    -   $180^\circ$ rotation about an axis connecting the midpoints of two opposite edges: There are $6$ choices for the opposite edges, and the direction of rotation has no effect, so there are $6$ such permutations. If we choose the axis connecting the boundary of the front and top faces to the boundary of the bottom and back faces, the front and top faces must have the same color, the bottom and back faces must have the same color, and the left and right faces must have the same color. There are $3$ independently colorable regions, so it corresponds to $|X^g| = 3^3$.
-    -   $120^\circ$ rotation about an axis connecting two opposite vertices: There are $4$ choices for the opposite vertices and $2$ choices for the direction of rotation, so there are $8$ such permutations. If we choose the axis connecting the top-right corner of the front face to the bottom-left corner of the back face, the front, top, and right faces must have the same color, and the back, bottom, and left faces must have the same color. There are $2$ independently colorable regions, so it corresponds to $|X^g| = 3^2$.
-    
-    Therefore, the number of essentially distinct coloring schemes is:
-    
-    $$
-    \frac{1\times3^6+6\times3^3+3\times3^4+6\times3^3+8\times3^2}{1+6+3+6+8}=57.
-    $$
+    ??? example "Solution"
+        Since a cube has $6$ faces and each face has $3$ coloring methods, there are $3^6$ total coloring schemes, i.e., $|X| = 3^6$. Let $G$ be the symmetry group of the cube.
+        
+        ![](../images/cube.svg)
+        
+        Next, we analyze all operations in $G$, which can be divided into the following categories (for convenience, we refer to the six faces of the cube as front, back, top, bottom, left, and right):
+        
+        -   Identity: The identity transformation. Since all coloring schemes remain unchanged under the identity transformation, it corresponds to $|X^g| = 3^6$.
+        -   $90^\circ$ rotation about an axis connecting the centers of two opposite faces: There are $3$ choices for the opposite faces and $2$ choices for the direction of rotation, so there are $6$ such permutations. If we choose the axis connecting the centers of the front and back faces, the top, bottom, left, and right faces must have the same color to remain unchanged. There are $3$ independently colorable regions, so it corresponds to $|X^g| = 3^3$.
+        -   $180^\circ$ rotation about an axis connecting the centers of two opposite faces: There are $3$ choices for the opposite faces, and the direction of rotation has no effect, so there are $3$ such permutations. If we choose the axis connecting the front and back faces, the top and bottom faces must have the same color, and the left and right faces must have the same color. There are $4$ independently colorable regions, so it corresponds to $|X^g| = 3^4$.
+        -   $180^\circ$ rotation about an axis connecting the midpoints of two opposite edges: There are $6$ choices for the opposite edges, and the direction of rotation has no effect, so there are $6$ such permutations. If we choose the axis connecting the boundary of the front and top faces to the boundary of the bottom and back faces, the front and top faces must have the same color, the bottom and back faces must have the same color, and the left and right faces must have the same color. There are $3$ independently colorable regions, so it corresponds to $|X^g| = 3^3$.
+        -   $120^\circ$ rotation about an axis connecting two opposite vertices: There are $4$ choices for the opposite vertices and $2$ choices for the direction of rotation, so there are $8$ such permutations. If we choose the axis connecting the top-right corner of the front face to the bottom-left corner of the back face, the front, top, and right faces must have the same color, and the back, bottom, and left faces must have the same color. There are $2$ independently colorable regions, so it corresponds to $|X^g| = 3^2$.
+        
+        Therefore, the number of essentially distinct coloring schemes is:
+        
+        $$
+        \frac{1\times3^6+6\times3^3+3\times3^4+6\times3^3+8\times3^2}{1+6+3+6+8}=57.
+        $$
 
 ## Pólya Enumeration Theorem
 
@@ -221,7 +221,7 @@ The unweighted version of the Pólya Enumeration Theorem can only provide the co
 
 From this example, we can summarize the following calculation method. For problems with constraints on the number of each color, we must still color the cycles of each permutation in the spatial symmetry group, but we must ensure that the number of times each color is used equals the given count. Such combinatorial problems usually do not have an explicit solution, and except for special cases solvable by [combinatorial methods](../combinatorics/combination.md), they often need to be solved as [knapsack problems](../../dp/knapsack/basic.md).
 
-The answer to such counting problems can be given via generating functions. Given a permutation $g$, if its [type](../permutation.md#cycle-type) is $1^{\alpha_1}2^{\alpha_2}\cdots n^{\alpha_n}$ (i.e., it has $\alpha_k$ cycles of length $k$), and each cycle can be colored with one of $m$ colors, then the generating function
+The answer to such counting problems can be given via generating functions. Given a permutation $g$, if its [type](../permutation.md#cycle-type-of-a-permutation) is $1^{\alpha_1}2^{\alpha_2}\cdots n^{\alpha_n}$ (i.e., it has $\alpha_k$ cycles of length $k$), and each cycle can be colored with one of $m$ colors, then the generating function
 
 $$
 \prod_{k=1}^n\left(\sum_{i=1}^mx_i^k\right)^{\alpha_k}
@@ -320,7 +320,7 @@ Given a structure, its spatial symmetry group is the set of all operations that 
 -   There exists an identity symmetry operation, i.e., keeping the given structure unchanged is also considered an operation;
 -   Every operation has its inverse operation, which can cancel the effect of the given operation.
 
-A [Group](../algebra/basic.md#group) is an abstraction of all concepts that satisfy these conditions. The discussion of group structure is the main subject of [Group Theory](../algebra/group-theory.md). The analysis here focuses on spatial symmetry groups, and the discussion of their structures mainly applies geometric viewpoints. Common examples are given here, from which the reader should gain common approaches to analyzing such problems.
+A [Group](../algebra/basic.md#groups) is an abstraction of all concepts that satisfy these conditions. The discussion of group structure is the main subject of [Group Theory](../algebra/group-theory.md). The analysis here focuses on spatial symmetry groups, and the discussion of their structures mainly applies geometric viewpoints. Common examples are given here, from which the reader should gain common approaches to analyzing such problems.
 
 ### Cyclic Groups
 
@@ -390,7 +390,7 @@ $$
 
 Given $n$ elements, the set of all permutations on them forms a group called the $n$-th symmetric group, denoted by $S_n$. It describes all the symmetry that these $n$ elements can possess. It is also the permutation representation of the action of these symmetry operations on the set of elements.
 
-According to the analysis in [Permutations and Arrangements](../permutation.md#permutation-types), its cycle index is
+According to the analysis in [Permutations and Arrangements](../permutation.md#cycle-type-of-a-permutation), its cycle index is
 
 $$
 Z(S_n)=\sum_{\alpha_1+2\alpha_2+\cdots+n\alpha_n=n}\frac{t_1^{\alpha_1}t_2^{\alpha_2}\cdots t_n^{\alpha_n}}{1^{\alpha_1}2^{\alpha_2}\cdots n^{\alpha_n}\alpha_1!\alpha_2!\cdots\alpha_n!}.
@@ -414,27 +414,27 @@ Given a complete graph with $n$ vertices, its spatial symmetry group is exactly 
 
 ???+ example "Counting Unlabeled Simple Graphs"
     Calculate the number of unlabeled simple graphs with $4$ vertices.
-
-??? example "Solution"
-    This is equivalent to coloring the edges of a complete graph with $4$ vertices using two colors, requiring the number of essentially different colorings. The spatial symmetry group is $S_4$. Now we analyze the cycle index of its edge permutation group $S_4^{(2)}$. Let the four vertices be $a,b,c,d$, and number the six edges as $1=ab, 2=bc, 3=cd, 4=da, 5=ac, 6=bd$.
     
-    -   Identity transformation ($1$ type): Edges also remain unchanged, so the corresponding monomial is $1\cdot t_1^6$;
-    -   Swap two vertices ($6$ types): Suppose $a$ and $b$ are swapped. Then edges $1$ and $3$ remain unchanged, while edge $2$ and edge $5$ are swapped, and edge $4$ and edge $6$ are swapped. Thus, the corresponding monomial is $6t_1^2t_2^2$;
-    -   Cycle three vertices ($8$ types): Suppose the cycle is $(abc)$. Then the edges $1, 2, 5$ between them cycle accordingly, and the edges $4, 6, 3$ connecting them to the fourth point $d$ also cycle accordingly. Thus, the corresponding monomial is $8t_3^2$;
-    -   Swap two pairs of vertices ($3$ types): Suppose point $a$ and point $b$ are swapped, and point $c$ and point $d$ are swapped. Then edge $1$ and edge $3$ remain unchanged, while edge $2$ and edge $4$ are swapped, and edge $5$ and edge $6$ are swapped. Thus, the corresponding monomial is $3t_1^2t_2^2$;
-    -   Cycle four vertices ($6$ types): Suppose the cycle is $(abcd)$. Then the edges $1, 2, 3, 4$ between adjacent vertices cycle accordingly, and the edges $5, 6$ between opposite vertices are swapped simultaneously. Thus, the corresponding monomial is $6t_2t_4$.
-    
-    Therefore, the cycle index of the edge permutation group is
-    
-    $$
-    Z(S_4^{(2)})=\frac{1}{24}(t_1^6+9t_1^2t_2^2+8t_3^2+6t_2t_4).
-    $$
-    
-    According to the Pólya Enumeration Theorem, the number of unlabeled simple graphs with $4$ vertices is
-    
-    $$
-    \frac{2^6+9\times 2^4+8\times 2^2+6\times 2^2}{24} = 11.
-    $$
+    ??? example "Solution"
+        This is equivalent to coloring the edges of a complete graph with $4$ vertices using two colors, requiring the number of essentially different colorings. The spatial symmetry group is $S_4$. Now we analyze the cycle index of its edge permutation group $S_4^{(2)}$. Let the four vertices be $a,b,c,d$, and number the six edges as $1=ab, 2=bc, 3=cd, 4=da, 5=ac, 6=bd$.
+        
+        -   Identity transformation ($1$ type): Edges also remain unchanged, so the corresponding monomial is $1\cdot t_1^6$;
+        -   Swap two vertices ($6$ types): Suppose $a$ and $b$ are swapped. Then edges $1$ and $3$ remain unchanged, while edge $2$ and edge $5$ are swapped, and edge $4$ and edge $6$ are swapped. Thus, the corresponding monomial is $6t_1^2t_2^2$;
+        -   Cycle three vertices ($8$ types): Suppose the cycle is $(abc)$. Then the edges $1, 2, 5$ between them cycle accordingly, and the edges $4, 6, 3$ connecting them to the fourth point $d$ also cycle accordingly. Thus, the corresponding monomial is $8t_3^2$;
+        -   Swap two pairs of vertices ($3$ types): Suppose point $a$ and point $b$ are swapped, and point $c$ and point $d$ are swapped. Then edge $1$ and edge $3$ remain unchanged, while edge $2$ and edge $4$ are swapped, and edge $5$ and edge $6$ are swapped. Thus, the corresponding monomial is $3t_1^2t_2^2$;
+        -   Cycle four vertices ($6$ types): Suppose the cycle is $(abcd)$. Then the edges $1, 2, 3, 4$ between adjacent vertices cycle accordingly, and the edges $5, 6$ between opposite vertices are swapped simultaneously. Thus, the corresponding monomial is $6t_2t_4$.
+        
+        Therefore, the cycle index of the edge permutation group is
+        
+        $$
+        Z(S_4^{(2)})=\frac{1}{24}(t_1^6+9t_1^2t_2^2+8t_3^2+6t_2t_4).
+        $$
+        
+        According to the Pólya Enumeration Theorem, the number of unlabeled simple graphs with $4$ vertices is
+        
+        $$
+        \frac{2^6+9\times 2^4+8\times 2^2+6\times 2^2}{24} = 11.
+        $$
 
 ### Polyhedral Group
 

@@ -124,7 +124,7 @@ $$
 f^{-1}_0=\dfrac{1}{f_0},f^{-1}_n=\dfrac{-1}{f_0}\sum_{k=0}^{n-1}f^{-1}_kf_{n-k}
 $$
 
-Directly computing the first $n$ terms using the recurrence relation takes $O(n^2)$ time, while [using FFT](./elementary-func.md#polynomial-multiplicative-inverse) yields an $O(n\log n)$ algorithm.
+Directly computing the first $n$ terms using the recurrence relation takes $O(n^2)$ time, while [using FFT](./elementary-func.md#polynomial-inverse) yields an $O(n\log n)$ algorithm.
 
 ???+ note "Note"
     It is easy to find that the reciprocal of $f(x)$ is simply the infinite Maclaurin expansion (infinite Taylor expansion at $x=0$) of $\frac{1}{f(x)}$.
@@ -394,7 +394,7 @@ where $k_n(x)$ is called the kernel function. Different kernel functions lead to
 
 1. Ordinary generating function: $k_n(x)=x^n$.
 2. Exponential generating function: $k_n(x)=\dfrac{x^n}{n!}$.
-3. [Dirichlet generating function](../number-theory/dirichlet.md#dirichlet-generating-function): $k_n(x)=\dfrac{1}{n^x}$.
+3. [Dirichlet generating function](../number-theory/dirichlet.md#dirichlet-generating-functions): $k_n(x)=\dfrac{1}{n^x}$.
 
 ## References and Further Reading
 

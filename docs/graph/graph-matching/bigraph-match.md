@@ -9,11 +9,11 @@ This article discusses the maximum matching problem for a bipartite graph $G=(X,
 A classic real-world example of bipartite matching is pairing men and women. Suppose there are several men ($X$) and women ($Y$), where each person can be paired at most once, and the allowed pairings are restricted by a given list ($E$). The task of the bipartite maximum matching algorithm is to find the maximum number of pairs under these constraints, such that as many people as possible are successfully matched.
 
 ???+ info "Tip"
-    This article assumes that a partition (coloring) of the bipartite graph's vertex set $V$ is known: $V=X\cup Y$. If the partition of $V$ is not known in advance, it can be found in $O(|V|+|E|)$ time using the [Bipartite Graph Coloring Algorithm](../bi-graph.md#判定).
+    This article assumes that a partition (coloring) of the bipartite graph's vertex set $V$ is known: $V=X\cup Y$. If the partition of $V$ is not known in advance, it can be found in $O(|V|+|E|)$ time using the [Bipartite Graph Coloring Algorithm](../bi-graph.md#recognition).
 
 ## Kuhn's Algorithm
 
-Kuhn's algorithm is a direct application of [Berge's Lemma](./graph-match.md#berge-引理). It is also a component of the [Hungarian Algorithm](./bigraph-weight-match.md#hungarian-algorithmkuhnmunkres-algorithm).
+Kuhn's algorithm is a direct application of [Berge's Lemma](./graph-match.md#introduction). It is also a component of the [Hungarian Algorithm](./bigraph-weight-match.md#hungarian-algorithm-kuhnmunkres-algorithm).
 
 ### Algorithm Process
 
@@ -27,7 +27,7 @@ To find an augmenting path, we can orient the bipartite graph based on the curre
 
 At the start of the algorithm, all edges point to the right part. Every time an augmenting path is found, all edges along the path must be reversed to indicate that their matching status has been flipped. When the algorithm terminates, all edges pointing to the left part are matching edges.
 
-Since we only need to iterate through $O(|V|)$ vertices in the left part [each once](./graph-match.md#berge-引理), the total time complexity of the algorithm is $O(|V||E|)$.
+Since we only need to iterate through $O(|V|)$ vertices in the left part [each once](./graph-match.md#introduction), the total time complexity of the algorithm is $O(|V||E|)$.
 
 ### Optimizations
 
@@ -138,7 +138,7 @@ In implementation, there is no need to explicitly maintain the orientation; it s
 
 ## Hopcroft–Karp Algorithm
 
-The Hopcroft–Karp algorithm further optimizes the process of finding augmenting paths in Kuhn's algorithm, reducing the total number of rounds to $O(|V|^{1/2})$, thereby achieving a time complexity of $O(|V|^{1/2}|E|)$. This algorithm is essentially a special case of the [Dinic Algorithm](../flow/max-flow.md#dinic-算法).
+The Hopcroft–Karp algorithm further optimizes the process of finding augmenting paths in Kuhn's algorithm, reducing the total number of rounds to $O(|V|^{1/2})$, thereby achieving a time complexity of $O(|V|^{1/2}|E|)$. This algorithm is essentially a special case of the [Dinic Algorithm](../flow/max-flow.md#dinics-algorithm).
 
 ### Algorithm Process
 
@@ -157,7 +157,7 @@ Compared to Kuhn's algorithm, the key change in the Hopcroft–Karp algorithm is
     
     Suppose that in the current round's BFS, vertices extend $\ell$ layers forward. Since all unmatched right-part vertices found in the BFS are at the same layer, all augmenting paths found in this round's DFS have length $\ell$. We need to prove that after augmenting along this set of paths $\{P_i\}$, the directed graph obtained by re-orienting will no longer contain any augmenting path of length $\le \ell$.
     
-    In fact, if $P$ is the shortest augmenting path relative to $M$, and $P'$ is an augmenting path relative to $M\oplus P$, then $|P'|\ge |P| + 2|P\cap P'|$ holds. This is because $N=(M\oplus P)\oplus P'$ has been augmented twice relative to $M$, so similar to the [proof of Berge's Lemma](./graph-match.md#berge-引理), the symmetric difference $M\oplus N=P\oplus P'$ must contain at least two vertex-disjoint augmenting paths $P_1$ and $P_2$ relative to $M$. Due to the minimality of $P$, we have:
+    In fact, if $P$ is the shortest augmenting path relative to $M$, and $P'$ is an augmenting path relative to $M\oplus P$, then $|P'|\ge |P| + 2|P\cap P'|$ holds. This is because $N=(M\oplus P)\oplus P'$ has been augmented twice relative to $M$, so similar to the [proof of Berge's Lemma](./graph-match.md#introduction), the symmetric difference $M\oplus N=P\oplus P'$ must contain at least two vertex-disjoint augmenting paths $P_1$ and $P_2$ relative to $M$. Due to the minimality of $P$, we have:
     
     $$
     2|P|\le |P_1|+|P_2|\le |P\oplus P'| = |P| + |P'| - 2|P\cap P'|.
@@ -345,13 +345,13 @@ It can be proven that the three vertex sets $\mathcal E, \mathcal O, \mathcal U$
     1.  The sets $\mathcal E, \mathcal O, \mathcal U$ form a partition of the vertex set, and this partition is independent of the choice of the maximum matching $M$.
     2.  Any maximum matching of graph $G$ contains a perfect matching between vertices in $\mathcal U$, and matches every vertex in $\mathcal O$ to a vertex in $\mathcal E$. That is, the size of the maximum matching of graph $G$ is equal to $|\mathcal O|+|\mathcal U|/2$.
     3.  Graph $G$ contains no edges connecting a vertex in $\mathcal E$ to a vertex in $\mathcal E\cup\mathcal U$.
-
-??? note "Proof"
-    1.  By definition, $\mathcal U$ and $\mathcal E\cup\mathcal O$ are disjoint. We only need to prove that $\mathcal E$ and $\mathcal O$ are disjoint. If not, for a vertex $v\in\mathcal E\cap\mathcal O$, there exists an alternating path of even length from an unmatched vertex $a$ to $v$, and an alternating path of odd length from an unmatched vertex $b$ to $v$. Since $G$ is a bipartite graph, $a\neq b$, and the edges reaching $v$ in the two paths are a matching edge and a non-matching edge, respectively. Connecting the two paths yields an alternating path from $a$ through $v$ to $b$. This is an augmenting path, which contradicts the fact that $M$ is a maximum matching. Thus, $\mathcal E\cap\mathcal O=\varnothing$.
     
-        Let $M'$ be a maximum matching different from $M$. Repeating the [proof of Berge's Lemma](./graph-match.md#berge-lemma) shows that $M'\oplus M$ consists only of paths of even length and even cycles. Starting from the maximum matching $M$, one can flip the edges (swap matching and non-matching edges) in these connected components (paths and cycles) one by one to obtain the maximum matching $M'$. When flipping an even cycle, unmatched vertices remain unmatched, and the parity of the length of alternating paths starting from them does not change; when flipping an even-length path, the matching status of the two endpoints is swapped, but the parity of the path length from them to any point in the path remains consistent. Therefore, during the flipping process, the sets $\mathcal E, \mathcal O, \mathcal U$ remain unchanged. This shows that this decomposition is independent of the choice of the maximum matching $M$.
-    2.  If a matching edge appears in an alternating path starting from an unmatched vertex $v$, the parity of the distances of its two endpoints from $v$ must be different, thus they belong to sets $\mathcal E$ and $\mathcal O$ respectively; otherwise, both endpoints must be in $\mathcal U$. This shows that matching edges in a maximum matching must be $\mathcal E\mathcal O$ edges or $\mathcal U\mathcal U$ edges. Conversely, an unmatched vertex can be reached along an alternating path of length zero starting from itself, so it only appears in set $\mathcal E$, which means vertices in $\mathcal O$ and $\mathcal U$ are all matched vertices. Simple counting shows that the size of the maximum matching is $|\mathcal O|+|\mathcal U|/2$.
-    3.  By definition, any vertex $a$ in $\mathcal E$ can be reached from an unmatched vertex $v$ along an even-length alternating path, meaning vertices in $\mathcal E$ are either unmatched or the alternating path $P$ reaching them ends with a matching edge. If there exists an edge in $G$ connecting $a$ to some vertex $b$ in $\mathcal E\cup\mathcal U$, then according to the discussion above, this edge must be a non-matching edge, and we could extend the alternating path $P$ along it. This would imply vertex $b$ also belongs to set $\mathcal O$, which contradicts the first property. Therefore, there are no edges in $G$ connecting vertices in $\mathcal E$ to vertices in $\mathcal E\cup\mathcal U$.
+    ??? note "Proof"
+        1.  By definition, $\mathcal U$ and $\mathcal E\cup\mathcal O$ are disjoint. We only need to prove that $\mathcal E$ and $\mathcal O$ are disjoint. If not, for a vertex $v\in\mathcal E\cap\mathcal O$, there exists an alternating path of even length from an unmatched vertex $a$ to $v$, and an alternating path of odd length from an unmatched vertex $b$ to $v$. Since $G$ is a bipartite graph, $a\neq b$, and the edges reaching $v$ in the two paths are a matching edge and a non-matching edge, respectively. Connecting the two paths yields an alternating path from $a$ through $v$ to $b$. This is an augmenting path, which contradicts the fact that $M$ is a maximum matching. Thus, $\mathcal E\cap\mathcal O=\varnothing$.
+        
+            Let $M'$ be a maximum matching different from $M$. Repeating the [proof of Berge's Lemma](./graph-match.md#introduction) shows that $M'\oplus M$ consists only of paths of even length and even cycles. Starting from the maximum matching $M$, one can flip the edges (swap matching and non-matching edges) in these connected components (paths and cycles) one by one to obtain the maximum matching $M'$. When flipping an even cycle, unmatched vertices remain unmatched, and the parity of the length of alternating paths starting from them does not change; when flipping an even-length path, the matching status of the two endpoints is swapped, but the parity of the path length from them to any point in the path remains consistent. Therefore, during the flipping process, the sets $\mathcal E, \mathcal O, \mathcal U$ remain unchanged. This shows that this decomposition is independent of the choice of the maximum matching $M$.
+        2.  If a matching edge appears in an alternating path starting from an unmatched vertex $v$, the parity of the distances of its two endpoints from $v$ must be different, thus they belong to sets $\mathcal E$ and $\mathcal O$ respectively; otherwise, both endpoints must be in $\mathcal U$. This shows that matching edges in a maximum matching must be $\mathcal E\mathcal O$ edges or $\mathcal U\mathcal U$ edges. Conversely, an unmatched vertex can be reached along an alternating path of length zero starting from itself, so it only appears in set $\mathcal E$, which means vertices in $\mathcal O$ and $\mathcal U$ are all matched vertices. Simple counting shows that the size of the maximum matching is $|\mathcal O|+|\mathcal U|/2$.
+        3.  By definition, any vertex $a$ in $\mathcal E$ can be reached from an unmatched vertex $v$ along an even-length alternating path, meaning vertices in $\mathcal E$ are either unmatched or the alternating path $P$ reaching them ends with a matching edge. If there exists an edge in $G$ connecting $a$ to some vertex $b$ in $\mathcal E\cup\mathcal U$, then according to the discussion above, this edge must be a non-matching edge, and we could extend the alternating path $P$ along it. This would imply vertex $b$ also belongs to set $\mathcal O$, which contradicts the first property. Therefore, there are no edges in $G$ connecting vertices in $\mathcal E$ to vertices in $\mathcal E\cup\mathcal U$.
 
 The resulting decomposition of the vertex set $V=\mathcal E\cup\mathcal O\cup\mathcal U$ is called the **Dulmage–Mendelsohn decomposition**. After finding a maximum matching using the algorithms described above, the Dulmage–Mendelsohn decomposition can be computed in $O(|V|+|E|)$ time using BFS.
 
@@ -361,9 +361,9 @@ If a vertex $v$ is a matched vertex in every maximum matching of a bipartite gra
 
 ???+ note "Theorem"
     Let the Dulmage–Mendelsohn decomposition of a bipartite graph $G=(X,Y,E)$ be $V=\mathcal E\cup\mathcal O\cup\mathcal U$. Then, a vertex $v\in V$ is a critical point if and only if $v\in\mathcal O\cup \mathcal U$.
-
-??? note "Proof"
-    According to the properties of the Dulmage–Mendelsohn decomposition, in any maximum matching of graph $G$, vertices in $\mathcal O$ and $\mathcal U$ must be matched vertices. Therefore, vertices in $\mathcal O\cup \mathcal U$ are necessarily critical points. Next, we need to show that there are no critical points in the set $\mathcal E$. If a vertex $a\in\mathcal E$ were a critical point in a maximum matching $M$, there would exist an even-length alternating path $P$ connecting vertex $a$ to some unmatched vertex $b\in\mathcal E$. By flipping all edges along this path, we obtain a maximum matching $M\oplus P$ in which vertex $a$ becomes an unmatched vertex. Therefore, there are no critical points in the set $\mathcal E$.
+    
+    ??? note "Proof"
+        According to the properties of the Dulmage–Mendelsohn decomposition, in any maximum matching of graph $G$, vertices in $\mathcal O$ and $\mathcal U$ must be matched vertices. Therefore, vertices in $\mathcal O\cup \mathcal U$ are necessarily critical points. Next, we need to show that there are no critical points in the set $\mathcal E$. If a vertex $a\in\mathcal E$ were a critical point in a maximum matching $M$, there would exist an even-length alternating path $P$ connecting vertex $a$ to some unmatched vertex $b\in\mathcal E$. By flipping all edges along this path, we obtain a maximum matching $M\oplus P$ in which vertex $a$ becomes an unmatched vertex. Therefore, there are no critical points in the set $\mathcal E$.
 
 Thus, to find the critical points of a maximum matching, one only needs to compute the Dulmage–Mendelsohn decomposition.
 
@@ -373,16 +373,16 @@ Similarly, if an edge $e$ is a matched edge in every maximum matching of a bipar
 
 ???+ note "Theorem"
     Let the Dulmage–Mendelsohn decomposition of a bipartite graph $G=(X,Y,E)$ be $V=\mathcal E\cup\mathcal O\cup\mathcal U$, and let $M$ be one of its maximum matchings. Then, an edge $e\in E$ is a critical edge if and only if both endpoints of $e$ are in $\mathcal U$, $e$ is a matched edge in $M$, and there exists no alternating cycle containing edge $e$ with respect to $M$.
-
-??? note "Proof"
-    The endpoints of a critical edge must be critical points. According to the properties of the Dulmage–Mendelsohn decomposition, the edges of a maximum matching can only be $\mathcal E\mathcal O$ edges or $\mathcal U\mathcal U$ edges. However, there are no critical points in $\mathcal E$, so critical edges can only be $\mathcal U\mathcal U$ edges. Of course, a critical edge must also be a matched edge in $M$. Suppose $e\in M$ is a $\mathcal U\mathcal U$ edge. It is not a critical edge if and only if there exists another maximum matching $M'\neq M$ such that $e\in M\oplus M'$. Repeating the [proof of Berge's Lemma](./graph-match.md#berge-lemma) shows that $M'\oplus M$ consists only of even-length paths and even cycles. One of the endpoints of these paths is an unmatched vertex with respect to $M$, so the vertices in the path are not in $\mathcal U$, which contradicts the selection of edge $e$. Therefore, edge $e$ can only appear in an even cycle. Thus, a $\mathcal U\mathcal U$ edge $e\in M$ is not a critical edge if and only if there exists an alternating cycle containing edge $e$ with respect to $M$. This is what we set out to prove.
+    
+    ??? note "Proof"
+        The endpoints of a critical edge must be critical points. According to the properties of the Dulmage–Mendelsohn decomposition, the edges of a maximum matching can only be $\mathcal E\mathcal O$ edges or $\mathcal U\mathcal U$ edges. However, there are no critical points in $\mathcal E$, so critical edges can only be $\mathcal U\mathcal U$ edges. Of course, a critical edge must also be a matched edge in $M$. Suppose $e\in M$ is a $\mathcal U\mathcal U$ edge. It is not a critical edge if and only if there exists another maximum matching $M'\neq M$ such that $e\in M\oplus M'$. Repeating the [proof of Berge's Lemma](./graph-match.md#introduction) shows that $M'\oplus M$ consists only of even-length paths and even cycles. One of the endpoints of these paths is an unmatched vertex with respect to $M$, so the vertices in the path are not in $\mathcal U$, which contradicts the selection of edge $e$. Therefore, edge $e$ can only appear in an even cycle. Thus, a $\mathcal U\mathcal U$ edge $e\in M$ is not a critical edge if and only if there exists an alternating cycle containing edge $e$ with respect to $M$. This is what we set out to prove.
 
 Therefore, to find the critical edges of a maximum matching, one needs to follow these steps:
 
 1.  Find a maximum matching $M$ of graph $G$;
 2.  Orient the edges of graph $G$ according to $M$ to obtain a directed graph $G_M$;
 3.  Perform BFS to find the set $\mathcal U$ in the Dulmage–Mendelsohn decomposition, which is the set of vertices that cannot be reached from an unmatched vertex along an alternating path;
-4.  Use [Tarjan's algorithm](../scc.md#tarjan-algorithm) to find all strongly connected components of the directed graph $G_M$;
+4.  Use [Tarjan's algorithm](../scc.md#tarjans-algorithm) to find all strongly connected components of the directed graph $G_M$;
 5.  Traverse the edges in matching $M$; if both endpoints are in $\mathcal U$ but are not in the same strongly connected component, it is a critical edge.
 
 After obtaining the maximum matching, the time complexity of the subsequent steps is $O(|V|+|E|)$.
@@ -399,15 +399,15 @@ The minimum vertex cover problem for general graphs is NP-hard, but for bipartit
 
 ???+ note "Kőnig's Theorem"
     In a bipartite graph, the number of vertices in a minimum vertex cover equals the number of edges in a maximum matching.
-
-??? note "Proof"
-    Let $M$ be a maximum matching of a bipartite graph $G=(X,Y,E)$. Let $U$ be the set of unmatched vertices in the left partition, and let $Z$ be the set of vertices reachable from $U$ via an alternating path in graph $G$. Then, the vertex set $C=(X\setminus Z)\cup(Y\cap Z)$ is the required minimum vertex cover.
     
-    ![](images/bigraph-match-3.svg)
-    
-    First, the set $C$ is a vertex cover. Suppose not; then there exists an edge $(u,v)\in E$ such that $u\in X\cap Z$ and $v\in Y\setminus Z$. If edge $(u,v)$ is a matched edge, then the last edge in the path $P_u$ reaching $u$ would be $(v,u)$, which contradicts $v\notin Z$; if edge $(u,v)$ is not a matched edge, then $P_u$ can be extended along edge $(u,v)$ to obtain an alternating path reaching $v$, which also contradicts $v\notin Z$. These contradictions show that all edges contain at least one endpoint in $C$, so $C$ is a vertex cover.
-    
-    Next, we need to show that $C$ is a minimum vertex cover. To cover all edges in the maximum matching $M$, any vertex cover must contain at least $|M|$ vertices. Therefore, we only need to prove $|C|=|M|$, which would imply it is a minimum vertex cover. This is equivalent to proving that $C$ contains no vertices other than one endpoint for each matched edge; that is, $C$ contains no unmatched vertices. Suppose not; there exists an unmatched vertex $v\in C$. If $v\in X$, then $v\in U\subseteq Z$, which contradicts the construction of $C$; if $v\in Y$, then an alternating path reaching $v$ is an augmenting path with respect to $M$, which, by Berge's Lemma, contradicts that $M$ is a maximum matching. These contradictions show that no such unmatched vertex exists, and thus $C$ is a minimum vertex cover.
+    ??? note "Proof"
+        Let $M$ be a maximum matching of a bipartite graph $G=(X,Y,E)$. Let $U$ be the set of unmatched vertices in the left partition, and let $Z$ be the set of vertices reachable from $U$ via an alternating path in graph $G$. Then, the vertex set $C=(X\setminus Z)\cup(Y\cap Z)$ is the required minimum vertex cover.
+        
+        ![](images/bigraph-match-3.svg)
+        
+        First, the set $C$ is a vertex cover. Suppose not; then there exists an edge $(u,v)\in E$ such that $u\in X\cap Z$ and $v\in Y\setminus Z$. If edge $(u,v)$ is a matched edge, then the last edge in the path $P_u$ reaching $u$ would be $(v,u)$, which contradicts $v\notin Z$; if edge $(u,v)$ is not a matched edge, then $P_u$ can be extended along edge $(u,v)$ to obtain an alternating path reaching $v$, which also contradicts $v\notin Z$. These contradictions show that all edges contain at least one endpoint in $C$, so $C$ is a vertex cover.
+        
+        Next, we need to show that $C$ is a minimum vertex cover. To cover all edges in the maximum matching $M$, any vertex cover must contain at least $|M|$ vertices. Therefore, we only need to prove $|C|=|M|$, which would imply it is a minimum vertex cover. This is equivalent to proving that $C$ contains no vertices other than one endpoint for each matched edge; that is, $C$ contains no unmatched vertices. Suppose not; there exists an unmatched vertex $v\in C$. If $v\in X$, then $v\in U\subseteq Z$, which contradicts the construction of $C$; if $v\in Y$, then an alternating path reaching $v$ is an augmenting path with respect to $M$, which, by Berge's Lemma, contradicts that $M$ is a maximum matching. These contradictions show that no such unmatched vertex exists, and thus $C$ is a minimum vertex cover.
 
 From the perspective of network flow, the minimum vertex cover problem is a minimum cut problem: selecting a left-partition vertex corresponds to cutting the edge between it and the source; selecting a right-partition vertex corresponds to cutting the edge between it and the sink. From the perspective of linear programming, the minimum vertex cover problem is the dual of the maximum matching problem. Therefore, Kőnig's theorem can be viewed as a special case of the [Max-Flow Min-Cut Theorem](../flow/max-flow.md#max-flow-min-cut-theorem), or more generally, a special case of the strong duality theorem of linear programming.
 
@@ -419,9 +419,9 @@ For general graphs, the following theorem holds:
 
 ???+ note "Theorem"
     In a graph $G=(V,E)$, a vertex set $C\subseteq V$ is a vertex cover if and only if its complement $V\setminus C$ is an independent set.
-
-??? note "Proof"
-    A vertex set $C$ is a vertex cover if and only if for every edge $e$ in $E$, at least one of its two endpoints appears in set $C$, which is true if and only if no edge in $E$ has both endpoints in $V\setminus C$, which is true if and only if $V\setminus C$ is an independent set.
+    
+    ??? note "Proof"
+        A vertex set $C$ is a vertex cover if and only if for every edge $e$ in $E$, at least one of its two endpoints appears in set $C$, which is true if and only if no edge in $E$ has both endpoints in $V\setminus C$, which is true if and only if $V\setminus C$ is an independent set.
 
 ???+ note "Corollary"
     In a graph $G=(V,E)$, the sum of the sizes of the minimum vertex cover and the maximum independent set equals the number of vertices.
@@ -441,9 +441,9 @@ Based on this, we have the following conclusion:
 
 ???+ note "Theorem"
     The sum of the size of the minimum path cover of a DAG $G=(V,E)$ and the size of the maximum matching of the corresponding bipartite graph $G'=(V^\text{in},V^\text{out},E')$ equals the number of vertices.
-
-??? note "Proof"
-    Each matching $M'$ in the bipartite graph $G'$ corresponds to a subgraph $F$ of graph $G$, where each vertex in $F$ has an in-degree and out-degree of at most one. In other words, the subgraph $F$ is actually a collection of disjoint paths or cycles in the directed graph $G$. However, we have assumed that $G$ contains no cycles, so $F$ contains only disjoint paths. Conversely, for each such subgraph $F$, a corresponding matching can be constructed. Since the size of the matching $M'$ is the difference between the number of vertices and the number of paths in $F$, the minimum path cover problem for graph $G$ corresponds to the maximum matching problem for graph $G'$.
+    
+    ??? note "Proof"
+        Each matching $M'$ in the bipartite graph $G'$ corresponds to a subgraph $F$ of graph $G$, where each vertex in $F$ has an in-degree and out-degree of at most one. In other words, the subgraph $F$ is actually a collection of disjoint paths or cycles in the directed graph $G$. However, we have assumed that $G$ contains no cycles, so $F$ contains only disjoint paths. Conversely, for each such subgraph $F$, a corresponding matching can be constructed. Since the size of the matching $M'$ is the difference between the number of vertices and the number of paths in $F$, the minimum path cover problem for graph $G$ corresponds to the maximum matching problem for graph $G'$.
 
 The proof is constructive; therefore, it is easy to construct the corresponding minimum path cover from the obtained maximum matching. Moreover, this construction shows that for general directed graphs, this reduction no longer holds precisely because matchings in the bipartite graph might correspond to cycles in the directed graph.
 
@@ -455,563 +455,563 @@ The difficulty in applying bipartite matching lies in constructing the graph. Th
 
 ???+ example "[Luogu P1129 Matrix Game](https://www.luogu.com.cn/problem/P1129)"
     Given a 01 matrix, you can swap any two rows or any two columns. Determine if it is possible to make the main diagonal (from top-left to bottom-right) consist entirely of 1s.
-
-??? note "Solution"
-    Note that if there exist $n$ ones such that no two of them are in the same row or the same column, then a solution must exist; otherwise, it is impossible. The problem reduces to finding these $n$ ones.
     
-    Consider a 1: if we select this 1 in the final configuration, it means its row and column are occupied. We can construct a bipartite graph with $n$ nodes on the left and $n$ nodes on the right. For each element that is 1, we add an edge between the node representing its row on the left and the node representing its column on the right. The problem then becomes a bipartite matching problem.
-
-??? note "Reference Code"
-    ```cpp
-    #include <algorithm>
-    #include <iostream>
-    #include <queue>
-    #include <vector>
-    using namespace std;
-
-    int ct, n, t[100010], x, r[100010], ans, vis[100010], dis[100010];
-    vector<int> to[100010];
-    queue<int> q;
-
-    int DFS(int x) {
-      if (vis[x]) {
-        return 0;
-      }
-      vis[x] = 1;
-      for (auto i : to[x]) {
-        if (!r[i]) {
-          r[i] = x;
-          t[x] = i;
-          return 1;
-        }
-        if (dis[r[i]] == dis[x] + 1 && DFS(r[i])) {
-          r[i] = x;
-          t[x] = i;
-          return 1;
-        }
-      }
-      return 0;
-    }
-
-    int BFS() {
-      fill(vis + 1, vis + n + 1, 0);
-      fill(dis + 1, dis + n + 1, 0);
-      for (int i = 1; i <= n; i++) {
-        if (!t[i]) {
-          q.push(i);
-          dis[i] = 1;
-        }
-      }
-      int f = 0;
-      for (; q.size(); q.pop()) {
-        int tmp = q.front();
-        for (auto i : to[tmp]) {
-          if (!r[i]) {
-            f = 1;
+    ??? note "Solution"
+        Note that if there exist $n$ ones such that no two of them are in the same row or the same column, then a solution must exist; otherwise, it is impossible. The problem reduces to finding these $n$ ones.
+        
+        Consider a 1: if we select this 1 in the final configuration, it means its row and column are occupied. We can construct a bipartite graph with $n$ nodes on the left and $n$ nodes on the right. For each element that is 1, we add an edge between the node representing its row on the left and the node representing its column on the right. The problem then becomes a bipartite matching problem.
+    
+    ??? note "Reference Code"
+        ```cpp
+        #include <algorithm>
+        #include <iostream>
+        #include <queue>
+        #include <vector>
+        using namespace std;
+        
+        int ct, n, t[100010], x, r[100010], ans, vis[100010], dis[100010];
+        vector<int> to[100010];
+        queue<int> q;
+        
+        int DFS(int x) {
+          if (vis[x]) {
+            return 0;
           }
-          if (r[i]) {
-            if (!dis[r[i]]) {
-              dis[r[i]] = dis[tmp] + 1;
-              q.push(r[i]);
+          vis[x] = 1;
+          for (auto i : to[x]) {
+            if (!r[i]) {
+              r[i] = x;
+              t[x] = i;
+              return 1;
+            }
+            if (dis[r[i]] == dis[x] + 1 && DFS(r[i])) {
+              r[i] = x;
+              t[x] = i;
+              return 1;
             }
           }
+          return 0;
         }
-      }
-      return f;
-    }
-
-    int main() {
-      ios::sync_with_stdio(false);
-      cin.tie(nullptr), cout.tie(nullptr);
-      for (cin >> ct; ct--;) {
-        cin >> n;
-        for (int i = 1; i <= n; i++) {
-          for (int j = 1; j <= n; j++) {
-            cin >> x;
-            if (x) {
-              to[i].push_back(j);
-            }
-          }
-        }
-        for (; BFS();) {
+        
+        int BFS() {
+          fill(vis + 1, vis + n + 1, 0);
+          fill(dis + 1, dis + n + 1, 0);
           for (int i = 1; i <= n; i++) {
-            if (!t[i] && DFS(i)) {
-              ans++;
+            if (!t[i]) {
+              q.push(i);
+              dis[i] = 1;
             }
           }
+          int f = 0;
+          for (; q.size(); q.pop()) {
+            int tmp = q.front();
+            for (auto i : to[tmp]) {
+              if (!r[i]) {
+                f = 1;
+              }
+              if (r[i]) {
+                if (!dis[r[i]]) {
+                  dis[r[i]] = dis[tmp] + 1;
+                  q.push(r[i]);
+                }
+              }
+            }
+          }
+          return f;
         }
-        cout << (ans == n ? "Yes" : "No") << '\n';
-        for (int i = 1; i <= n; i++) {
-          t[i] = r[i] = 0;
-          to[i].clear();
+        
+        int main() {
+          ios::sync_with_stdio(false);
+          cin.tie(nullptr), cout.tie(nullptr);
+          for (cin >> ct; ct--;) {
+            cin >> n;
+            for (int i = 1; i <= n; i++) {
+              for (int j = 1; j <= n; j++) {
+                cin >> x;
+                if (x) {
+                  to[i].push_back(j);
+                }
+              }
+            }
+            for (; BFS();) {
+              for (int i = 1; i <= n; i++) {
+                if (!t[i] && DFS(i)) {
+                  ans++;
+                }
+              }
+            }
+            cout << (ans == n ? "Yes" : "No") << '\n';
+            for (int i = 1; i <= n; i++) {
+              t[i] = r[i] = 0;
+              to[i].clear();
+            }
+            ans = 0;
+          }
+          return 0;
         }
-        ans = 0;
-      }
-      return 0;
-    }
-    ```
+        ```
 
 ???+ example "[Gym 104427B Lawyers](https://codeforces.com/gym/104427/problem/B)"
     There are $n$ lawyers, all accused of fraud. They need to defend each other to ensure every lawyer is acquitted. There are $m$ trust relationships; a relationship $(a, b)$ means $a$ can defend $b$. Any lawyer who is defended will be acquitted, with one exception: if $a$ and $b$ defend each other, both will be found guilty.
     
     Determine if it is possible for every lawyer to be acquitted.
-
-??? note "Solution"
-    For every **unordered pair** $(a, b)$, if $a$ can defend $b$, add an edge from this pair to $b$, and vice versa.
     
-    By keeping only the pairs that have edges, the problem transforms into a maximum bipartite matching problem with $m$ nodes on the left and $n$ nodes on the right.
-
-??? note "Reference Code"
-    ```cpp
-    #include <algorithm>
-    #include <iostream>
-    #include <map>
-    #include <queue>
-    #include <utility>
-    #include <vector>
-    using namespace std;
-
-    int n, k, u, v, t[200020], r[200020], ans, vis[200020], dis[200020], c;
-    map<pair<int, int>, int> mp;
-    vector<int> to[200020];
-    queue<int> q;
-
-    int DFS(int x) {
-      if (vis[x]) {
-        return 0;
-      }
-      vis[x] = 1;
-      for (auto i : to[x]) {
-        if (!r[i]) {
-          r[i] = x;
-          t[x] = i;
-          return 1;
-        }
-        if (dis[r[i]] == dis[x] + 1 && DFS(r[i])) {
-          r[i] = x;
-          t[x] = i;
-          return 1;
-        }
-      }
-      return 0;
-    }
-
-    int BFS() {
-      fill(vis + 1, vis + n + 1, 0);
-      fill(dis + 1, dis + n + 1, 0);
-      for (int i = 1; i <= n; i++) {
-        if (!t[i]) {
-          q.push(i);
-          dis[i] = 1;
-        }
-      }
-      int f = 0;
-      for (; q.size(); q.pop()) {
-        int tmp = q.front();
-        for (auto i : to[tmp]) {
-          if (!r[i]) {
-            f = 1;
-          }
-          if (r[i]) {
-            if (!dis[r[i]]) {
-              dis[r[i]] = dis[tmp] + 1;
-              q.push(r[i]);
-            }
-          }
-        }
-      }
-      return f;
-    }
-
-    void mxf() {
-      for (; BFS();) {
-        for (int i = 1; i <= n; i++) {
-          if (!t[i] && DFS(i)) {
-            ans++;
-          }
-        }
-      }
-    }
-
-    int main() {
-      ios::sync_with_stdio(false);
-      cin.tie(nullptr), cout.tie(nullptr);
-      cin >> n >> k;
-      for (int i = 1; i <= k; i++) {
-        cin >> u >> v;
-        if (mp.find({u, v}) == mp.end()) {
-          mp[{u, v}] = mp[{v, u}] = ++c;
-        }
-        to[v].push_back({mp[{u, v}]});
-      }
-      mxf();
-      cout << (ans == n ? "YES" : "NO") << '\n';
-      ans = 0;
-      return 0;
-    }
-    ```
-
-???+ example "[Codeforces 1404E Bricks](https://codeforces.com/problemset/problem/1404/E)"
-    Cover an $n \times m$ grid exactly using $1 \times x$ bricks. Bricks can be rotated, and some cells cannot be covered.
-
-??? note "Solution"
-    Consider how the final configuration is formed:
+    ??? note "Solution"
+        For every **unordered pair** $(a, b)$, if $a$ can defend $b$, add an edge from this pair to $b$, and vice versa.
+        
+        By keeping only the pairs that have edges, the problem transforms into a maximum bipartite matching problem with $m$ nodes on the left and $n$ nodes on the right.
     
-    First, place $1 \times 1$ bricks on all coverable cells. A $1 \times x$ brick can be formed by "row-merging" $x$ consecutive $1 \times 1$ bricks in the same row. Similarly, an $x \times 1$ brick can be formed by "column-merging" $x$ consecutive $1 \times 1$ bricks in the same column.
-    
-    Clearly, a row-merge and a column-merge cannot interfere with the same brick, and the more merges we perform, the fewer total bricks we have. Thus, we can treat row-merges as nodes on the left and column-merges as nodes on the right, with conflicts between them as edges, forming a bipartite graph. The original problem then becomes a Maximum Independent Set problem on a bipartite graph.
-
-??? note "Reference Code"
-    ```cpp
-    #include <algorithm>
-    #include <iostream>
-    #include <queue>
-    #include <vector>
-    using namespace std;
-
-    int n, m, belr[220][220], beld[220][220], dcnt, rcnt, vis[100010], dis[100010],
-        t[100010], r[100010], cnt;
-    char c[220][220];
-    vector<int> to[100010];
-    queue<int> q;
-
-    int DFS(int x) {
-      if (vis[x]) {
-        return 0;
-      }
-      vis[x] = 1;
-      for (auto i : to[x]) {
-        if (!r[i]) {
-          r[i] = x;
-          t[x] = i;
-          return 1;
-        }
-        if (dis[r[i]] == dis[x] + 1 && DFS(r[i])) {
-          r[i] = x;
-          t[x] = i;
-          return 1;
-        }
-      }
-      return 0;
-    }
-
-    int BFS() {
-      fill(vis + 1, vis + rcnt + 1, 0);
-      fill(dis + 1, dis + rcnt + 1, 0);
-      for (int i = 1; i <= rcnt; i++) {
-        if (!t[i]) {
-          q.push(i);
-          dis[i] = 1;
-        }
-      }
-      int f = 0;
-      for (; q.size(); q.pop()) {
-        int tmp = q.front();
-        for (auto i : to[tmp]) {
-          if (!r[i]) {
-            f = 1;
+    ??? note "Reference Code"
+        ```cpp
+        #include <algorithm>
+        #include <iostream>
+        #include <map>
+        #include <queue>
+        #include <utility>
+        #include <vector>
+        using namespace std;
+        
+        int n, k, u, v, t[200020], r[200020], ans, vis[200020], dis[200020], c;
+        map<pair<int, int>, int> mp;
+        vector<int> to[200020];
+        queue<int> q;
+        
+        int DFS(int x) {
+          if (vis[x]) {
+            return 0;
           }
-          if (r[i]) {
-            if (!dis[r[i]]) {
-              dis[r[i]] = dis[tmp] + 1;
-              q.push(r[i]);
+          vis[x] = 1;
+          for (auto i : to[x]) {
+            if (!r[i]) {
+              r[i] = x;
+              t[x] = i;
+              return 1;
+            }
+            if (dis[r[i]] == dis[x] + 1 && DFS(r[i])) {
+              r[i] = x;
+              t[x] = i;
+              return 1;
             }
           }
+          return 0;
         }
-      }
-      return f;
-    }
-
-    int solve() {
-      int rt = 0;
-      for (; BFS();) {
-        for (int i = 1; i <= rcnt; i++) {
-          if (!t[i] && DFS(i)) {
-            rt++;
-          }
-        }
-      }
-      return rt;
-    }
-
-    int main() {
-      ios::sync_with_stdio(false);
-      cin.tie(nullptr), cout.tie(nullptr);
-      cin >> n >> m;
-      for (int i = 1; i <= n; i++) {
-        for (int j = 1; j <= m; j++) {
-          cin >> c[i][j];
-        }
-      }
-      for (int i = 1; i <= n; i++) {
-        for (int j = 1; j <= m; j++) {
-          if (c[i][j] == '#') {
-            cnt++;
-            if (c[i + 1][j] == '#') {
-              beld[i][j] = ++dcnt;
-            }
-            if (c[i][j + 1] == '#') {
-              belr[i][j] = ++rcnt;
+        
+        int BFS() {
+          fill(vis + 1, vis + n + 1, 0);
+          fill(dis + 1, dis + n + 1, 0);
+          for (int i = 1; i <= n; i++) {
+            if (!t[i]) {
+              q.push(i);
+              dis[i] = 1;
             }
           }
-        }
-      }
-      for (int i = 1; i <= n; i++) {
-        for (int j = 1; j <= m; j++) {
-          if (c[i][j] == '#') {
-            if (c[i - 1][j] == '#' && c[i][j - 1] == '#') {
-              to[belr[i][j - 1]].push_back(beld[i - 1][j]);
-            }
-            if (c[i + 1][j] == '#' && c[i][j + 1] == '#') {
-              to[belr[i][j]].push_back(beld[i][j]);
-            }
-            if (c[i + 1][j] == '#' && c[i][j - 1] == '#') {
-              to[belr[i][j - 1]].push_back(beld[i][j]);
-            }
-            if (c[i - 1][j] == '#' && c[i][j + 1] == '#') {
-              to[belr[i][j]].push_back(beld[i - 1][j]);
-            }
-          }
-        }
-      }
-      cout << cnt - rcnt - dcnt + solve() << '\n';
-      return 0;
-    }
-    ```
-
-???+ example "[Codeforces 1139E - Maximize Mex](https://codeforces.com/problemset/problem/1139/E)"
-    There are $m$ multisets containing $n$ elements in total. In each step, an element is removed from one of the multisets, and we query the "maximum $\operatorname{mex}$ achievable by picking at most one element from each multiset."
-
-??? note "Solution"
-    First, consider how to solve it without the removal operations.
-    
-    For each multiset, create a node; for each possible answer, create a node. For an element $a$ in a multiset corresponding to node $l_i$, add an edge from $l_i$ to $r_a$. This simplified version becomes a maximum bipartite matching problem.
-    
-    Now, adding back the removal operations makes it difficult: removing an edge can cause a massive change in the matching, making the complexity unacceptable. Instead, we can process the queries in reverse: add an edge each time and perform an augmenting path search. Therefore, this problem must be solved using the Kuhn algorithm.
-
-??? note "Reference Code"
-    ```cpp
-    #include <algorithm>
-    #include <iostream>
-    #include <vector>
-    using namespace std;
-
-    struct node {
-      int u, v;
-    } arr[5050];
-
-    int n, m, t[5050], r[5050], d, ot[5050], kil[5050], vis[5050], ans, out[5050];
-    vector<int> to[5050];
-
-    int DFS(int x) {
-      if (vis[x]) {
-        return 0;
-      }
-      vis[x] = 1;
-      for (auto i : to[x]) {
-        if (r[i] == -1) {
-          r[i] = x;
-          t[x] = i;
-          return 1;
-        }
-        if (DFS(r[i])) {
-          r[i] = x;
-          t[x] = i;
-          return 1;
-        }
-      }
-      return 0;
-    }
-
-    int main() {
-      cin >> n >> m;
-      for (int i = 1; i <= n; i++) {
-        cin >> arr[i].u;
-        if (arr[i].u > m) {
-          arr[i].u = m + 1;
-        }
-      }
-      for (int i = 1; i <= n; i++) {
-        cin >> arr[i].v;
-      }
-      cin >> d;
-      for (int i = 1; i <= d; i++) {
-        cin >> ot[i];
-        kil[ot[i]] = 1;
-      }
-      for (int i = 1; i <= n; i++) {
-        if (!kil[i]) {
-          to[arr[i].u].push_back(arr[i].v);
-        }
-      }
-      fill(r + 1, r + m + 1, -1);
-      for (; ans <= m;) {
-        fill(vis, vis + m + 2, 0);
-        if (DFS(ans)) {
-          ans++;
-        } else {
-          break;
-        }
-      }
-      out[d] = ans;
-      for (int i = d; i > 1; i--) {
-        to[arr[ot[i]].u].push_back(arr[ot[i]].v);
-        for (; ans <= m;) {
-          fill(vis, vis + m + 2, 0);
-          if (DFS(ans)) {
-            ans++;
-          } else {
-            break;
-          }
-        }
-        out[i - 1] = ans;
-      }
-      for (int i = 1; i <= d; i++) {
-        cout << out[i] << '\n';
-      }
-      return 0;
-    }
-    ```
-
-???+ example "[Luogu P3355 - Knight Coexistence Problem](https://www.luogu.com.cn/problem/P3355)"
-    Given an $n \times n$ chessboard where some positions cannot have pieces, find the maximum number of knights that can be placed such that no two knights attack each other.
-
-??? note "Solution"
-    Observe that if we color the chessboard such that no two black and white squares are adjacent, a knight can only attack squares of a different color.
-    
-    The problem then directly becomes a Maximum Independent Set problem on a bipartite graph.
-
-??? note "Reference Code"
-    ```cpp
-    #include <algorithm>
-    #include <iostream>
-    #include <queue>
-    #include <vector>
-    using namespace std;
-
-    const int kD[8][2] = {{-2, -1}, {-1, -2}, {1, -2}, {2, -1},
-                          {2, 1},   {1, 2},   {-1, 2}, {-2, 1}};
-
-    int n, m, ib;
-    int vis[200020], dis[200020], t[200020], r[200020], ans, u, v, cnta,
-        x[220][220], cl[220][220], idx, bel[220][220];
-    vector<int> to[200020];
-    queue<int> q;
-
-    int DFS(int x) {
-      if (vis[x]) {
-        return false;
-      }
-      vis[x] = true;
-      for (auto i : to[x]) {
-        if (!r[i]) {
-          r[i] = x;
-          t[x] = i;
-          return true;
-        }
-        if (dis[r[i]] == dis[x] + 1 && DFS(r[i])) {
-          r[i] = x;
-          t[x] = i;
-          return true;
-        }
-      }
-      return false;
-    }
-
-    int BFS() {
-      fill(vis + 1, vis + cnta + 1, false);
-      fill(dis + 1, dis + cnta + 1, 0);
-      for (int i = 1; i <= cnta; i++) {
-        if (!t[i]) {
-          q.push(i);
-          dis[i] = 1;
-        }
-      }
-      int f = 0;
-      for (; q.size(); q.pop()) {
-        int tmp = q.front();
-        for (auto i : to[tmp]) {
-          if (!r[i]) {
-            f = 1;
-          }
-          if (r[i]) {
-            if (!dis[r[i]]) {
-              dis[r[i]] = dis[tmp] + 1;
-              q.push(r[i]);
-            }
-          }
-        }
-      }
-      return f;
-    }
-
-    void din() {
-      for (; BFS();) {
-        for (int i = 1; i <= cnta; i++) {
-          if (!t[i] && DFS(i)) {
-            ans++;
-          }
-        }
-      }
-    }
-
-    int main() {
-      ios::sync_with_stdio(false);
-      cin.tie(nullptr), cout.tie(nullptr);
-      cin >> n >> m;
-      for (int i = 1; i <= m; i++) {
-        cin >> u >> v;
-        x[u][v] = true;
-      }
-      cl[1][1] = 1;
-      if (!x[1][1]) {
-        bel[1][1] = ++idx;
-      }
-      for (int i = 2; i <= n; i++) {
-        cl[1][i] = cl[1][i - 1] ^ 1;
-        if (!x[1][i] && cl[1][i]) {
-          bel[1][i] = ++idx;
-        } else {
-          if (!x[1][i]) {
-            bel[1][i] = ++ib;
-          }
-        }
-      }
-      for (int i = 2; i <= n; i++) {
-        for (int j = 1; j <= n; j++) {
-          cl[i][j] = cl[i - 1][j] ^ 1;
-          if (!x[i][j] && cl[i][j]) {
-            bel[i][j] = ++idx;
-          } else {
-            if (!x[i][j]) {
-              bel[i][j] = ++ib;
-            }
-          }
-        }
-      }
-      for (int i = 1; i <= n; i++) {
-        for (int j = 1; j <= n; j++) {
-          if (!x[i][j]) {
-            cnta += cl[i][j];
-            for (int k = 0; k < 8; k++) {
-              if (i + kD[k][0] > 0 && j + kD[k][1] > 0 &&
-                  bel[i + kD[k][0]][j + kD[k][1]] &&
-                  !x[i + kD[k][0]][j + kD[k][1]]) {
-                if (cl[i + kD[k][0]][j + kD[k][1]]) {
-                  to[bel[i + kD[k][0]][j + kD[k][1]]].push_back(bel[i][j]);
-                } else {
-                  to[bel[i][j]].push_back(bel[i + kD[k][0]][j + kD[k][1]]);
+          int f = 0;
+          for (; q.size(); q.pop()) {
+            int tmp = q.front();
+            for (auto i : to[tmp]) {
+              if (!r[i]) {
+                f = 1;
+              }
+              if (r[i]) {
+                if (!dis[r[i]]) {
+                  dis[r[i]] = dis[tmp] + 1;
+                  q.push(r[i]);
                 }
               }
             }
           }
+          return f;
         }
-      }
-      din();
-      cout << n * n - m - ans << '\n';
-      return 0;
-    }
-    ```
+        
+        void mxf() {
+          for (; BFS();) {
+            for (int i = 1; i <= n; i++) {
+              if (!t[i] && DFS(i)) {
+                ans++;
+              }
+            }
+          }
+        }
+        
+        int main() {
+          ios::sync_with_stdio(false);
+          cin.tie(nullptr), cout.tie(nullptr);
+          cin >> n >> k;
+          for (int i = 1; i <= k; i++) {
+            cin >> u >> v;
+            if (mp.find({u, v}) == mp.end()) {
+              mp[{u, v}] = mp[{v, u}] = ++c;
+            }
+            to[v].push_back({mp[{u, v}]});
+          }
+          mxf();
+          cout << (ans == n ? "YES" : "NO") << '\n';
+          ans = 0;
+          return 0;
+        }
+        ```
+
+???+ example "[Codeforces 1404E Bricks](https://codeforces.com/problemset/problem/1404/E)"
+    Cover an $n \times m$ grid exactly using $1 \times x$ bricks. Bricks can be rotated, and some cells cannot be covered.
+    
+    ??? note "Solution"
+        Consider how the final configuration is formed:
+        
+        First, place $1 \times 1$ bricks on all coverable cells. A $1 \times x$ brick can be formed by "row-merging" $x$ consecutive $1 \times 1$ bricks in the same row. Similarly, an $x \times 1$ brick can be formed by "column-merging" $x$ consecutive $1 \times 1$ bricks in the same column.
+        
+        Clearly, a row-merge and a column-merge cannot interfere with the same brick, and the more merges we perform, the fewer total bricks we have. Thus, we can treat row-merges as nodes on the left and column-merges as nodes on the right, with conflicts between them as edges, forming a bipartite graph. The original problem then becomes a Maximum Independent Set problem on a bipartite graph.
+    
+    ??? note "Reference Code"
+        ```cpp
+        #include <algorithm>
+        #include <iostream>
+        #include <queue>
+        #include <vector>
+        using namespace std;
+        
+        int n, m, belr[220][220], beld[220][220], dcnt, rcnt, vis[100010], dis[100010],
+            t[100010], r[100010], cnt;
+        char c[220][220];
+        vector<int> to[100010];
+        queue<int> q;
+        
+        int DFS(int x) {
+          if (vis[x]) {
+            return 0;
+          }
+          vis[x] = 1;
+          for (auto i : to[x]) {
+            if (!r[i]) {
+              r[i] = x;
+              t[x] = i;
+              return 1;
+            }
+            if (dis[r[i]] == dis[x] + 1 && DFS(r[i])) {
+              r[i] = x;
+              t[x] = i;
+              return 1;
+            }
+          }
+          return 0;
+        }
+        
+        int BFS() {
+          fill(vis + 1, vis + rcnt + 1, 0);
+          fill(dis + 1, dis + rcnt + 1, 0);
+          for (int i = 1; i <= rcnt; i++) {
+            if (!t[i]) {
+              q.push(i);
+              dis[i] = 1;
+            }
+          }
+          int f = 0;
+          for (; q.size(); q.pop()) {
+            int tmp = q.front();
+            for (auto i : to[tmp]) {
+              if (!r[i]) {
+                f = 1;
+              }
+              if (r[i]) {
+                if (!dis[r[i]]) {
+                  dis[r[i]] = dis[tmp] + 1;
+                  q.push(r[i]);
+                }
+              }
+            }
+          }
+          return f;
+        }
+        
+        int solve() {
+          int rt = 0;
+          for (; BFS();) {
+            for (int i = 1; i <= rcnt; i++) {
+              if (!t[i] && DFS(i)) {
+                rt++;
+              }
+            }
+          }
+          return rt;
+        }
+        
+        int main() {
+          ios::sync_with_stdio(false);
+          cin.tie(nullptr), cout.tie(nullptr);
+          cin >> n >> m;
+          for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= m; j++) {
+              cin >> c[i][j];
+            }
+          }
+          for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= m; j++) {
+              if (c[i][j] == '#') {
+                cnt++;
+                if (c[i + 1][j] == '#') {
+                  beld[i][j] = ++dcnt;
+                }
+                if (c[i][j + 1] == '#') {
+                  belr[i][j] = ++rcnt;
+                }
+              }
+            }
+          }
+          for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= m; j++) {
+              if (c[i][j] == '#') {
+                if (c[i - 1][j] == '#' && c[i][j - 1] == '#') {
+                  to[belr[i][j - 1]].push_back(beld[i - 1][j]);
+                }
+                if (c[i + 1][j] == '#' && c[i][j + 1] == '#') {
+                  to[belr[i][j]].push_back(beld[i][j]);
+                }
+                if (c[i + 1][j] == '#' && c[i][j - 1] == '#') {
+                  to[belr[i][j - 1]].push_back(beld[i][j]);
+                }
+                if (c[i - 1][j] == '#' && c[i][j + 1] == '#') {
+                  to[belr[i][j]].push_back(beld[i - 1][j]);
+                }
+              }
+            }
+          }
+          cout << cnt - rcnt - dcnt + solve() << '\n';
+          return 0;
+        }
+        ```
+
+???+ example "[Codeforces 1139E - Maximize Mex](https://codeforces.com/problemset/problem/1139/E)"
+    There are $m$ multisets containing $n$ elements in total. In each step, an element is removed from one of the multisets, and we query the "maximum $\operatorname{mex}$ achievable by picking at most one element from each multiset."
+    
+    ??? note "Solution"
+        First, consider how to solve it without the removal operations.
+        
+        For each multiset, create a node; for each possible answer, create a node. For an element $a$ in a multiset corresponding to node $l_i$, add an edge from $l_i$ to $r_a$. This simplified version becomes a maximum bipartite matching problem.
+        
+        Now, adding back the removal operations makes it difficult: removing an edge can cause a massive change in the matching, making the complexity unacceptable. Instead, we can process the queries in reverse: add an edge each time and perform an augmenting path search. Therefore, this problem must be solved using the Kuhn algorithm.
+    
+    ??? note "Reference Code"
+        ```cpp
+        #include <algorithm>
+        #include <iostream>
+        #include <vector>
+        using namespace std;
+        
+        struct node {
+          int u, v;
+        } arr[5050];
+        
+        int n, m, t[5050], r[5050], d, ot[5050], kil[5050], vis[5050], ans, out[5050];
+        vector<int> to[5050];
+        
+        int DFS(int x) {
+          if (vis[x]) {
+            return 0;
+          }
+          vis[x] = 1;
+          for (auto i : to[x]) {
+            if (r[i] == -1) {
+              r[i] = x;
+              t[x] = i;
+              return 1;
+            }
+            if (DFS(r[i])) {
+              r[i] = x;
+              t[x] = i;
+              return 1;
+            }
+          }
+          return 0;
+        }
+        
+        int main() {
+          cin >> n >> m;
+          for (int i = 1; i <= n; i++) {
+            cin >> arr[i].u;
+            if (arr[i].u > m) {
+              arr[i].u = m + 1;
+            }
+          }
+          for (int i = 1; i <= n; i++) {
+            cin >> arr[i].v;
+          }
+          cin >> d;
+          for (int i = 1; i <= d; i++) {
+            cin >> ot[i];
+            kil[ot[i]] = 1;
+          }
+          for (int i = 1; i <= n; i++) {
+            if (!kil[i]) {
+              to[arr[i].u].push_back(arr[i].v);
+            }
+          }
+          fill(r + 1, r + m + 1, -1);
+          for (; ans <= m;) {
+            fill(vis, vis + m + 2, 0);
+            if (DFS(ans)) {
+              ans++;
+            } else {
+              break;
+            }
+          }
+          out[d] = ans;
+          for (int i = d; i > 1; i--) {
+            to[arr[ot[i]].u].push_back(arr[ot[i]].v);
+            for (; ans <= m;) {
+              fill(vis, vis + m + 2, 0);
+              if (DFS(ans)) {
+                ans++;
+              } else {
+                break;
+              }
+            }
+            out[i - 1] = ans;
+          }
+          for (int i = 1; i <= d; i++) {
+            cout << out[i] << '\n';
+          }
+          return 0;
+        }
+        ```
+
+???+ example "[Luogu P3355 - Knight Coexistence Problem](https://www.luogu.com.cn/problem/P3355)"
+    Given an $n \times n$ chessboard where some positions cannot have pieces, find the maximum number of knights that can be placed such that no two knights attack each other.
+    
+    ??? note "Solution"
+        Observe that if we color the chessboard such that no two black and white squares are adjacent, a knight can only attack squares of a different color.
+        
+        The problem then directly becomes a Maximum Independent Set problem on a bipartite graph.
+    
+    ??? note "Reference Code"
+        ```cpp
+        #include <algorithm>
+        #include <iostream>
+        #include <queue>
+        #include <vector>
+        using namespace std;
+        
+        const int kD[8][2] = {{-2, -1}, {-1, -2}, {1, -2}, {2, -1},
+                              {2, 1},   {1, 2},   {-1, 2}, {-2, 1}};
+        
+        int n, m, ib;
+        int vis[200020], dis[200020], t[200020], r[200020], ans, u, v, cnta,
+            x[220][220], cl[220][220], idx, bel[220][220];
+        vector<int> to[200020];
+        queue<int> q;
+        
+        int DFS(int x) {
+          if (vis[x]) {
+            return false;
+          }
+          vis[x] = true;
+          for (auto i : to[x]) {
+            if (!r[i]) {
+              r[i] = x;
+              t[x] = i;
+              return true;
+            }
+            if (dis[r[i]] == dis[x] + 1 && DFS(r[i])) {
+              r[i] = x;
+              t[x] = i;
+              return true;
+            }
+          }
+          return false;
+        }
+        
+        int BFS() {
+          fill(vis + 1, vis + cnta + 1, false);
+          fill(dis + 1, dis + cnta + 1, 0);
+          for (int i = 1; i <= cnta; i++) {
+            if (!t[i]) {
+              q.push(i);
+              dis[i] = 1;
+            }
+          }
+          int f = 0;
+          for (; q.size(); q.pop()) {
+            int tmp = q.front();
+            for (auto i : to[tmp]) {
+              if (!r[i]) {
+                f = 1;
+              }
+              if (r[i]) {
+                if (!dis[r[i]]) {
+                  dis[r[i]] = dis[tmp] + 1;
+                  q.push(r[i]);
+                }
+              }
+            }
+          }
+          return f;
+        }
+        
+        void din() {
+          for (; BFS();) {
+            for (int i = 1; i <= cnta; i++) {
+              if (!t[i] && DFS(i)) {
+                ans++;
+              }
+            }
+          }
+        }
+        
+        int main() {
+          ios::sync_with_stdio(false);
+          cin.tie(nullptr), cout.tie(nullptr);
+          cin >> n >> m;
+          for (int i = 1; i <= m; i++) {
+            cin >> u >> v;
+            x[u][v] = true;
+          }
+          cl[1][1] = 1;
+          if (!x[1][1]) {
+            bel[1][1] = ++idx;
+          }
+          for (int i = 2; i <= n; i++) {
+            cl[1][i] = cl[1][i - 1] ^ 1;
+            if (!x[1][i] && cl[1][i]) {
+              bel[1][i] = ++idx;
+            } else {
+              if (!x[1][i]) {
+                bel[1][i] = ++ib;
+              }
+            }
+          }
+          for (int i = 2; i <= n; i++) {
+            for (int j = 1; j <= n; j++) {
+              cl[i][j] = cl[i - 1][j] ^ 1;
+              if (!x[i][j] && cl[i][j]) {
+                bel[i][j] = ++idx;
+              } else {
+                if (!x[i][j]) {
+                  bel[i][j] = ++ib;
+                }
+              }
+            }
+          }
+          for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= n; j++) {
+              if (!x[i][j]) {
+                cnta += cl[i][j];
+                for (int k = 0; k < 8; k++) {
+                  if (i + kD[k][0] > 0 && j + kD[k][1] > 0 &&
+                      bel[i + kD[k][0]][j + kD[k][1]] &&
+                      !x[i + kD[k][0]][j + kD[k][1]]) {
+                    if (cl[i + kD[k][0]][j + kD[k][1]]) {
+                      to[bel[i + kD[k][0]][j + kD[k][1]]].push_back(bel[i][j]);
+                    } else {
+                      to[bel[i][j]].push_back(bel[i + kD[k][0]][j + kD[k][1]]);
+                    }
+                  }
+                }
+              }
+            }
+          }
+          din();
+          cout << n * n - m - ans << '\n';
+          return 0;
+        }
+        ```
 
 ## Practice Problems
 

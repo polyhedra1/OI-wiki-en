@@ -40,7 +40,7 @@ int main() {
 
 ## `constexpr`
 
-> See also [Constant Expressions constexpr (C++11)](const.md#常量表达式-constexprc11)
+> See also [Constant Expressions constexpr (C++11)](const.md#constant-expressions-constexpr-c11)
 
 ## Range-based `for` Loop
 
@@ -258,15 +258,15 @@ Function objects can be roughly divided into two categories:
 ## `std::function`
 
 ???+ warning "Please note the performance overhead"
-    `std::function` introduces certain performance overhead. According to [Benchmark](./lambda.md#lambda-中的递归) tests, it usually causes a performance loss of 2 to 3 times or more.
+    `std::function` introduces certain performance overhead. According to [Benchmark](./lambda.md#recursion-in-lambdas) tests, it usually causes a performance loss of 2 to 3 times or more.
     
     This is because it uses type erasure techniques, which are usually implemented via virtual function mechanisms. Calling virtual functions introduces additional [overhead](https://stackoverflow.com/questions/5057382/what-is-the-performance-overhead-of-stdfunction).
     
-    Please consider using [**Lambda Expressions**](./lambda.md) or [**Function Objects**](#函数对象) instead.
+    Please consider using [**Lambda Expressions**](./lambda.md) or [**Function Objects**](#function-objects) instead.
 
 `std::function` is a general-purpose function wrapper defined in the `<functional>` header.
 
-Instances of `std::function` can store, copy, and call any [**Callable**](https://en.cppreference.com/w/cpp/named_req/Callable) object, including [**Lambda Expressions**](./lambda.md), member function pointers, or other [**Function Objects**](#函数对象).
+Instances of `std::function` can store, copy, and call any [**Callable**](https://en.cppreference.com/w/cpp/named_req/Callable) object, including [**Lambda Expressions**](./lambda.md), member function pointers, or other [**Function Objects**](#function-objects).
 
 If a `std::function` contains no callable object (e.g., default construction), calling it will throw a [`std::bad_function_call`](https://en.cppreference.com/w/cpp/utility/functional/bad_function_call) exception.
 
@@ -453,7 +453,7 @@ Commonly used views have been implemented in the Ranges library, roughly divided
 1.  **Range Factories**, used to construct special ranges. Using these factories can save the steps of manually constructing containers, reduce overhead, and generate a range directly.
 2.  **Range Adaptors**, providing various traversal support. They can be called like functions or connected via the pipe operator `|` to achieve chain calls.
 
-**Range Adaptors**, as [**Range Adaptor Closure Objects**](https://en.cppreference.com/w/cpp/named_req/RangeAdaptorClosureObject), are also [**Function Objects**](#函数对象). They overload `operator|`, allowing them to be assembled like pipes.
+**Range Adaptors**, as [**Range Adaptor Closure Objects**](https://en.cppreference.com/w/cpp/named_req/RangeAdaptorClosureObject), are also [**Function Objects**](#function-objects). They overload `operator|`, allowing them to be assembled like pipes.
 
 ??? note "Pipe Operator"
     The `|` here should be understood as a pipe operator, not a bitwise OR operator. This usage comes from [pipes](https://en.wikipedia.org/wiki/Pipeline_%28Unix%29) in Linux.

@@ -40,7 +40,7 @@ $B_{n+1}$ is the number of partitions of a set with $n+1$ elements. Let the set 
 
 Following this logic, we obtain the formula above.
 
-Every Bell number is the sum of the corresponding [Stirling numbers of the second kind](./stirling.md#stirling-numbers-of-the-second-kind). Since Stirling numbers of the second kind represent the number of ways to partition a set of cardinality $n$ into exactly $k$ non-empty subsets:
+Every Bell number is the sum of the corresponding [Stirling numbers of the second kind](./stirling.md#stirling-numbers). Since Stirling numbers of the second kind represent the number of ways to partition a set of cardinality $n$ into exactly $k$ non-empty subsets:
 
 $$
 B_{n} = \sum_{k=0}^n{n\brace k}
@@ -136,7 +136,7 @@ $$
 \hat B(x) = \exp\left(\mathrm{e}^x - 1\right)
 $$
 
-By precomputing the first $n$ terms of $\mathrm{e}^x - 1$ and performing a [polynomial exp](../poly/elementary-func.md#polynomial-logarithm--exponential-function), one can obtain the first $n$ Bell numbers. The time complexity bottleneck is the polynomial exp, which can be achieved in $O(n \log n)$.
+By precomputing the first $n$ terms of $\mathrm{e}^x - 1$ and performing a [polynomial exp](../poly/elementary-func.md), one can obtain the first $n$ Bell numbers. The time complexity bottleneck is the polynomial exp, which can be achieved in $O(n \log n)$.
 
 ## References
 

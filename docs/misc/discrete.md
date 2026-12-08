@@ -2,7 +2,7 @@ author: GavinZhengOI, PlanariaIce
 
 ## Introduction
 
-Coordinate Compression is a data processing technique that can essentially be seen as a form of [Hashing](../string/hash.md#the-idea-of-hashing), while ensuring that the data preserves its original [total/partial order](../math/order-theory.md#partially-ordered-sets) after hashing.
+Coordinate Compression is a data processing technique that can essentially be seen as a form of [Hashing](../string/hash.md#the-idea-of-hashing), while ensuring that the data preserves its original [total/partial order](../math/order-theory.md#posets) after hashing.
 
 Colloquially speaking, when values are too large or of types that are not easily usable as array indices, and only the relative order of the elements affects the final result, we can map the data to their ranks. This process is known as coordinate compression.
 

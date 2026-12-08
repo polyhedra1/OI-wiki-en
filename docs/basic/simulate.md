@@ -22,67 +22,67 @@ In fact, the steps above are also very helpful when solving other types of probl
 
 ???+ note "[Climbing Worm](https://open.kattis.com/problems/climbingworm)"
     A zero-length worm is at the bottom of a well that is $n$ inches deep. It crawls up $u$ inches each time, but must rest once before crawling up again. While resting, it slips down $d$ inches. Afterwards, it repeats the process of crawling up and resting. At least how many times must the worm crawl to get out of the well? If the worm reaches the top of the well right after crawling, we also consider the worm to have escaped the well.
-
-??? note "Solution"
-    The problem guarantees that the worm can escape the well, i.e., $u\ge n$ or $u>d$. Under this condition, we can directly simulate the process. Use a loop to repeat the worm's climbing process, and break out of the loop when the climbed distance exceeds or equals the depth of the well.
-
-??? note "Reference Code"
-    === "C++"
-        ```cpp
-        #include <iostream>
-
-        int main() {
-          int n = 0, u = 0, d = 0;
-          std::cin >> u >> d >> n;
-          int time = 0, dist = 0;
-          while (true) {  // Enumerate using an infinite loop
-            dist += u;
-            time++;
-            if (dist >= n) break;  // Exit the infinite loop when conditions are met
-            dist -= d;
-          }
-          std::cout << time << '\n';  // Output the obtained result
-          return 0;
-        }
-        ```
     
-    === "Python"
-        ```python
-        u, d, n = map(int, input().split())
-        time = dist = 0
-        while True:  # Enumerate using an infinite loop
-            dist += u
-            time += 1
-            if dist >= n:  # Exit the infinite loop when conditions are met
-                break
-            dist -= d
-        print(time)  # Output the obtained result
-        ```
+    ??? note "Solution"
+        The problem guarantees that the worm can escape the well, i.e., $u\ge n$ or $u>d$. Under this condition, we can directly simulate the process. Use a loop to repeat the worm's climbing process, and break out of the loop when the climbed distance exceeds or equals the depth of the well.
     
-    === "Java"
-        ```java
-        import java.util.Scanner;
-
-        public class Main {
-            public static void main(String[] args) {
-                Scanner input = new Scanner(System.in);
-                int u = input.nextInt();
-                int d = input.nextInt();
-                int n = input.nextInt();
-                int time = 0, dist = 0;
-                while (true) {  // Enumerate using an infinite loop
-                    dist += u;
-                    time++;
-                    if (dist >= n) {
-                        break;  // Exit the infinite loop when conditions are met
-                    }
-                    dist -= d;
-                }
-                System.out.println(time);   // Output the obtained result
-                input.close();
+    ??? note "Reference Code"
+        === "C++"
+            ```cpp
+            #include <iostream>
+        
+            int main() {
+              int n = 0, u = 0, d = 0;
+              std::cin >> u >> d >> n;
+              int time = 0, dist = 0;
+              while (true) {  // Enumerate using an infinite loop
+                dist += u;
+                time++;
+                if (dist >= n) break;  // Exit the infinite loop when conditions are met
+                dist -= d;
+              }
+              std::cout << time << '\n';  // Output the obtained result
+              return 0;
             }
-        }
-        ```
+            ```
+        
+        === "Python"
+            ```python
+            u, d, n = map(int, input().split())
+            time = dist = 0
+            while True:  # Enumerate using an infinite loop
+                dist += u
+                time += 1
+                if dist >= n:  # Exit the infinite loop when conditions are met
+                    break
+                dist -= d
+            print(time)  # Output the obtained result
+            ```
+        
+        === "Java"
+            ```java
+            import java.util.Scanner;
+        
+            public class Main {
+                public static void main(String[] args) {
+                    Scanner input = new Scanner(System.in);
+                    int u = input.nextInt();
+                    int d = input.nextInt();
+                    int n = input.nextInt();
+                    int time = 0, dist = 0;
+                    while (true) {  // Enumerate using an infinite loop
+                        dist += u;
+                        time++;
+                        if (dist >= n) {
+                            break;  // Exit the infinite loop when conditions are met
+                        }
+                        dist -= d;
+                    }
+                    System.out.println(time);   // Output the obtained result
+                    input.close();
+                }
+            }
+            ```
 
 ## Practice Problems
 

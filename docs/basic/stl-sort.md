@@ -175,7 +175,7 @@ std::sort(da + 1, da + 1 + 10, cmp);  // Sort in descending order using the cmp 
 
 ### Strict Weak Ordering
 
-See also: [Applications in C++ - Order Theory](../math/order-theory.md#applications-in-c)
+See also: [Applications in C++ - Order Theory](../math/order-theory.md#example-problems)
 
 The operator used for sorting must satisfy [strict weak ordering](../math/order-theory.md#binary-relations); otherwise, unpredictable behavior (such as runtime errors or incorrect sorting) may occur.
 

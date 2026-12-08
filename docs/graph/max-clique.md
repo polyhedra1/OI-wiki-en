@@ -134,7 +134,7 @@ BronKerbosch1(R, P, X):
 ## Example Problem
 
 ???+ note "[POJ 2989: All Friends](http://poj.org/problem?id=2989)"
- Problem Statement: Given $n$ people and $m$ pairs of friends, find the number of maximal cliques.
+    Problem Statement: Given $n$ people and $m$ pairs of friends, find the number of maximal cliques.
 
 Idea: A template problem that should be solved using the Bron–Kerbosch algorithm.
 

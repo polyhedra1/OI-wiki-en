@@ -92,7 +92,7 @@ $$
 \end{cases}
 $$
 
-Note that here we should not directly enumerate all subsets and check if they are sub-subsets, but instead use [Submask Enumeration](../math/binary-set.md#traversing-submasks-of-all-masks), achieving a time complexity of $O(3^n)$.
+Note that here we should not directly enumerate all subsets and check if they are sub-subsets, but instead use [Submask Enumeration](../math/binary-set.md#iterating-over-all-submasks-of-all-masks), achieving a time complexity of $O(3^n)$.
 
 ### Implementation
 

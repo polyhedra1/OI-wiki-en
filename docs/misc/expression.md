@@ -12,7 +12,7 @@ One recursive method for parsing expressions is to treat the expression as regul
 
 ![](./images/bet.svg)
 
-Performing [Tree Traversals](../graph/tree-basic.md#tree-traversals) on the expression tree yields different types of expressions. Arithmetic expressions are divided into three types: prefix expressions, infix expressions, and postfix expressions. Infix expressions are the most commonly used expressions in daily life; postfix expressions are expressions that are easy for computers to understand.
+Performing [Tree Traversals](../graph/tree-basic.md#tree-traversal) on the expression tree yields different types of expressions. Arithmetic expressions are divided into three types: prefix expressions, infix expressions, and postfix expressions. Infix expressions are the most commonly used expressions in daily life; postfix expressions are expressions that are easy for computers to understand.
 
 -   Pre-order traversal corresponds to prefix expressions (Polish Notation)
 -   In-order traversal corresponds to infix expressions

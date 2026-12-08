@@ -338,13 +338,13 @@ Time Complexity: $O(n+m)$.
 
 ???+ note "[#2788. "CEOI2015 Day1" Pipeline](https://loj.ac/p/2788)"
     Given an undirected graph with $N$ vertices and $M$ edges, not necessarily connected. Treat each connected component as a subgraph, and find the bridges in each subgraph. **You only have 16 MB of memory.**
-
-??? note "Solution"
-    The biggest feature of this problem is that you cannot store all the edges.
     
-    Consider optimizing edge storage: if a non-tree edge is completely covered by another non-tree edge, this edge is redundant.
-    
-    This can be maintained using DSU.
+    ??? note "Solution"
+        The biggest feature of this problem is that you cannot store all the edges.
+        
+        Consider optimizing edge storage: if a non-tree edge is completely covered by another non-tree edge, this edge is redundant.
+        
+        This can be maintained using DSU.
 
 ## Vertex-Biconnected Components
 

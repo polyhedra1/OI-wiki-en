@@ -190,7 +190,7 @@ The `fib0` function, modified by `constexpr`, uses a constant argument at its on
 Also, note that in the assembly, `v0` has no initialization code. In the code that calls `cout` to output `v0`, `v0` has been replaced by the final calculated result, indicating that the variable's value was determined at compile time, optimizing away the runtime calculation.
 In contrast, the initialization of `v1` remains a standard `fib1` recursive call.
 
-Therefore, `constexpr` can replace macro-defined constants, avoiding the [risks of macro definitions](./basic.md#define-命令).
+Therefore, `constexpr` can replace macro-defined constants, avoiding the [risks of macro definitions](./basic.md#the-define-directive).
 
 In competitive programming, `constexpr` can be used to store variables with small data scales to eliminate corresponding runtime computation overhead. It is particularly common in the "[Precomputing Tables](../contest/dictionary.md)" technique, where arrays or other containers modified by `constexpr` are used to store answers.
 

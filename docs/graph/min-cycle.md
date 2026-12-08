@@ -19,7 +19,7 @@ The total time complexity is $O(n^2m)$.
 
 ### Dijkstra
 
-Related link: [Shortest Path/Dijkstra](./shortest-path.md#dijkstra-algorithm)
+Related link: [Shortest Path/Dijkstra](./shortest-path.md#dijkstras-algorithm)
 
 #### Process
 
@@ -31,7 +31,7 @@ Time complexity: $O(m(n + m) \log n)$.
 
 ### Floyd
 
-Related link: [Shortest Path/Floyd](./shortest-path.md#floyd-algorithm)
+Related link: [Shortest Path/Floyd](./shortest-path.md#floyds-algorithm)
 
 #### Process
 

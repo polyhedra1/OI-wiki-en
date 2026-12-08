@@ -22,7 +22,7 @@ $$
 
 therefore, the generalized Pell's equation is roughly equivalent to solving for quadratic integers of norm $N$. However, there are subtle differences between the two. When both $x$ and $y$ are integers, $x+y\sqrt{D}$ is definitely a quadratic integer; conversely, quadratic integers do not necessarily require both $x$ and $y$ to be integers—in the case of $D\equiv 1\pmod 4$, $x$ and $y$ can also simultaneously be half-integers [^half-int].
 
-This distinction is particularly important when finding fundamental units. Because units in the ring of quadratic integers refer to quadratic integers with a norm of $\pm 1$. For $D\equiv 2,3\pmod 4$, finding such units only requires solving the generalized Pell's equation for $N=\pm 1$; but for $D\equiv 1\pmod 4$, one must also consider the case $N=\pm 4$. [The section below](#the-case-where-norm-is-4) will discuss methods for solving for units.
+This distinction is particularly important when finding fundamental units. Because units in the ring of quadratic integers refer to quadratic integers with a norm of $\pm 1$. For $D\equiv 2,3\pmod 4$, finding such units only requires solving the generalized Pell's equation for $N=\pm 1$; but for $D\equiv 1\pmod 4$, one must also consider the case $N=\pm 4$. [The section below](#general-case) will discuss methods for solving for units.
 
 To understand the structure of solutions to the generalized Pell's equation, we need to start with [Brahmagupta's Identity](https://en.wikipedia.org/wiki/Brahmagupta%27s_identity):
 
@@ -53,58 +53,58 @@ Since the hyperbola is symmetric with respect to both the $x$-axis and the $y$-a
     $$
     \{(x,y):x+y\sqrt{D}=\pm(x_1+y_1\sqrt{D})^k,k\in\mathbf Z\}.
     $$
-
-??? note "Proof"
-    First, we prove that no other solutions exist in the first quadrant. Assume for the sake of contradiction that there exists another solution $x+y\sqrt{D}$ such that for some $k\ge 0$:
     
-    $$
-    x_k+y_k\sqrt{D}< x+y\sqrt{D}< x_{k+1}+y_{k+1}\sqrt{D}.
-    $$
-    
-    Geometrically, this means that the integer point $(x,y)$ falls between $(x_k,y_k)$ and $(x_{k+1},y_{k+1})$ on the hyperbola (exclusive of endpoints). Multiplying the inequality by $x_k-y_k\sqrt{D}=(x_k+y_k\sqrt{D})^{-1}$, we get:
-    
-    $$
-    1< (x+y\sqrt{D})(x_k-y_k\sqrt{D})=(xx_k-Dyy_k)+(x_ky-xy_k)\sqrt{D} < x_1+y_1\sqrt{D}.
-    $$
-    
-    According to the monotonicity mentioned earlier, this inequality indicates that $(xx_k-Dyy_k,x_ky-xy_k)$ is an integer point located between $(1,0)$ and $(x_1,y_1)$. This contradicts the choice of $(x_1,y_1)$.
-    
-    Extending the solutions in the first quadrant to the entire plane, taking the exponent $k$ to be negative (i.e., taking the reciprocal overall) corresponds to symmetry across the $x$-axis, while taking the negation overall corresponds to symmetry across the origin. Combining these with the trivial solution at $k=0$ gives all solutions to Pell's equation.
+    ??? note "Proof"
+        First, we prove that no other solutions exist in the first quadrant. Assume for the sake of contradiction that there exists another solution $x+y\sqrt{D}$ such that for some $k\ge 0$:
+        
+        $$
+        x_k+y_k\sqrt{D}< x+y\sqrt{D}< x_{k+1}+y_{k+1}\sqrt{D}.
+        $$
+        
+        Geometrically, this means that the integer point $(x,y)$ falls between $(x_k,y_k)$ and $(x_{k+1},y_{k+1})$ on the hyperbola (exclusive of endpoints). Multiplying the inequality by $x_k-y_k\sqrt{D}=(x_k+y_k\sqrt{D})^{-1}$, we get:
+        
+        $$
+        1< (x+y\sqrt{D})(x_k-y_k\sqrt{D})=(xx_k-Dyy_k)+(x_ky-xy_k)\sqrt{D} < x_1+y_1\sqrt{D}.
+        $$
+        
+        According to the monotonicity mentioned earlier, this inequality indicates that $(xx_k-Dyy_k,x_ky-xy_k)$ is an integer point located between $(1,0)$ and $(x_1,y_1)$. This contradicts the choice of $(x_1,y_1)$.
+        
+        Extending the solutions in the first quadrant to the entire plane, taking the exponent $k$ to be negative (i.e., taking the reciprocal overall) corresponds to symmetry across the $x$-axis, while taking the negation overall corresponds to symmetry across the origin. Combining these with the trivial solution at $k=0$ gives all solutions to Pell's equation.
 
 The previous discussion merely assumed the existence of a fundamental solution. Now we will show that Pell's equation always possesses non-trivial solutions.
 
 ???+ note "Theorem"
     Pell's equation $x^2-Dy^2=1$ always has integer solutions other than $(\pm 1,0)$.
-
-??? note "Proof"
-    First, [Dirichlet's Theorem](./continued-fraction.md#approximating-real-numbers-with-convergents) shows that there exist infinitely many pairs of positive integers $(x,y)$ such that
     
-    $$
-    \left|\dfrac{x}{y}-\sqrt{D}\right| \le \dfrac{1}{y^2}
-    $$
-    
-    holds, and they all satisfy the inequality
-    
-    $$
-    |x^2-Dy^2|=y^2\left|\dfrac{x}{y}-\sqrt{D}\right|\left|\dfrac{x}{y}+\sqrt{D}\right| \le \dfrac{1}{y^2}+2\sqrt{D}<1+2\sqrt{D}.
-    $$
-    
-    Therefore, there must exist an integer $m\in(-1-2\sqrt{D},1+2\sqrt{D})$ such that infinitely many pairs $(x,y)$ satisfy $x^2-Dy^2 = m$. Categorizing these $(x,y)$ by their residues modulo $m$, we find that for a certain pair of integers $(x_0,y_0)$, there exist infinitely many pairs $(x,y)$ such that $x\equiv x_0\pmod m$ and $y\equiv y_0\pmod m$ hold. Taking any two distinct pairs $(x_1,y_1)$ and $(x_2,y_2)$ satisfying these conditions, we have:
-    
-    $$
-    \dfrac{x_1+y_1\sqrt{D}}{x_2+y_2\sqrt{D}}=\dfrac{x_1x_2-Dy_1y_2}{m}+\dfrac{x_2y_1-x_1y_2}{m}\sqrt{D}.
-    $$
-    
-    Because according to the congruence relations:
-    
-    $$
-    \begin{aligned}
-    x_1x_2-Dy_1y_2 &\equiv x_0^2-Dy_0^2 = m \equiv 0 \pmod{|m|},\\
-    x_2y_1-x_1y_2 &\equiv x_0y_0-x_0y_0 = 0 \pmod{|m|},
-    \end{aligned}
-    $$
-    
-    This shows that the right-hand side of the above expression yields an integer solution. Moreover, since $(x_1,y_1)\neq(x_2,y_2)$, it is non-trivial. This demonstrates that Pell's equation indeed has non-trivial solutions.
+    ??? note "Proof"
+        First, [Dirichlet's Theorem](./continued-fraction.md#approximating-real-numbers-with-convergents) shows that there exist infinitely many pairs of positive integers $(x,y)$ such that
+        
+        $$
+        \left|\dfrac{x}{y}-\sqrt{D}\right| \le \dfrac{1}{y^2}
+        $$
+        
+        holds, and they all satisfy the inequality
+        
+        $$
+        |x^2-Dy^2|=y^2\left|\dfrac{x}{y}-\sqrt{D}\right|\left|\dfrac{x}{y}+\sqrt{D}\right| \le \dfrac{1}{y^2}+2\sqrt{D}<1+2\sqrt{D}.
+        $$
+        
+        Therefore, there must exist an integer $m\in(-1-2\sqrt{D},1+2\sqrt{D})$ such that infinitely many pairs $(x,y)$ satisfy $x^2-Dy^2 = m$. Categorizing these $(x,y)$ by their residues modulo $m$, we find that for a certain pair of integers $(x_0,y_0)$, there exist infinitely many pairs $(x,y)$ such that $x\equiv x_0\pmod m$ and $y\equiv y_0\pmod m$ hold. Taking any two distinct pairs $(x_1,y_1)$ and $(x_2,y_2)$ satisfying these conditions, we have:
+        
+        $$
+        \dfrac{x_1+y_1\sqrt{D}}{x_2+y_2\sqrt{D}}=\dfrac{x_1x_2-Dy_1y_2}{m}+\dfrac{x_2y_1-x_1y_2}{m}\sqrt{D}.
+        $$
+        
+        Because according to the congruence relations:
+        
+        $$
+        \begin{aligned}
+        x_1x_2-Dy_1y_2 &\equiv x_0^2-Dy_0^2 = m \equiv 0 \pmod{|m|},\\
+        x_2y_1-x_1y_2 &\equiv x_0y_0-x_0y_0 = 0 \pmod{|m|},
+        \end{aligned}
+        $$
+        
+        This shows that the right-hand side of the above expression yields an integer solution. Moreover, since $(x_1,y_1)\neq(x_2,y_2)$, it is non-trivial. This demonstrates that Pell's equation indeed has non-trivial solutions.
 
 Of course, this section provides a non-constructive proof. When discussing methods to solve Pell's equation later, we will directly use the convergents of continued fractions to construct solutions to Pell's equation, thereby providing an alternative proof of the existence of non-trivial solutions. Additionally, although the structure of the solutions to Pell's equation obtained in this section is consistent with the structure of units in the ring of real quadratic integers, for the case $D\equiv 1\pmod 4$, this section does not fully resolve the structural problem of units in the corresponding ring of quadratic integers, which will be discussed further below.
 
@@ -176,54 +176,54 @@ To solve Pell's equation using the PQa algorithm, we need to establish the follo
     $$
     
     and their greatest common divisor $\gcd(G_{k-1}, B_{k-1})$ divides $Q_k$.
-
-??? note "Proof"
-    In the continued fraction expansion of $\omega$, let the $k$-th remainder (complete quotient) be $\omega_k$, i.e.,
     
-    $$
-    \omega = [a_0,a_1,\cdots,a_{k-1},\omega_k] = \dfrac{\omega_k A_{k-1}+A_{k-2}}{\omega_k B_{k-1}+B_{k-2}}.
-    $$
-    
-    Substituting $\omega = (P_0 + \sqrt{D})/Q_0$ and $\omega_k = (P_k + \sqrt{D})/Q_k$ into the above equation, we obtain
-    
-    $$
-    \dfrac{P_0+\sqrt{D}}{Q_0} = \dfrac{(P_k+\sqrt{D})A_{k-1}+Q_kA_{k-2}}{(P_k+\sqrt{D})B_{k-1}+Q_kB_{k-2}}.
-    $$
-    
-    Clearing denominators on both sides and equating the rational and irrational parts, and substituting the expression for $G_k$, we obtain the following identities:
-    
-    $$
-    \begin{aligned}
-    G_{k-1} &= P_kB_{k-1} + Q_kB_{k-2},\\
-    DB_{k-1} &= P_kG_{k-1} + Q_kG_{k-2}.
-    \end{aligned}
-    $$
-    
-    Therefore, multiplying the first equation by $G_{k-1}$ and subtracting the product of the second equation and $B_{k-1}$, we get
-    
-    $$
-    \begin{aligned}
-    G_{k-1}^2-DB_{k-1}^2 &= (B_{k-2}G_{k-1}-B_{k-1}G_{k-2})Q_k \\
-    &= (A_{k-1}B_{k-2}-B_{k-1}A_{k-2})Q_0Q_k \\
-    &= (-1)^kQ_0Q_k.
-    \end{aligned}
-    $$
-    
-    The last step uses the [difference formula](./continued-fraction.md#error-estimation) for convergents. This proves the first conclusion.
-    
-    To prove the second conclusion, substituting the expression for $G_k$ into the first conclusion gives
-    
-    $$
-    (Q_0A_{k-1}-P_0B_{k-1})^2 - DB_{k-1}^2 = (-1)^kQ_0Q_k.
-    $$
-    
-    Thus, using $Q_0 \mid (P_0^2 - D)$, we have
-    
-    $$
-    Q_0A_{k-1}^2 +\left(\dfrac{P_0^2-D}{Q_0}B_{k-1}- 2P_0A_{k-1}\right)B_{k-1} = (-1)^kQ_k.
-    $$
-    
-    Therefore, $\gcd(G_{k-1}, B_{k-1}) = \gcd(Q_0 A_{k-1}, B_{k-1})$ divides $Q_k$.
+    ??? note "Proof"
+        In the continued fraction expansion of $\omega$, let the $k$-th remainder (complete quotient) be $\omega_k$, i.e.,
+        
+        $$
+        \omega = [a_0,a_1,\cdots,a_{k-1},\omega_k] = \dfrac{\omega_k A_{k-1}+A_{k-2}}{\omega_k B_{k-1}+B_{k-2}}.
+        $$
+        
+        Substituting $\omega = (P_0 + \sqrt{D})/Q_0$ and $\omega_k = (P_k + \sqrt{D})/Q_k$ into the above equation, we obtain
+        
+        $$
+        \dfrac{P_0+\sqrt{D}}{Q_0} = \dfrac{(P_k+\sqrt{D})A_{k-1}+Q_kA_{k-2}}{(P_k+\sqrt{D})B_{k-1}+Q_kB_{k-2}}.
+        $$
+        
+        Clearing denominators on both sides and equating the rational and irrational parts, and substituting the expression for $G_k$, we obtain the following identities:
+        
+        $$
+        \begin{aligned}
+        G_{k-1} &= P_kB_{k-1} + Q_kB_{k-2},\\
+        DB_{k-1} &= P_kG_{k-1} + Q_kG_{k-2}.
+        \end{aligned}
+        $$
+        
+        Therefore, multiplying the first equation by $G_{k-1}$ and subtracting the product of the second equation and $B_{k-1}$, we get
+        
+        $$
+        \begin{aligned}
+        G_{k-1}^2-DB_{k-1}^2 &= (B_{k-2}G_{k-1}-B_{k-1}G_{k-2})Q_k \\
+        &= (A_{k-1}B_{k-2}-B_{k-1}A_{k-2})Q_0Q_k \\
+        &= (-1)^kQ_0Q_k.
+        \end{aligned}
+        $$
+        
+        The last step uses the [difference formula](./continued-fraction.md#error-estimation) for convergents. This proves the first conclusion.
+        
+        To prove the second conclusion, substituting the expression for $G_k$ into the first conclusion gives
+        
+        $$
+        (Q_0A_{k-1}-P_0B_{k-1})^2 - DB_{k-1}^2 = (-1)^kQ_0Q_k.
+        $$
+        
+        Thus, using $Q_0 \mid (P_0^2 - D)$, we have
+        
+        $$
+        Q_0A_{k-1}^2 +\left(\dfrac{P_0^2-D}{Q_0}B_{k-1}- 2P_0A_{k-1}\right)B_{k-1} = (-1)^kQ_k.
+        $$
+        
+        Therefore, $\gcd(G_{k-1}, B_{k-1}) = \gcd(Q_0 A_{k-1}, B_{k-1})$ divides $Q_k$.
 
 This conclusion provides a method for finding solutions to the equation $x^2 - Dy^2 = N$. If $Q_0 > 0$ is chosen reasonably and $P_0$ is chosen as a solution to the congruence $P_0^2 \equiv D \pmod{Q_0}$, then by running the PQa algorithm on $(P_0 + \sqrt{D})/Q_0$ until $(-1)^k Q_0 Q_k = N$, the pair $(G_{k-1}, B_{k-1})$ becomes a solution to the original equation. Moreover, if $Q_k = \pm 1$, then the solution obtained in this manner is guaranteed to be a primitive solution, meaning that $G_{k-1}$ and $B_{k-1}$ are coprime.
 
@@ -245,23 +245,23 @@ Next, we must show that the solution just obtained is necessarily the fundamenta
 
 ???+ note "Theorem"
     Suppose the equation $x^2 - Dy^2 = N$ has a positive integer solution $(x, y)$. If $|N| < \sqrt{D}$, then $\dfrac{x}{y}$ must be a convergent of $\sqrt{D}$.
-
-??? note "Proof"
-    When $N > 0$, since $x^2 - Dy^2 > 0$, we have $x > y\sqrt{D}$. Consequently,
     
-    $$
-    \left|\dfrac{x}{y}-\sqrt{D}\right| = \dfrac{N}{y(x+y\sqrt{D})}<\dfrac{N}{2y^2\sqrt{D}}<\dfrac{1}{2y^2}.
-    $$
-    
-    According to [Legendre's Theorem](./continued-fraction.md#criterion-for-convergents), $\dfrac{x}{y}$ is a convergent of $\sqrt{D}$.
-    
-    When $N < 0$, $x > y\sqrt{D}$ no longer holds. Therefore, we instead consider the solutions to the equation $y^2 - \dfrac{1}{D}x^2 = -\dfrac{N}{D}$. Since $\dfrac{|N|}{D} < \sqrt{\dfrac{1}{D}}$, the above reasoning still holds. This shows that $\dfrac{y}{x}$ is a convergent of $\dfrac{1}{\sqrt{D}}$. According to the [Reciprocal Theorem](./continued-fraction.md#recurrence-relations), $\dfrac{x}{y}$ is also a convergent of $\sqrt{D}$.
+    ??? note "Proof"
+        When $N > 0$, since $x^2 - Dy^2 > 0$, we have $x > y\sqrt{D}$. Consequently,
+        
+        $$
+        \left|\dfrac{x}{y}-\sqrt{D}\right| = \dfrac{N}{y(x+y\sqrt{D})}<\dfrac{N}{2y^2\sqrt{D}}<\dfrac{1}{2y^2}.
+        $$
+        
+        According to [Legendre's Theorem](./continued-fraction.md#determining-convergents), $\dfrac{x}{y}$ is a convergent of $\sqrt{D}$.
+        
+        When $N < 0$, $x > y\sqrt{D}$ no longer holds. Therefore, we instead consider the solutions to the equation $y^2 - \dfrac{1}{D}x^2 = -\dfrac{N}{D}$. Since $\dfrac{|N|}{D} < \sqrt{\dfrac{1}{D}}$, the above reasoning still holds. This shows that $\dfrac{y}{x}$ is a convergent of $\dfrac{1}{\sqrt{D}}$. According to the [Reciprocal Theorem](./continued-fraction.md#recurrence-relations), $\dfrac{x}{y}$ is also a convergent of $\sqrt{D}$.
 
 ???+ note "Theorem"
     In the process of running the aforementioned PQa algorithm with $(P_0, Q_0, D) = (0, 1, D)$, $Q_k = 1$ necessarily implies $\ell \mid k$.
-
-??? note "Proof"
-    In the continued fraction expansion of $\sqrt{D}$, apart from the 0-th remainder, all other remainders are [purely periodic continued fractions](./continued-fraction.md#purely-periodic-continued-fractions). Let $Q_k = 1$. By Galois's conclusion, we must have the remainder $\omega_k = P_k + \sqrt{D} > 1$, and its conjugate satisfies $-1 < P_k - \sqrt{D} < 0$, which implies $P_k = \lfloor\sqrt{D}\rfloor$. Therefore, the remainder $\omega_k$ equals $\omega_\ell$. However, the repetition of a remainder implies the periodicity of the continued fraction; if $k$ is not an integer multiple of $\ell$, it contradicts $\ell$ being the minimal period. Thus, we must have $\ell \mid k$.
+    
+    ??? note "Proof"
+        In the continued fraction expansion of $\sqrt{D}$, apart from the 0-th remainder, all other remainders are [purely periodic continued fractions](./continued-fraction.md#purely-periodic-continued-fractions). Let $Q_k = 1$. By Galois's conclusion, we must have the remainder $\omega_k = P_k + \sqrt{D} > 1$, and its conjugate satisfies $-1 < P_k - \sqrt{D} < 0$, which implies $P_k = \lfloor\sqrt{D}\rfloor$. Therefore, the remainder $\omega_k$ equals $\omega_\ell$. However, the repetition of a remainder implies the periodicity of the continued fraction; if $k$ is not an integer multiple of $\ell$, it contradicts $\ell$ being the minimal period. Thus, we must have $\ell \mid k$.
 
 Combining the discussion in this section, as long as we compute the continued fraction expansion of $\sqrt{D}$, that is, run the PQa algorithm starting with $(P_0, Q_0, D) = (0, 1, D)$, when $Q_\ell = 1$ is first obtained, we have reached the end of the first period. At this point, if $\ell$ is even, $(A_{\ell-1}, B_{\ell-1})$ is the fundamental solution of Pell's equation; otherwise, $(A_{2\ell-1}, B_{2\ell-1})$ is the fundamental solution of Pell's equation. For the case where the period length $\ell$ is odd, it is not necessary to continue the PQa algorithm to twice the period length; as we will show shortly, $A_{2\ell-1} + B_{2\ell-1}\sqrt{D} = (A_{\ell-1} + B_{\ell-1}\sqrt{D})^2$, and therefore the fundamental solution of Pell's equation can be directly computed from $(A_{\ell-1}, B_{\ell-1})$. All other solutions to Pell's equation can be computed from the fundamental solution.
 
@@ -315,13 +315,13 @@ Using a line of reasoning similar to the previous proof of the structure of solu
     $$
     
     In particular, the integer solution $(x_2, y_2)$ satisfying $x_2 + y_2\sqrt{D} = (x_1 + y_1\sqrt{D})^2$ is precisely the fundamental solution to $x^2 - Dy^2 = 1$.
-
-??? note "Proof"
-    Due to symmetry, we only need to consider positive integer solutions, i.e., the case $x + y\sqrt{D} > 1$. However, since $x^2 - Dy^2 = \pm 1$ consists of two branches of a hyperbola, $x + y\sqrt{D}$ cannot be put into one-to-one correspondence with $(x, y)$. To handle this difficulty, we first prove that $(x_2, y_2)$ defined above is the fundamental solution to $x^2 - Dy^2 = 1$.
     
-    Clearly, $(x_2, y_2)$ is a solution to $x^2 - Dy^2 = 1$. If $(z, w)$ is the fundamental solution to $x^2 - Dy^2 = 1$, then we must have $1 < z + w\sqrt{D} \le x_2 + y_2\sqrt{D}$. If the inequality on the right is strict, dividing the inequality by $x_1 + y_1\sqrt{D}$ gives $-x_1 + y_1\sqrt{D} < (z + w\sqrt{D})(-x_1 + y_1\sqrt{D}) < x_1 + y_1\sqrt{D}$. Expanding the expression in the middle of this inequality yields the form $x' + y'\sqrt{D}$, whose norm is $-1$ and $(x', y')$ is also an integer solution. Taking the reciprocal of this inequality shows that $-x' + y'\sqrt{D}$ also falls between $-x_1 + y_1\sqrt{D}$ and $x_1 + y_1\sqrt{D}$. The quadratic integers $\pm x' + y'\sqrt{D}$ are mutual reciprocals, so one of them must be greater than $1$. But there should not be any other quadratic integer with norm $-1$ between $1$ and $x_1 + y_1\sqrt{D}$, which contradicts the minimality of $x_1 + y_1\sqrt{D}$. Therefore, we must have $x_2 + y_2\sqrt{D} = z + w\sqrt{D}$, meaning $(x_2, y_2)$ is the fundamental solution to the equation $x^2 - Dy^2 = 1$.
-    
-    Based on this, if there exists a solution $(x, y)$ to the equation $x^2 - Dy^2 = \pm 1$ that does not correspond to some $(x_1 + y_1\sqrt{D})^k$, then there must exist a $k$ such that $(x_1 + y_1\sqrt{D})^{2k} < x + y\sqrt{D} < (x_1 + y_1\sqrt{D})^{2k+2}$. Canceling the factor $(x_1 + y_1\sqrt{D})^{2k+1}$ shows the existence of a quadratic integer $x' + y'\sqrt{D} \neq 1$ with norm $\pm 1$ located between $-x_1 + y_1\sqrt{D}$ and $x_1 + y_1\sqrt{D}$. Repeating the reciprocal argument from the previous paragraph shows that this contradicts the minimality of $x_1 + y_1\sqrt{D}$. Thus, the original proposition is proven.
+    ??? note "Proof"
+        Due to symmetry, we only need to consider positive integer solutions, i.e., the case $x + y\sqrt{D} > 1$. However, since $x^2 - Dy^2 = \pm 1$ consists of two branches of a hyperbola, $x + y\sqrt{D}$ cannot be put into one-to-one correspondence with $(x, y)$. To handle this difficulty, we first prove that $(x_2, y_2)$ defined above is the fundamental solution to $x^2 - Dy^2 = 1$.
+        
+        Clearly, $(x_2, y_2)$ is a solution to $x^2 - Dy^2 = 1$. If $(z, w)$ is the fundamental solution to $x^2 - Dy^2 = 1$, then we must have $1 < z + w\sqrt{D} \le x_2 + y_2\sqrt{D}$. If the inequality on the right is strict, dividing the inequality by $x_1 + y_1\sqrt{D}$ gives $-x_1 + y_1\sqrt{D} < (z + w\sqrt{D})(-x_1 + y_1\sqrt{D}) < x_1 + y_1\sqrt{D}$. Expanding the expression in the middle of this inequality yields the form $x' + y'\sqrt{D}$, whose norm is $-1$ and $(x', y')$ is also an integer solution. Taking the reciprocal of this inequality shows that $-x' + y'\sqrt{D}$ also falls between $-x_1 + y_1\sqrt{D}$ and $x_1 + y_1\sqrt{D}$. The quadratic integers $\pm x' + y'\sqrt{D}$ are mutual reciprocals, so one of them must be greater than $1$. But there should not be any other quadratic integer with norm $-1$ between $1$ and $x_1 + y_1\sqrt{D}$, which contradicts the minimality of $x_1 + y_1\sqrt{D}$. Therefore, we must have $x_2 + y_2\sqrt{D} = z + w\sqrt{D}$, meaning $(x_2, y_2)$ is the fundamental solution to the equation $x^2 - Dy^2 = 1$.
+        
+        Based on this, if there exists a solution $(x, y)$ to the equation $x^2 - Dy^2 = \pm 1$ that does not correspond to some $(x_1 + y_1\sqrt{D})^k$, then there must exist a $k$ such that $(x_1 + y_1\sqrt{D})^{2k} < x + y\sqrt{D} < (x_1 + y_1\sqrt{D})^{2k+2}$. Canceling the factor $(x_1 + y_1\sqrt{D})^{2k+1}$ shows the existence of a quadratic integer $x' + y'\sqrt{D} \neq 1$ with norm $\pm 1$ located between $-x_1 + y_1\sqrt{D}$ and $x_1 + y_1\sqrt{D}$. Repeating the reciprocal argument from the previous paragraph shows that this contradicts the minimality of $x_1 + y_1\sqrt{D}$. Thus, the original proposition is proven.
 
 Since $(A_{\ell-1}, B_{\ell-1})$ is the smallest positive integer solution to the negative Pell equation, and all positive integer solutions to $x^2 - Dy^2 = \pm 1$ appear in the set
 
@@ -348,42 +348,42 @@ Determining whether the negative Pell equation has a solution requires calculati
     $$
     \dfrac{x+y\sqrt{D}}{2} = \pm\left(\dfrac{x_1+y_1\sqrt{D}}{2}\right)^{3k},k\in\mathbf Z.
     $$
-
-??? note "Proof"
-    Taking modulo $8$ on both sides of the equation $x_1^2-Dy_1^2=\pm 4$, we obtain $D\equiv 5\pmod 8$. To prove the second conclusion, we first show that $(x_3,y_3)$ are both even. Since
     
-    $$
-    \dfrac{x_3+y_3\sqrt{D}}{2} = \left(\dfrac{x_1+y_1\sqrt{D}}{2}\right)^{3} = \dfrac{x_1^3+3Dx_1y_1^2}{8}+\dfrac{3x_1^2y_1+Dy_1^3}{8}\sqrt{D},
-    $$
-    
-    Thus, we only need to show that the right-hand side is an integer. Because the square of an odd number modulo $8$ is $1$, we have
-    
-    $$
-    \begin{aligned}
-    &x_1^3+3Dx_1y_1^2 = x_1(x_1^2+3Dy_1^2) \equiv x_1(1+3\times 5\times 1) = 16x_1 = 0 \pmod 8,\\
-    &3x_1^2y_1+Dy_1^3 = y_1(3x_1^2+Dy_1^2) \equiv y_1(3\times 1+5\times 1) = 8y_1 = 0 \pmod 8.
-    \end{aligned}
-    $$
-    
-    This shows that both $x_3$ and $y_3$ are even. Furthermore, for all $k\in\mathbf Z$, we have
-    
-    $$
-    \dfrac{x+y\sqrt{D}}{2} = \pm\left(\dfrac{x_1+y_1\sqrt{D}}{2}\right)^{3k} = \pm\left(\dfrac{x_3+y_3\sqrt{D}}{2}\right)^k \in \mathbf Z[\sqrt{D}],
-    $$
-    
-    Therefore, the corresponding $(x,y)$ are all even in this case. Conversely, for $r=1,2$, we always have
-    
-    $$
-    \pm\left(\dfrac{x_1+y_1\sqrt{D}}{2}\right)^{3k+r} = \pm\left(\dfrac{x_3+y_3\sqrt{D}}{2}\right)^k\left(\dfrac{x_r+y_r\sqrt{D}}{2}\right).
-    $$
-    
-    To prove that the corresponding $(x,y)$ are not integers, we only need to prove that this expression is not an integer, which means the second term in the product on the right-hand side is not an integer. For $r=1$, this is a known condition; for $r=2$, because
-    
-    $$
-    \dfrac{x_2+y_2\sqrt{D}}{2} = \left(\dfrac{x_1+y_1\sqrt{D}}{2}\right)^2 = \dfrac{x_1^2+Dy_1^2}{4} + \dfrac{x_1y_1}{2}\sqrt{D},
-    $$
-    
-    and $x_1^2+Dy_1^2\equiv 1+1\times 1=2\pmod 4$, $x_1y_1\equiv 1\pmod 2$, this expression is indeed not an integer either. This proves that the corresponding solutions are both even if and only if the exponent is a multiple of $3$.
+    ??? note "Proof"
+        Taking modulo $8$ on both sides of the equation $x_1^2-Dy_1^2=\pm 4$, we obtain $D\equiv 5\pmod 8$. To prove the second conclusion, we first show that $(x_3,y_3)$ are both even. Since
+        
+        $$
+        \dfrac{x_3+y_3\sqrt{D}}{2} = \left(\dfrac{x_1+y_1\sqrt{D}}{2}\right)^{3} = \dfrac{x_1^3+3Dx_1y_1^2}{8}+\dfrac{3x_1^2y_1+Dy_1^3}{8}\sqrt{D},
+        $$
+        
+        Thus, we only need to show that the right-hand side is an integer. Because the square of an odd number modulo $8$ is $1$, we have
+        
+        $$
+        \begin{aligned}
+        &x_1^3+3Dx_1y_1^2 = x_1(x_1^2+3Dy_1^2) \equiv x_1(1+3\times 5\times 1) = 16x_1 = 0 \pmod 8,\\
+        &3x_1^2y_1+Dy_1^3 = y_1(3x_1^2+Dy_1^2) \equiv y_1(3\times 1+5\times 1) = 8y_1 = 0 \pmod 8.
+        \end{aligned}
+        $$
+        
+        This shows that both $x_3$ and $y_3$ are even. Furthermore, for all $k\in\mathbf Z$, we have
+        
+        $$
+        \dfrac{x+y\sqrt{D}}{2} = \pm\left(\dfrac{x_1+y_1\sqrt{D}}{2}\right)^{3k} = \pm\left(\dfrac{x_3+y_3\sqrt{D}}{2}\right)^k \in \mathbf Z[\sqrt{D}],
+        $$
+        
+        Therefore, the corresponding $(x,y)$ are all even in this case. Conversely, for $r=1,2$, we always have
+        
+        $$
+        \pm\left(\dfrac{x_1+y_1\sqrt{D}}{2}\right)^{3k+r} = \pm\left(\dfrac{x_3+y_3\sqrt{D}}{2}\right)^k\left(\dfrac{x_r+y_r\sqrt{D}}{2}\right).
+        $$
+        
+        To prove that the corresponding $(x,y)$ are not integers, we only need to prove that this expression is not an integer, which means the second term in the product on the right-hand side is not an integer. For $r=1$, this is a known condition; for $r=2$, because
+        
+        $$
+        \dfrac{x_2+y_2\sqrt{D}}{2} = \left(\dfrac{x_1+y_1\sqrt{D}}{2}\right)^2 = \dfrac{x_1^2+Dy_1^2}{4} + \dfrac{x_1y_1}{2}\sqrt{D},
+        $$
+        
+        and $x_1^2+Dy_1^2\equiv 1+1\times 1=2\pmod 4$, $x_1y_1\equiv 1\pmod 2$, this expression is indeed not an integer either. This proves that the corresponding solutions are both even if and only if the exponent is a multiple of $3$.
 
 That is to say, every third solution to the equation $x^2-Dy^2=\pm 4$ has both coordinates as even numbers, which corresponds to an integer solution of $x^2-Dy^2=\pm 1$. This also shows that for $D\equiv 1\pmod 4$, the equation $x^2-Dy^2=-4$ has a solution if and only if the equation $x^2-Dy^2=-1$ has a solution.
 
@@ -461,55 +461,55 @@ The correctness of this algorithm is guaranteed by the following theorem:
 
 ???+ note "Theorem"
     Suppose the equation $x^2-Dy^2=N$ has an integer solution $(x,y)$ with $x\ge 0, y>0,\gcd(x,y)=1$. Let $Q_0=|N|$, then $\gcd(Q_0,y)=1$. Let $P_0$ be a solution to the congruence $x\equiv -P_0y\pmod{Q_0}$ such that $-Q_0/2<P_0\le Q_0/2$, and let the integer $X$ be such that $x=Q_0X-P_0y$ holds. Then $P_0^2\equiv D\pmod{Q_0}$, $\dfrac{X}{y}$ is a convergent $\dfrac{A_{k-1}}{B_{k-1}}$ of $\omega=\dfrac{P_0+\sqrt{D}}{Q_0}$, and $Q_k=(-1)^k\dfrac{N}{|N|}$.
-
-??? note "Proof"
-    Using $x\equiv -P_0y\pmod{Q_0}$ and $x^2-Dy^2=N\equiv 0\pmod{Q_0}$, it is clear that $P_0^2\equiv D\pmod{Q_0}$. Consequently,
     
-    $$
-    P_0x+Dy\equiv -P_0^2y+Dy = (D-P_0^2)y\equiv 0\pmod{Q_0}.
-    $$
-    
-    Thus, we can consider the integer-coefficient matrix
-    
-    $$
-    \begin{pmatrix}P & R \\ Q & S\end{pmatrix}
-    =
-    \begin{pmatrix}X & \dfrac{P_0x+Dy}{Q_0} \\ y & x\end{pmatrix}.
-    $$
-    
-    Its determinant is
-    
-    $$
-    PS-QR = \dfrac{x(x+P_0y)-y(P_0x+Dy)}{Q_0} = \dfrac{x^2-Dy^2}{Q_0} = \pm 1.
-    $$
-    
-    Moreover, letting $\zeta =\sqrt{D} > 1$, we have
-    
-    $$
-    \dfrac{P\zeta+R}{Q\zeta+S} = \dfrac{(x+P_0y)\sqrt{D}+(P_0x+Dy)}{(x+y\sqrt{D})Q_0} = \dfrac{P_0+\sqrt{D}}{Q_0} = \omega.
-    $$
-    
-    Next, we will prove that $\dfrac{P}{Q}$ is a convergent of $\omega$. Without loss of generality, suppose $\dfrac{P}{Q}$ has the [continued fraction expansion](./continued-fraction.md#simple-continued-fraction)
-    
-    $$
-    \dfrac{P}{Q} = [a_0,a_1,\cdots,a_k]
-    $$
-    
-    and $PS-QR = (-1)^{k-1}$. If we let $\dfrac{p_k}{q_k}$ be its $k$-th convergent, then $(p_k,q_k)=(P,Q)$, and according to the [difference formula for convergents](./continued-fraction.md#error-estimation), $p_kq_{k-1}-q_kp_{k-1}=(-1)^{k-1}$. This implies
-    
-    $$
-    p_k(S-q_{k-1}) = q_k(R-p_{k-1}).
-    $$
-    
-    We discuss by cases:
-    
-    -   If $S=0$, then it is easy to verify $Q=R=1$, hence $\omega=P+\zeta^{-1}=[P,\zeta]$, so $\dfrac{P}{Q}=P$ is the $0$-th convergent of $\omega$;
-    -   If $Q=S>0$, then $Q=S=1$ and $P-R=\pm 1$. At this time,
-        -   If $P=R+1$, then $\omega=R+\dfrac{1}{1+\zeta^{-1}}=[R,1,\zeta]$, so $\dfrac{P}{Q}=\dfrac{R+1}{1}=[R,1]$ is the $1$-st convergent of $\omega$;
-        -   If $P=R-1$, then $\omega=R-1+\dfrac{1}{1+\zeta}=[R-1,\zeta-1]$, so $\dfrac{P}{Q}=R-1$ is the $0$-th convergent of $\omega$;
-    -   If $Q\neq S>0$, then since $Q=q_k\mid(S-q_{k-1})$, there always exists an integer $\kappa$ such that $S=\kappa q_k+q_{k-1}$ and $R=\kappa p_k+p_{k-1}$ hold. Since $q_k\ge q_{k-1}$ and $S>0$, we have $\kappa\ge 0$. Consequently, $\omega=\dfrac{(\kappa+\zeta)p_k+p_{k-1}}{(\kappa+\zeta)q_k+q_{k-1}}=[a_0,a_1,\cdots,a_k,\kappa+\zeta]$, so $\dfrac{P}{Q}$ is its $k$-th convergent.
-    
-    In summary, $\dfrac{X}{y}$ is always a convergent of $\omega=\dfrac{P_0+\sqrt{D}}{Q_0}$, denoted as $\dfrac{A_{k-1}}{B_{k-1}}$ according to the notation in the PQa algorithm. Since $A_{k-1}^2-DB_{k-1}^2=(-1)^kQ_0Q_k$, we have $Q_k=(-1)^k\dfrac{N}{|N|}$.
+    ??? note "Proof"
+        Using $x\equiv -P_0y\pmod{Q_0}$ and $x^2-Dy^2=N\equiv 0\pmod{Q_0}$, it is clear that $P_0^2\equiv D\pmod{Q_0}$. Consequently,
+        
+        $$
+        P_0x+Dy\equiv -P_0^2y+Dy = (D-P_0^2)y\equiv 0\pmod{Q_0}.
+        $$
+        
+        Thus, we can consider the integer-coefficient matrix
+        
+        $$
+        \begin{pmatrix}P & R \\ Q & S\end{pmatrix}
+        =
+        \begin{pmatrix}X & \dfrac{P_0x+Dy}{Q_0} \\ y & x\end{pmatrix}.
+        $$
+        
+        Its determinant is
+        
+        $$
+        PS-QR = \dfrac{x(x+P_0y)-y(P_0x+Dy)}{Q_0} = \dfrac{x^2-Dy^2}{Q_0} = \pm 1.
+        $$
+        
+        Moreover, letting $\zeta =\sqrt{D} > 1$, we have
+        
+        $$
+        \dfrac{P\zeta+R}{Q\zeta+S} = \dfrac{(x+P_0y)\sqrt{D}+(P_0x+Dy)}{(x+y\sqrt{D})Q_0} = \dfrac{P_0+\sqrt{D}}{Q_0} = \omega.
+        $$
+        
+        Next, we will prove that $\dfrac{P}{Q}$ is a convergent of $\omega$. Without loss of generality, suppose $\dfrac{P}{Q}$ has the [continued fraction expansion](./continued-fraction.md#simple-continued-fractions)
+        
+        $$
+        \dfrac{P}{Q} = [a_0,a_1,\cdots,a_k]
+        $$
+        
+        and $PS-QR = (-1)^{k-1}$. If we let $\dfrac{p_k}{q_k}$ be its $k$-th convergent, then $(p_k,q_k)=(P,Q)$, and according to the [difference formula for convergents](./continued-fraction.md#error-estimation), $p_kq_{k-1}-q_kp_{k-1}=(-1)^{k-1}$. This implies
+        
+        $$
+        p_k(S-q_{k-1}) = q_k(R-p_{k-1}).
+        $$
+        
+        We discuss by cases:
+        
+        -   If $S=0$, then it is easy to verify $Q=R=1$, hence $\omega=P+\zeta^{-1}=[P,\zeta]$, so $\dfrac{P}{Q}=P$ is the $0$-th convergent of $\omega$;
+        -   If $Q=S>0$, then $Q=S=1$ and $P-R=\pm 1$. At this time,
+            -   If $P=R+1$, then $\omega=R+\dfrac{1}{1+\zeta^{-1}}=[R,1,\zeta]$, so $\dfrac{P}{Q}=\dfrac{R+1}{1}=[R,1]$ is the $1$-st convergent of $\omega$;
+            -   If $P=R-1$, then $\omega=R-1+\dfrac{1}{1+\zeta}=[R-1,\zeta-1]$, so $\dfrac{P}{Q}=R-1$ is the $0$-th convergent of $\omega$;
+        -   If $Q\neq S>0$, then since $Q=q_k\mid(S-q_{k-1})$, there always exists an integer $\kappa$ such that $S=\kappa q_k+q_{k-1}$ and $R=\kappa p_k+p_{k-1}$ hold. Since $q_k\ge q_{k-1}$ and $S>0$, we have $\kappa\ge 0$. Consequently, $\omega=\dfrac{(\kappa+\zeta)p_k+p_{k-1}}{(\kappa+\zeta)q_k+q_{k-1}}=[a_0,a_1,\cdots,a_k,\kappa+\zeta]$, so $\dfrac{P}{Q}$ is its $k$-th convergent.
+        
+        In summary, $\dfrac{X}{y}$ is always a convergent of $\omega=\dfrac{P_0+\sqrt{D}}{Q_0}$, denoted as $\dfrac{A_{k-1}}{B_{k-1}}$ according to the notation in the PQa algorithm. Since $A_{k-1}^2-DB_{k-1}^2=(-1)^kQ_0Q_k$, we have $Q_k=(-1)^k\dfrac{N}{|N|}$.
 
 This theorem guarantees that all positive solutions of the equation exist among the convergents of the corresponding quadratic irrationalities. Because when calculating convergents using the PQa algorithm, once the cycle is entered, it is guaranteed that the convergents are always positive. Therefore, as long as we enumerate all quadratic irrationalities allowed by the conditions of the theorem and compute their convergents up to one cycle, we can find a solution. Since any two solutions appearing among the convergents of the same quadratic irrationality must be equivalent, we can stop the subsequent calculation as soon as we obtain the first solution satisfying $(-1)^kQ_k=N/|N|$. Unlike all previous algorithms, the $k$ satisfying the condition here may appear before entering the cycle.
 

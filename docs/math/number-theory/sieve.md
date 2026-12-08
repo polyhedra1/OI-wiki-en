@@ -152,7 +152,7 @@ It is worth mentioning that there are data structures that automatically perform
 
 In addition, `vector<bool>` and `bitset<>` provide constant factor optimizations for the program. The Eratosthenes sieve with a time complexity of $O(n \log \log n)$, when optimized using `bitset<>` or `vector<bool>`, can even outperform the linear sieve (Euler's sieve) which has a time complexity of $O(n)$.
 
-See [bitset: Combining with the Sieve of Eratosthenes](../../lang/csl/bitset.md#与埃氏筛结合).
+See [bitset: Combining with the Sieve of Eratosthenes](../../lang/csl/bitset.md#combining-with-the-sieve-of-eratosthenes).
 
 #### Block Screening (Segmented Sieve)
 
@@ -548,7 +548,7 @@ Let $f_i$ denote the sum of divisors of $i$, and $g_i$ denote $p^0+p^1+p^2+\dots
 
 ## General Multiplicative Functions
 
-Suppose a [multiplicative function](./basic.md#积性函数) $f$ satisfies: for any prime $p$ and positive integer $k$, $f(p^k)$ can be computed in time polynomial in $k$ with a low degree, then the values of $f(1), f(2), \dots, f(n)$ can be sieved in $O(n)$ time.
+Suppose a [multiplicative function](./basic.md#multiplicative-functions) $f$ satisfies: for any prime $p$ and positive integer $k$, $f(p^k)$ can be computed in time polynomial in $k$ with a low degree, then the values of $f(1), f(2), \dots, f(n)$ can be sieved in $O(n)$ time.
 
 Suppose the prime factorization of a composite number $n$ is $\prod_{i=1}^k p_i^{\alpha_i}$, where $p_1 < p_2 < \dots < p_k$ are primes. We record $g_n = p_1^{\alpha_1}$ in the linear sieve. If $n$ is sieved out by $x \cdot p$ ($p$ is a prime), then $g$ satisfies the following recurrence relation:
 

@@ -261,7 +261,7 @@ Of course, each node might be pushed into the queue multiple times, but with dif
 
 Compared to standard BFS with a regular queue, the time complexity increases by a factor of $\log n$ due to maintaining the priority queue. However, standard BFS might push and pop each node multiple times, leading to a time complexity of $O(n^2)$ rather than $O(n)$. Thus, priority queue BFS is usually faster.
 
-Wait, doesn't this sound like the heap-optimized [Dijkstra](./shortest-path.md#dijkstra-算法) algorithm? In fact, heap-optimized Dijkstra *is* a priority queue BFS.
+Wait, doesn't this sound like the heap-optimized [Dijkstra](./shortest-path.md#dijkstras-algorithm) algorithm? In fact, heap-optimized Dijkstra *is* a priority queue BFS.
 
 ## Practice Problems
 

@@ -1,4 +1,4 @@
-Prerequisites: [Dijkstra's Algorithm](./shortest-path.md#dijkstra-algorithm), [A* Algorithm](../search/astar.md), [Persistent Mergeable Heap](../ds/persistent-heap.md)
+Prerequisites: [Dijkstra's Algorithm](./shortest-path.md#dijkstras-algorithm), [A* Algorithm](../search/astar.md), [Persistent Mergeable Heap](../ds/persistent-heap.md)
 
 ## Problem Description
 

@@ -775,7 +775,7 @@ The entire process can be implemented recursively. For clarity, the code below i
     ```
 
 ??? note "About `new` and `delete`"
-    See [Memory Pool](../contest/common-tricks.md#内存池).
+    See [Memory Pool](../contest/common-tricks.md#memory-pool).
 
 However, this implementation has a problem: in base $b$, each coefficient of the polynomial can reach the order of $n \cdot b^2$, which may cause integer overflow in compressed-digit high-precision implementations. If carries are handled during polynomial multiplication, the result of $x_1 + x_0$ and $y_1 + y_0$ can reach $2 \cdot b^m$, adding an extra digit (if the $x_1 - x_0$ calculation method is used, negative numbers must be handled specially). Therefore, the implementation method should be chosen based on the actual application scenario.
 

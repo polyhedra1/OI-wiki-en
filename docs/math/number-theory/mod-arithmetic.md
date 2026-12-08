@@ -82,7 +82,7 @@ Modular arithmetic can be viewed as performing various operations on [congruence
     };
     ```
 
-This implementation intentionally reduces the number of modulo operations because modulo operations are usually much more time-consuming than ordinary addition, subtraction, multiplication, or comparison operations. Equivalent and more direct implementation approaches are provided in the code comments. The main idea behind these simple optimizations is that when two integers in $[0, M)$ undergo addition or subtraction, the result is guaranteed to fall within the interval $(-M, 2M)$. Therefore, a single addition or subtraction can adjust the value back into the interval $[0, M)$. The exponentiation operation in this implementation utilizes the technique of [binary exponentiation](../binary-exponentiation.md#exponentiation-modulo-m).
+This implementation intentionally reduces the number of modulo operations because modulo operations are usually much more time-consuming than ordinary addition, subtraction, multiplication, or comparison operations. Equivalent and more direct implementation approaches are provided in the code comments. The main idea behind these simple optimizations is that when two integers in $[0, M)$ undergo addition or subtraction, the result is guaranteed to fall within the interval $(-M, 2M)$. Therefore, a single addition or subtraction can adjust the value back into the interval $[0, M)$. The exponentiation operation in this implementation utilizes the technique of [binary exponentiation](../binary-exponentiation.md#modular-exponentiation).
 
 In addition to these basic operations, the following operations can also be performed under various moduli:
 
@@ -90,9 +90,9 @@ In addition to these basic operations, the following operations can also be perf
 - [Division](./linear-equation.md)
 - [Factorial](./factorial.md)
 - [Binomial Coefficient](./lucas.md)
-- [Square Root Modulo a Prime](./quad-residue.md#square-root-modulo-m)
+- [Square Root Modulo a Prime](./quad-residue.md#square-root-modulo-p)
 - [Discrete Logarithm](./discrete-logarithm.md)
-- [General Root Extraction Modulo $m$](./residue.md#root-extraction-modulo-m)
+- [General Root Extraction Modulo $m$](./residue.md#extracting-roots-modulo)
 
 These operations are usually simpler when the modulus is a prime number. For composite moduli, extended versions of the corresponding algorithms and the [Chinese Remainder Theorem](./crt.md) are often required. Most of these operations modulo $m$ can be seen as solving certain congruence equations. For general methods of solving congruence equations, refer to the [Congruence Equation](./congruence-equation.md) page.
 
@@ -162,7 +162,7 @@ $$
 
 If we choose $R = 2^k$, then in the right-hand expression, $\left\lfloor\dfrac{R}{m}\right\rfloor$ can be precomputed, and division by $R$ can be performed using bitwise shift operations. Therefore, computing the quotient using the right-hand expression requires only one multiplication and one shift operation. Substituting this back into the expression for $a\bmod m$ gives an estimate $z'$ of the required remainder.
 
-Now let's analyze the error introduced by this approach. The [floor function](./basic.md#floor-and-ceiling-functions) has the property that for any $x > y > 0$, $\lfloor x\rfloor - \lfloor y\rfloor \le \lceil x - y\rceil$. Therefore, the error
+Now let's analyze the error introduced by this approach. The [floor function](./basic.md#rounding-functions) has the property that for any $x > y > 0$, $\lfloor x\rfloor - \lfloor y\rfloor \le \lceil x - y\rceil$. Therefore, the error
 
 $$
 \begin{aligned}
@@ -349,7 +349,7 @@ As an example, the reference implementation for the inversion operation of integ
     }
     ```
 
-Next, we discuss the exponentiation operation: given $x, a, b$ and modulus $m=2^e~(e > 2)$, we need to compute $xa^b\bmod m$, where $a$ is an odd integer. According to the [analysis](./primitive-root.md#recurrence-formula) of the multiplicative structure of integers modulo $2^e$, $a$ can always be written in the form $\pm g^{\ell}$[^mod-2-g], with the negative sign appearing if and only if $a\equiv 3\pmod 4$. In this case, one can replace $a$ with $-a$ and multiply the final result by $(-1)^b$. Therefore, we can assume without loss of generality that $a\equiv 1\pmod 4$ holds. At this point, the core idea of the algorithm is to write $a$ in the form $g^{L(a)}\bmod m$, and then compute the required power using $xg^{bL(a)}\bmod m$.
+Next, we discuss the exponentiation operation: given $x, a, b$ and modulus $m=2^e~(e > 2)$, we need to compute $xa^b\bmod m$, where $a$ is an odd integer. According to the [analysis](./primitive-root.md#recurrence-relation) of the multiplicative structure of integers modulo $2^e$, $a$ can always be written in the form $\pm g^{\ell}$[^mod-2-g], with the negative sign appearing if and only if $a\equiv 3\pmod 4$. In this case, one can replace $a$ with $-a$ and multiply the final result by $(-1)^b$. Therefore, we can assume without loss of generality that $a\equiv 1\pmod 4$ holds. At this point, the core idea of the algorithm is to write $a$ in the form $g^{L(a)}\bmod m$, and then compute the required power using $xg^{bL(a)}\bmod m$.
 
 Computing $L(a)$ is equivalent to computing the discrete logarithm $\operatorname{ind}_ga$. Notice that as long as $a\equiv 1\pmod 4$, $a$ can always be written in the following form:
 

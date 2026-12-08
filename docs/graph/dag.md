@@ -26,7 +26,7 @@ Another method is to perform a [DFS](../search/dfs.md) on the graph and check wh
 
 ### Finding the Longest (Shortest) Path via DP
 
-On general graphs, the optimal time complexity for finding single-source longest (shortest) paths is $O(nm)$ ([Bellman–Ford Algorithm](./shortest-path.md#bellmanford-algorithm), applicable to graphs with negative weight edges) or $O(m \log m)$ ([Dijkstra's Algorithm](./shortest-path.md#dijkstra-algorithm), applicable to graphs without negative weight edges).
+On general graphs, the optimal time complexity for finding single-source longest (shortest) paths is $O(nm)$ ([Bellman–Ford Algorithm](./shortest-path.md#bellman-ford-algorithm), applicable to graphs with negative weight edges) or $O(m \log m)$ ([Dijkstra's Algorithm](./shortest-path.md#dijkstras-algorithm), applicable to graphs without negative weight edges).
 
 However, on a DAG, we can use DP to find the longest (shortest) path, optimizing the time complexity to $O(n+m)$. The state transition equation is $dis_v = min(dis_v, dis_u + w_{u,v})$ or $dis_v = max(dis_v, dis_u + w_{u,v})$.
 

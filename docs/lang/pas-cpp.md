@@ -60,7 +60,7 @@ std::cout << "Hello World!" << std::endl;
 `std::cout` is the output command. You may have seen some C++ programs that write `cout` directly.
 
 ??? note "Regarding the std:: prefix"
-    For questions regarding the `std::` prefix, please see the note "What is std?" at the bottom of [this section](basic.md#cin-与-cout).
+    For questions regarding the `std::` prefix, please see the note "What is std?" at the bottom of [this section](basic.md#cin-and-cout).
 
 The `<<` in the middle vividly represents flow; it actually indicates how the output "flows". This line of code means: first push `"Hello World!"` into the output stream, then push `std::endl` into the output stream.
 
@@ -135,13 +135,13 @@ int a = 0, b = 0, c = 0;
 #### Simple Exercises
 
 1.  Rewrite the code, submit it to an OJ, and get an AC.
-2.  Refer to [this section](basic.md#scanf-与-printf) for more input/output syntax, and try to learn about formatted output in C++.
+2.  Refer to [this section](basic.md#scanf-and-printf) for more input/output syntax, and try to learn about formatted output in C++.
 
 ### Conclusion and Next Steps
 
 Alright, by now you have mastered some of the most basic things. The rest is just finding the corresponding syntax and distinct features between Pascal and C++.
 
-However, before that, it is strongly recommended to read [Variable Scope: Global and Local Variables](#变量作用域全局变量与局部变量).
+However, before that, it is strongly recommended to read [Variable Scope: Global and Local Variables](#variable-scope-global-vs-local-variables).
 
 Please make good use of <kbd>Alt</kbd>+<kbd>←</kbd> and <kbd>Alt</kbd>+<kbd>→</kbd> to navigate back and forth.
 

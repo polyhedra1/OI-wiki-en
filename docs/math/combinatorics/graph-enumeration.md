@@ -1,4 +1,4 @@
-In combinatorics, graph enumeration is a branch that studies the counting of graphs satisfying specific properties. [Generating functions](../poly/intro.md), [Pólya Enumeration Theorem](./polya.md), the [symbolic method](../poly/symbolic-method.md#cycle-construction-for-sets), and [OEIS](https://oeis.org/) are the most important mathematical tools for solving such problems. Graph enumeration can be divided into two major categories: labeled and unlabeled. In most cases[^1], the labeled version of a problem is simpler than its corresponding unlabeled version, so we will first examine the counting of labeled problems.
+In combinatorics, graph enumeration is a branch that studies the counting of graphs satisfying specific properties. [Generating functions](../poly/intro.md), [Pólya Enumeration Theorem](./polya.md), the [symbolic method](../poly/symbolic-method.md#cycle-construction-of-sets), and [OEIS](https://oeis.org/) are the most important mathematical tools for solving such problems. Graph enumeration can be divided into two major categories: labeled and unlabeled. In most cases[^1], the labeled version of a problem is simpler than its corresponding unlabeled version, so we will first examine the counting of labeled problems.
 
 [^1]: Unlabeled binary trees might be a counterexample. In cases where the structure is simple, the corresponding permutation group is the identity group, and the labeled version can be obtained directly by multiplying by $n!$.
 
@@ -60,11 +60,11 @@ H(x) &= \sum_{n=1} \frac{g_n}{(n-1)!} x^n
 \end{align}
 $$
 
-Substituting into the equation above gives $CG = H$. After using [Polynomial Inversion](../poly/elementary-func.md#polynomial-inversion), solve for $C(x)$ via convolution.
+Substituting into the equation above gives $CG = H$. After using [Polynomial Inversion](../poly/elementary-func.md#polynomial-inverse), solve for $C(x)$ via convolution.
 
 #### Method 3: Polynomial exp
 
-Another approach is to use the [combinatorial meaning of polynomial exp in EGF](../poly/egf.md#combinatorial-meaning-of-polynomial-exp-in-egf). Let the EGFs of labeled connected graphs and simple graphs be $C(x)$ and $G(x)$ respectively. Then they have the following relationship:
+Another approach is to use the [combinatorial meaning of polynomial exp in EGF](../poly/egf.md#combinatorial-meaning-of-polynomial-exp-in-egfs). Let the EGFs of labeled connected graphs and simple graphs be $C(x)$ and $G(x)$ respectively. Then they have the following relationship:
 
 $$
 \begin{align}
@@ -73,7 +73,7 @@ C(x) &= \ln(G(x))
 \end{align}
 $$
 
-Solve for $C(x)$ using [Polynomial ln](../poly/elementary-func.md#polynomial-logarithm-and-exponential-functions).
+Solve for $C(x)$ using [Polynomial ln](../poly/elementary-func.md).
 
 ## Labeled Eulerian Graphs and Bipartite Graphs
 

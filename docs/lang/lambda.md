@@ -4,7 +4,7 @@ The syntax in this article refers to the **C++11** standard; syntax from higher 
 
 ## Lambda Expressions
 
-Lambda expressions are named after $\lambda$-calculus in mathematics and correspond directly to lambda abstraction. During compilation, the compiler generates an anonymous [**function object**](./new.md#function-object) based on the syntax, using captured variables as its members, while the parameters and function body are used to implement the `operator()` overload.
+Lambda expressions are named after $\lambda$-calculus in mathematics and correspond directly to lambda abstraction. During compilation, the compiler generates an anonymous [**function object**](./new.md#function-objects) based on the syntax, using captured variables as its members, while the parameters and function body are used to implement the `operator()` overload.
 
 ??? note "Function Object"
     A function object is a class object, typically implemented by overloading `operator()`, allowing it to be called like a function. Compared to ordinary functions, function objects have many advantages, such as the ability to maintain state and be passed as arguments to other functions.
@@ -206,7 +206,7 @@ for (auto i : x) std::cout << i << " ";
 
 This will print the result of the `x` array sorted in descending order.
 
-Since the **parameters parameter list** is optional, if no parameters are passed to the lambda, and its declaration does not include [mutable](#mutable-可变规范), and there is no trailing return type, the empty parentheses can be omitted.
+Since the **parameters parameter list** is optional, if no parameters are passed to the lambda, and its declaration does not include [mutable](#mutable-mutable-specification), and there is no trailing return type, the empty parentheses can be omitted.
 
 ??? note "Parameters declared with `auto`"
     Since **C++14**, if a parameter is declared with `auto`, it constructs a [Generic Lambda Expression](#generic-lambda-c14).

@@ -5,7 +5,7 @@ This article introduces sublinear algorithms for the prime-counting problem. The
 The prime-counting problem is a special case of the prefix sum of prime powers. The Lucy algorithm introduced in this article can be directly generalized to compute the prefix sums of prime powers, and this generalization forms a part of multiplicative function summation algorithms such as [Min\_25 Sieve](./min-25.md).
 
 ???+ tip "Tip"
-    This article presents several prime-counting algorithms. To maintain readability, heavy constant-factor optimizations have been omitted. These algorithms vary in time/space performance and implementation difficulty, so readers can choose the appropriate algorithm according to their needs. For data in the range $10^{11} \sim 10^{13}$, the algorithm in the [Lehmer's Truncation Rule](#lehmer-truncation-rule) section is often sufficiently efficient and simple to implement, while the [Optimized Lucy Algorithm](#further-optimization) is slightly more complex to implement but exhibits exceptional time and space performance. For smaller data ranges, the [Original Lucy Algorithm](#lucy-algorithm) is the simplest to implement and has broader applications in multiplicative function summation.
+    This article presents several prime-counting algorithms. To maintain readability, heavy constant-factor optimizations have been omitted. These algorithms vary in time/space performance and implementation difficulty, so readers can choose the appropriate algorithm according to their needs. For data in the range $10^{11} \sim 10^{13}$, the algorithm in the [Lehmer's Truncation Rule](#lehmers-truncation-rule) section is often sufficiently efficient and simple to implement, while the [Optimized Lucy Algorithm](#further-optimizations) is slightly more complex to implement but exhibits exceptional time and space performance. For smaller data ranges, the [Original Lucy Algorithm](#lucys-algorithm) is the simplest to implement and has broader applications in multiplicative function summation.
 
 ## Basic Concepts and Notation
 
@@ -321,7 +321,7 @@ A reference implementation of this algorithm when $c=0$ is given below:
     }
     ```
 
-This offline approach has a high space complexity and is difficult to handle problems at the scale of $10^{13}$. The bottleneck is that preprocessing requires storing the $\operatorname{lpf}$ information in $[1,x/y]$. In fact, this information is only used for subsequent offline queries and only requires sequential single-pass access, so it can completely be computed during queries using [Segmented Sieve](./sieve.md#segmented-sieve).
+This offline approach has a high space complexity and is difficult to handle problems at the scale of $10^{13}$. The bottleneck is that preprocessing requires storing the $\operatorname{lpf}$ information in $[1,x/y]$. In fact, this information is only used for subsequent offline queries and only requires sequential single-pass access, so it can completely be computed during queries using [Segmented Sieve](./sieve.md#block-screening-segmented-sieve).
 
 In fact, the original paper provided an implementation method entirely based on the segmented sieve. By completing the computations of $P_2(x,a)$ and $\varphi(x,a)$ within the segmented sieve, an algorithm with a time complexity of $\tilde O(x^{2/3})$ and a space complexity of $\tilde O(x^{1/3})$ is obtained. This requires enumerating all leaf nodes directly in some way and transforming the offline algorithm into an online algorithm. Next, a simple implementation method is introduced.
 
@@ -891,7 +891,7 @@ Assume that the arithmetic function $f$ satisfies the following conditions:
 1. $f$ is a completely multiplicative function, meaning $f(mn) = f(m)f(n)$ holds for all positive integers $m, n$;
 2. The prefix sum $F(x) = \sum_{n \le x} f(n)$ is easy to compute.
 
-Common arithmetic functions satisfying these conditions include power functions and [Dirichlet characters](https://en.wikipedia.org/wiki/Dirichlet_character) (such as the [Legendre symbol](./quad-residue.md#legendre-symbol)). Of course, if a function can be expressed as a linear combination of several functions satisfying these conditions, its prefix sum at primes can also be obtained. Therefore, the method in this section can handle cases where $f$ is a polynomial or a periodic function [^periodic]. Another more concise way to handle periodic functions is detailed in the example below.
+Common arithmetic functions satisfying these conditions include power functions and [Dirichlet characters](https://en.wikipedia.org/wiki/Dirichlet_character) (such as the [Legendre symbol](./quad-residue.md#definition)). Of course, if a function can be expressed as a linear combination of several functions satisfying these conditions, its prefix sum at primes can also be obtained. Therefore, the method in this section can handle cases where $f$ is a polynomial or a periodic function [^periodic]. Another more concise way to handle periodic functions is detailed in the example below.
 
 Under these conditions, the previous recurrence relation can be generalized. Define $S(x,a)$ as the sum of $f(\cdot)$ values at the remaining integers in the interval $[2,x]$ after sieving out the first $a$ primes, i.e.,
 
@@ -1002,127 +1002,127 @@ In principle, for the generalized Lucy algorithm, it is recommended to precomput
 
 ???+ example "[Codeforces 665 F. Four Divisors](https://codeforces.com/problemset/problem/665/F)"
     Given $n$, find the number of integers in $[1,n]$ that have exactly $4$ divisors, where $1 \le n \le 10^{11}$.
-
-??? note "Solution"
-    Integers with exactly $4$ divisors must be of the form $p^3$ or $pq$, where $p$ and $q$ are both primes and $p < q$. In the interval $[1,n]$, the total number of integers of the form $p^3$ is $\pi(n^{1/3})$; the total number of integers of the form $pq$ is
     
-    $$
-    \sum_{p < \sqrt{n}}\left(\pi\left(\dfrac{n}{p}\right)-\pi(p)\right)
-    $$
+    ??? note "Solution"
+        Integers with exactly $4$ divisors must be of the form $p^3$ or $pq$, where $p$ and $q$ are both primes and $p < q$. In the interval $[1,n]$, the total number of integers of the form $p^3$ is $\pi(n^{1/3})$; the total number of integers of the form $pq$ is
+        
+        $$
+        \sum_{p < \sqrt{n}}\left(\pi\left(\dfrac{n}{p}\right)-\pi(p)\right)
+        $$
+        
+        Since the prime counting functions involved in the above expression can all be computed from the values in the set $D(n)$, the problem can be solved by running Lucy's algorithm once. The time complexity is $O(n^{3/4}\log^{-1}n)$ and the space complexity is $O(n^{1/2})$.
     
-    Since the prime counting functions involved in the above expression can all be computed from the values in the set $D(n)$, the problem can be solved by running Lucy's algorithm once. The time complexity is $O(n^{3/4}\log^{-1}n)$ and the space complexity is $O(n^{1/2})$.
-
-??? note "Reference Implementation"
-    ```cpp
-    #include <cmath>
-    #include <iostream>
-    #include <vector>
-
-    long long solve(long long n) {
-      int s = std::sqrt(n + 0.25l);
-      // D(n) = {floor(n/x): x=1,2,...,n}
-      std::vector<long long> d;
-      for (long long l = 1, r; l <= n; l = r + 1) {
-        r = n / (n / l);
-        d.push_back(r);
-      }
-      int m = d.size();
-      auto id = [&](long long x) -> int { return x <= s ? x - 1 : m - n / x; };
-      // Lucy's Quotient DP to find pi.
-      std::vector<long long> dp(m);
-      for (int j = 0; j < m; ++j) dp[j] = d[j] - 1;
-      for (int p = 2; p <= s; ++p) {
-        if (dp[p - 1] == dp[p - 2]) continue;  // Only primes can survive.
-        for (int j = m - 1; d[j] >= (long long)p * p; --j) {
-          dp[j] -= dp[id(d[j] / p)] - dp[p - 2];
+    ??? note "Reference Implementation"
+        ```cpp
+        #include <cmath>
+        #include <iostream>
+        #include <vector>
+        
+        long long solve(long long n) {
+          int s = std::sqrt(n + 0.25l);
+          // D(n) = {floor(n/x): x=1,2,...,n}
+          std::vector<long long> d;
+          for (long long l = 1, r; l <= n; l = r + 1) {
+            r = n / (n / l);
+            d.push_back(r);
+          }
+          int m = d.size();
+          auto id = [&](long long x) -> int { return x <= s ? x - 1 : m - n / x; };
+          // Lucy's Quotient DP to find pi.
+          std::vector<long long> dp(m);
+          for (int j = 0; j < m; ++j) dp[j] = d[j] - 1;
+          for (int p = 2; p <= s; ++p) {
+            if (dp[p - 1] == dp[p - 2]) continue;  // Only primes can survive.
+            for (int j = m - 1; d[j] >= (long long)p * p; --j) {
+              dp[j] -= dp[id(d[j] / p)] - dp[p - 2];
+            }
+          }
+          // Count p^3.
+          long long res = dp[(int)std::cbrt(n + 0.25l) - 1];
+          // Count pq.
+          for (int p = 2; p <= s; ++p) {
+            if (dp[p - 1] == dp[p - 2]) continue;
+            res += dp.end()[-p] - dp[p - 1];
+          }
+          return res;
         }
-      }
-      // Count p^3.
-      long long res = dp[(int)std::cbrt(n + 0.25l) - 1];
-      // Count pq.
-      for (int p = 2; p <= s; ++p) {
-        if (dp[p - 1] == dp[p - 2]) continue;
-        res += dp.end()[-p] - dp[p - 1];
-      }
-      return res;
-    }
-
-    int main() {
-      long long n;
-      std::cin >> n;
-      std::cout << solve(n) << std::endl;
-      return 0;
-    }
-    ```
+        
+        int main() {
+          long long n;
+          std::cin >> n;
+          std::cout << solve(n) << std::endl;
+          return 0;
+        }
+        ```
 
 ???+ example "[LOJ 6028.「from CommonAnts」Prime Counting II](https://loj.ac/p/6028)"
     Given $n$ and $m$, find the number of primes in $[1,n]$ whose residues modulo $m$ are $0, 1, 2, \dots, m-1$ respectively, where $1 \le n \le 3 \times 10^{10}$, $1 < m \le 12$, and $n > m$.
-
-??? note "Solution"
-    For any residue $r = 0, 1, 2, \dots, m-1$, the function $[n\bmod m = r]$ is clearly a periodic function. As explained earlier, summing over Dirichlet characters can handle such problems, but it is overly tedious and involves complex number calculations. Therefore, this problem is solved using another approach.
     
-    Consider adding a dimension to the state transition equation of Lucy's algorithm. Let $S(n,r,a)$ denote the number of integers in $[2,n]$ that have a residue $r$ modulo $m$ after being sieved by the first $a$ primes. Similar to the main text, the recurrence relation can be obtained as follows:
+    ??? note "Solution"
+        For any residue $r = 0, 1, 2, \dots, m-1$, the function $[n\bmod m = r]$ is clearly a periodic function. As explained earlier, summing over Dirichlet characters can handle such problems, but it is overly tedious and involves complex number calculations. Therefore, this problem is solved using another approach.
+        
+        Consider adding a dimension to the state transition equation of Lucy's algorithm. Let $S(n,r,a)$ denote the number of integers in $[2,n]$ that have a residue $r$ modulo $m$ after being sieved by the first $a$ primes. Similar to the main text, the recurrence relation can be obtained as follows:
+        
+        $$
+        S(n,t,a) = S(n,t,a-1) - [p_a^2 \le n]\sum_{0\le r<m,~rp_a\equiv t\pmod m}\left(S\left(\dfrac{n}{p_a},r,a-1\right)-S(p_{a}-1,r,a-1)\right).
+        $$
+        
+        In the recurrence formula, the second parameter of the function uses division rather than multiplication, taking into account the possibility of $p_a \mid m$. The base case is $S(n,r,0) = \left\lfloor\dfrac{n-r}{m}\right\rfloor + [r > 1]$. Based on this, the problem can be solved via dynamic programming. The time complexity is $O(mn^{3/4}\log^{-1}n)$ and the space complexity is $O(mn^{1/2})$.
     
-    $$
-    S(n,t,a) = S(n,t,a-1) - [p_a^2 \le n]\sum_{0\le r<m,~rp_a\equiv t\pmod m}\left(S\left(\dfrac{n}{p_a},r,a-1\right)-S(p_{a}-1,r,a-1)\right).
-    $$
-    
-    In the recurrence formula, the second parameter of the function uses division rather than multiplication, taking into account the possibility of $p_a \mid m$. The base case is $S(n,r,0) = \left\lfloor\dfrac{n-r}{m}\right\rfloor + [r > 1]$. Based on this, the problem can be solved via dynamic programming. The time complexity is $O(mn^{3/4}\log^{-1}n)$ and the space complexity is $O(mn^{1/2})$.
-
-??? note "Reference Implementation"
-    ```cpp
-    #include <cmath>
-    #include <iostream>
-    #include <numeric>
-    #include <vector>
-
-    std::vector<long long> solve(long long n, int m) {
-      int s = std::sqrt(n + 0.25l);
-      // Linear sieve.
-      std::vector<int> primes, vis(s + 1);
-      for (int x = 2; x <= s; ++x) {
-        if (!vis[x]) primes.push_back(x);
-        for (int p : primes) {
-          if (x * p > s) break;
-          vis[x * p] = true;
-          if (x % p == 0) break;
-        }
-      }
-      // D(n) = {floor(n/x): x=1,2,...,n}
-      std::vector<long long> d;
-      for (long long l = 1, r; l <= n; l = r + 1) {
-        r = n / (n / l);
-        d.push_back(r);
-      }
-      int sz = d.size();
-      auto id = [&](long long x) -> int { return x <= s ? x - 1 : sz - n / x; };
-      // Lucy DP mod MOD.
-      std::vector<std::vector<long long>> dp(sz, std::vector<long long>(m));
-      for (int j = 0; j < sz; ++j) {
-        for (int r = 0; r < m; ++r) {
-          dp[j][r] = (d[j] + m - r) / m - (r <= 1);
-        }
-      }
-      for (int p : primes) {
-        for (int j = sz - 1; d[j] >= (long long)p * p; --j) {
-          for (int r = 0; r < m; ++r) {
-            dp[j][r * p % m] -= dp[id(d[j] / p)][r] - dp[p - 2][r];
+    ??? note "Reference Implementation"
+        ```cpp
+        #include <cmath>
+        #include <iostream>
+        #include <numeric>
+        #include <vector>
+        
+        std::vector<long long> solve(long long n, int m) {
+          int s = std::sqrt(n + 0.25l);
+          // Linear sieve.
+          std::vector<int> primes, vis(s + 1);
+          for (int x = 2; x <= s; ++x) {
+            if (!vis[x]) primes.push_back(x);
+            for (int p : primes) {
+              if (x * p > s) break;
+              vis[x * p] = true;
+              if (x % p == 0) break;
+            }
           }
+          // D(n) = {floor(n/x): x=1,2,...,n}
+          std::vector<long long> d;
+          for (long long l = 1, r; l <= n; l = r + 1) {
+            r = n / (n / l);
+            d.push_back(r);
+          }
+          int sz = d.size();
+          auto id = [&](long long x) -> int { return x <= s ? x - 1 : sz - n / x; };
+          // Lucy DP mod MOD.
+          std::vector<std::vector<long long>> dp(sz, std::vector<long long>(m));
+          for (int j = 0; j < sz; ++j) {
+            for (int r = 0; r < m; ++r) {
+              dp[j][r] = (d[j] + m - r) / m - (r <= 1);
+            }
+          }
+          for (int p : primes) {
+            for (int j = sz - 1; d[j] >= (long long)p * p; --j) {
+              for (int r = 0; r < m; ++r) {
+                dp[j][r * p % m] -= dp[id(d[j] / p)][r] - dp[p - 2][r];
+              }
+            }
+          }
+          // Finalize.
+          return dp.back();
         }
-      }
-      // Finalize.
-      return dp.back();
-    }
-
-    int main() {
-      long long n;
-      int m;
-      std::cin >> n >> m;
-      auto res = solve(n, m);
-      for (auto x : res) std::cout << x << '\n';
-      return 0;
-    }
-    ```
+        
+        int main() {
+          long long n;
+          int m;
+          std::cin >> n >> m;
+          auto res = solve(n, m);
+          for (auto x : res) std::cout << x << '\n';
+          return 0;
+        }
+        ```
 
 ## Practice Problems
 

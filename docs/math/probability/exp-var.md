@@ -133,30 +133,30 @@ The above formula is called the **Law of Total Expectation**.
 
 ???+ example "[HDU 5984 Pocky](https://acm.hdu.edu.cn/showproblem.php?pid=5984)"
     There is a Pocky of length $L$. Every time, it is randomly broken into two segments. If the length of the right segment is no greater than $d$, it stops; otherwise, the above process is repeated for the right segment. Find the expected number of repetitions.
-
-??? note "Solution"
-    Let $f(x)$ denote the expected number of times for a length of $x$. The case where $x \leq d$ is trivial.
     
-    When $x > d$, let $k$ be the distance from the break point to the right end. Obviously, $k \sim U[0, x]$. The expected number of repetitions at this point is:
-    
-    $$
-    g(k) = \begin{cases}
-        1, & k \leq d \\
-        1 + f(k), & k > d
-    \end{cases}
-    $$
-    
-    From the law of total expectation, we know that:
-    
-    $$
-    f(x) = Eg(k) = 1 + \frac{1}{x} \cdot \int_{d}^{x} f(t) \text{d} t
-    $$
-    
-    Solving the above integral equation and substituting the initial conditions, we get:
-    
-    $$
-    f(x) = 1 + \ln \frac{x}{d}
-    $$
+    ??? note "Solution"
+        Let $f(x)$ denote the expected number of times for a length of $x$. The case where $x \leq d$ is trivial.
+        
+        When $x > d$, let $k$ be the distance from the break point to the right end. Obviously, $k \sim U[0, x]$. The expected number of repetitions at this point is:
+        
+        $$
+        g(k) = \begin{cases}
+            1, & k \leq d \\
+            1 + f(k), & k > d
+        \end{cases}
+        $$
+        
+        From the law of total expectation, we know that:
+        
+        $$
+        f(x) = Eg(k) = 1 + \frac{1}{x} \cdot \int_{d}^{x} f(t) \text{d} t
+        $$
+        
+        Solving the above integral equation and substituting the initial conditions, we get:
+        
+        $$
+        f(x) = 1 + \ln \frac{x}{d}
+        $$
 
 ## Variance
 

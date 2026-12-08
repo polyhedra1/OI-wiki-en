@@ -29,7 +29,7 @@ Generally, **interval information** is a function $\varphi:\mathcal I\rightarrow
 
 These properties guarantee that when querying the information corresponding to an interval $I$, as long as we can find a series of nodes whose corresponding intervals form a partition of $I$, the information of interval $I$ can be merged from the information stored in these nodes.
 
-Interval information can be merged, the merge operation is associative, and an identity element exists. These properties imply that the information space $M$ forms a [monoid](../math/algebra/basic.md#群) under the information merge operation $\circ$.[^monoid]
+Interval information can be merged, the merge operation is associative, and an identity element exists. These properties imply that the information space $M$ forms a [monoid](../math/algebra/basic.md#groups) under the information merge operation $\circ$.[^monoid]
 
 ???+ info "Convention"
     When providing reference implementations for segment tree operations, this article assumes that the elements of the information space $M$ are stored in an `Info` struct, whose default constructor yields the identity element, and which overloads the addition operator to implement the information merge operation.
@@ -223,7 +223,7 @@ First, consider the point query operation. The elements stored at the leaf nodes
     Info query(int x) { return query(rt, L, R, x); }
     ```
 
-The point update operation is similar: it also navigates top-down to find the target leaf node, updates that leaf node, and finally updates the information of all ancestor nodes of that leaf node during backtracking. This completes the point update operation. Since point updates can be viewed as replacing a point's value, only a reference implementation for value replacement is provided here. [Range Updates and Lazy Tags](#range-updates-and-lazy-tags) discusses more general update operations.
+The point update operation is similar: it also navigates top-down to find the target leaf node, updates that leaf node, and finally updates the information of all ancestor nodes of that leaf node during backtracking. This completes the point update operation. Since point updates can be viewed as replacing a point's value, only a reference implementation for value replacement is provided here. [Range Updates and Lazy Tags](#range-modifications-and-lazy-tags) discusses more general update operations.
 
 ???+ example "Reference Implementation"
     ```cpp
@@ -1444,35 +1444,678 @@ The previous sections introduced the basic principles of segment trees and provi
     
     -   Add $x$ to the $p$-th element.
     -   Find the sum of elements in the interval $[l, r)$.
-
-??? note "Solution"
-    It suffices to implement a segment tree supporting point updates and interval queries.
     
-    === "Implementation 1"
+    ??? note "Solution"
+        It suffices to implement a segment tree supporting point updates and interval queries.
+        
+        === "Implementation 1"
+            ```cpp
+            #include <algorithm>
+            #include <iostream>
+            #include <vector>
+        
+            // Sum.
+            struct Info {
+              long long sum;
+        
+              Info(long long x = 0) : sum(x) {}
+        
+              Info operator+(const Info& o) const { return Info(sum + o.sum); }
+        
+              Info& operator+=(const Info& o) { return *this = *this + o; }
+            };
+        
+            // Segment tree.
+            class SegmentTree {
+              int rt, id, L, R;
+              std::vector<int> lc, rc;
+              std::vector<Info> val;
+        
+              void push_up(int cr) { val[cr] = val[lc[cr]] + val[rc[cr]]; }
+        
+              void build(int cr, int ll, int rr, const std::vector<int>& vec) {
+                if (ll == rr) return (void)(val[cr] = Info(vec[ll - L]));
+                int mm = ll + ((rr - ll) >> 1);
+                build(lc[cr] = ++id, ll, mm, vec);
+                build(rc[cr] = ++id, mm + 1, rr, vec);
+                push_up(cr);
+              }
+        
+              void modify(int cr, int ll, int rr, int x, int v) {
+                if (ll == rr) return (void)(val[cr] += Info(v));
+                int mm = ll + ((rr - ll) >> 1);
+                if (x <= mm)
+                  modify(lc[cr], ll, mm, x, v);
+                else
+                  modify(rc[cr], mm + 1, rr, x, v);
+                push_up(cr);
+              }
+        
+              Info query(int cr, int ll, int rr, int tl, int tr) {
+                if (tl <= ll && rr <= tr) return val[cr];
+                int mm = ll + ((rr - ll) >> 1);
+                Info res;
+                if (tl <= mm) res = query(lc[cr], ll, mm, tl, tr);
+                if (mm < tr) res += query(rc[cr], mm + 1, rr, tl, tr);
+                return res;
+              }
+        
+             public:
+              SegmentTree(int n, const std::vector<int>& vec)
+                  : rt(0), id(0), L(0), R(n - 1), lc(n << 1), rc(n << 1), val(n << 1) {
+                build(rt = ++id, L, R, vec);
+              }
+        
+              void modify(int x, int v) { modify(rt, L, R, x, v); }
+        
+              Info query(int l, int r) { return query(rt, L, R, l, r); }
+            };
+        
+            int main() {
+              std::ios::sync_with_stdio(false), std::cin.tie(nullptr);
+              int n, q;
+              std::cin >> n >> q;
+              std::vector<int> vec(n);
+              for (auto& x : vec) std::cin >> x;
+              SegmentTree seg(n, vec);
+              for (; q; --q) {
+                int op;
+                std::cin >> op;
+                if (op == 0) {
+                  int p, x;
+                  std::cin >> p >> x;
+                  seg.modify(p, x);
+                } else if (op == 1) {
+                  int l, r;
+                  std::cin >> l >> r;
+                  std::cout << seg.query(l, r - 1).sum << '\n';
+                }
+              }
+              return 0;
+            }
+            ```
+        
+        === "Implementation 2"
+            ```cpp
+            #include <algorithm>
+            #include <iostream>
+            #include <vector>
+        
+            // Segment tree.
+            class SegmentTree {
+              int n;
+              std::vector<long long> sum;
+        
+             public:
+              SegmentTree(int _n, const std::vector<int>& vec) {
+                for (n = 1; n < _n; n <<= 1);
+                sum.resize(n << 1);
+                std::copy(vec.begin(), vec.end(), sum.begin() + n);
+                for (int i = n - 1; i; --i) sum[i] = sum[i << 1] + sum[(i << 1) | 1];
+              }
+        
+              void modify(int x, int v) {
+                for (x += n; x; x >>= 1) sum[x] += v;
+              }
+        
+              long long query(int l, int r) {
+                l += n, r += n;
+                long long res = 0;
+                for (int ll = l, rr = r; ll <= rr; ll >>= 1, rr >>= 1) {
+                  if (ll & 1) res += sum[ll++];
+                  if (~rr & 1) res += sum[rr--];
+                }
+                return res;
+              }
+            };
+        
+            int main() {
+              std::ios::sync_with_stdio(false), std::cin.tie(nullptr);
+              int n, q;
+              std::cin >> n >> q;
+              std::vector<int> vec(n);
+              for (auto& x : vec) std::cin >> x;
+              SegmentTree seg(n, vec);
+              for (; q; --q) {
+                int op;
+                std::cin >> op;
+                if (op == 0) {
+                  int p, x;
+                  std::cin >> p >> x;
+                  seg.modify(p, x);
+                } else if (op == 1) {
+                  int l, r;
+                  std::cin >> l >> r;
+                  std::cout << seg.query(l, r - 1) << '\n';
+                }
+              }
+              return 0;
+            }
+            ```
+
+???+ example "[Luogu P3372 [Template] Segment Tree 1](https://www.luogu.com.cn/problem/P3372)"
+    Given an array. You need to perform the following two operations:
+    
+    -   Add $k$ to every number in a certain interval.
+    -   Find the sum of every number in a certain interval.
+    
+    ??? note "Solution"
+        It suffices to implement a segment tree supporting interval updates and interval queries. Note that to implement the interval addition operation, you need to maintain the current interval length as part of the interval information, or compute it using the interval endpoints during the interval update.
+        
+        === "Implementation 1"
+            ```cpp
+            #include <algorithm>
+            #include <array>
+            #include <iostream>
+            #include <vector>
+        
+            // Interval length and sum of elements.
+            struct Info {
+              long long len, sum;
+        
+              Info(long long _len = 0, long long _sum = 0) : len(_len), sum(_sum) {}
+        
+              Info operator+(const Info& o) const { return Info(len + o.len, sum + o.sum); }
+        
+              Info& operator+=(const Info& o) { return *this = *this + o; }
+            };
+        
+            // Range add.
+            struct Transform {
+              long long v;
+        
+              Transform(long long _v = 0) : v(_v) {}
+        
+              explicit operator bool() const { return v != 0; }
+        
+              Transform operator+(const Transform& o) const { return Transform(v + o.v); }
+        
+              Transform& operator+=(const Transform& o) { return *this = *this + o; }
+        
+              Info operator()(const Info& x) const {
+                return Info(x.len, x.sum + v * x.len);
+              }
+            };
+        
+            // Segment Tree.
+            // Recursive structure, stored in a full binary tree.
+            #define lc(x) ch[(x)][0]
+            #define rc(x) ch[(x)][1]
+        
+            int rt, id, L, R;
+            std::vector<std::array<int, 2>> ch;
+            std::vector<Info> val;
+            std::vector<Transform> lazy;
+        
+            void push_up(int cr) { val[cr] = val[lc(cr)] + val[rc(cr)]; }
+        
+            // Build the tree based on info stored in vec (0-indexed).
+            void build(int cr, int ll, int rr, const std::vector<Info>& vec) {
+              if (ll == rr) return (void)(val[cr] = vec[ll - L]);
+              int mm = ll + ((rr - ll) >> 1);
+              build(lc(cr) = ++id, ll, mm, vec);
+              build(rc(cr) = ++id, mm + 1, rr, vec);
+              push_up(cr);
+            }
+        
+            void build(int l, int r, const std::vector<Info>& vec) {
+              rt = 1, id = 0, L = l, R = r;
+              int n = R - L + 1;
+              ch.resize(n << 1), val.resize(n << 1), lazy.resize(n << 1);
+              build(rt = ++id, L, R, vec);
+            }
+        
+            // Lazy update.
+            void lazy_update(int cr, const Transform& f) {
+              val[cr] = f(val[cr]);
+              lazy[cr] += f;
+            }
+        
+            // Push down lazy tag.
+            void push_down(int cr) {
+              if (!lazy[cr]) return;
+              lazy_update(lc(cr), lazy[cr]);
+              lazy_update(rc(cr), lazy[cr]);
+              lazy[cr] = Transform();
+            }
+        
+            // Query info in [l, r].
+            Info query(int cr, int ll, int rr, int tl, int tr) {
+              if (tl <= ll && rr <= tr) return val[cr];
+              push_down(cr);
+              int mm = ll + ((rr - ll) >> 1);
+              Info res;
+              if (tl <= mm) res = query(lc(cr), ll, mm, tl, tr);
+              if (mm < tr) res += query(rc(cr), mm + 1, rr, tl, tr);
+              return res;
+            }
+        
+            Info query(int l, int r) { return query(rt, L, R, l, r); }
+        
+            // Apply transformation f to the range [l, r].
+            void modify(int cr, int ll, int rr, int tl, int tr, const Transform& f) {
+              if (tl <= ll && rr <= tr) return lazy_update(cr, f);
+              push_down(cr);
+              int mm = ll + ((rr - ll) >> 1);
+              if (tl <= mm) modify(lc(cr), ll, mm, tl, tr, f);
+              if (mm < tr) modify(rc(cr), mm + 1, rr, tl, tr, f);
+              push_up(cr);
+            }
+        
+            void modify(int l, int r, const Transform& f) { modify(rt, L, R, l, r, f); }
+        
+            int main() {
+              std::ios::sync_with_stdio(false), std::cin.tie(nullptr);
+              int n, m;
+              std::cin >> n >> m;
+              std::vector<Info> vec(n);
+              for (auto& v : vec) {
+                long long x;
+                std::cin >> x;
+                v = Info(1, x);
+              }
+              build(1, n, vec);
+              for (; m; --m) {
+                int op;
+                std::cin >> op;
+                if (op == 1) {
+                  int x, y;
+                  long long k;
+                  std::cin >> x >> y >> k;
+                  modify(x, y, Transform(k));
+                } else if (op == 2) {
+                  int x, y;
+                  std::cin >> x >> y;
+                  std::cout << query(x, y).sum << '\n';
+                }
+              }
+              return 0;
+            }
+            ```
+        
+        === "Implementation 2"
+            ```cpp
+            #include <iostream>
+            using LL = long long;
+            LL n, a[100005], d[270000], b[270000];
+        
+            void build(LL l, LL r, LL p) {  // l: left endpoint of interval, r: right endpoint of interval, p: node index
+              if (l == r) {
+                d[p] = a[l];  // Assign value to the node
+                return;
+              }
+              LL m = l + ((r - l) >> 1);
+              build(l, m, p << 1), build(m + 1, r, (p << 1) | 1);  // Build subtrees respectively
+              d[p] = d[p << 1] + d[(p << 1) | 1];
+            }
+        
+            void update(LL l, LL r, LL c, LL s, LL t, LL p) {
+              if (l <= s && t <= r) {
+                d[p] += (t - s + 1) * c, b[p] += c;  // If the interval is fully contained, get the answer directly
+                return;
+              }
+              LL m = s + ((t - s) >> 1);
+              if (b[p])
+                d[p << 1] += b[p] * (m - s + 1), d[(p << 1) | 1] += b[p] * (t - m),
+                    b[p << 1] += b[p], b[(p << 1) | 1] += b[p];
+              b[p] = 0;
+              if (l <= m)
+                update(l, r, c, s, m, p << 1);  // This line and the line below update nodes p*2 and p*2+1
+              if (r > m) update(l, r, c, m + 1, t, (p << 1) | 1);
+              d[p] = d[p << 1] + d[(p << 1) | 1];  // Calculate the interval sum of this node
+            }
+        
+            LL getsum(LL l, LL r, LL s, LL t, LL p) {
+              if (l <= s && t <= r) return d[p];
+              LL m = s + ((t - s) >> 1);
+              if (b[p])
+                d[p << 1] += b[p] * (m - s + 1), d[(p << 1) | 1] += b[p] * (t - m),
+                    b[p << 1] += b[p], b[(p << 1) | 1] += b[p];
+              b[p] = 0;
+              LL sum = 0;
+              if (l <= m)
+                sum =
+                    getsum(l, r, s, m, p << 1);  // This line and the line below update the answers for p*2 and p*2+1
+              if (r > m) sum += getsum(l, r, m + 1, t, (p << 1) | 1);
+              return sum;
+            }
+        
+            int main() {
+              std::ios::sync_with_stdio(false);
+              LL q, i1, i2, i3, i4;
+              std::cin >> n >> q;
+              for (LL i = 1; i <= n; i++) std::cin >> a[i];
+              build(1, n, 1);
+              while (q--) {
+                std::cin >> i1 >> i2 >> i3;
+                if (i1 == 2)
+                  std::cout << getsum(i2, i3, 1, n, 1) << std::endl;  // Directly call the operation function
+                else
+                  std::cin >> i4, update(i2, i3, i4, 1, n, 1);
+              }
+              return 0;
+            }
+            ```
+
+???+ example "[Luogu P3373 [Template] Segment Tree 2](https://www.luogu.com.cn/problem/P3373)"
+    Given an array. You need to perform the following three operations:
+    
+    -   Multiply every number in a certain interval by $x$.
+    -   Add $x$ to every number in a certain interval.
+    -   Find the sum of every number in a certain interval.
+    
+    ??? note "Solution"
+        It suffices to implement a segment tree supporting interval updates and interval queries. You can directly implement interval affine transformations to support both interval addition and interval multiplication simultaneously. If you use two lazy tags to record interval addition and interval multiplication separately, you need to pay attention to the order in which the two tags are pushed down.
+        
+        === "Implementation 1"
+            ```cpp
+            #include <algorithm>
+            #include <array>
+            #include <iostream>
+            #include <vector>
+        
+            int M;
+        
+            // Interval length and sum of elements.
+            struct Info {
+              int len, sum;
+        
+              Info(int _len = 0, int _sum = 0) : len(_len), sum(_sum) {}
+        
+              Info operator+(const Info& o) const {
+                return Info(len + o.len, (sum + o.sum) % M);
+              }
+        
+              Info& operator+=(const Info& o) { return *this = *this + o; }
+            };
+        
+            // Affine transformation.
+            struct Transform {
+              int a, b;
+        
+              Transform(int _a = 1, int _b = 0) : a(_a), b(_b) {}
+        
+              explicit operator bool() const { return a != 1 || b != 0; }
+        
+              Transform operator+(const Transform& o) const {
+                return Transform((long long)o.a * a % M, ((long long)o.a * b + o.b) % M);
+              }
+        
+              Transform& operator+=(const Transform& o) { return *this = *this + o; }
+        
+              Info operator()(const Info& x) const {
+                return Info(x.len, ((long long)a * x.sum + (long long)b * x.len) % M);
+              }
+            };
+        
+            // Segment Tree.
+            // Recursive structure, stored in a full binary tree.
+            #define lc(x) ch[(x)][0]
+            #define rc(x) ch[(x)][1]
+        
+            int rt, id, L, R;
+            std::vector<std::array<int, 2>> ch;
+            std::vector<Info> val;
+            std::vector<Transform> lazy;
+        
+            void push_up(int cr) { val[cr] = val[lc(cr)] + val[rc(cr)]; }
+        
+            // Build the tree based on info stored in vec (0-indexed).
+            void build(int cr, int ll, int rr, const std::vector<Info>& vec) {
+              if (ll == rr) return (void)(val[cr] = vec[ll - L]);
+              int mm = ll + ((rr - ll) >> 1);
+              build(lc(cr) = ++id, ll, mm, vec);
+              build(rc(cr) = ++id, mm + 1, rr, vec);
+              push_up(cr);
+            }
+        
+            void build(int l, int r, const std::vector<Info>& vec) {
+              rt = 1, id = 0, L = l, R = r;
+              int n = R - L + 1;
+              ch.resize(n << 1), val.resize(n << 1), lazy.resize(n << 1);
+              build(rt = ++id, L, R, vec);
+            }
+        
+            // Lazy update.
+            void lazy_update(int cr, const Transform& f) {
+              val[cr] = f(val[cr]);
+              lazy[cr] += f;
+            }
+        
+            // Push down lazy tag.
+            void push_down(int cr) {
+              if (!lazy[cr]) return;
+              lazy_update(lc(cr), lazy[cr]);
+              lazy_update(rc(cr), lazy[cr]);
+              lazy[cr] = Transform();
+            }
+        
+            // Query info in [l, r].
+            Info query(int cr, int ll, int rr, int tl, int tr) {
+              if (tl <= ll && rr <= tr) return val[cr];
+              push_down(cr);
+              int mm = ll + ((rr - ll) >> 1);
+              Info res;
+              if (tl <= mm) res = query(lc(cr), ll, mm, tl, tr);
+              if (mm < tr) res += query(rc(cr), mm + 1, rr, tl, tr);
+              return res;
+            }
+        
+            Info query(int l, int r) { return query(rt, L, R, l, r); }
+        
+            // Apply transformation f to the range [l, r].
+            void modify(int cr, int ll, int rr, int tl, int tr, const Transform& f) {
+              if (tl <= ll && rr <= tr) return lazy_update(cr, f);
+              push_down(cr);
+              int mm = ll + ((rr - ll) >> 1);
+              if (tl <= mm) modify(lc(cr), ll, mm, tl, tr, f);
+              if (mm < tr) modify(rc(cr), mm + 1, rr, tl, tr, f);
+              push_up(cr);
+            }
+        
+            void modify(int l, int r, const Transform& f) { modify(rt, L, R, l, r, f); }
+        
+            int main() {
+              std::ios::sync_with_stdio(false), std::cin.tie(nullptr);
+              int n, q;
+              std::cin >> n >> q >> M;
+              std::vector<Info> vec(n);
+              for (auto& v : vec) {
+                long long x;
+                std::cin >> x;
+                v = Info(1, x);
+              }
+              build(1, n, vec);
+              for (; q; --q) {
+                int op;
+                std::cin >> op;
+                if (op == 1) {
+                  int x, y, k;
+                  std::cin >> x >> y >> k;
+                  modify(x, y, Transform(k, 0));
+                } else if (op == 2) {
+                  int x, y, k;
+                  std::cin >> x >> y >> k;
+                  modify(x, y, Transform(1, k));
+                } else if (op == 3) {
+                  int x, y;
+                  std::cin >> x >> y;
+                  std::cout << query(x, y).sum << '\n';
+                }
+              }
+              return 0;
+            }
+            ```
+        
+        === "Implementation 2"
+            ```cpp
+            #include <iostream>
+            using ll = long long;
+        
+            int n, m;
+            ll mod;
+            ll a[100005], sum[400005], mul[400005], laz[400005];
+        
+            void up(int i) { sum[i] = (sum[(i << 1)] + sum[(i << 1) | 1]) % mod; }
+        
+            void pd(int i, int s, int t) {
+              int l = (i << 1), r = (i << 1) | 1, mid = (s + t) >> 1;
+              if (mul[i] != 1) {  // Lazy tag propagation, two lazy tags
+                mul[l] *= mul[i];
+                mul[l] %= mod;
+                mul[r] *= mul[i];
+                mul[r] %= mod;
+                laz[l] *= mul[i];
+                laz[l] %= mod;
+                laz[r] *= mul[i];
+                laz[r] %= mod;
+                sum[l] *= mul[i];
+                sum[l] %= mod;
+                sum[r] *= mul[i];
+                sum[r] %= mod;
+                mul[i] = 1;
+              }
+              if (laz[i]) {  // Lazy tag propagation
+                sum[l] += laz[i] * (mid - s + 1);
+                sum[l] %= mod;
+                sum[r] += laz[i] * (t - mid);
+                sum[r] %= mod;
+                laz[l] += laz[i];
+                laz[l] %= mod;
+                laz[r] += laz[i];
+                laz[r] %= mod;
+                laz[i] = 0;
+              }
+              return;
+            }
+        
+            void build(int s, int t, int i) {
+              mul[i] = 1;
+              if (s == t) {
+                sum[i] = a[s];
+                return;
+              }
+              int mid = s + ((t - s) >> 1);
+              build(s, mid, i << 1);
+              build(mid + 1, t, (i << 1) | 1);
+              up(i);
+            }
+        
+            void chen(int l, int r, int s, int t, int i, ll z) {
+              int mid = s + ((t - s) >> 1);
+              if (l <= s && t <= r) {
+                mul[i] *= z;
+                mul[i] %= mod;
+                laz[i] *= z;
+                laz[i] %= mod;
+                sum[i] *= z;
+                sum[i] %= mod;
+                return;
+              }
+              pd(i, s, t);
+              if (mid >= l) chen(l, r, s, mid, (i << 1), z);
+              if (mid + 1 <= r) chen(l, r, mid + 1, t, (i << 1) | 1, z);
+              up(i);
+            }
+        
+            void add(int l, int r, int s, int t, int i, ll z) {
+              int mid = s + ((t - s) >> 1);
+              if (l <= s && t <= r) {
+                sum[i] += z * (t - s + 1);
+                sum[i] %= mod;
+                laz[i] += z;
+                laz[i] %= mod;
+                return;
+              }
+              pd(i, s, t);
+              if (mid >= l) add(l, r, s, mid, (i << 1), z);
+              if (mid + 1 <= r) add(l, r, mid + 1, t, (i << 1) | 1, z);
+              up(i);
+            }
+        
+            ll getans(int l, int r, int s, int t,
+                      int i) {  // Get the answer, see above lazy tag for better understanding
+              int mid = s + ((t - s) >> 1);
+              ll tot = 0;
+              if (l <= s && t <= r) return sum[i];
+              pd(i, s, t);
+              if (mid >= l) tot += getans(l, r, s, mid, (i << 1));
+              tot %= mod;
+              if (mid + 1 <= r) tot += getans(l, r, mid + 1, t, (i << 1) | 1);
+              return tot % mod;
+            }
+        
+            using std::cin;
+            using std::cout;
+        
+            int main() {  // Read input
+              cin.tie(nullptr)->sync_with_stdio(false);
+              int i, j, x, y, bh;
+              ll z;
+              cin >> n >> m >> mod;
+              for (i = 1; i <= n; i++) cin >> a[i];
+              build(1, n, 1);  // Build tree
+              for (i = 1; i <= m; i++) {
+                cin >> bh;
+                if (bh == 1) {
+                  cin >> x >> y >> z;
+                  chen(x, y, 1, n, 1, z);
+                } else if (bh == 2) {
+                  cin >> x >> y >> z;
+                  add(x, y, 1, n, 1, z);
+                } else if (bh == 3) {
+                  cin >> x >> y;
+                  cout << getans(x, y, 1, n, 1) << '\n';
+                }
+              }
+              return 0;
+            }
+            ```
+
+???+ example "[SPOJ GSS3 - Can you answer these queries III](https://www.spoj.com/problems/GSS3/)"
+    Given an array. You need to perform the following operations:
+    
+    -   Set the $x$-th number to $y$.
+    -   Find the maximum non-empty subarray sum in the interval $[x, y]$.
+    
+    ??? note "Solution"
+        It suffices to implement a segment tree supporting point updates and interval queries. The method of maintaining the maximum non-empty subarray sum has already been analyzed [earlier](#interval-information). In this problem, information combination no longer satisfies commutativity, so care must be taken with the combination order during implementation.
+        
         ```cpp
         #include <algorithm>
         #include <iostream>
         #include <vector>
-
-        // Sum.
+        
+        // Maximum (non-empty) subarray sum
         struct Info {
-          long long sum;
-
-          Info(long long x = 0) : sum(x) {}
-
-          Info operator+(const Info& o) const { return Info(sum + o.sum); }
-
+          int sum;  // sum of the whole interval
+          int lma;  // maximum sum of a non-empty prefix
+          int rma;  // maximum sum of a non-empty suffix
+          int ma;   // maximum sum of a non-empty subarray
+        
+          Info() : sum(0), lma(-1e9), rma(-1e9), ma(-1e9) {}
+        
+          Info(int x) : sum(x), lma(x), rma(x), ma(x) {}
+        
+          Info(int _s, int _l, int _r, int _m) : sum(_s), lma(_l), rma(_r), ma(_m) {}
+        
+          Info operator+(const Info& o) const {
+            return Info(sum + o.sum, std::max(lma, sum + o.lma),
+                        std::max(rma + o.sum, o.rma),
+                        std::max(std::max(ma, o.ma), rma + o.lma));
+          }
+        
           Info& operator+=(const Info& o) { return *this = *this + o; }
         };
-
+        
         // Segment tree.
         class SegmentTree {
           int rt, id, L, R;
           std::vector<int> lc, rc;
           std::vector<Info> val;
-
+        
           void push_up(int cr) { val[cr] = val[lc[cr]] + val[rc[cr]]; }
-
+        
           void build(int cr, int ll, int rr, const std::vector<int>& vec) {
             if (ll == rr) return (void)(val[cr] = Info(vec[ll - L]));
             int mm = ll + ((rr - ll) >> 1);
@@ -1480,9 +2123,9 @@ The previous sections introduced the basic principles of segment trees and provi
             build(rc[cr] = ++id, mm + 1, rr, vec);
             push_up(cr);
           }
-
+        
           void modify(int cr, int ll, int rr, int x, int v) {
-            if (ll == rr) return (void)(val[cr] += Info(v));
+            if (ll == rr) return (void)(val[cr] = Info(v));
             int mm = ll + ((rr - ll) >> 1);
             if (x <= mm)
               modify(lc[cr], ll, mm, x, v);
@@ -1490,7 +2133,7 @@ The previous sections introduced the basic principles of segment trees and provi
               modify(rc[cr], mm + 1, rr, x, v);
             push_up(cr);
           }
-
+        
           Info query(int cr, int ll, int rr, int tl, int tr) {
             if (tl <= ll && rr <= tr) return val[cr];
             int mm = ll + ((rr - ll) >> 1);
@@ -1499,1273 +2142,630 @@ The previous sections introduced the basic principles of segment trees and provi
             if (mm < tr) res += query(rc[cr], mm + 1, rr, tl, tr);
             return res;
           }
-
+        
          public:
           SegmentTree(int n, const std::vector<int>& vec)
-              : rt(0), id(0), L(0), R(n - 1), lc(n << 1), rc(n << 1), val(n << 1) {
+              : rt(0), id(0), L(1), R(n), lc(n << 1), rc(n << 1), val(n << 1) {
             build(rt = ++id, L, R, vec);
           }
-
+        
           void modify(int x, int v) { modify(rt, L, R, x, v); }
-
+        
           Info query(int l, int r) { return query(rt, L, R, l, r); }
         };
-
+        
         int main() {
           std::ios::sync_with_stdio(false), std::cin.tie(nullptr);
-          int n, q;
-          std::cin >> n >> q;
-          std::vector<int> vec(n);
-          for (auto& x : vec) std::cin >> x;
-          SegmentTree seg(n, vec);
-          for (; q; --q) {
-            int op;
-            std::cin >> op;
-            if (op == 0) {
-              int p, x;
-              std::cin >> p >> x;
-              seg.modify(p, x);
-            } else if (op == 1) {
-              int l, r;
-              std::cin >> l >> r;
-              std::cout << seg.query(l, r - 1).sum << '\n';
-            }
-          }
-          return 0;
-        }
-        ```
-    
-    === "Implementation 2"
-        ```cpp
-        #include <algorithm>
-        #include <iostream>
-        #include <vector>
-
-        // Segment tree.
-        class SegmentTree {
           int n;
-          std::vector<long long> sum;
-
-         public:
-          SegmentTree(int _n, const std::vector<int>& vec) {
-            for (n = 1; n < _n; n <<= 1);
-            sum.resize(n << 1);
-            std::copy(vec.begin(), vec.end(), sum.begin() + n);
-            for (int i = n - 1; i; --i) sum[i] = sum[i << 1] + sum[(i << 1) | 1];
-          }
-
-          void modify(int x, int v) {
-            for (x += n; x; x >>= 1) sum[x] += v;
-          }
-
-          long long query(int l, int r) {
-            l += n, r += n;
-            long long res = 0;
-            for (int ll = l, rr = r; ll <= rr; ll >>= 1, rr >>= 1) {
-              if (ll & 1) res += sum[ll++];
-              if (~rr & 1) res += sum[rr--];
-            }
-            return res;
-          }
-        };
-
-        int main() {
-          std::ios::sync_with_stdio(false), std::cin.tie(nullptr);
-          int n, q;
-          std::cin >> n >> q;
+          std::cin >> n;
           std::vector<int> vec(n);
           for (auto& x : vec) std::cin >> x;
           SegmentTree seg(n, vec);
-          for (; q; --q) {
-            int op;
-            std::cin >> op;
-            if (op == 0) {
-              int p, x;
-              std::cin >> p >> x;
-              seg.modify(p, x);
-            } else if (op == 1) {
-              int l, r;
-              std::cin >> l >> r;
-              std::cout << seg.query(l, r - 1) << '\n';
-            }
-          }
-          return 0;
-        }
-        ```
-
-???+ example "[Luogu P3372 [Template] Segment Tree 1](https://www.luogu.com.cn/problem/P3372)"
-    Given an array. You need to perform the following two operations:
-    
-    -   Add $k$ to every number in a certain interval.
-    -   Find the sum of every number in a certain interval.
-
-??? note "Solution"
-    It suffices to implement a segment tree supporting interval updates and interval queries. Note that to implement the interval addition operation, you need to maintain the current interval length as part of the interval information, or compute it using the interval endpoints during the interval update.
-    
-    === "Implementation 1"
-        ```cpp
-        #include <algorithm>
-        #include <array>
-        #include <iostream>
-        #include <vector>
-
-        // Interval length and sum of elements.
-        struct Info {
-          long long len, sum;
-
-          Info(long long _len = 0, long long _sum = 0) : len(_len), sum(_sum) {}
-
-          Info operator+(const Info& o) const { return Info(len + o.len, sum + o.sum); }
-
-          Info& operator+=(const Info& o) { return *this = *this + o; }
-        };
-
-        // Range add.
-        struct Transform {
-          long long v;
-
-          Transform(long long _v = 0) : v(_v) {}
-
-          explicit operator bool() const { return v != 0; }
-
-          Transform operator+(const Transform& o) const { return Transform(v + o.v); }
-
-          Transform& operator+=(const Transform& o) { return *this = *this + o; }
-
-          Info operator()(const Info& x) const {
-            return Info(x.len, x.sum + v * x.len);
-          }
-        };
-
-        // Segment Tree.
-        // Recursive structure, stored in a full binary tree.
-        #define lc(x) ch[(x)][0]
-        #define rc(x) ch[(x)][1]
-
-        int rt, id, L, R;
-        std::vector<std::array<int, 2>> ch;
-        std::vector<Info> val;
-        std::vector<Transform> lazy;
-
-        void push_up(int cr) { val[cr] = val[lc(cr)] + val[rc(cr)]; }
-
-        // Build the tree based on info stored in vec (0-indexed).
-        void build(int cr, int ll, int rr, const std::vector<Info>& vec) {
-          if (ll == rr) return (void)(val[cr] = vec[ll - L]);
-          int mm = ll + ((rr - ll) >> 1);
-          build(lc(cr) = ++id, ll, mm, vec);
-          build(rc(cr) = ++id, mm + 1, rr, vec);
-          push_up(cr);
-        }
-
-        void build(int l, int r, const std::vector<Info>& vec) {
-          rt = 1, id = 0, L = l, R = r;
-          int n = R - L + 1;
-          ch.resize(n << 1), val.resize(n << 1), lazy.resize(n << 1);
-          build(rt = ++id, L, R, vec);
-        }
-
-        // Lazy update.
-        void lazy_update(int cr, const Transform& f) {
-          val[cr] = f(val[cr]);
-          lazy[cr] += f;
-        }
-
-        // Push down lazy tag.
-        void push_down(int cr) {
-          if (!lazy[cr]) return;
-          lazy_update(lc(cr), lazy[cr]);
-          lazy_update(rc(cr), lazy[cr]);
-          lazy[cr] = Transform();
-        }
-
-        // Query info in [l, r].
-        Info query(int cr, int ll, int rr, int tl, int tr) {
-          if (tl <= ll && rr <= tr) return val[cr];
-          push_down(cr);
-          int mm = ll + ((rr - ll) >> 1);
-          Info res;
-          if (tl <= mm) res = query(lc(cr), ll, mm, tl, tr);
-          if (mm < tr) res += query(rc(cr), mm + 1, rr, tl, tr);
-          return res;
-        }
-
-        Info query(int l, int r) { return query(rt, L, R, l, r); }
-
-        // Apply transformation f to the range [l, r].
-        void modify(int cr, int ll, int rr, int tl, int tr, const Transform& f) {
-          if (tl <= ll && rr <= tr) return lazy_update(cr, f);
-          push_down(cr);
-          int mm = ll + ((rr - ll) >> 1);
-          if (tl <= mm) modify(lc(cr), ll, mm, tl, tr, f);
-          if (mm < tr) modify(rc(cr), mm + 1, rr, tl, tr, f);
-          push_up(cr);
-        }
-
-        void modify(int l, int r, const Transform& f) { modify(rt, L, R, l, r, f); }
-
-        int main() {
-          std::ios::sync_with_stdio(false), std::cin.tie(nullptr);
-          int n, m;
-          std::cin >> n >> m;
-          std::vector<Info> vec(n);
-          for (auto& v : vec) {
-            long long x;
-            std::cin >> x;
-            v = Info(1, x);
-          }
-          build(1, n, vec);
+          int m;
+          std::cin >> m;
           for (; m; --m) {
             int op;
             std::cin >> op;
-            if (op == 1) {
-              int x, y;
-              long long k;
-              std::cin >> x >> y >> k;
-              modify(x, y, Transform(k));
-            } else if (op == 2) {
+            if (op == 0) {
               int x, y;
               std::cin >> x >> y;
-              std::cout << query(x, y).sum << '\n';
+              seg.modify(x, y);
+            } else if (op == 1) {
+              int l, r;
+              std::cin >> l >> r;
+              std::cout << seg.query(l, r).ma << '\n';
             }
           }
           return 0;
         }
         ```
-    
-    === "Implementation 2"
-        ```cpp
-        #include <iostream>
-        using LL = long long;
-        LL n, a[100005], d[270000], b[270000];
-
-        void build(LL l, LL r, LL p) {  // l: left endpoint of interval, r: right endpoint of interval, p: node index
-          if (l == r) {
-            d[p] = a[l];  // Assign value to the node
-            return;
-          }
-          LL m = l + ((r - l) >> 1);
-          build(l, m, p << 1), build(m + 1, r, (p << 1) | 1);  // Build subtrees respectively
-          d[p] = d[p << 1] + d[(p << 1) | 1];
-        }
-
-        void update(LL l, LL r, LL c, LL s, LL t, LL p) {
-          if (l <= s && t <= r) {
-            d[p] += (t - s + 1) * c, b[p] += c;  // If the interval is fully contained, get the answer directly
-            return;
-          }
-          LL m = s + ((t - s) >> 1);
-          if (b[p])
-            d[p << 1] += b[p] * (m - s + 1), d[(p << 1) | 1] += b[p] * (t - m),
-                b[p << 1] += b[p], b[(p << 1) | 1] += b[p];
-          b[p] = 0;
-          if (l <= m)
-            update(l, r, c, s, m, p << 1);  // This line and the line below update nodes p*2 and p*2+1
-          if (r > m) update(l, r, c, m + 1, t, (p << 1) | 1);
-          d[p] = d[p << 1] + d[(p << 1) | 1];  // Calculate the interval sum of this node
-        }
-
-        LL getsum(LL l, LL r, LL s, LL t, LL p) {
-          if (l <= s && t <= r) return d[p];
-          LL m = s + ((t - s) >> 1);
-          if (b[p])
-            d[p << 1] += b[p] * (m - s + 1), d[(p << 1) | 1] += b[p] * (t - m),
-                b[p << 1] += b[p], b[(p << 1) | 1] += b[p];
-          b[p] = 0;
-          LL sum = 0;
-          if (l <= m)
-            sum =
-                getsum(l, r, s, m, p << 1);  // This line and the line below update the answers for p*2 and p*2+1
-          if (r > m) sum += getsum(l, r, m + 1, t, (p << 1) | 1);
-          return sum;
-        }
-
-        int main() {
-          std::ios::sync_with_stdio(false);
-          LL q, i1, i2, i3, i4;
-          std::cin >> n >> q;
-          for (LL i = 1; i <= n; i++) std::cin >> a[i];
-          build(1, n, 1);
-          while (q--) {
-            std::cin >> i1 >> i2 >> i3;
-            if (i1 == 2)
-              std::cout << getsum(i2, i3, 1, n, 1) << std::endl;  // Directly call the operation function
-            else
-              std::cin >> i4, update(i2, i3, i4, 1, n, 1);
-          }
-          return 0;
-        }
-        ```
-
-???+ example "[Luogu P3373 [Template] Segment Tree 2](https://www.luogu.com.cn/problem/P3373)"
-    Given an array. You need to perform the following three operations:
-    
-    -   Multiply every number in a certain interval by $x$.
-    -   Add $x$ to every number in a certain interval.
-    -   Find the sum of every number in a certain interval.
-
-??? note "Solution"
-    It suffices to implement a segment tree supporting interval updates and interval queries. You can directly implement interval affine transformations to support both interval addition and interval multiplication simultaneously. If you use two lazy tags to record interval addition and interval multiplication separately, you need to pay attention to the order in which the two tags are pushed down.
-    
-    === "Implementation 1"
-        ```cpp
-        #include <algorithm>
-        #include <array>
-        #include <iostream>
-        #include <vector>
-
-        int M;
-
-        // Interval length and sum of elements.
-        struct Info {
-          int len, sum;
-
-          Info(int _len = 0, int _sum = 0) : len(_len), sum(_sum) {}
-
-          Info operator+(const Info& o) const {
-            return Info(len + o.len, (sum + o.sum) % M);
-          }
-
-          Info& operator+=(const Info& o) { return *this = *this + o; }
-        };
-
-        // Affine transformation.
-        struct Transform {
-          int a, b;
-
-          Transform(int _a = 1, int _b = 0) : a(_a), b(_b) {}
-
-          explicit operator bool() const { return a != 1 || b != 0; }
-
-          Transform operator+(const Transform& o) const {
-            return Transform((long long)o.a * a % M, ((long long)o.a * b + o.b) % M);
-          }
-
-          Transform& operator+=(const Transform& o) { return *this = *this + o; }
-
-          Info operator()(const Info& x) const {
-            return Info(x.len, ((long long)a * x.sum + (long long)b * x.len) % M);
-          }
-        };
-
-        // Segment Tree.
-        // Recursive structure, stored in a full binary tree.
-        #define lc(x) ch[(x)][0]
-        #define rc(x) ch[(x)][1]
-
-        int rt, id, L, R;
-        std::vector<std::array<int, 2>> ch;
-        std::vector<Info> val;
-        std::vector<Transform> lazy;
-
-        void push_up(int cr) { val[cr] = val[lc(cr)] + val[rc(cr)]; }
-
-        // Build the tree based on info stored in vec (0-indexed).
-        void build(int cr, int ll, int rr, const std::vector<Info>& vec) {
-          if (ll == rr) return (void)(val[cr] = vec[ll - L]);
-          int mm = ll + ((rr - ll) >> 1);
-          build(lc(cr) = ++id, ll, mm, vec);
-          build(rc(cr) = ++id, mm + 1, rr, vec);
-          push_up(cr);
-        }
-
-        void build(int l, int r, const std::vector<Info>& vec) {
-          rt = 1, id = 0, L = l, R = r;
-          int n = R - L + 1;
-          ch.resize(n << 1), val.resize(n << 1), lazy.resize(n << 1);
-          build(rt = ++id, L, R, vec);
-        }
-
-        // Lazy update.
-        void lazy_update(int cr, const Transform& f) {
-          val[cr] = f(val[cr]);
-          lazy[cr] += f;
-        }
-
-        // Push down lazy tag.
-        void push_down(int cr) {
-          if (!lazy[cr]) return;
-          lazy_update(lc(cr), lazy[cr]);
-          lazy_update(rc(cr), lazy[cr]);
-          lazy[cr] = Transform();
-        }
-
-        // Query info in [l, r].
-        Info query(int cr, int ll, int rr, int tl, int tr) {
-          if (tl <= ll && rr <= tr) return val[cr];
-          push_down(cr);
-          int mm = ll + ((rr - ll) >> 1);
-          Info res;
-          if (tl <= mm) res = query(lc(cr), ll, mm, tl, tr);
-          if (mm < tr) res += query(rc(cr), mm + 1, rr, tl, tr);
-          return res;
-        }
-
-        Info query(int l, int r) { return query(rt, L, R, l, r); }
-
-        // Apply transformation f to the range [l, r].
-        void modify(int cr, int ll, int rr, int tl, int tr, const Transform& f) {
-          if (tl <= ll && rr <= tr) return lazy_update(cr, f);
-          push_down(cr);
-          int mm = ll + ((rr - ll) >> 1);
-          if (tl <= mm) modify(lc(cr), ll, mm, tl, tr, f);
-          if (mm < tr) modify(rc(cr), mm + 1, rr, tl, tr, f);
-          push_up(cr);
-        }
-
-        void modify(int l, int r, const Transform& f) { modify(rt, L, R, l, r, f); }
-
-        int main() {
-          std::ios::sync_with_stdio(false), std::cin.tie(nullptr);
-          int n, q;
-          std::cin >> n >> q >> M;
-          std::vector<Info> vec(n);
-          for (auto& v : vec) {
-            long long x;
-            std::cin >> x;
-            v = Info(1, x);
-          }
-          build(1, n, vec);
-          for (; q; --q) {
-            int op;
-            std::cin >> op;
-            if (op == 1) {
-              int x, y, k;
-              std::cin >> x >> y >> k;
-              modify(x, y, Transform(k, 0));
-            } else if (op == 2) {
-              int x, y, k;
-              std::cin >> x >> y >> k;
-              modify(x, y, Transform(1, k));
-            } else if (op == 3) {
-              int x, y;
-              std::cin >> x >> y;
-              std::cout << query(x, y).sum << '\n';
-            }
-          }
-          return 0;
-        }
-        ```
-    
-    === "Implementation 2"
-        ```cpp
-        #include <iostream>
-        using ll = long long;
-
-        int n, m;
-        ll mod;
-        ll a[100005], sum[400005], mul[400005], laz[400005];
-
-        void up(int i) { sum[i] = (sum[(i << 1)] + sum[(i << 1) | 1]) % mod; }
-
-        void pd(int i, int s, int t) {
-          int l = (i << 1), r = (i << 1) | 1, mid = (s + t) >> 1;
-          if (mul[i] != 1) {  // Lazy tag propagation, two lazy tags
-            mul[l] *= mul[i];
-            mul[l] %= mod;
-            mul[r] *= mul[i];
-            mul[r] %= mod;
-            laz[l] *= mul[i];
-            laz[l] %= mod;
-            laz[r] *= mul[i];
-            laz[r] %= mod;
-            sum[l] *= mul[i];
-            sum[l] %= mod;
-            sum[r] *= mul[i];
-            sum[r] %= mod;
-            mul[i] = 1;
-          }
-          if (laz[i]) {  // Lazy tag propagation
-            sum[l] += laz[i] * (mid - s + 1);
-            sum[l] %= mod;
-            sum[r] += laz[i] * (t - mid);
-            sum[r] %= mod;
-            laz[l] += laz[i];
-            laz[l] %= mod;
-            laz[r] += laz[i];
-            laz[r] %= mod;
-            laz[i] = 0;
-          }
-          return;
-        }
-
-        void build(int s, int t, int i) {
-          mul[i] = 1;
-          if (s == t) {
-            sum[i] = a[s];
-            return;
-          }
-          int mid = s + ((t - s) >> 1);
-          build(s, mid, i << 1);
-          build(mid + 1, t, (i << 1) | 1);
-          up(i);
-        }
-
-        void chen(int l, int r, int s, int t, int i, ll z) {
-          int mid = s + ((t - s) >> 1);
-          if (l <= s && t <= r) {
-            mul[i] *= z;
-            mul[i] %= mod;
-            laz[i] *= z;
-            laz[i] %= mod;
-            sum[i] *= z;
-            sum[i] %= mod;
-            return;
-          }
-          pd(i, s, t);
-          if (mid >= l) chen(l, r, s, mid, (i << 1), z);
-          if (mid + 1 <= r) chen(l, r, mid + 1, t, (i << 1) | 1, z);
-          up(i);
-        }
-
-        void add(int l, int r, int s, int t, int i, ll z) {
-          int mid = s + ((t - s) >> 1);
-          if (l <= s && t <= r) {
-            sum[i] += z * (t - s + 1);
-            sum[i] %= mod;
-            laz[i] += z;
-            laz[i] %= mod;
-            return;
-          }
-          pd(i, s, t);
-          if (mid >= l) add(l, r, s, mid, (i << 1), z);
-          if (mid + 1 <= r) add(l, r, mid + 1, t, (i << 1) | 1, z);
-          up(i);
-        }
-
-        ll getans(int l, int r, int s, int t,
-                  int i) {  // Get the answer, see above lazy tag for better understanding
-          int mid = s + ((t - s) >> 1);
-          ll tot = 0;
-          if (l <= s && t <= r) return sum[i];
-          pd(i, s, t);
-          if (mid >= l) tot += getans(l, r, s, mid, (i << 1));
-          tot %= mod;
-          if (mid + 1 <= r) tot += getans(l, r, mid + 1, t, (i << 1) | 1);
-          return tot % mod;
-        }
-
-        using std::cin;
-        using std::cout;
-
-        int main() {  // Read input
-          cin.tie(nullptr)->sync_with_stdio(false);
-          int i, j, x, y, bh;
-          ll z;
-          cin >> n >> m >> mod;
-          for (i = 1; i <= n; i++) cin >> a[i];
-          build(1, n, 1);  // Build tree
-          for (i = 1; i <= m; i++) {
-            cin >> bh;
-            if (bh == 1) {
-              cin >> x >> y >> z;
-              chen(x, y, 1, n, 1, z);
-            } else if (bh == 2) {
-              cin >> x >> y >> z;
-              add(x, y, 1, n, 1, z);
-            } else if (bh == 3) {
-              cin >> x >> y;
-              cout << getans(x, y, 1, n, 1) << '\n';
-            }
-          }
-          return 0;
-        }
-        ```
-
-???+ example "[SPOJ GSS3 - Can you answer these queries III](https://www.spoj.com/problems/GSS3/)"
-    Given an array. You need to perform the following operations:
-    
-    -   Set the $x$-th number to $y$.
-    -   Find the maximum non-empty subarray sum in the interval $[x, y]$.
-
-??? note "Solution"
-    It suffices to implement a segment tree supporting point updates and interval queries. The method of maintaining the maximum non-empty subarray sum has already been analyzed [earlier](#interval-information). In this problem, information combination no longer satisfies commutativity, so care must be taken with the combination order during implementation.
-    
-    ```cpp
-    #include <algorithm>
-    #include <iostream>
-    #include <vector>
-
-    // Maximum (non-empty) subarray sum
-    struct Info {
-      int sum;  // sum of the whole interval
-      int lma;  // maximum sum of a non-empty prefix
-      int rma;  // maximum sum of a non-empty suffix
-      int ma;   // maximum sum of a non-empty subarray
-
-      Info() : sum(0), lma(-1e9), rma(-1e9), ma(-1e9) {}
-
-      Info(int x) : sum(x), lma(x), rma(x), ma(x) {}
-
-      Info(int _s, int _l, int _r, int _m) : sum(_s), lma(_l), rma(_r), ma(_m) {}
-
-      Info operator+(const Info& o) const {
-        return Info(sum + o.sum, std::max(lma, sum + o.lma),
-                    std::max(rma + o.sum, o.rma),
-                    std::max(std::max(ma, o.ma), rma + o.lma));
-      }
-
-      Info& operator+=(const Info& o) { return *this = *this + o; }
-    };
-
-    // Segment tree.
-    class SegmentTree {
-      int rt, id, L, R;
-      std::vector<int> lc, rc;
-      std::vector<Info> val;
-
-      void push_up(int cr) { val[cr] = val[lc[cr]] + val[rc[cr]]; }
-
-      void build(int cr, int ll, int rr, const std::vector<int>& vec) {
-        if (ll == rr) return (void)(val[cr] = Info(vec[ll - L]));
-        int mm = ll + ((rr - ll) >> 1);
-        build(lc[cr] = ++id, ll, mm, vec);
-        build(rc[cr] = ++id, mm + 1, rr, vec);
-        push_up(cr);
-      }
-
-      void modify(int cr, int ll, int rr, int x, int v) {
-        if (ll == rr) return (void)(val[cr] = Info(v));
-        int mm = ll + ((rr - ll) >> 1);
-        if (x <= mm)
-          modify(lc[cr], ll, mm, x, v);
-        else
-          modify(rc[cr], mm + 1, rr, x, v);
-        push_up(cr);
-      }
-
-      Info query(int cr, int ll, int rr, int tl, int tr) {
-        if (tl <= ll && rr <= tr) return val[cr];
-        int mm = ll + ((rr - ll) >> 1);
-        Info res;
-        if (tl <= mm) res = query(lc[cr], ll, mm, tl, tr);
-        if (mm < tr) res += query(rc[cr], mm + 1, rr, tl, tr);
-        return res;
-      }
-
-     public:
-      SegmentTree(int n, const std::vector<int>& vec)
-          : rt(0), id(0), L(1), R(n), lc(n << 1), rc(n << 1), val(n << 1) {
-        build(rt = ++id, L, R, vec);
-      }
-
-      void modify(int x, int v) { modify(rt, L, R, x, v); }
-
-      Info query(int l, int r) { return query(rt, L, R, l, r); }
-    };
-
-    int main() {
-      std::ios::sync_with_stdio(false), std::cin.tie(nullptr);
-      int n;
-      std::cin >> n;
-      std::vector<int> vec(n);
-      for (auto& x : vec) std::cin >> x;
-      SegmentTree seg(n, vec);
-      int m;
-      std::cin >> m;
-      for (; m; --m) {
-        int op;
-        std::cin >> op;
-        if (op == 0) {
-          int x, y;
-          std::cin >> x >> y;
-          seg.modify(x, y);
-        } else if (op == 1) {
-          int l, r;
-          std::cin >> l >> r;
-          std::cout << seg.query(l, r).ma << '\n';
-        }
-      }
-      return 0;
-    }
-    ```
 
 ???+ example "[Luogu P13825 [Template] Segment Tree 1.5](https://www.luogu.com.cn/problem/P13825)"
     Given a sequence $\{a_i\}$ of length $n\le 10^9$ initially with $a_i = i$. You need to perform the following operations:
     
     -   Add $k$ to every number in a certain interval.
     -   Find the sum of every number in a certain interval.
-
-??? note "Solution"
-    Since $n$ is too large, you cannot build the tree directly; dynamic node creation is required. Also, because the information of intervals that have not been modified yet is not the identity element, the information of empty nodes must be calculated from their interval endpoints, and new nodes must be initialized accordingly. This also means that when pushing down tags or combining child node information, the endpoints of the current interval must be passed along.
     
-    For this problem, one can actually calculate the contribution of the initial values separately, and let the segment tree maintain only the increments of each element. In this case, the sum of increments for empty nodes is $0$, which is precisely the identity element; thus, creating nodes and combining information no longer require considering interval endpoints. However, when applying interval additions, the interval length is still needed, so it can only be provided by the recursive parameters and cannot be absorbed into the interval information.
-    
-    Since this problem is offline, you can also store all operations in advance, coordinate-compress the endpoints, and then process them using a standard segment tree. After coordinate compression, each leaf node corresponds to a continuous subsegment of the original sequence, and its information needs to be initialized according to the length and sum of elements of that segment.
-    
-    === "Implementation 1"
-        ```cpp
-        #include <algorithm>
-        #include <array>
-        #include <iostream>
-        #include <vector>
-
-        using u64 = unsigned long long;
-
-        // Interval length and sum of elements.
-        struct Info {
-          u64 len, sum;
-
-          Info(u64 _len = 0, u64 _sum = 0) : len(_len), sum(_sum) {}
-
-          Info operator+(const Info& o) const { return Info(len + o.len, sum + o.sum); }
-
-          Info& operator+=(const Info& o) { return *this = *this + o; }
-        };
-
-        // Range add.
-        struct Transform {
-          u64 a;
-
-          Transform(u64 _a = 0) : a(_a) {}
-
-          explicit operator bool() const { return a != 0; }
-
-          Transform operator+(const Transform& o) const { return Transform(a + o.a); }
-
-          Transform& operator+=(const Transform& o) { return *this = *this + o; }
-
-          Info operator()(const Info& v) const {
-            return Info(v.len, v.sum + a * v.len);
-          }
-        };
-
-        // Segment Tree Implementation. Dynamic node allocation.
-        // Recursive structure, stored in a full binary tree.
-        #define lc(x) ch[(x)][0]
-        #define rc(x) ch[(x)][1]
-
-        int rt, id, L, R;
-        std::vector<std::array<int, 2>> ch;
-        std::vector<Info> val;
-        std::vector<Transform> lazy;
-
-        Info blank(int ll, int rr) {
-          return Info(rr - ll + 1, rr * (rr + 1ULL) / 2 - ll * (ll - 1ULL) / 2);
-        }
-
-        Info info_of(int cr, int ll, int rr) { return cr ? val[cr] : blank(ll, rr); }
-
-        void push_up(int cr, int ll, int rr) {
-          int mm = ll + ((rr - ll) >> 1);
-          val[cr] = info_of(lc(cr), ll, mm) + info_of(rc(cr), mm + 1, rr);
-        }
-
-        // Build an empty tree.
-        void build(int l, int r, int n) {
-          rt = 0, id = 0, L = l, R = r;
-          ch.resize(n), val.resize(n), lazy.resize(n);
-        }
-
-        // Lazy update.
-        void lazy_update(int& cr, int ll, int rr, const Transform& f) {
-          if (!cr) val[cr = ++id] = blank(ll, rr);
-          val[cr] = f(val[cr]);
-          lazy[cr] += f;
-        }
-
-        // Push down lazy tag.
-        void push_down(int cr, int ll, int rr) {
-          if (!lazy[cr]) return;
-          int mm = ll + ((rr - ll) >> 1);
-          lazy_update(lc(cr), ll, mm, lazy[cr]);
-          lazy_update(rc(cr), mm + 1, rr, lazy[cr]);
-          lazy[cr] = Transform();
-        }
-
-        // Query info in [l, r].
-        Info query(int cr, int ll, int rr, int tl, int tr) {
-          if (!cr) return blank(std::max(ll, tl), std::min(rr, tr));
-          if (tl <= ll && rr <= tr) return val[cr];
-          push_down(cr, ll, rr);
-          int mm = ll + ((rr - ll) >> 1);
-          Info res;
-          if (tl <= mm) res = query(lc(cr), ll, mm, tl, tr);
-          if (mm < tr) res += query(rc(cr), mm + 1, rr, tl, tr);
-          return res;
-        }
-
-        Info query(int l, int r) { return query(rt, L, R, l, r); }
-
-        // Apply transformation f to the range [l, r].
-        void modify(int& cr, int ll, int rr, int tl, int tr, const Transform& f) {
-          if (!cr) val[cr = ++id] = blank(ll, rr);
-          if (tl <= ll && rr <= tr) return lazy_update(cr, ll, rr, f);
-          push_down(cr, ll, rr);
-          int mm = ll + ((rr - ll) >> 1);
-          if (tl <= mm) modify(lc(cr), ll, mm, tl, tr, f);
-          if (mm < tr) modify(rc(cr), mm + 1, rr, tl, tr, f);
-          push_up(cr, ll, rr);
-        }
-
-        void modify(int l, int r, const Transform& f) { modify(rt, L, R, l, r, f); }
-
-        int main() {
-          std::ios::sync_with_stdio(false), std::cin.tie(nullptr);
-          int n, m;
-          std::cin >> n >> m;
-          build(1, n, 1.5e7);
-          for (; m; --m) {
-            int op;
-            std::cin >> op;
-            if (op == 1) {
-              int l, r, k;
-              std::cin >> l >> r >> k;
-              modify(l, r, Transform(k));
-            } else if (op == 2) {
-              int l, r;
-              std::cin >> l >> r;
-              std::cout << query(l, r).sum << '\n';
+    ??? note "Solution"
+        Since $n$ is too large, you cannot build the tree directly; dynamic node creation is required. Also, because the information of intervals that have not been modified yet is not the identity element, the information of empty nodes must be calculated from their interval endpoints, and new nodes must be initialized accordingly. This also means that when pushing down tags or combining child node information, the endpoints of the current interval must be passed along.
+        
+        For this problem, one can actually calculate the contribution of the initial values separately, and let the segment tree maintain only the increments of each element. In this case, the sum of increments for empty nodes is $0$, which is precisely the identity element; thus, creating nodes and combining information no longer require considering interval endpoints. However, when applying interval additions, the interval length is still needed, so it can only be provided by the recursive parameters and cannot be absorbed into the interval information.
+        
+        Since this problem is offline, you can also store all operations in advance, coordinate-compress the endpoints, and then process them using a standard segment tree. After coordinate compression, each leaf node corresponds to a continuous subsegment of the original sequence, and its information needs to be initialized according to the length and sum of elements of that segment.
+        
+        === "Implementation 1"
+            ```cpp
+            #include <algorithm>
+            #include <array>
+            #include <iostream>
+            #include <vector>
+        
+            using u64 = unsigned long long;
+        
+            // Interval length and sum of elements.
+            struct Info {
+              u64 len, sum;
+        
+              Info(u64 _len = 0, u64 _sum = 0) : len(_len), sum(_sum) {}
+        
+              Info operator+(const Info& o) const { return Info(len + o.len, sum + o.sum); }
+        
+              Info& operator+=(const Info& o) { return *this = *this + o; }
+            };
+        
+            // Range add.
+            struct Transform {
+              u64 a;
+        
+              Transform(u64 _a = 0) : a(_a) {}
+        
+              explicit operator bool() const { return a != 0; }
+        
+              Transform operator+(const Transform& o) const { return Transform(a + o.a); }
+        
+              Transform& operator+=(const Transform& o) { return *this = *this + o; }
+        
+              Info operator()(const Info& v) const {
+                return Info(v.len, v.sum + a * v.len);
+              }
+            };
+        
+            // Segment Tree Implementation. Dynamic node allocation.
+            // Recursive structure, stored in a full binary tree.
+            #define lc(x) ch[(x)][0]
+            #define rc(x) ch[(x)][1]
+        
+            int rt, id, L, R;
+            std::vector<std::array<int, 2>> ch;
+            std::vector<Info> val;
+            std::vector<Transform> lazy;
+        
+            Info blank(int ll, int rr) {
+              return Info(rr - ll + 1, rr * (rr + 1ULL) / 2 - ll * (ll - 1ULL) / 2);
             }
-          }
-          return 0;
-        }
-        ```
-    
-    === "Implementation 2"
-        ```cpp
-        #include <algorithm>
-        #include <iostream>
-        #include <vector>
-
-        class SegmentTree {
-          static constexpr int N = 2e7;
-          int rt, id, L, R;
-          std::vector<int> lc, rc;
-          std::vector<unsigned long long> sum;
-          std::vector<unsigned long long> lz;
-
-          void lazy_update(int& cr, int ll, int rr, unsigned long long v) {
-            if (!cr) cr = ++id;
-            sum[cr] += v * (rr - ll + 1);
-            lz[cr] += v;
-          }
-
-          void push_down(int cr, int ll, int rr) {
-            if (!lz[cr]) return;
-            int mm = (ll + rr) >> 1;
-            lazy_update(lc[cr], ll, mm, lz[cr]);
-            lazy_update(rc[cr], mm + 1, rr, lz[cr]);
-            lz[cr] = 0;
-          }
-
-          void add(int& cr, int ll, int rr, int tl, int tr, int k) {
-            if (!cr) cr = ++id;
-            if (tl <= ll && rr <= tr) return lazy_update(cr, ll, rr, k);
-            push_down(cr, ll, rr);
-            int mm = (ll + rr) / 2;
-            if (tl <= mm) add(lc[cr], ll, mm, tl, tr, k);
-            if (mm < tr) add(rc[cr], mm + 1, rr, tl, tr, k);
-            sum[cr] = sum[lc[cr]] + sum[rc[cr]];
-          }
-
-          unsigned long long query(int cr, int ll, int rr, int tl, int tr) {
-            if (!cr) return 0;
-            if (tl <= ll && rr <= tr) return sum[cr];
-            push_down(cr, ll, rr);
-            int mm = (ll + rr) / 2;
-            unsigned long long res = 0;
-            if (tl <= mm) res = query(lc[cr], ll, mm, tl, tr);
-            if (mm < tr) res += query(rc[cr], mm + 1, rr, tl, tr);
-            return res;
-          }
-
-         public:
-          SegmentTree(int n) : rt(0), id(0), L(1), R(n), lc(N), rc(N), sum(N), lz(N) {}
-
-          void add(int l, int r, int k) { add(rt, L, R, l, r, k); }
-
-          unsigned long long query(int l, int r) { return query(rt, L, R, l, r); }
-        };
-
-        int main() {
-          std::ios::sync_with_stdio(false), std::cin.tie(nullptr);
-          int n, m;
-          std::cin >> n >> m;
-          SegmentTree seg(n);
-          for (; m; --m) {
-            int op;
-            std::cin >> op;
-            if (op == 1) {
-              int l, r, k;
-              std::cin >> l >> r >> k;
-              seg.add(l, r, k);
-            } else if (op == 2) {
-              int l, r;
-              std::cin >> l >> r;
-              auto res = (r + 1ULL) * r / 2 - (l - 1ULL) * l / 2;
-              std::cout << (res + seg.query(l, r)) << '\n';
+        
+            Info info_of(int cr, int ll, int rr) { return cr ? val[cr] : blank(ll, rr); }
+        
+            void push_up(int cr, int ll, int rr) {
+              int mm = ll + ((rr - ll) >> 1);
+              val[cr] = info_of(lc(cr), ll, mm) + info_of(rc(cr), mm + 1, rr);
             }
-          }
-          return 0;
-        }
-        ```
-    
-    === "Implementation 3"
-        ```cpp
-        #include <algorithm>
-        #include <array>
-        #include <iostream>
-        #include <unordered_map>
-        #include <vector>
-
-        using u64 = unsigned long long;
-
-        // Interval length and sum of elements.
-        struct Info {
-          u64 len, sum;
-
-          Info(u64 _len = 0, u64 _sum = 0) : len(_len), sum(_sum) {}
-
-          Info operator+(const Info& o) const { return Info(len + o.len, sum + o.sum); }
-
-          Info& operator+=(const Info& o) { return *this = *this + o; }
-        };
-
-        // Range add.
-        struct Transform {
-          u64 a;
-
-          Transform(u64 _a = 0) : a(_a) {}
-
-          explicit operator bool() const { return a != 0; }
-
-          Transform operator+(const Transform& o) const { return Transform(a + o.a); }
-
-          Transform& operator+=(const Transform& o) { return *this = *this + o; }
-
-          Info operator()(const Info& v) const {
-            return Info(v.len, v.sum + a * v.len);
-          }
-        };
-
-        // Segment Tree.
-        // Recursive structure, stored in a full binary tree.
-        #define lc(x) ch[(x)][0]
-        #define rc(x) ch[(x)][1]
-
-        int rt, id, L, R;
-        std::vector<std::array<int, 2>> ch;
-        std::vector<Info> val;
-        std::vector<Transform> lazy;
-
-        void push_up(int cr) { val[cr] = val[lc(cr)] + val[rc(cr)]; }
-
-        // Build the tree based on info stored in vec (0-indexed).
-        void build(int cr, int ll, int rr, const std::vector<Info>& vec) {
-          if (ll == rr) return (void)(val[cr] = vec[ll - L]);
-          int mm = ll + ((rr - ll) >> 1);
-          build(lc(cr) = ++id, ll, mm, vec);
-          build(rc(cr) = ++id, mm + 1, rr, vec);
-          push_up(cr);
-        }
-
-        void build(int l, int r, const std::vector<Info>& vec) {
-          rt = 1, id = 0, L = l, R = r;
-          int n = R - L + 1;
-          ch.resize(n << 1), val.resize(n << 1), lazy.resize(n << 1);
-          build(rt = ++id, L, R, vec);
-        }
-
-        // Lazy update.
-        void lazy_update(int cr, const Transform& f) {
-          val[cr] = f(val[cr]);
-          lazy[cr] += f;
-        }
-
-        // Push down lazy tag.
-        void push_down(int cr) {
-          if (!lazy[cr]) return;
-          lazy_update(lc(cr), lazy[cr]);
-          lazy_update(rc(cr), lazy[cr]);
-          lazy[cr] = Transform();
-        }
-
-        // Query info in [l, r].
-        Info query(int cr, int ll, int rr, int tl, int tr) {
-          if (tl <= ll && rr <= tr) return val[cr];
-          push_down(cr);
-          int mm = ll + ((rr - ll) >> 1);
-          Info res;
-          if (tl <= mm) res = query(lc(cr), ll, mm, tl, tr);
-          if (mm < tr) res += query(rc(cr), mm + 1, rr, tl, tr);
-          return res;
-        }
-
-        Info query(int l, int r) { return query(rt, L, R, l, r); }
-
-        // Apply transformation f to the range [l, r].
-        void modify(int cr, int ll, int rr, int tl, int tr, const Transform& f) {
-          if (tl <= ll && rr <= tr) return lazy_update(cr, f);
-          push_down(cr);
-          int mm = ll + ((rr - ll) >> 1);
-          if (tl <= mm) modify(lc(cr), ll, mm, tl, tr, f);
-          if (mm < tr) modify(rc(cr), mm + 1, rr, tl, tr, f);
-          push_up(cr);
-        }
-
-        void modify(int l, int r, const Transform& f) { modify(rt, L, R, l, r, f); }
-
-        int main() {
-          std::ios::sync_with_stdio(false), std::cin.tie(nullptr);
-          int n, m;
-          std::cin >> n >> m;
-          // Offline queries and discretization.
-          std::vector<std::array<int, 4>> queries(m);
-          std::vector<int> loc;
-          loc.reserve((m << 1) | 1);
-          loc.push_back(0);
-          for (auto& q : queries) {
-            std::cin >> q[0] >> q[1] >> q[2];
-            if (q[0] == 1) std::cin >> q[3];
-            loc.push_back(q[1] - 1);
-            loc.push_back(q[2]);
-          }
-          std::sort(loc.begin(), loc.end());
-          loc.erase(std::unique(loc.begin(), loc.end()), loc.end());
-          int sz = loc.size();
-          std::unordered_map<int, int> ids;
-          for (int i = 0; i < sz; ++i) ids[loc[i]] = i;
-          std::vector<Info> vec(sz);
-          for (int i = 1; i < sz; ++i) {
-            vec[i].len = loc[i] - loc[i - 1];
-            vec[i].sum = vec[i].len * (loc[i] + loc[i - 1] + 1ULL) / 2;
-          }
-          // Ordinary seg tree operations.
-          build(0, sz - 1, vec);
-          for (auto q : queries) {
-            if (q[0] == 1) {
-              modify(ids[q[1] - 1] + 1, ids[q[2]], Transform(q[3]));
-            } else if (q[0] == 2) {
-              std::cout << query(ids[q[1] - 1] + 1, ids[q[2]]).sum << '\n';
+        
+            // Build an empty tree.
+            void build(int l, int r, int n) {
+              rt = 0, id = 0, L = l, R = r;
+              ch.resize(n), val.resize(n), lazy.resize(n);
             }
-          }
-          return 0;
-        }
-        ```
+        
+            // Lazy update.
+            void lazy_update(int& cr, int ll, int rr, const Transform& f) {
+              if (!cr) val[cr = ++id] = blank(ll, rr);
+              val[cr] = f(val[cr]);
+              lazy[cr] += f;
+            }
+        
+            // Push down lazy tag.
+            void push_down(int cr, int ll, int rr) {
+              if (!lazy[cr]) return;
+              int mm = ll + ((rr - ll) >> 1);
+              lazy_update(lc(cr), ll, mm, lazy[cr]);
+              lazy_update(rc(cr), mm + 1, rr, lazy[cr]);
+              lazy[cr] = Transform();
+            }
+        
+            // Query info in [l, r].
+            Info query(int cr, int ll, int rr, int tl, int tr) {
+              if (!cr) return blank(std::max(ll, tl), std::min(rr, tr));
+              if (tl <= ll && rr <= tr) return val[cr];
+              push_down(cr, ll, rr);
+              int mm = ll + ((rr - ll) >> 1);
+              Info res;
+              if (tl <= mm) res = query(lc(cr), ll, mm, tl, tr);
+              if (mm < tr) res += query(rc(cr), mm + 1, rr, tl, tr);
+              return res;
+            }
+        
+            Info query(int l, int r) { return query(rt, L, R, l, r); }
+        
+            // Apply transformation f to the range [l, r].
+            void modify(int& cr, int ll, int rr, int tl, int tr, const Transform& f) {
+              if (!cr) val[cr = ++id] = blank(ll, rr);
+              if (tl <= ll && rr <= tr) return lazy_update(cr, ll, rr, f);
+              push_down(cr, ll, rr);
+              int mm = ll + ((rr - ll) >> 1);
+              if (tl <= mm) modify(lc(cr), ll, mm, tl, tr, f);
+              if (mm < tr) modify(rc(cr), mm + 1, rr, tl, tr, f);
+              push_up(cr, ll, rr);
+            }
+        
+            void modify(int l, int r, const Transform& f) { modify(rt, L, R, l, r, f); }
+        
+            int main() {
+              std::ios::sync_with_stdio(false), std::cin.tie(nullptr);
+              int n, m;
+              std::cin >> n >> m;
+              build(1, n, 1.5e7);
+              for (; m; --m) {
+                int op;
+                std::cin >> op;
+                if (op == 1) {
+                  int l, r, k;
+                  std::cin >> l >> r >> k;
+                  modify(l, r, Transform(k));
+                } else if (op == 2) {
+                  int l, r;
+                  std::cin >> l >> r;
+                  std::cout << query(l, r).sum << '\n';
+                }
+              }
+              return 0;
+            }
+            ```
+        
+        === "Implementation 2"
+            ```cpp
+            #include <algorithm>
+            #include <iostream>
+            #include <vector>
+        
+            class SegmentTree {
+              static constexpr int N = 2e7;
+              int rt, id, L, R;
+              std::vector<int> lc, rc;
+              std::vector<unsigned long long> sum;
+              std::vector<unsigned long long> lz;
+        
+              void lazy_update(int& cr, int ll, int rr, unsigned long long v) {
+                if (!cr) cr = ++id;
+                sum[cr] += v * (rr - ll + 1);
+                lz[cr] += v;
+              }
+        
+              void push_down(int cr, int ll, int rr) {
+                if (!lz[cr]) return;
+                int mm = (ll + rr) >> 1;
+                lazy_update(lc[cr], ll, mm, lz[cr]);
+                lazy_update(rc[cr], mm + 1, rr, lz[cr]);
+                lz[cr] = 0;
+              }
+        
+              void add(int& cr, int ll, int rr, int tl, int tr, int k) {
+                if (!cr) cr = ++id;
+                if (tl <= ll && rr <= tr) return lazy_update(cr, ll, rr, k);
+                push_down(cr, ll, rr);
+                int mm = (ll + rr) / 2;
+                if (tl <= mm) add(lc[cr], ll, mm, tl, tr, k);
+                if (mm < tr) add(rc[cr], mm + 1, rr, tl, tr, k);
+                sum[cr] = sum[lc[cr]] + sum[rc[cr]];
+              }
+        
+              unsigned long long query(int cr, int ll, int rr, int tl, int tr) {
+                if (!cr) return 0;
+                if (tl <= ll && rr <= tr) return sum[cr];
+                push_down(cr, ll, rr);
+                int mm = (ll + rr) / 2;
+                unsigned long long res = 0;
+                if (tl <= mm) res = query(lc[cr], ll, mm, tl, tr);
+                if (mm < tr) res += query(rc[cr], mm + 1, rr, tl, tr);
+                return res;
+              }
+        
+             public:
+              SegmentTree(int n) : rt(0), id(0), L(1), R(n), lc(N), rc(N), sum(N), lz(N) {}
+        
+              void add(int l, int r, int k) { add(rt, L, R, l, r, k); }
+        
+              unsigned long long query(int l, int r) { return query(rt, L, R, l, r); }
+            };
+        
+            int main() {
+              std::ios::sync_with_stdio(false), std::cin.tie(nullptr);
+              int n, m;
+              std::cin >> n >> m;
+              SegmentTree seg(n);
+              for (; m; --m) {
+                int op;
+                std::cin >> op;
+                if (op == 1) {
+                  int l, r, k;
+                  std::cin >> l >> r >> k;
+                  seg.add(l, r, k);
+                } else if (op == 2) {
+                  int l, r;
+                  std::cin >> l >> r;
+                  auto res = (r + 1ULL) * r / 2 - (l - 1ULL) * l / 2;
+                  std::cout << (res + seg.query(l, r)) << '\n';
+                }
+              }
+              return 0;
+            }
+            ```
+        
+        === "Implementation 3"
+            ```cpp
+            #include <algorithm>
+            #include <array>
+            #include <iostream>
+            #include <unordered_map>
+            #include <vector>
+        
+            using u64 = unsigned long long;
+        
+            // Interval length and sum of elements.
+            struct Info {
+              u64 len, sum;
+        
+              Info(u64 _len = 0, u64 _sum = 0) : len(_len), sum(_sum) {}
+        
+              Info operator+(const Info& o) const { return Info(len + o.len, sum + o.sum); }
+        
+              Info& operator+=(const Info& o) { return *this = *this + o; }
+            };
+        
+            // Range add.
+            struct Transform {
+              u64 a;
+        
+              Transform(u64 _a = 0) : a(_a) {}
+        
+              explicit operator bool() const { return a != 0; }
+        
+              Transform operator+(const Transform& o) const { return Transform(a + o.a); }
+        
+              Transform& operator+=(const Transform& o) { return *this = *this + o; }
+        
+              Info operator()(const Info& v) const {
+                return Info(v.len, v.sum + a * v.len);
+              }
+            };
+        
+            // Segment Tree.
+            // Recursive structure, stored in a full binary tree.
+            #define lc(x) ch[(x)][0]
+            #define rc(x) ch[(x)][1]
+        
+            int rt, id, L, R;
+            std::vector<std::array<int, 2>> ch;
+            std::vector<Info> val;
+            std::vector<Transform> lazy;
+        
+            void push_up(int cr) { val[cr] = val[lc(cr)] + val[rc(cr)]; }
+        
+            // Build the tree based on info stored in vec (0-indexed).
+            void build(int cr, int ll, int rr, const std::vector<Info>& vec) {
+              if (ll == rr) return (void)(val[cr] = vec[ll - L]);
+              int mm = ll + ((rr - ll) >> 1);
+              build(lc(cr) = ++id, ll, mm, vec);
+              build(rc(cr) = ++id, mm + 1, rr, vec);
+              push_up(cr);
+            }
+        
+            void build(int l, int r, const std::vector<Info>& vec) {
+              rt = 1, id = 0, L = l, R = r;
+              int n = R - L + 1;
+              ch.resize(n << 1), val.resize(n << 1), lazy.resize(n << 1);
+              build(rt = ++id, L, R, vec);
+            }
+        
+            // Lazy update.
+            void lazy_update(int cr, const Transform& f) {
+              val[cr] = f(val[cr]);
+              lazy[cr] += f;
+            }
+        
+            // Push down lazy tag.
+            void push_down(int cr) {
+              if (!lazy[cr]) return;
+              lazy_update(lc(cr), lazy[cr]);
+              lazy_update(rc(cr), lazy[cr]);
+              lazy[cr] = Transform();
+            }
+        
+            // Query info in [l, r].
+            Info query(int cr, int ll, int rr, int tl, int tr) {
+              if (tl <= ll && rr <= tr) return val[cr];
+              push_down(cr);
+              int mm = ll + ((rr - ll) >> 1);
+              Info res;
+              if (tl <= mm) res = query(lc(cr), ll, mm, tl, tr);
+              if (mm < tr) res += query(rc(cr), mm + 1, rr, tl, tr);
+              return res;
+            }
+        
+            Info query(int l, int r) { return query(rt, L, R, l, r); }
+        
+            // Apply transformation f to the range [l, r].
+            void modify(int cr, int ll, int rr, int tl, int tr, const Transform& f) {
+              if (tl <= ll && rr <= tr) return lazy_update(cr, f);
+              push_down(cr);
+              int mm = ll + ((rr - ll) >> 1);
+              if (tl <= mm) modify(lc(cr), ll, mm, tl, tr, f);
+              if (mm < tr) modify(rc(cr), mm + 1, rr, tl, tr, f);
+              push_up(cr);
+            }
+        
+            void modify(int l, int r, const Transform& f) { modify(rt, L, R, l, r, f); }
+        
+            int main() {
+              std::ios::sync_with_stdio(false), std::cin.tie(nullptr);
+              int n, m;
+              std::cin >> n >> m;
+              // Offline queries and discretization.
+              std::vector<std::array<int, 4>> queries(m);
+              std::vector<int> loc;
+              loc.reserve((m << 1) | 1);
+              loc.push_back(0);
+              for (auto& q : queries) {
+                std::cin >> q[0] >> q[1] >> q[2];
+                if (q[0] == 1) std::cin >> q[3];
+                loc.push_back(q[1] - 1);
+                loc.push_back(q[2]);
+              }
+              std::sort(loc.begin(), loc.end());
+              loc.erase(std::unique(loc.begin(), loc.end()), loc.end());
+              int sz = loc.size();
+              std::unordered_map<int, int> ids;
+              for (int i = 0; i < sz; ++i) ids[loc[i]] = i;
+              std::vector<Info> vec(sz);
+              for (int i = 1; i < sz; ++i) {
+                vec[i].len = loc[i] - loc[i - 1];
+                vec[i].sum = vec[i].len * (loc[i] + loc[i - 1] + 1ULL) / 2;
+              }
+              // Ordinary seg tree operations.
+              build(0, sz - 1, vec);
+              for (auto q : queries) {
+                if (q[0] == 1) {
+                  modify(ids[q[1] - 1] + 1, ids[q[2]], Transform(q[3]));
+                } else if (q[0] == 2) {
+                  std::cout << query(ids[q[1] - 1] + 1, ids[q[2]]).sum << '\n';
+                }
+              }
+              return 0;
+            }
+            ```
 
 ???+ example "[Luogu P5490 [Template] Sweep Line & Area of Union of Rectangles](https://www.luogu.com.cn/problem/P5490)"
     Find the area of the union of $n$ rectangles whose sides are parallel to the coordinate axes.
-
-??? note "Solution"
-    This is a template problem for [Sweep Line](../geometry/scanning.md#two-dimensional-rectangle-area-union-problem). For details on transforming the problem using a sweep line, please refer to the linked page; here we only discuss the data structure after the transformation. What needs to be maintained after transformation is a structure supporting interval addition/subtraction of covering depth layers: each operation adds $1$ or subtracts $1$ from the covering depth of a certain interval, and each query asks for the total length of positions where the covering depth is at least $1$.
     
-    Consider implementing these interval operations using a segment tree. A natural idea is to maintain the covering depth of the interval and the total length where the covering depth is at least $1$ at each node. However, once an interval is entirely covered, the individual covering situations of its sub-intervals are lost from the total length, and subsequently removing this covering layer becomes impossible to recover. The solution is to record the two types of operations separately: the covering depth is only counted for operations that exactly and entirely cover the interval, while the total length only accumulates the covering lengths recorded on descendant nodes. Thus, the actual length covered by the interval is: the interval length if the covering depth is greater than zero, otherwise the recorded total length. When combining, summing the actual lengths calculated by the two child nodes gives the total length of the current node. With this setup, the covering depth cannot be pushed down, because the addition and removal of each covering fall on the same set of nodes, and only by leaving the depth in place can they cancel each other out. This is precisely permanent lazy tags.
-    
-    Of course, this problem can also be implemented using the segment tree template from earlier. We only need to set the interval information to the minimum covering depth within that interval and the total length of the portion achieving this minimum. It is easy to verify that such an information space is a monoid, and adding/subtracting covering depths is an endomorphism on it, so both interval updates and interval queries can follow the template. To get the total covered length, subtract the length of the portion with a covering depth of zero from the total length of the entire segment; the latter is simply the recorded length when the minimum covering depth is zero, and zero otherwise.
-    
-    === "Implementation 1"
-        ```cpp
-        #include <algorithm>
-        #include <array>
-        #include <iostream>
-        #include <unordered_map>
-        #include <vector>
-
-        struct Info {
-          int len;  // Length of this interval.
-          int cnt;  // Number of operations that cover this interval exactly.
-          int tot;  // Length covered by operations recorded in the descendants.
-        };
-
-        // Segment tree.
-        int rt, id, L, R;
-        std::vector<int> lc, rc;
-        std::vector<Info> val;
-
-        // Build the tree.
-        void build(int cr, int ll, int rr, const std::vector<int>& vec) {
-          if (ll == rr) return (void)(val[cr].len = (ll ? vec[ll] - vec[ll - 1] : 0));
-          int mm = ll + ((rr - ll) >> 1);
-          build(lc[cr] = ++id, ll, mm, vec);
-          build(rc[cr] = ++id, mm + 1, rr, vec);
-          val[cr].len = val[lc[cr]].len + val[rc[cr]].len;
-        }
-
-        void build(int n, const std::vector<int>& vec) {
-          rt = 0, id = 0, L = 0, R = n - 1;
-          lc.resize(n << 1), rc.resize(n << 1), val.resize(n << 1);
-          build(rt = ++id, 0, n - 1, vec);
-        }
-
-        // Query.
-        int query(int cr) { return val[cr].cnt ? val[cr].len : val[cr].tot; }
-
-        int query() { return query(rt); }
-
-        // Cover.
-        void cover(int cr, int ll, int rr, int tl, int tr, int v) {
-          if (tl <= ll && rr <= tr) return (void)(val[cr].cnt += v);
-          int mm = ll + ((rr - ll) >> 1);
-          if (tl <= mm) cover(lc[cr], ll, mm, tl, tr, v);
-          if (mm < tr) cover(rc[cr], mm + 1, rr, tl, tr, v);
-          val[cr].tot = query(lc[cr]) + query(rc[cr]);
-        }
-
-        void cover(int l, int r, int v) { cover(rt, L, R, l, r, v); }
-
-        int main() {
-          std::ios::sync_with_stdio(false), std::cin.tie(nullptr);
-          int n;
-          std::cin >> n;
-          // Scanning and discretizing.
-          std::vector<std::array<int, 4>> ops;
-          ops.reserve(n << 1);
-          std::vector<int> locs;
-          locs.reserve(n << 1);
-          for (int i = 0; i < n; ++i) {
-            int x1, y1, x2, y2;
-            std::cin >> x1 >> y1 >> x2 >> y2;
-            ops.push_back({x1, y1, y2, 1});
-            ops.push_back({x2, y1, y2, -1});
-            locs.push_back(y1);
-            locs.push_back(y2);
-          }
-          std::sort(ops.begin(), ops.end());
-          std::sort(locs.begin(), locs.end());
-          locs.erase(std::unique(locs.begin(), locs.end()), locs.end());
-          int m = locs.size();
-          std::unordered_map<int, int> ids;
-          for (int i = 0; i < m; ++i) ids[locs[i]] = i;
-          // Segment tree operations.
-          build(m, locs);
-          long long res = 0;
-          for (int l = 0, r; l < (n << 1); l = r) {
-            for (r = l; r < (n << 1) && ops[r][0] == ops[l][0]; ++r) {
-              cover(ids[ops[r][1]] + 1, ids[ops[r][2]], ops[r][3]);
+    ??? note "Solution"
+        This is a template problem for [Sweep Line](../geometry/scanning.md#2d-rectangle-area-union). For details on transforming the problem using a sweep line, please refer to the linked page; here we only discuss the data structure after the transformation. What needs to be maintained after transformation is a structure supporting interval addition/subtraction of covering depth layers: each operation adds $1$ or subtracts $1$ from the covering depth of a certain interval, and each query asks for the total length of positions where the covering depth is at least $1$.
+        
+        Consider implementing these interval operations using a segment tree. A natural idea is to maintain the covering depth of the interval and the total length where the covering depth is at least $1$ at each node. However, once an interval is entirely covered, the individual covering situations of its sub-intervals are lost from the total length, and subsequently removing this covering layer becomes impossible to recover. The solution is to record the two types of operations separately: the covering depth is only counted for operations that exactly and entirely cover the interval, while the total length only accumulates the covering lengths recorded on descendant nodes. Thus, the actual length covered by the interval is: the interval length if the covering depth is greater than zero, otherwise the recorded total length. When combining, summing the actual lengths calculated by the two child nodes gives the total length of the current node. With this setup, the covering depth cannot be pushed down, because the addition and removal of each covering fall on the same set of nodes, and only by leaving the depth in place can they cancel each other out. This is precisely permanent lazy tags.
+        
+        Of course, this problem can also be implemented using the segment tree template from earlier. We only need to set the interval information to the minimum covering depth within that interval and the total length of the portion achieving this minimum. It is easy to verify that such an information space is a monoid, and adding/subtracting covering depths is an endomorphism on it, so both interval updates and interval queries can follow the template. To get the total covered length, subtract the length of the portion with a covering depth of zero from the total length of the entire segment; the latter is simply the recorded length when the minimum covering depth is zero, and zero otherwise.
+        
+        === "Implementation 1"
+            ```cpp
+            #include <algorithm>
+            #include <array>
+            #include <iostream>
+            #include <unordered_map>
+            #include <vector>
+        
+            struct Info {
+              int len;  // Length of this interval.
+              int cnt;  // Number of operations that cover this interval exactly.
+              int tot;  // Length covered by operations recorded in the descendants.
+            };
+        
+            // Segment tree.
+            int rt, id, L, R;
+            std::vector<int> lc, rc;
+            std::vector<Info> val;
+        
+            // Build the tree.
+            void build(int cr, int ll, int rr, const std::vector<int>& vec) {
+              if (ll == rr) return (void)(val[cr].len = (ll ? vec[ll] - vec[ll - 1] : 0));
+              int mm = ll + ((rr - ll) >> 1);
+              build(lc[cr] = ++id, ll, mm, vec);
+              build(rc[cr] = ++id, mm + 1, rr, vec);
+              val[cr].len = val[lc[cr]].len + val[rc[cr]].len;
             }
-            if (r < (n << 1)) res += (long long)(ops[r][0] - ops[l][0]) * query();
-          }
-          std::cout << res << std::endl;
-          return 0;
-        }
-        ```
-    
-    === "Implementation 2"
-        ```cpp
-        #include <algorithm>
-        #include <array>
-        #include <climits>
-        #include <iostream>
-        #include <unordered_map>
-        #include <vector>
-
-        struct Info {
-          int cnt;  // Minimum cover count over this interval.
-          int len;  // Total length of the parts attaining that minimum.
-
-          Info(int _cnt = INT_MAX, int _len = 0) : cnt(_cnt), len(_len) {}
-
-          Info operator+(const Info& o) const {
-            return cnt < o.cnt ? *this : (cnt > o.cnt ? o : Info(cnt, len + o.len));
-          }
-
-          Info& operator+=(const Info& o) { return *this = *this + o; }
-        };
-
-        struct Transform {
-          int v;
-
-          Transform(int _v = 0) : v(_v) {}
-
-          explicit operator bool() const { return v != 0; }
-
-          Transform operator+(const Transform& o) const { return Transform(v + o.v); }
-
-          Transform& operator+=(const Transform& o) { return *this = *this + o; }
-
-          Info operator()(const Info& x) const {
-            return Info(x.cnt == INT_MAX ? INT_MAX : x.cnt + v, x.len);
-          }
-        };
-
-        class SegmentTree {
-          int rt, id, L, R;
-          std::vector<int> lc, rc;
-          std::vector<Info> val;
-          std::vector<Transform> lz;
-
-          void push_up(int cr) { val[cr] = val[lc[cr]] + val[rc[cr]]; }
-
-          void lazy_update(int cr, const Transform& f) {
-            val[cr] = f(val[cr]);
-            lz[cr] += f;
-          }
-
-          void push_down(int cr) {
-            if (!lz[cr]) return;
-            lazy_update(lc[cr], lz[cr]);
-            lazy_update(rc[cr], lz[cr]);
-            lz[cr] = Transform();
-          }
-
-          void build(int cr, int ll, int rr, const std::vector<int>& locs) {
-            if (ll == rr)
-              return (void)(val[cr] = Info(0, ll ? locs[ll] - locs[ll - 1] : 0));
-            int mm = ll + ((rr - ll) >> 1);
-            build(lc[cr] = ++id, ll, mm, locs);
-            build(rc[cr] = ++id, mm + 1, rr, locs);
-            push_up(cr);
-          }
-
-          void modify(int cr, int ll, int rr, int tl, int tr, const Transform& f) {
-            if (tl <= ll && rr <= tr) return lazy_update(cr, f);
-            push_down(cr);
-            int mm = ll + ((rr - ll) >> 1);
-            if (tl <= mm) modify(lc[cr], ll, mm, tl, tr, f);
-            if (mm < tr) modify(rc[cr], mm + 1, rr, tl, tr, f);
-            push_up(cr);
-          }
-
-         public:
-          SegmentTree(int n, const std::vector<int>& locs) {
-            rt = 0, id = 0, L = 0, R = n - 1;
-            lc.resize(n << 1), rc.resize(n << 1), val.resize(n << 1), lz.resize(n << 1);
-            build(rt = ++id, L, R, locs);
-          }
-
-          void modify(int l, int r, const Transform& f) { modify(rt, L, R, l, r, f); }
-
-          Info query() const { return val[rt]; }
-        };
-
-        int main() {
-          std::ios::sync_with_stdio(false), std::cin.tie(nullptr);
-          int n;
-          std::cin >> n;
-          // Scanning and discretizing.
-          std::vector<std::array<int, 4>> ops;
-          ops.reserve(n << 1);
-          std::vector<int> locs;
-          locs.reserve(n << 1);
-          for (int i = 0; i < n; ++i) {
-            int x1, y1, x2, y2;
-            std::cin >> x1 >> y1 >> x2 >> y2;
-            ops.push_back({x1, y1, y2, 1});
-            ops.push_back({x2, y1, y2, -1});
-            locs.push_back(y1);
-            locs.push_back(y2);
-          }
-          std::sort(ops.begin(), ops.end());
-          std::sort(locs.begin(), locs.end());
-          locs.erase(std::unique(locs.begin(), locs.end()), locs.end());
-          int m = locs.size();
-          std::unordered_map<int, int> ids;
-          for (int i = 0; i < m; ++i) ids[locs[i]] = i;
-          // Segment tree operations.
-          long long all = locs.back() - locs[0];
-          SegmentTree seg(m, locs);
-          long long res = 0;
-          for (int l = 0, r; l < (n << 1); l = r) {
-            for (r = l; r < (n << 1) && ops[r][0] == ops[l][0]; ++r) {
-              seg.modify(ids[ops[r][1]] + 1, ids[ops[r][2]], Transform(ops[r][3]));
+        
+            void build(int n, const std::vector<int>& vec) {
+              rt = 0, id = 0, L = 0, R = n - 1;
+              lc.resize(n << 1), rc.resize(n << 1), val.resize(n << 1);
+              build(rt = ++id, 0, n - 1, vec);
             }
-            if (r < (n << 1)) res += (ops[r][0] - ops[l][0]) * (all - seg.query().len);
-          }
-          std::cout << res << std::endl;
-          return 0;
-        }
-        ```
+        
+            // Query.
+            int query(int cr) { return val[cr].cnt ? val[cr].len : val[cr].tot; }
+        
+            int query() { return query(rt); }
+        
+            // Cover.
+            void cover(int cr, int ll, int rr, int tl, int tr, int v) {
+              if (tl <= ll && rr <= tr) return (void)(val[cr].cnt += v);
+              int mm = ll + ((rr - ll) >> 1);
+              if (tl <= mm) cover(lc[cr], ll, mm, tl, tr, v);
+              if (mm < tr) cover(rc[cr], mm + 1, rr, tl, tr, v);
+              val[cr].tot = query(lc[cr]) + query(rc[cr]);
+            }
+        
+            void cover(int l, int r, int v) { cover(rt, L, R, l, r, v); }
+        
+            int main() {
+              std::ios::sync_with_stdio(false), std::cin.tie(nullptr);
+              int n;
+              std::cin >> n;
+              // Scanning and discretizing.
+              std::vector<std::array<int, 4>> ops;
+              ops.reserve(n << 1);
+              std::vector<int> locs;
+              locs.reserve(n << 1);
+              for (int i = 0; i < n; ++i) {
+                int x1, y1, x2, y2;
+                std::cin >> x1 >> y1 >> x2 >> y2;
+                ops.push_back({x1, y1, y2, 1});
+                ops.push_back({x2, y1, y2, -1});
+                locs.push_back(y1);
+                locs.push_back(y2);
+              }
+              std::sort(ops.begin(), ops.end());
+              std::sort(locs.begin(), locs.end());
+              locs.erase(std::unique(locs.begin(), locs.end()), locs.end());
+              int m = locs.size();
+              std::unordered_map<int, int> ids;
+              for (int i = 0; i < m; ++i) ids[locs[i]] = i;
+              // Segment tree operations.
+              build(m, locs);
+              long long res = 0;
+              for (int l = 0, r; l < (n << 1); l = r) {
+                for (r = l; r < (n << 1) && ops[r][0] == ops[l][0]; ++r) {
+                  cover(ids[ops[r][1]] + 1, ids[ops[r][2]], ops[r][3]);
+                }
+                if (r < (n << 1)) res += (long long)(ops[r][0] - ops[l][0]) * query();
+              }
+              std::cout << res << std::endl;
+              return 0;
+            }
+            ```
+        
+        === "Implementation 2"
+            ```cpp
+            #include <algorithm>
+            #include <array>
+            #include <climits>
+            #include <iostream>
+            #include <unordered_map>
+            #include <vector>
+        
+            struct Info {
+              int cnt;  // Minimum cover count over this interval.
+              int len;  // Total length of the parts attaining that minimum.
+        
+              Info(int _cnt = INT_MAX, int _len = 0) : cnt(_cnt), len(_len) {}
+        
+              Info operator+(const Info& o) const {
+                return cnt < o.cnt ? *this : (cnt > o.cnt ? o : Info(cnt, len + o.len));
+              }
+        
+              Info& operator+=(const Info& o) { return *this = *this + o; }
+            };
+        
+            struct Transform {
+              int v;
+        
+              Transform(int _v = 0) : v(_v) {}
+        
+              explicit operator bool() const { return v != 0; }
+        
+              Transform operator+(const Transform& o) const { return Transform(v + o.v); }
+        
+              Transform& operator+=(const Transform& o) { return *this = *this + o; }
+        
+              Info operator()(const Info& x) const {
+                return Info(x.cnt == INT_MAX ? INT_MAX : x.cnt + v, x.len);
+              }
+            };
+        
+            class SegmentTree {
+              int rt, id, L, R;
+              std::vector<int> lc, rc;
+              std::vector<Info> val;
+              std::vector<Transform> lz;
+        
+              void push_up(int cr) { val[cr] = val[lc[cr]] + val[rc[cr]]; }
+        
+              void lazy_update(int cr, const Transform& f) {
+                val[cr] = f(val[cr]);
+                lz[cr] += f;
+              }
+        
+              void push_down(int cr) {
+                if (!lz[cr]) return;
+                lazy_update(lc[cr], lz[cr]);
+                lazy_update(rc[cr], lz[cr]);
+                lz[cr] = Transform();
+              }
+        
+              void build(int cr, int ll, int rr, const std::vector<int>& locs) {
+                if (ll == rr)
+                  return (void)(val[cr] = Info(0, ll ? locs[ll] - locs[ll - 1] : 0));
+                int mm = ll + ((rr - ll) >> 1);
+                build(lc[cr] = ++id, ll, mm, locs);
+                build(rc[cr] = ++id, mm + 1, rr, locs);
+                push_up(cr);
+              }
+        
+              void modify(int cr, int ll, int rr, int tl, int tr, const Transform& f) {
+                if (tl <= ll && rr <= tr) return lazy_update(cr, f);
+                push_down(cr);
+                int mm = ll + ((rr - ll) >> 1);
+                if (tl <= mm) modify(lc[cr], ll, mm, tl, tr, f);
+                if (mm < tr) modify(rc[cr], mm + 1, rr, tl, tr, f);
+                push_up(cr);
+              }
+        
+             public:
+              SegmentTree(int n, const std::vector<int>& locs) {
+                rt = 0, id = 0, L = 0, R = n - 1;
+                lc.resize(n << 1), rc.resize(n << 1), val.resize(n << 1), lz.resize(n << 1);
+                build(rt = ++id, L, R, locs);
+              }
+        
+              void modify(int l, int r, const Transform& f) { modify(rt, L, R, l, r, f); }
+        
+              Info query() const { return val[rt]; }
+            };
+        
+            int main() {
+              std::ios::sync_with_stdio(false), std::cin.tie(nullptr);
+              int n;
+              std::cin >> n;
+              // Scanning and discretizing.
+              std::vector<std::array<int, 4>> ops;
+              ops.reserve(n << 1);
+              std::vector<int> locs;
+              locs.reserve(n << 1);
+              for (int i = 0; i < n; ++i) {
+                int x1, y1, x2, y2;
+                std::cin >> x1 >> y1 >> x2 >> y2;
+                ops.push_back({x1, y1, y2, 1});
+                ops.push_back({x2, y1, y2, -1});
+                locs.push_back(y1);
+                locs.push_back(y2);
+              }
+              std::sort(ops.begin(), ops.end());
+              std::sort(locs.begin(), locs.end());
+              locs.erase(std::unique(locs.begin(), locs.end()), locs.end());
+              int m = locs.size();
+              std::unordered_map<int, int> ids;
+              for (int i = 0; i < m; ++i) ids[locs[i]] = i;
+              // Segment tree operations.
+              long long all = locs.back() - locs[0];
+              SegmentTree seg(m, locs);
+              long long res = 0;
+              for (int l = 0, r; l < (n << 1); l = r) {
+                for (r = l; r < (n << 1) && ops[r][0] == ops[l][0]; ++r) {
+                  seg.modify(ids[ops[r][1]] + 1, ids[ops[r][2]], Transform(ops[r][3]));
+                }
+                if (r < (n << 1)) res += (ops[r][0] - ops[l][0]) * (all - seg.query().len);
+              }
+              std::cout << res << std::endl;
+              return 0;
+            }
+            ```
 
 ???+ example "[Luogu P2894 [USACO08FEB] Hotel G](https://www.luogu.com.cn/problem/P2894)"
     There are $n$ rooms, all initially vacant. You need to perform the following operations:
@@ -2774,203 +2774,203 @@ The previous sections introduced the basic principles of segment trees and provi
     -   Check out rooms in the interval $[x, x+y-1]$.
     
     Each time the first operation is performed, output the minimum room number among the $x$ consecutive vacant rooms; if none exist, return $0$.
-
-??? note "Solution"
-    Consider constructing a segment tree to maintain the maximum length of consecutive vacant rooms in each interval. To combine this information, we also need to maintain the longest vacant prefix, the longest vacant suffix, and the interval length: the consecutive vacant rooms spanning the midpoint are precisely the longest vacant suffix of the left child interval concatenated with the longest vacant prefix of the right child interval. The lazy tag only needs to implement interval assignment, i.e., setting the entire segment to vacant or occupied; un modified states are recorded as a special value (such as $-1$). To find the minimum available room number, it suffices to query the minimum $r$ such that the maximum length of consecutive vacant rooms in $[1, r]$ is at least $x$, and the room number is $r-x+1$. To this end, this can be implemented using segment tree binary search.
     
-    ```cpp
-    #include <algorithm>
-    #include <iostream>
-    #include <vector>
-
-    // Interval info.
-    // lt - longest prefix run.
-    // rt - longest suffix run.
-    // ma - longest run.
-    // len - interval length.
-    struct Info {
-      int lt, rt, ma, len;
-
-      Info(int _lt = 0, int _rt = 0, int _ma = 0, int _len = 0)
-          : lt(_lt), rt(_rt), ma(_ma), len(_len) {}
-
-      Info operator+(const Info& o) const {
-        auto _lt = lt == len ? len + o.lt : lt;
-        auto _rt = o.rt == o.len ? rt + o.len : o.rt;
-        return Info(_lt, _rt, std::max({_lt, _rt, rt + o.lt, ma, o.ma}),
-                    len + o.len);
-      }
-
-      Info& operator+=(const Info& o) { return *this = *this + o; }
-    };
-
-    // Assignment.
-    struct Transform {
-      int v;
-
-      Transform(int _v = -1) : v(_v) {}
-
-      explicit operator bool() const { return v != -1; }
-
-      Transform operator+(const Transform& o) const { return o ? o : *this; }
-
-      Transform& operator+=(const Transform& o) { return *this = *this + o; }
-
-      Info operator()(const Info& x) const {
-        return v == 1 ? Info(0, 0, 0, x.len)
-                      : (v == 0 ? Info(x.len, x.len, x.len, x.len) : x);
-      }
-    };
-
-    // Segment tree.
-    class SegmentTree {
-      int rt, id, L, R;
-      std::vector<int> lc, rc;
-      std::vector<Info> val;
-      std::vector<Transform> lz;
-
-      void push_up(int cr) { val[cr] = val[lc[cr]] + val[rc[cr]]; }
-
-      void lazy_update(int cr, const Transform& f) {
-        val[cr] = f(val[cr]);
-        lz[cr] += f;
-      }
-
-      void push_down(int cr) {
-        if (!lz[cr]) return;
-        lazy_update(lc[cr], lz[cr]);
-        lazy_update(rc[cr], lz[cr]);
-        lz[cr] = Transform();
-      }
-
-      void build(int cr, int ll, int rr) {
-        if (ll == rr) return (void)(val[cr] = Info(1, 1, 1, 1));
-        int mm = ll + ((rr - ll) >> 1);
-        build(lc[cr] = ++id, ll, mm);
-        build(rc[cr] = ++id, mm + 1, rr);
-        push_up(cr);
-      }
-
-      void modify(int cr, int ll, int rr, int tl, int tr, const Transform& f) {
-        if (tl <= ll && rr <= tr) return lazy_update(cr, f);
-        push_down(cr);
-        int mm = ll + ((rr - ll) >> 1);
-        if (tl <= mm) modify(lc[cr], ll, mm, tl, tr, f);
-        if (mm < tr) modify(rc[cr], mm + 1, rr, tl, tr, f);
-        push_up(cr);
-      }
-
-      template <typename G>
-      int lower_bound(int cr, int ll, int rr, const G& g, const Info& acc) {
-        if (ll == rr) return ll;
-        push_down(cr);
-        int mm = ll + ((rr - ll) >> 1);
-        return g(acc + val[lc[cr]])
-                   ? lower_bound(lc[cr], ll, mm, g, acc)
-                   : lower_bound(rc[cr], mm + 1, rr, g, acc + val[lc[cr]]);
-      }
-
-     public:
-      SegmentTree(int n) : rt(0), id(0), L(1), R(n) {
-        lc.resize(n << 1), rc.resize(n << 1), val.resize(n << 1), lz.resize(n << 1);
-        build(rt = ++id, L, R);
-      }
-
-      // Apply f to [l,r].
-      void modify(int l, int r, const Transform& f) { modify(rt, L, R, l, r, f); }
-
-      // Find the lowest r such that g(info([1,r])) is true.
-      template <typename G>
-      int lower_bound(const G& g) {
-        return g(val[rt]) ? lower_bound(rt, L, R, g, Info()) : R + 1;
-      }
-    };
-
-    int main() {
-      int n, m;
-      std::cin >> n >> m;
-      SegmentTree seg(n);
-      for (; m; --m) {
-        int op;
-        std::cin >> op;
-        if (op == 1) {
-          int x;
-          std::cin >> x;
-          auto y =
-              seg.lower_bound([&](const Info& v) -> bool { return v.ma >= x; });
-          if (y <= n) {
-            std::cout << (y - x + 1) << '\n';
-            seg.modify(y - x + 1, y, Transform(1));
-          } else {
-            std::cout << 0 << '\n';
+    ??? note "Solution"
+        Consider constructing a segment tree to maintain the maximum length of consecutive vacant rooms in each interval. To combine this information, we also need to maintain the longest vacant prefix, the longest vacant suffix, and the interval length: the consecutive vacant rooms spanning the midpoint are precisely the longest vacant suffix of the left child interval concatenated with the longest vacant prefix of the right child interval. The lazy tag only needs to implement interval assignment, i.e., setting the entire segment to vacant or occupied; un modified states are recorded as a special value (such as $-1$). To find the minimum available room number, it suffices to query the minimum $r$ such that the maximum length of consecutive vacant rooms in $[1, r]$ is at least $x$, and the room number is $r-x+1$. To this end, this can be implemented using segment tree binary search.
+        
+        ```cpp
+        #include <algorithm>
+        #include <iostream>
+        #include <vector>
+        
+        // Interval info.
+        // lt - longest prefix run.
+        // rt - longest suffix run.
+        // ma - longest run.
+        // len - interval length.
+        struct Info {
+          int lt, rt, ma, len;
+        
+          Info(int _lt = 0, int _rt = 0, int _ma = 0, int _len = 0)
+              : lt(_lt), rt(_rt), ma(_ma), len(_len) {}
+        
+          Info operator+(const Info& o) const {
+            auto _lt = lt == len ? len + o.lt : lt;
+            auto _rt = o.rt == o.len ? rt + o.len : o.rt;
+            return Info(_lt, _rt, std::max({_lt, _rt, rt + o.lt, ma, o.ma}),
+                        len + o.len);
           }
-        } else if (op == 2) {
-          int x, y;
-          std::cin >> x >> y;
-          seg.modify(x, x + y - 1, Transform(0));
+        
+          Info& operator+=(const Info& o) { return *this = *this + o; }
+        };
+        
+        // Assignment.
+        struct Transform {
+          int v;
+        
+          Transform(int _v = -1) : v(_v) {}
+        
+          explicit operator bool() const { return v != -1; }
+        
+          Transform operator+(const Transform& o) const { return o ? o : *this; }
+        
+          Transform& operator+=(const Transform& o) { return *this = *this + o; }
+        
+          Info operator()(const Info& x) const {
+            return v == 1 ? Info(0, 0, 0, x.len)
+                          : (v == 0 ? Info(x.len, x.len, x.len, x.len) : x);
+          }
+        };
+        
+        // Segment tree.
+        class SegmentTree {
+          int rt, id, L, R;
+          std::vector<int> lc, rc;
+          std::vector<Info> val;
+          std::vector<Transform> lz;
+        
+          void push_up(int cr) { val[cr] = val[lc[cr]] + val[rc[cr]]; }
+        
+          void lazy_update(int cr, const Transform& f) {
+            val[cr] = f(val[cr]);
+            lz[cr] += f;
+          }
+        
+          void push_down(int cr) {
+            if (!lz[cr]) return;
+            lazy_update(lc[cr], lz[cr]);
+            lazy_update(rc[cr], lz[cr]);
+            lz[cr] = Transform();
+          }
+        
+          void build(int cr, int ll, int rr) {
+            if (ll == rr) return (void)(val[cr] = Info(1, 1, 1, 1));
+            int mm = ll + ((rr - ll) >> 1);
+            build(lc[cr] = ++id, ll, mm);
+            build(rc[cr] = ++id, mm + 1, rr);
+            push_up(cr);
+          }
+        
+          void modify(int cr, int ll, int rr, int tl, int tr, const Transform& f) {
+            if (tl <= ll && rr <= tr) return lazy_update(cr, f);
+            push_down(cr);
+            int mm = ll + ((rr - ll) >> 1);
+            if (tl <= mm) modify(lc[cr], ll, mm, tl, tr, f);
+            if (mm < tr) modify(rc[cr], mm + 1, rr, tl, tr, f);
+            push_up(cr);
+          }
+        
+          template <typename G>
+          int lower_bound(int cr, int ll, int rr, const G& g, const Info& acc) {
+            if (ll == rr) return ll;
+            push_down(cr);
+            int mm = ll + ((rr - ll) >> 1);
+            return g(acc + val[lc[cr]])
+                       ? lower_bound(lc[cr], ll, mm, g, acc)
+                       : lower_bound(rc[cr], mm + 1, rr, g, acc + val[lc[cr]]);
+          }
+        
+         public:
+          SegmentTree(int n) : rt(0), id(0), L(1), R(n) {
+            lc.resize(n << 1), rc.resize(n << 1), val.resize(n << 1), lz.resize(n << 1);
+            build(rt = ++id, L, R);
+          }
+        
+          // Apply f to [l,r].
+          void modify(int l, int r, const Transform& f) { modify(rt, L, R, l, r, f); }
+        
+          // Find the lowest r such that g(info([1,r])) is true.
+          template <typename G>
+          int lower_bound(const G& g) {
+            return g(val[rt]) ? lower_bound(rt, L, R, g, Info()) : R + 1;
+          }
+        };
+        
+        int main() {
+          int n, m;
+          std::cin >> n >> m;
+          SegmentTree seg(n);
+          for (; m; --m) {
+            int op;
+            std::cin >> op;
+            if (op == 1) {
+              int x;
+              std::cin >> x;
+              auto y =
+                  seg.lower_bound([&](const Info& v) -> bool { return v.ma >= x; });
+              if (y <= n) {
+                std::cout << (y - x + 1) << '\n';
+                seg.modify(y - x + 1, y, Transform(1));
+              } else {
+                std::cout << 0 << '\n';
+              }
+            } else if (op == 2) {
+              int x, y;
+              std::cin >> x >> y;
+              seg.modify(x, x + y - 1, Transform(0));
+            }
+          }
+          return 0;
         }
-      }
-      return 0;
-    }
-    ```
+        ```
 
 ???+ example "[Luogu P1168 Median](https://www.luogu.com.cn/problem/P1168)"
     Given a sequence of length $n$. For each odd $i\le n$, output the median of the first $i$ numbers.
-
-??? note "Solution"
-    The median depends only on the relative sizes of the elements, not on their positions in the sequence, so it can be maintained using a value segment tree. Insert the elements one by one, and query the $(i+1)/2$-th smallest element after every odd number of insertions. We only need to implement two operations: insertion and querying the $k$-th smallest element.
     
-    ```cpp
-    #include <iostream>
-    #include <vector>
-
-    class SegmentTree {
-      int rt, id, L, R;
-      std::vector<int> lc, rc;
-      std::vector<int> cnt;
-
-      void insert(int& cr, int ll, int rr, int v) {
-        if (!cr) cr = ++id;
-        ++cnt[cr];
-        if (ll == rr) return;
-        int mm = ll + ((rr - ll) >> 1);
-        if (v <= mm)
-          insert(lc[cr], ll, mm, v);
-        else
-          insert(rc[cr], mm + 1, rr, v);
-      }
-
-      int find_kth(int cr, int ll, int rr, int k) {
-        if (ll == rr) return ll;
-        int mm = ll + ((rr - ll) >> 1);
-        if (k <= cnt[lc[cr]])
-          return find_kth(lc[cr], ll, mm, k);
-        else
-          return find_kth(rc[cr], mm + 1, rr, k - cnt[lc[cr]]);
-      }
-
-     public:
-      SegmentTree(int l, int r, int n)
-          : rt(0), id(0), L(l), R(r), lc(n), rc(n), cnt(n) {}
-
-      void insert(int v) { insert(rt, L, R, v); }
-
-      int find_kth(int k) { return find_kth(rt, L, R, k); }
-    };
-
-    int main() {
-      int n;
-      std::cin >> n;
-      SegmentTree seg(0, 1e9, 5e6);
-      for (int i = 0; i < n; ++i) {
-        int v;
-        std::cin >> v;
-        seg.insert(v);
-        if (~i & 1) std::cout << seg.find_kth((i >> 1) + 1) << '\n';
-      }
-      return 0;
-    }
-    ```
+    ??? note "Solution"
+        The median depends only on the relative sizes of the elements, not on their positions in the sequence, so it can be maintained using a value segment tree. Insert the elements one by one, and query the $(i+1)/2$-th smallest element after every odd number of insertions. We only need to implement two operations: insertion and querying the $k$-th smallest element.
+        
+        ```cpp
+        #include <iostream>
+        #include <vector>
+        
+        class SegmentTree {
+          int rt, id, L, R;
+          std::vector<int> lc, rc;
+          std::vector<int> cnt;
+        
+          void insert(int& cr, int ll, int rr, int v) {
+            if (!cr) cr = ++id;
+            ++cnt[cr];
+            if (ll == rr) return;
+            int mm = ll + ((rr - ll) >> 1);
+            if (v <= mm)
+              insert(lc[cr], ll, mm, v);
+            else
+              insert(rc[cr], mm + 1, rr, v);
+          }
+        
+          int find_kth(int cr, int ll, int rr, int k) {
+            if (ll == rr) return ll;
+            int mm = ll + ((rr - ll) >> 1);
+            if (k <= cnt[lc[cr]])
+              return find_kth(lc[cr], ll, mm, k);
+            else
+              return find_kth(rc[cr], mm + 1, rr, k - cnt[lc[cr]]);
+          }
+        
+         public:
+          SegmentTree(int l, int r, int n)
+              : rt(0), id(0), L(l), R(r), lc(n), rc(n), cnt(n) {}
+        
+          void insert(int v) { insert(rt, L, R, v); }
+        
+          int find_kth(int k) { return find_kth(rt, L, R, k); }
+        };
+        
+        int main() {
+          int n;
+          std::cin >> n;
+          SegmentTree seg(0, 1e9, 5e6);
+          for (int i = 0; i < n; ++i) {
+            int v;
+            std::cin >> v;
+            seg.insert(v);
+            if (~i & 1) std::cout << seg.find_kth((i >> 1) + 1) << '\n';
+          }
+          return 0;
+        }
+        ```
 
 ## Practice Problems
 

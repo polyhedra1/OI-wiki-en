@@ -355,7 +355,7 @@ As for the precomputation, $O(v\sqrt v)$ or $O(v^2)$ is simple, while the $O(v\l
 
 ### Combining with the Sieve of Eratosthenes
 
-The high continuous read/write efficiency of `bitset` makes it very suitable for generating prime tables when combined with the [Sieve of Eratosthenes](../../math/number-theory/sieve.md#埃拉托斯特尼筛法).
+The high continuous read/write efficiency of `bitset` makes it very suitable for generating prime tables when combined with the [Sieve of Eratosthenes](../../math/number-theory/sieve.md#sieve-of-eratosthenes).
 
 The usage is simple: replace the boolean array in the Sieve of Eratosthenes with a `bitset`.
 

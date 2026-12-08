@@ -241,7 +241,7 @@ At this point, we must note that adding another dimension to store the item inde
     
     The goal is to maximize the sum of $v_i \times p_i$ for all purchased items.
 
-This can be directly handled as a [Tree Knapsack](../tree.md#树上背包). Note that all knapsacks should be merged together at the end.
+This can be directly handled as a [Tree Knapsack](../tree.md#knapsack-on-trees). Note that all knapsacks should be merged together at the end.
 
 ## References and Notes
 

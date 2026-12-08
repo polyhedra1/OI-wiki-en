@@ -341,7 +341,7 @@ The merge operation is as follows:
     }
     ```
 
-The split operation is similar. Therefore, a Splay Tree can simulate the approach of [Treap without Rotations](./treap.md#treap-without-rotations) to perform various operations, including range operations. [Later](#sequence-operations) will introduce range operation processing methods that are more characteristic of Splay Trees.
+The split operation is similar. Therefore, a Splay Tree can simulate the approach of [Treap without Rotations](./treap.md#treap-without-rotations-unrotated-treap) to perform various operations, including range operations. [Later](#sequence-operations) will introduce range operation processing methods that are more characteristic of Splay Trees.
 
 ### Insertion Operation
 
@@ -615,7 +615,7 @@ At the end of this section, a reference implementation for the template problem 
 
 ## Sequence Operations
 
-Splay Trees can also be applied to sequences to maintain range information. Compared with Segment Trees, Splay Trees have a larger constant factor, but they support more complex sequence operations, such as range reversal. As mentioned above, Splay Trees also support split and merge operations, and thus can simulate [Treap without Rotations](./treap.md#treap-without-rotations) to perform range operations, which will not be discussed extensively here. This section mainly discusses the implementation of range operations based on the splay operation.
+Splay Trees can also be applied to sequences to maintain range information. Compared with Segment Trees, Splay Trees have a larger constant factor, but they support more complex sequence operations, such as range reversal. As mentioned above, Splay Trees also support split and merge operations, and thus can simulate [Treap without Rotations](./treap.md#treap-without-rotations-unrotated-treap) to perform range operations, which will not be discussed extensively here. This section mainly discusses the implementation of range operations based on the splay operation.
 
 A Splay Tree built from a sequence has the following properties:
 

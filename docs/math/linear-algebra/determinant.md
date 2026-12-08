@@ -4,7 +4,7 @@ This article introduces three definitions of the determinant. It can be proven t
 
 ## Definition via Permutations
 
-Prerequisites: [Permutations](../permutation.md), [Inversion Number](../permutation.md#inversion-number).
+Prerequisites: [Permutations](../permutation.md), [Inversion Number](../permutation.md#inversions).
 
 This method can be used to manually calculate determinants of lower orders; its time complexity is factorial.
 
@@ -122,7 +122,7 @@ The axiomatic definition states that any operation satisfying certain properties
 
 Prerequisites: [Elementary Operations](./elementary-operations.md).
 
-Let $D_i(k)$ be a [Scaling Matrix](./elementary-operations.md#scaling-matrix), $P_{ij}$ be a [Permutation Matrix](./elementary-operations.md#permutation-matrix), and $T_{ij}(k)$ be an [Addition Matrix](./elementary-operations.md#addition-matrix).
+Let $D_i(k)$ be a [Scaling Matrix](./elementary-operations.md#scaling-matrices), $P_{ij}$ be a [Permutation Matrix](./elementary-operations.md#permutation-matrices-swapping-matrices), and $T_{ij}(k)$ be an [Addition Matrix](./elementary-operations.md#addition-matrices-shear-matrices).
 
 An operation $\det$ on an $n$-th order matrix $A$ is called a determinant if it satisfies the following four properties:
 
@@ -150,7 +150,7 @@ An operation $\det$ on an $n$-th order matrix $A$ is called a determinant if it 
     \det I = 1
     $$
 
-Using the properties of determinants related to elementary operations, one can conveniently calculate higher-order determinants manually. The [Gaussian Elimination method for calculating determinants](../numerical/gauss.md#行列式计算) also utilizes these properties, with a time complexity of $O(n^3)$.
+Using the properties of determinants related to elementary operations, one can conveniently calculate higher-order determinants manually. The [Gaussian Elimination method for calculating determinants](../numerical/gauss.md#determinant-calculation) also utilizes these properties, with a time complexity of $O(n^3)$.
 
 The above properties also have several corollaries:
 

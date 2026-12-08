@@ -5,21 +5,21 @@ author: HeRaNO, Zhoier, Ir1d, Xeonacid, wangdehu, ouuan, ranwen, ananbaobeichicu
 A Fenwick Tree (Binary Indexed Tree) is a data structure that supports **point updates** and **range queries** with a small code footprint.
 
 ??? note "What are "point updates" and "range queries"?"
- Suppose you have the following problem:
- 
- Given an array $a$, you need to perform the following two operations:
- 
- - Given $x, y$, increment $a[x]$ by $y$.
- - Given $l, r$, calculate the sum of $a[l \ldots r]$.
- 
- The first operation is a "point update," and the second is a "range query."
- 
- Similarly, there are "range updates" and "point queries." Examples include:
- 
- - Range update: Given $l, r, x$, increment every element in $a[l \ldots r]$ by $x$.
- - Point query: Given $x$, find the value of $a[x]$.
- 
- Note that range problems are generally strictly harder than point problems, because an operation on a single point is equivalent to an operation on a range of length 1.
+    Suppose you have the following problem:
+    
+    Given an array $a$, you need to perform the following two operations:
+    
+    - Given $x, y$, increment $a[x]$ by $y$.
+    - Given $l, r$, calculate the sum of $a[l \ldots r]$.
+    
+    The first operation is a "point update," and the second is a "range query."
+    
+    Similarly, there are "range updates" and "point queries." Examples include:
+    
+    - Range update: Given $l, r, x$, increment every element in $a[l \ldots r]$ by $x$.
+    - Point query: Given $x$, find the value of $a[x]$.
+    
+    Note that range problems are generally strictly harder than point problems, because an operation on a single point is equivalent to an operation on a range of length 1.
 
 The information and operations maintained by a standard Fenwick Tree must satisfy the **associative property** and be **invertible** (i.e., support difference operations), such as addition (sum), multiplication (product), or XOR.
 
@@ -103,19 +103,19 @@ Thus, $c_{88}$ represents the interval information for $a[81 \ldots 88]$.
 We denote the number formed by the lowest `1` bit of $x$ and all trailing `0`s as $\operatorname{lowbit}(x)$. Then the interval covered by $c[x]$ is $[x-\operatorname{lowbit}(x)+1, x]$.
 
 ???+ warning "Note"
- $\operatorname{lowbit}$ does not refer to the position $k$ of the lowest `1` bit, but to the value $2^k$ formed by that `1` and all subsequent `0`s.
+    $\operatorname{lowbit}$ does not refer to the position $k$ of the lowest `1` bit, but to the value $2^k$ formed by that `1` and all subsequent `0`s.
 
 How to calculate `lowbit`? Based on bitwise operations, we get `lowbit(x) = x & -x`.
 
 ??? note "The principle of lowbit"
- Invert all bits of `x` and add 1 to get the two's complement binary encoding of `-x`. For example, the binary encoding of $6$ is `110`. Inverting it gives `001`, and adding 1 gives `010`.
- 
- Suppose the original binary encoding of `x` is `(...)10...00`. Inverting it gives `[...]01...11`, and adding 1 gives `[...]10...00`, which is the binary encoding of `-x`. Here, the first `1` in the binary representation of `x` is the lowest `1` bit.
- 
- Each bit in the ellipses `(...)` and `[...]` are opposites, so `x & -x = (...)10...00 & [...]10...00 = 10...00`. The result is `lowbit`.
+    Invert all bits of `x` and add 1 to get the two's complement binary encoding of `-x`. For example, the binary encoding of $6$ is `110`. Inverting it gives `001`, and adding 1 gives `010`.
+    
+    Suppose the original binary encoding of `x` is `(...)10...00`. Inverting it gives `[...]01...11`, and adding 1 gives `[...]10...00`, which is the binary encoding of `-x`. Here, the first `1` in the binary representation of `x` is the lowest `1` bit.
+    
+    Each bit in the ellipses `(...)` and `[...]` are opposites, so `x & -x = (...)10...00 & [...]10...00 = 10...00`. The result is `lowbit`.
 
 ???+ note "Implementation"
- === "C++"
+    === "C++"
         ```cpp
         int lowbit(int x) {
           // The number formed by the lowest set bit of x and all trailing zeros.
@@ -126,8 +126,8 @@ How to calculate `lowbit`? Based on bitwise operations, we get `lowbit(x) = x & 
           return x & -x;
         }
         ```
- 
- === "Python"
+    
+    === "Python"
         ```python
         def lowbit(x):
             """
@@ -169,7 +169,7 @@ In implementation, we don't necessarily need to find all $c$ values first and th
 For example, if we are maintaining a sum, we can initialize `ans = 0`, and every time we jump to a $c[x]$, we perform `ans \gets ans + c[x]`. The final `ans` will be the result of merging all values.
 
 ???+ note "Implementation"
- === "C++"
+    === "C++"
         ```cpp
         int getsum(int x) {  // Sum of a[1]..a[x]
           int ans = 0;
@@ -180,8 +180,8 @@ For example, if we are maintaining a sum, we can initialize `ans = 0`, and every
           return ans;
         }
         ```
- 
- === "Python"
+    
+    === "Python"
         ```python
         def getsum(x):  # Sum of a[1]..a[x]
             ans = 0
@@ -204,35 +204,35 @@ We adopt the following conventions:
 **Property 1: For $x \le y$, either $c[x]$ and $c[y]$ are disjoint, or $c[x]$ is contained in $c[y]$.**
 
 ??? note "Proof"
- Proof: Suppose $c[x]$ and $c[y]$ intersect, i.e., $[l(x), x]$ and $[l(y), y]$ intersect. Then it must be that $l(y) \le x \le y$.
- 
- Represent $y$ as $s \times 2^{k + 1} + 2^k$, then $l(y) = s \times 2^{k + 1} + 1$. Thus, $x$ can be represented as $s \times 2^{k + 1} + b$, where $1 \le b \le 2^k$.
- 
- It is easy to see that $\operatorname{lowbit}(x) = \operatorname{lowbit}(b)$. Also, since $b - \operatorname{lowbit}(b) \ge 0$,
- 
- we have $l(x) = x - \operatorname{lowbit}(x) + 1 = s \times 2^{k + 1} + b - \operatorname{lowbit}(b) + 1 \ge s \times 2^{k + 1} + 1 = l(y)$, which means $l(y) \le l(x) \le x \le y$.
- 
- Therefore, if $c[x]$ and $c[y]$ intersect, the range covered by $c[x]$ must be completely contained within $c[y]$.
+    Proof: Suppose $c[x]$ and $c[y]$ intersect, i.e., $[l(x), x]$ and $[l(y), y]$ intersect. Then it must be that $l(y) \le x \le y$.
+    
+    Represent $y$ as $s \times 2^{k + 1} + 2^k$, then $l(y) = s \times 2^{k + 1} + 1$. Thus, $x$ can be represented as $s \times 2^{k + 1} + b$, where $1 \le b \le 2^k$.
+    
+    It is easy to see that $\operatorname{lowbit}(x) = \operatorname{lowbit}(b)$. Also, since $b - \operatorname{lowbit}(b) \ge 0$,
+    
+    we have $l(x) = x - \operatorname{lowbit}(x) + 1 = s \times 2^{k + 1} + b - \operatorname{lowbit}(b) + 1 \ge s \times 2^{k + 1} + 1 = l(y)$, which means $l(y) \le l(x) \le x \le y$.
+    
+    Therefore, if $c[x]$ and $c[y]$ intersect, the range covered by $c[x]$ must be completely contained within $c[y]$.
 
 **Property 2: $c[x]$ is strictly contained in $c[x + \operatorname{lowbit}(x)]$.**
 
 ??? note "Proof"
- Proof: Let $y = x + \operatorname{lowbit}(x)$, $x = s \times 2^{k + 1} + 2^k$, then $y = (s + 1) \times 2^{k + 1}$, and $l(x) = s \times 2^{k + 1} + 1$.
- 
- It is easy to see that $\operatorname{lowbit}(y) \ge 2^{k + 1}$, so $l(y) = (s + 1) \times 2^{k + 1} - \operatorname{lowbit}(y) + 1 \le s \times 2^{k + 1} + 1 = l(x)$, which means $l(y) \le l(x) \le x < y$.
- 
- Therefore, $c[x]$ is strictly contained in $c[x + \operatorname{lowbit}(x)]$.
+    Proof: Let $y = x + \operatorname{lowbit}(x)$, $x = s \times 2^{k + 1} + 2^k$, then $y = (s + 1) \times 2^{k + 1}$, and $l(x) = s \times 2^{k + 1} + 1$.
+    
+    It is easy to see that $\operatorname{lowbit}(y) \ge 2^{k + 1}$, so $l(y) = (s + 1) \times 2^{k + 1} - \operatorname{lowbit}(y) + 1 \le s \times 2^{k + 1} + 1 = l(x)$, which means $l(y) \le l(x) \le x < y$.
+    
+    Therefore, $c[x]$ is strictly contained in $c[x + \operatorname{lowbit}(x)]$.
 
 **Property 3: For any $x < y < x + \operatorname{lowbit}(x)$, $c[x]$ and $c[y]$ are disjoint.**
 
 ??? note "Proof"
- Proof: Let $x = s \times 2^{k + 1} + 2^k$, then $y = x + b = s \times 2^{k + 1} + 2^k + b$, where $1 \le b < 2^k$.
- 
- It is easy to see that $\operatorname{lowbit}(y) = \operatorname{lowbit}(b)$. Also, since $b - \operatorname{lowbit}(b) \ge 0$,
- 
- we have $l(y) = y - \operatorname{lowbit}(y) + 1 = x + b - \operatorname{lowbit}(b) + 1 > x$, which means $l(x) \le x < l(y) \le y$.
- 
- Therefore, $c[x]$ and $c[y]$ are disjoint.
+    Proof: Let $x = s \times 2^{k + 1} + 2^k$, then $y = x + b = s \times 2^{k + 1} + 2^k + b$, where $1 \le b < 2^k$.
+    
+    It is easy to see that $\operatorname{lowbit}(y) = \operatorname{lowbit}(b)$. Also, since $b - \operatorname{lowbit}(b) \ge 0$,
+    
+    we have $l(y) = y - \operatorname{lowbit}(y) + 1 = x + b - \operatorname{lowbit}(b) + 1 > x$, which means $l(x) \le x < l(y) \le y$.
+    
+    Therefore, $c[x]$ and $c[y]$ are disjoint.
 
 With these three properties as a foundation, let us look at the tree structure of the Fenwick Tree (please ignore the edges from $a$ to $c$).
 
@@ -249,16 +249,16 @@ This tree naturally satisfies many elegant properties, some of which are listed 
 - The $\operatorname{lowbit}$ of node $u$ is strictly smaller than the $\operatorname{lowbit}$ of $fa[u]$.
 
 ??? note "Proof"
- Let $y = x + \operatorname{lowbit}(x)$, $x = s \times 2^{k + 1} + 2^k$, then $y = (s + 1) \times 2^{k + 1}$. It is easy to see that $\operatorname{lowbit}(y) \ge 2^{k + 1} > \operatorname{lowbit}(x)$. Q.E.D.
+    Let $y = x + \operatorname{lowbit}(x)$, $x = s \times 2^{k + 1} + 2^k$, then $y = (s + 1) \times 2^{k + 1}$. It is easy to see that $\operatorname{lowbit}(y) \ge 2^{k + 1} > \operatorname{lowbit}(x)$. Q.E.D.
 
 - The height of node $x$ is $\log_2\operatorname{lowbit}(x)$, which is the position of the lowest `1` bit in the binary representation of $x$.
 
 ??? note "Definition of Height"
- The height $h(x)$ of node $x$ satisfies: if $x \bmod 2 = 1$, then $h(x) = 0$; otherwise, $h(x) = \max(h(y)) + 1$, where $y$ represents all children of $x$ (at this point, $x$ has at least one child $x - 1$).
- 
- In other words, the height of a node is exactly one greater than its tallest child. If a node has no children, its height is $0$.
- 
- The concept of height is introduced here to make the explanation of complexity more convenient later.
+    The height $h(x)$ of node $x$ satisfies: if $x \bmod 2 = 1$, then $h(x) = 0$; otherwise, $h(x) = \max(h(y)) + 1$, where $y$ represents all children of $x$ (at this point, $x$ has at least one child $x - 1$).
+    
+    In other words, the height of a node is exactly one greater than its tallest child. If a node has no children, its height is $0$.
+    
+    The concept of height is introduced here to make the explanation of complexity more convenient later.
 
 - $c[u]$ is strictly contained in $c[fa[u]]$ (Property 2).
 - $c[u]$ is strictly contained in $c[v]$, where $v$ is any ancestor of $u$ (by induction on the previous property).
@@ -266,7 +266,7 @@ This tree naturally satisfies many elegant properties, some of which are listed 
 - For any $v' > u$, if $v'$ is not an ancestor of $u$, then $c[u]$ and $c[v']$ are disjoint.
 
 ??? note "Proof"
- Among $u$ and its ancestors, there must exist a node $v$ such that $v < v' < fa[v]$. According to Property 3, $c[v']$ is disjoint from $c[v]$. Since $c[v]$ contains $c[u]$, $c[v']$ is disjoint from $c[u]$.
+    Among $u$ and its ancestors, there must exist a node $v$ such that $v < v' < fa[v]$. According to Property 3, $c[v']$ is disjoint from $c[v]$. Since $c[v]$ contains $c[u]$, $c[v']$ is disjoint from $c[u]$.
 
 - For any $v < u$, if $v$ is not in the subtree of $u$, then $c[u]$ and $c[v]$ are disjoint (the inverse of the property above).
 - For any $v > u$, $c[u]$ is strictly contained in $c[v]$ if and only if $v$ is an ancestor of $u$ (a summary of the properties above). This is the core principle of point updates in a Fenwick Tree.
@@ -274,15 +274,15 @@ This tree naturally satisfies many elegant properties, some of which are listed 
  - Example: Suppose $k = 3$, the binary index of $u$ is `...1000`. Then $u$ has three children with binary indices `...0111`, `...0110`, and `...0100`.
 
 ??? note "Proof"
- Subtracting $2^t$ from a number $x$ flips the $t$-th bit of $x$ while keeping lower bits unchanged.
- 
- Consider a child $v$ of $u$. We have $v + \operatorname{lowbit}(v) = u$, which means $v = u - 2^t$ and $\operatorname{lowbit}(v) = 2^t$. Let $u = s \times 2^{k + 1} + 2^k$.
- 
- **Consider $0 \le t < k$**: The $t$-th bit and all bits to the right of $u$ are $0$. Thus, for $v = u - 2^t$, the $t$-th bit becomes $1$, and bits to the right remain $0$, **satisfying** $\operatorname{lowbit}(v) = 2^t$.
- 
- **Consider $t = k$**: Then $v = u - 2^k$. The $k$-th bit of $v$ becomes $0$, **not satisfying** $\operatorname{lowbit}(v) = 2^t$.
- 
- **Consider $t > k$**: Then $v = u - 2^t$. The $k$-th bit of $v$ is $1$, so $\operatorname{lowbit}(v) = 2^k$, **not satisfying** $\operatorname{lowbit}(v) = 2^t$.
+    Subtracting $2^t$ from a number $x$ flips the $t$-th bit of $x$ while keeping lower bits unchanged.
+    
+    Consider a child $v$ of $u$. We have $v + \operatorname{lowbit}(v) = u$, which means $v = u - 2^t$ and $\operatorname{lowbit}(v) = 2^t$. Let $u = s \times 2^{k + 1} + 2^k$.
+    
+    **Consider $0 \le t < k$**: The $t$-th bit and all bits to the right of $u$ are $0$. Thus, for $v = u - 2^t$, the $t$-th bit becomes $1$, and bits to the right remain $0$, **satisfying** $\operatorname{lowbit}(v) = 2^t$.
+    
+    **Consider $t = k$**: Then $v = u - 2^k$. The $k$-th bit of $v$ becomes $0$, **not satisfying** $\operatorname{lowbit}(v) = 2^t$.
+    
+    **Consider $t > k$**: Then $v = u - 2^t$. The $k$-th bit of $v$ is $1$, so $\operatorname{lowbit}(v) = 2^k$, **not satisfying** $\operatorname{lowbit}(v) = 2^t$.
 
 - The ranges covered by all children of $u$ in $c$ concatenate exactly to form $[l(u), u - 1]$.
  - Example: Suppose $k = 3$, the binary index of $u$ is `...1000`. Then $u$ has three children with binary indices `...0111`, `...0110`, and `...0100`.
@@ -292,17 +292,17 @@ This tree naturally satisfies many elegant properties, some of which are listed 
  - It is easy to see that the union of the three ranges above is exactly `a[...0001 ~...0111]`, i.e., $[l(u), u - 1]$.
 
 ??? note "Proof"
- The children of $u$ can always be represented as $u - 2^t$ ($0 \le t < k$). It is easy to see that the smaller the $t$, the larger $u - 2^t$, and the further to the right the represented range is. Let $f(t) = u - 2^t$. Then $f(k - 1), f(k - 2), \ldots, f(0)$ constitute the children of $u$ from left to right.
- 
- It is easy to see that $\operatorname{lowbit}(f(t)) = 2^t$, so $l(f(t)) = u - 2^t - 2^t + 1 = u - 2^{t + 1} + 1$.
- 
- Consider two adjacent children $f(t + 1)$ and $f(t)$. The right endpoint of the range covered by the former is $f(t + 1) = u - 2^{t + 1}$, and the left endpoint of the range covered by the latter is $l(f(t)) = u - 2^{t + 1} + 1$. They are perfectly adjacent.
- 
- Consider the leftmost child $f(k - 1)$. Its left boundary $l(f(k - 1)) = u - 2^k + 1$ is exactly $l(u)$.
- 
- Consider the rightmost child $f(0)$. Its right boundary is exactly $u - 1$.
- 
- Therefore, the ranges covered by these children concatenate exactly to form $[l(u), u - 1]$.
+    The children of $u$ can always be represented as $u - 2^t$ ($0 \le t < k$). It is easy to see that the smaller the $t$, the larger $u - 2^t$, and the further to the right the represented range is. Let $f(t) = u - 2^t$. Then $f(k - 1), f(k - 2), \ldots, f(0)$ constitute the children of $u$ from left to right.
+    
+    It is easy to see that $\operatorname{lowbit}(f(t)) = 2^t$, so $l(f(t)) = u - 2^t - 2^t + 1 = u - 2^{t + 1} + 1$.
+    
+    Consider two adjacent children $f(t + 1)$ and $f(t)$. The right endpoint of the range covered by the former is $f(t + 1) = u - 2^{t + 1}$, and the left endpoint of the range covered by the latter is $l(f(t)) = u - 2^{t + 1} + 1$. They are perfectly adjacent.
+    
+    Consider the leftmost child $f(k - 1)$. Its left boundary $l(f(k - 1)) = u - 2^k + 1$ is exactly $l(u)$.
+    
+    Consider the rightmost child $f(0)$. Its right boundary is exactly $u - 1$.
+    
+    Therefore, the ranges covered by these children concatenate exactly to form $[l(u), u - 1]$.
 
 ### Point Update
 
@@ -328,7 +328,7 @@ However, the flexibility of point updates means that the update operation and th
 Below is the implementation for maintaining a range sum with point addition.
 
 ???+ note "Implementation"
- === "C++"
+    === "C++"
         ```cpp
         void add(int x, int k) {
           while (x <= n) {  // Do not go out of bounds
@@ -337,8 +337,8 @@ Below is the implementation for maintaining a range sum with point addition.
           }
         }
         ```
- 
- === "Python"
+    
+    === "Python"
         ```python
         def add(x, k):
             while x <= n:  # Do not go out of bounds
@@ -354,7 +354,7 @@ Generally, this can be directly converted into $n$ point updates, with a time co
 
 For example, given the sequence $a = (5, 1, 4)$, to build the tree, simply treat it as a point addition of $5$ to $a[1]$, $1$ to $a[2]$, and $4$ to $a[3]$.
 
-There is also a $\Theta(n)$ method for building the tree, which can be found in the [$\Theta(n)$ Tree Construction](#thetan-tree-construction) section of this page.
+There is also a $\Theta(n)$ method for building the tree, which can be found in the [$\Theta(n)$ Tree Construction](#thetan-building) section of this page.
 
 ### Complexity Analysis
 
@@ -407,7 +407,7 @@ For the weaker problem, "Range Addition and Point Query," one only needs to use 
 Here is the code for "Range Addition and Range Sum":
 
 ???+ note "Implementation"
- === "C++"
+    === "C++"
         ```cpp
         int t1[MAXN], t2[MAXN], n;
         
@@ -440,8 +440,8 @@ Here is the code for "Range Addition and Range Sum":
                  (getsum(t2, r) - getsum(t2, l - 1));
         }
         ```
- 
- === "Python"
+    
+    === "Python"
         ```python
         t1 = [0] * MAXN
         t2 = [0] * MAXN
@@ -502,15 +502,15 @@ That is, $f(x, i)$ is the $i$-th level ancestor of $x$ in the Fenwick tree struc
 Then only elements in $c(f(x, i), f(y, j))$ cover $a(x, y)$. When updating $a(x, y)$, we only need to update all $c(f(x, i), f(y, j))$ where $f(x, i) \le n$ and $f(y, j) \le m$.
 
 ??? note "Proof of Correctness"
- $c(p, q)$ covers $a(x, y)$; find the range of $p$ and $q$.
- 
- Consider a one-dimensional Fenwick tree $c_1$ of size $n$ (corresponding to the original array $a_1$) and a one-dimensional Fenwick tree $c_2$ of size $m$ (corresponding to the original array $a_2$).
- 
- The proposition is equivalent to: the condition where $c_1(p)$ covers $a_1[x]$ and $c_2(q)$ covers $a_2[y]$.
- 
- That is, in the Fenwick tree structure, $p$ is a point among $x$ and its ancestors, and $q$ is a point among $y$ and its ancestors.
- 
- Therefore, $p = f(x, i)$ and $q = f(y, j)$.
+    $c(p, q)$ covers $a(x, y)$; find the range of $p$ and $q$.
+    
+    Consider a one-dimensional Fenwick tree $c_1$ of size $n$ (corresponding to the original array $a_1$) and a one-dimensional Fenwick tree $c_2$ of size $m$ (corresponding to the original array $a_2$).
+    
+    The proposition is equivalent to: the condition where $c_1(p)$ covers $a_1[x]$ and $c_2(q)$ covers $a_2[y]$.
+    
+    That is, in the Fenwick tree structure, $p$ is a point among $x$ and its ancestors, and $q$ is a point among $y$ and its ancestors.
+    
+    Therefore, $p = f(x, i)$ and $q = f(y, j)$.
 
 For queries, we let:
 
@@ -521,20 +521,20 @@ $$
 Then we merge all $c(g(x, i), g(y, j))$ where $g(x, i), g(y, j) > 0$.
 
 ??? note "Proof of Correctness"
- Let $\circ$ denote the operator for merging two pieces of information (e.g., if the information is a range sum, then $\circ = +$).
- 
- Consider a one-dimensional Fenwick tree $c_1$; $c_1[g(x, 0)] \circ c_1[g(x, 1)] \circ c_1[g(x, 2)] \circ \cdots$ exactly represents the information of the interval $[1 \ldots x]$ in the original array.
- 
- Similarly, let $t(x) = c(x, g(y, 0)) \circ c(x, g(y, 1)) \circ c(x, g(y, 2)) \circ \cdots$, then $t(x)$ exactly represents the information of the matrix $a(x - \operatorname{lowbit}(x) + 1, 1) \ldots a(x, y)$.
- 
- Again, similarly, $t(g(x, 0)) \circ t(g(x, 1)) \circ t(g(x, 2)) \circ \cdots$ represents the information of the matrix $a(1, 1) \ldots a(x, y)$.
- 
- In fact, if the function $t(x)$ is viewed as a Fenwick tree, it is equivalent to a Fenwick tree nested within another Fenwick tree, which is the origin of the name "Fenwick tree of Fenwick trees."
+    Let $\circ$ denote the operator for merging two pieces of information (e.g., if the information is a range sum, then $\circ = +$).
+    
+    Consider a one-dimensional Fenwick tree $c_1$; $c_1[g(x, 0)] \circ c_1[g(x, 1)] \circ c_1[g(x, 2)] \circ \cdots$ exactly represents the information of the interval $[1 \ldots x]$ in the original array.
+    
+    Similarly, let $t(x) = c(x, g(y, 0)) \circ c(x, g(y, 1)) \circ c(x, g(y, 2)) \circ \cdots$, then $t(x)$ exactly represents the information of the matrix $a(x - \operatorname{lowbit}(x) + 1, 1) \ldots a(x, y)$.
+    
+    Again, similarly, $t(g(x, 0)) \circ t(g(x, 1)) \circ t(g(x, 2)) \circ \cdots$ represents the information of the matrix $a(1, 1) \ldots a(x, y)$.
+    
+    In fact, if the function $t(x)$ is viewed as a Fenwick tree, it is equivalent to a Fenwick tree nested within another Fenwick tree, which is the origin of the name "Fenwick tree of Fenwick trees."
 
 Below is the code for point addition and submatrix sum query.
 
 ???+ note "Implementation"
- === "Point Addition"
+    === "Point Addition"
         ```cpp
         void add(int x, int y, int v) {
           for (int i = x; i <= n; i += lowbit(i)) {
@@ -545,8 +545,8 @@ Below is the code for point addition and submatrix sum query.
           }
         }
         ```
- 
- === "Submatrix Sum Query"
+    
+    === "Submatrix Sum Query"
         ```cpp
         int sum(int x, int y) {
           int res = 0;
@@ -577,19 +577,19 @@ d(i, j) = a(i, j) - a(i - 1, j) - a(i, j - 1) + a(i - 1, j - 1).
 $$
 
 ??? note "Why define it this way?"
- This is because, by definition, performing a 2D prefix sum on the difference matrix should yield the original matrix, as these are inverse operations.
- 
- The formula for a 2D prefix sum is:
- 
- $s(i, j) = s(i - 1, j) + s(i, j - 1) - s(i - 1, j - 1) + a(i, j)$
- 
- Therefore, letting $a$ be the original array and $d$ be the difference array, we have:
- 
- $a(i, j) = a(i - 1, j) + a(i, j - 1) - a(i - 1, j - 1) + d(i, j)$
- 
- Rearranging the terms gives the formula for the 2D difference:
- 
- $d(i, j) = a(i, j) - a(i - 1, j) - a(i, j - 1) + a(i - 1, j - 1)$
+    This is because, by definition, performing a 2D prefix sum on the difference matrix should yield the original matrix, as these are inverse operations.
+    
+    The formula for a 2D prefix sum is:
+    
+    $s(i, j) = s(i - 1, j) + s(i, j - 1) - s(i - 1, j - 1) + a(i, j)$
+    
+    Therefore, letting $a$ be the original array and $d$ be the difference array, we have:
+    
+    $a(i, j) = a(i - 1, j) + a(i, j - 1) - a(i - 1, j - 1) + d(i, j)$
+    
+    Rearranging the terms gives the formula for the 2D difference:
+    
+    $d(i, j) = a(i, j) - a(i - 1, j) - a(i, j - 1) + a(i - 1, j - 1)$
 
 With this, adding $v$ to the submatrix with top-left corner $(x_1, y_1)$ and bottom-right corner $(x_2, y_2)$ is equivalent to performing four point additions on the difference array: add $v$ to $d(x_1, y_1)$ and $d(x_2 + 1, y_2 + 1)$, and add $-v$ to $d(x_2 + 1, y_1)$ and $d(x_1, y_2 + 1)$.
 
@@ -677,17 +677,17 @@ We know that a standard Fenwick Tree is built on the original sequence, where $c
 However, we can also build a Fenwick Tree on the value array of the original sequence; this is called a Value Fenwick Tree.
 
 ??? note "What is a value array?"
- A value array $b$ of a sequence $a$ satisfies the condition that $b[x]$ is the number of occurrences of $x$ in $a$.
- 
- For example: The value array of $a = (1, 3, 4, 3, 4)$ is $b = (1, 0, 2, 2)$.
- 
- Clearly, the size of $b$ depends on the range of values in $a$.
- 
- If the range of values in the original sequence is too large, and the relative order of values is more important than the specific values themselves, we often [coordinate compress](../misc/discrete.md) the original array before building the value array.
- 
- Additionally, the value array is a representation of the unordered nature of the original array: it focuses on describing the elements of the array while ignoring their order. If two arrays contain the same elements but in different orders, their value arrays are identical.
- 
- Therefore, for problems where the order of the given array does not affect the answer, thinking in terms of the value array is generally more intuitive, such as in [[NOIP2021] Sequence](https://www.luogu.com.cn/problem/P7961).
+    A value array $b$ of a sequence $a$ satisfies the condition that $b[x]$ is the number of occurrences of $x$ in $a$.
+    
+    For example: The value array of $a = (1, 3, 4, 3, 4)$ is $b = (1, 0, 2, 2)$.
+    
+    Clearly, the size of $b$ depends on the range of values in $a$.
+    
+    If the range of values in the original sequence is too large, and the relative order of values is more important than the specific values themselves, we often [coordinate compress](../misc/discrete.md) the original array before building the value array.
+    
+    Additionally, the value array is a representation of the unordered nature of the original array: it focuses on describing the elements of the array while ignoring their order. If two arrays contain the same elements but in different orders, their value arrays are identical.
+    
+    Therefore, for problems where the order of the given array does not affect the answer, thinking in terms of the value array is generally more intuitive, such as in [[NOIP2021] Sequence](https://www.luogu.com.cn/problem/P7961).
 
 By using a Value Fenwick Tree, we can solve several classic problems.
 
@@ -719,7 +719,7 @@ The reason is simple: consider $\operatorname{lowbit}(x + 2^i)$, which must be $
 Thus, the time complexity is reduced to $\Theta(\log n)$.
 
 ???+ note "Implementation"
- === "C++"
+    === "C++"
         ```cpp
         // Query k-th smallest using Fenwick tree on values
         int kth(int k) {
@@ -734,8 +734,8 @@ Thus, the time complexity is reduced to $\Theta(\log n)$.
           return x + 1;  // Return n + 1 if not found
         }
         ```
- 
- === "Python"
+    
+    === "Python"
         ```python
         # Query k-th smallest using Fenwick tree on values
         def kth(k):
@@ -754,7 +754,7 @@ Thus, the time complexity is reduced to $\Theta(\log n)$.
 
 ### Global Inversions (Global 2D Partial Order)
 
-Related reading and reference implementation: [Inversions](../math/permutation.md#inversion-number)
+Related reading and reference implementation: [Inversions](../math/permutation.md#inversions)
 
 Global inversions can also be cleverly solved using a Value Fenwick Tree. The problem is: given a sequence $a$ of length $n$, find the number of pairs $(i, j)$ such that $i < j$ and $a[i] > a[j]$.
 
@@ -800,7 +800,7 @@ Additionally, for the original inversion problem, there is another approach: ite
 
 Reason: Elements appearing in $b[x + 1 \ldots V]$ are definitely larger than the current $x = a[j]$, and the forward iteration of $j$ naturally ensures that these elements already in the value array have an index $i$ in the original array smaller than the current index $j$.
 
-Furthermore, counting inversions can also be solved via [Merge Sort](../basic/merge-sort.md#inversion-number). This method avoids coordinate compression. The time complexity is also $O(n \log n)$. Reference implementations for both algorithms are in the [Inversions](../math/permutation.md#inversion-number) section.
+Furthermore, counting inversions can also be solved via [Merge Sort](../basic/merge-sort.md#inversions). This method avoids coordinate compression. The time complexity is also $O(n \log n)$. Reference implementations for both algorithms are in the [Inversions](../math/permutation.md#inversions) section.
 
 ## Fenwick Tree for Non-Difference-Based Information
 
@@ -839,23 +839,23 @@ Taking range maximum queries as an example, the implementation is provided below
 It can be proven that the time complexity of the above algorithm is $\Theta(\log^2 n)$.
 
 ??? note "Proof of Time Complexity"
- Consider the highest bit where $r$ and $l$ differ. There must be a $1$ at this position for $r$ and a $0$ for $l$ (since $r \ge l$).
- 
- If $r$ still has a $1$ after this position, then $r - \operatorname{lowbit}(r) \ge l$ must hold, so the next step will definitely flip the lowest $1$ bit of $r$ to $0$.
- 
- If the $1$ at this position is the lowest $1$ bit of $r$, then whether we perform $r \gets r - \operatorname{lowbit}(r)$ or $r \gets r - 1$, this $1$ bit will definitely become $0$.
- 
- Therefore, after at most $\log n$ transformations, the highest bit where $r$ and $l$ differ must decrease by one position. Thus, the total time complexity is $\Theta(\log^2 n)$.
+    Consider the highest bit where $r$ and $l$ differ. There must be a $1$ at this position for $r$ and a $0$ for $l$ (since $r \ge l$).
+    
+    If $r$ still has a $1$ after this position, then $r - \operatorname{lowbit}(r) \ge l$ must hold, so the next step will definitely flip the lowest $1$ bit of $r$ to $0$.
+    
+    If the $1$ at this position is the lowest $1$ bit of $r$, then whether we perform $r \gets r - \operatorname{lowbit}(r)$ or $r \gets r - 1$, this $1$ bit will definitely become $0$.
+    
+    Therefore, after at most $\log n$ transformations, the highest bit where $r$ and $l$ differ must decrease by one position. Thus, the total time complexity is $\Theta(\log^2 n)$.
 
 ### Point Updates
 
 ???+ note "Note"
- Please understand the following two properties of the Fenwick Tree's tree structure before proceeding with this section.
- 
- - Let $u = s \times 2^{k + 1} + 2^k$. The number of its children is $k = \log_2\operatorname{lowbit}(u)$, and their indices are $u - 2^t (0 \le t < k)$.
- - The intervals covered by all children of $u$ in $c$ concatenate exactly to $[l(u), u - 1]$.
- 
- The meanings and proofs of these two properties can be found in the [Properties of the Fenwick Tree and its Tree Structure](#properties-of-the-fenwick-tree-and-its-tree-structure) section of this page.
+    Please understand the following two properties of the Fenwick Tree's tree structure before proceeding with this section.
+    
+    - Let $u = s \times 2^{k + 1} + 2^k$. The number of its children is $k = \log_2\operatorname{lowbit}(u)$, and their indices are $u - 2^t (0 \le t < k)$.
+    - The intervals covered by all children of $u$ in $c$ concatenate exactly to $[l(u), u - 1]$.
+    
+    The meanings and proofs of these two properties can be found in the [Properties of the Fenwick Tree and its Tree Structure](#properties-of-the-fenwick-tree-and-its-tree-structure) section of this page.
 
 After updating $a[x]$, we only need to update $c[y]$ where $y$ is an ancestor of $x$ in the Fenwick Tree's tree structure.
 
@@ -900,7 +900,7 @@ Method 1:
 The value of each node is obtained by summing the values of all its direct children. Therefore, we can consider the contribution in reverse: after determining the value of a child, use it to update its direct parent.
 
 ???+ note "Implementation"
- === "C++"
+    === "C++"
         ```cpp
         // Θ(n) build tree
         void init() {
@@ -911,8 +911,8 @@ The value of each node is obtained by summing the values of all its direct child
           }
         }
         ```
- 
- === "Python"
+    
+    === "Python"
         ```python
         # Θ(n) build tree
         def init():
@@ -928,7 +928,7 @@ Method 2:
 As mentioned earlier, $c[i]$ represents the interval $[i-\operatorname{lowbit}(i)+1, i]$. We can precompute a prefix sum array $\mathrm{sum}$ and then calculate the $c$ array.
 
 ???+ note "Implementation"
- === "C++"
+    === "C++"
         ```cpp
         // Θ(n) build tree
         void init() {
@@ -937,8 +937,8 @@ As mentioned earlier, $c[i]$ represents the interval $[i-\operatorname{lowbit}(i
           }
         }
         ```
- 
- === "Python"
+    
+    === "Python"
         ```python
         # Θ(n) build tree
         def init():
@@ -951,7 +951,7 @@ As mentioned earlier, $c[i]$ represents the interval $[i-\operatorname{lowbit}(i
 A common technique for handling multiple test cases. If you clear the Fenwick Tree naively for every input, you might exceed the time limit. Instead, use a $\mathrm{tag}$ array to store the last time a node was used (i.e., the index of the most recent test case). During each operation, check if the time in the $\mathrm{tag}$ at that position matches the current test case index to determine whether the value should be $0$ or the value stored in the array.
 
 ???+ note "Implementation"
- === "C++"
+    === "C++"
         ```cpp
         // Timestamp optimization
         int tag[MAXN], t[MAXN], Tag;
@@ -975,8 +975,8 @@ A common technique for handling multiple test cases. If you clear the Fenwick Tr
           return ret;
         }
         ```
- 
- === "Python"
+    
+    === "Python"
         ```python
         # Timestamp optimization
         tag = [0] * MAXN

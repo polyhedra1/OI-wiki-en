@@ -129,7 +129,7 @@ And each calculation of `tmp` takes $O(n)$ time complexity. Thus, the total comp
 
 ## Repeated Cover Problem
 
-The Repeated Cover Problem is similar to the Exact Cover Problem, but without the restriction on element uniqueness. [Algorithm X](#x-algorithm) introduced below was originally designed for the exact cover problem, but with some modifications and optimizations (noted within), it can also efficiently solve the repeated cover problem.
+The Repeated Cover Problem is similar to the Exact Cover Problem, but without the restriction on element uniqueness. [Algorithm X](#algorithm-x) introduced below was originally designed for the exact cover problem, but with some modifications and optimizations (noted within), it can also efficiently solve the repeated cover problem.
 
 ## Algorithm X
 

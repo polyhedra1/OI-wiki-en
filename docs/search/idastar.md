@@ -81,129 +81,129 @@ $$
     For a given fraction $\dfrac{a}{b}$, there are many ways to represent it. The rules are: among different representations of the same fraction, one with fewer addends is better than one with more; if the number of addends is the same, the larger the smallest fraction, the better. For example, $\dfrac{19}{45}=\dfrac{1}{5}+\dfrac{1}{6}+\dfrac{1}{18}$ is the optimal solution.
     
     Given integers $a, b$ ($0<a<b<1000$), write a program to calculate the optimal expression.
-
-??? note "Solution"
-    This problem can theoretically be solved using backtracking, but the solution tree would be "terrifying" — not only does the depth have no obvious upper bound, but the choice of addends is theoretically infinite. In other words, if breadth-first search is used, not even a single level can be fully expanded because each level is infinitely large.
     
-    The solution is to use iterative deepening search: enumerate the depth upper bound $C$ from small to large, and in each search, only consider nodes whose depth does not exceed $C$. Thus, as long as the depth of the solution is finite, it is guaranteed to be found within a finite amount of time.
-    
-    The depth upper bound $C$ can also be used for pruning. Expanding in order of increasing denominators, if at the $i$-th layer, the sum of the first $i$ fractions is $\dfrac{c}{d}$, and the $i$-th fraction is $\dfrac{1}{e}$, then at least
-    
-    $$
-    h = \left(\dfrac{a}{b}-\dfrac{c}{d}\right)/\left(\dfrac{1}{e+1}\right)
-    $$
-    
-    more fractions are needed to reach the target sum $\dfrac{a}{b}$. For example, currently searching $\dfrac{19}{45}=\dfrac{1}{5}+\dfrac{1}{100}+\cdots$, the subsequent fractions can each be at most $\dfrac{1}{101}$, and at least $\left({\dfrac{19}{45}-\dfrac{1}{5}}\right)/\left({\dfrac{1}{101}}\right)=23$ terms are needed to reach $\dfrac{19}{45}$. Therefore, the first $22$ iterations would not consider this subtree at all. The key here is: we can estimate at least how many steps are still needed to reach a solution.
-    
-    Note that the word "at least" is used here to indicate that the estimation is "optimistic." Like the A\* algorithm, a good heuristic function must be "optimistic," meaning it must not overestimate the actual cost. Replacing the depth limit $g \le C$ in iterative deepening search with the stricter limit $g + h \le C$ yields the IDA\* algorithm discussed in this article. Because the path cost in this article is simply its length, the IDA\* algorithm similarly limits the path length, but with the addition of an estimate for the remaining steps. In more general problems, depending on the specific cost to be minimized, other heuristic functions can be designed.
-    
-    In the implementation, further pruning optimizations are applied to the IDA\* algorithm:
-    
-    1.  When expanding nodes, the next denominator to consider must be at least $\left(\dfrac{a}{b}-\dfrac{c}{d}\right)^{-1}$, which can be used to improve the starting point for enumerating $e$.
-    2.  The path cost constraint of IDA\* can be transformed into
-    
+    ??? note "Solution"
+        This problem can theoretically be solved using backtracking, but the solution tree would be "terrifying" — not only does the depth have no obvious upper bound, but the choice of addends is theoretically infinite. In other words, if breadth-first search is used, not even a single level can be fully expanded because each level is infinitely large.
+        
+        The solution is to use iterative deepening search: enumerate the depth upper bound $C$ from small to large, and in each search, only consider nodes whose depth does not exceed $C$. Thus, as long as the depth of the solution is finite, it is guaranteed to be found within a finite amount of time.
+        
+        The depth upper bound $C$ can also be used for pruning. Expanding in order of increasing denominators, if at the $i$-th layer, the sum of the first $i$ fractions is $\dfrac{c}{d}$, and the $i$-th fraction is $\dfrac{1}{e}$, then at least
+        
         $$
-        e \le \left(\dfrac{a}{b}-\dfrac{c}{d}\right)^{-1}(C-g) - 1.
+        h = \left(\dfrac{a}{b}-\dfrac{c}{d}\right)/\left(\dfrac{1}{e+1}\right)
         $$
+        
+        more fractions are needed to reach the target sum $\dfrac{a}{b}$. For example, currently searching $\dfrac{19}{45}=\dfrac{1}{5}+\dfrac{1}{100}+\cdots$, the subsequent fractions can each be at most $\dfrac{1}{101}$, and at least $\left({\dfrac{19}{45}-\dfrac{1}{5}}\right)/\left({\dfrac{1}{101}}\right)=23$ terms are needed to reach $\dfrac{19}{45}$. Therefore, the first $22$ iterations would not consider this subtree at all. The key here is: we can estimate at least how many steps are still needed to reach a solution.
+        
+        Note that the word "at least" is used here to indicate that the estimation is "optimistic." Like the A\* algorithm, a good heuristic function must be "optimistic," meaning it must not overestimate the actual cost. Replacing the depth limit $g \le C$ in iterative deepening search with the stricter limit $g + h \le C$ yields the IDA\* algorithm discussed in this article. Because the path cost in this article is simply its length, the IDA\* algorithm similarly limits the path length, but with the addition of an estimate for the remaining steps. In more general problems, depending on the specific cost to be minimized, other heuristic functions can be designed.
+        
+        In the implementation, further pruning optimizations are applied to the IDA\* algorithm:
+        
+        1.  When expanding nodes, the next denominator to consider must be at least $\left(\dfrac{a}{b}-\dfrac{c}{d}\right)^{-1}$, which can be used to improve the starting point for enumerating $e$.
+        2.  The path cost constraint of IDA\* can be transformed into
+        
+            $$
+            e \le \left(\dfrac{a}{b}-\dfrac{c}{d}\right)^{-1}(C-g) - 1.
+            $$
+        
+            Therefore, there is no need to enumerate all subsequent denominators and check them one by one; we only need to enumerate up to this upper bound.
+        3.  When searching for the last two fractions, directly use quadratic equations to calculate feasibility rather than continuing the search. Specifically, to find $e<x<y\le E_\text{max}$ such that
+        
+            $$
+            \dfrac{1}{x} + \dfrac{1}{y} = \dfrac{p}{q} := \dfrac{a}{b}-\dfrac{c}{d},
+            $$
+        
+            We only need to solve the system of simultaneous equations
+        
+            $$
+            \begin{cases}
+            x + y = kp,\\
+            xy = kq
+            \end{cases}
+            $$
+        
+            where $k\in\mathbf N_+$. From the theory of quadratic equations, the system has two distinct real roots when
+        
+            $$
+            \Delta = k^2p^2-4kq > 0 \iff k > \dfrac{4q}{p^2}
+            $$
+        
+            given by
+        
+            $$
+            x = \dfrac{kp - \sqrt{\Delta}}{2},~ y = \dfrac{kp + \sqrt{\Delta}}{2}.
+            $$
+        
+            Therefore, we can directly enumerate all feasible $k$ and determine whether such a set of integer solutions exists. When enumerating $k$, the upper bound is checked via $y < E_\text{max}$.
+        4.  Every time a set of answers is obtained, adjust the denominator upper bound $M_e$ to the maximum denominator in the current answer minus one.
+        
+        Additionally, in the implementation, the values of $\dfrac{a}{b}-\dfrac{c}{d}$ and $C-g$ are recorded directly. The numerator and denominator of the former are stored in variables `a` and `b` respectively, while the latter is stored as variable `d`.
     
-        Therefore, there is no need to enumerate all subsequent denominators and check them one by one; we only need to enumerate up to this upper bound.
-    3.  When searching for the last two fractions, directly use quadratic equations to calculate feasibility rather than continuing the search. Specifically, to find $e<x<y\le E_\text{max}$ such that
-    
-        $$
-        \dfrac{1}{x} + \dfrac{1}{y} = \dfrac{p}{q} := \dfrac{a}{b}-\dfrac{c}{d},
-        $$
-    
-        We only need to solve the system of simultaneous equations
-    
-        $$
-        \begin{cases}
-        x + y = kp,\\
-        xy = kq
-        \end{cases}
-        $$
-    
-        where $k\in\mathbf N_+$. From the theory of quadratic equations, the system has two distinct real roots when
-    
-        $$
-        \Delta = k^2p^2-4kq > 0 \iff k > \dfrac{4q}{p^2}
-        $$
-    
-        given by
-    
-        $$
-        x = \dfrac{kp - \sqrt{\Delta}}{2},~ y = \dfrac{kp + \sqrt{\Delta}}{2}.
-        $$
-    
-        Therefore, we can directly enumerate all feasible $k$ and determine whether such a set of integer solutions exists. When enumerating $k$, the upper bound is checked via $y < E_\text{max}$.
-    4.  Every time a set of answers is obtained, adjust the denominator upper bound $M_e$ to the maximum denominator in the current answer minus one.
-    
-    Additionally, in the implementation, the values of $\dfrac{a}{b}-\dfrac{c}{d}$ and $C-g$ are recorded directly. The numerator and denominator of the former are stored in variables `a` and `b` respectively, while the latter is stored as variable `d`.
-
-??? note "Reference Code"
-    ```cpp
-    #include <cmath>
-    #include <iostream>
-    #include <numeric>
-    #include <vector>
-
-    int max_e = 1e7;
-    std::vector<int> ans;
-    std::vector<int> current;
-
-    long long gcd(long long x, long long y) { return y ? gcd(y, x % y) : x; }
-
-    bool dfs(int d, long long a, long long b, int e) {
-      long long _gcd = gcd(a, b);
-      a /= _gcd;
-      b /= _gcd;
-
-      bool solved = false;
-      if (d == 2) {
-        for (int k = 4 * b / (a * a) + 1;; ++k) {
-          long long delta = a * a * k * k - 4 * b * k;
-          long long t = std::sqrt(delta + 0.5l);
-          long long x = (a * k - t) / 2;
-          long long y = (a * k + t) / 2;
-          if (y > max_e) break;
-          if (x <= e) continue;
-          if (!t || t * t != delta || (a * k - t) % 2 != 0) continue;
-          ans = current;
-          ans.push_back(x);
-          ans.push_back(y);
-          max_e = y - 1;
-          solved = true;
+    ??? note "Reference Code"
+        ```cpp
+        #include <cmath>
+        #include <iostream>
+        #include <numeric>
+        #include <vector>
+        
+        int max_e = 1e7;
+        std::vector<int> ans;
+        std::vector<int> current;
+        
+        long long gcd(long long x, long long y) { return y ? gcd(y, x % y) : x; }
+        
+        bool dfs(int d, long long a, long long b, int e) {
+          long long _gcd = gcd(a, b);
+          a /= _gcd;
+          b /= _gcd;
+        
+          bool solved = false;
+          if (d == 2) {
+            for (int k = 4 * b / (a * a) + 1;; ++k) {
+              long long delta = a * a * k * k - 4 * b * k;
+              long long t = std::sqrt(delta + 0.5l);
+              long long x = (a * k - t) / 2;
+              long long y = (a * k + t) / 2;
+              if (y > max_e) break;
+              if (x <= e) continue;
+              if (!t || t * t != delta || (a * k - t) % 2 != 0) continue;
+              ans = current;
+              ans.push_back(x);
+              ans.push_back(y);
+              max_e = y - 1;
+              solved = true;
+            }
+          } else {
+            int e1 = std::max(e + 1, int((b + a - 1) / a));
+            for (; e1 <= d * b / a && e1 <= max_e; e1++) {
+              current.push_back(e1);
+              // a/b - 1/e
+              solved |= dfs(d - 1, a * e1 - b, b * e1, e1);
+              current.pop_back();
+            }
+          }
+          return solved;
         }
-      } else {
-        int e1 = std::max(e + 1, int((b + a - 1) / a));
-        for (; e1 <= d * b / a && e1 <= max_e; e1++) {
-          current.push_back(e1);
-          // a/b - 1/e
-          solved |= dfs(d - 1, a * e1 - b, b * e1, e1);
-          current.pop_back();
+        
+        int solve(int a, int b) {
+          if (b % a == 0) {
+            ans.push_back(b / a);
+            return 1;
+          }
+          for (int lim = 2; lim <= 100; lim++)
+            if (dfs(lim, a, b, 1)) return lim;
+          return -1;
         }
-      }
-      return solved;
-    }
-
-    int solve(int a, int b) {
-      if (b % a == 0) {
-        ans.push_back(b / a);
-        return 1;
-      }
-      for (int lim = 2; lim <= 100; lim++)
-        if (dfs(lim, a, b, 1)) return lim;
-      return -1;
-    }
-
-    int main() {
-      int a, b;
-      std::cin >> a >> b;
-      solve(a, b);
-      for (auto x : ans) std::cout << x << ' ';
-      std::cout << std::endl;
-      return 0;
-    }
-    ```
+        
+        int main() {
+          int a, b;
+          std::cin >> a >> b;
+          solve(a, b);
+          for (auto x : ans) std::cout << x << ' ';
+          std::cout << std::endl;
+          return 0;
+        }
+        ```
 
 ## Practice Problems
 

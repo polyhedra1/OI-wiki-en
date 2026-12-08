@@ -249,31 +249,31 @@ This section considers several coordinate systems in three-dimensional space. Th
 
 | ID | Coordinates | Position Vector and Differential | Coordinate Name | Notes |
 |:--- |:--- |:--- |:--- |:--- |
-| <span id="n13.1">n13.1</span> | $x, y, z$ | $\boldsymbol{r} = x \boldsymbol{e}_x + y \boldsymbol{e}_y + z \boldsymbol{e}_z$;<br>$\mathrm{d}\boldsymbol{r} = \mathrm{d}x~\boldsymbol{e}_x + \mathrm{d}y~\boldsymbol{e}_y + \mathrm{d}z~\boldsymbol{e}_z$ | Cartesian coordinates | The basis vectors $\boldsymbol{e}_x, \boldsymbol{e}_y, \boldsymbol{e}_z$ form a right-handed orthogonal system; see [Figure 1](#图-1) and [Figure 4](#图-4).<br>Basis vectors can also be denoted as $\boldsymbol{e}_1, \boldsymbol{e}_2, \boldsymbol{e}_3$ or $\boldsymbol{i}, \boldsymbol{j}, \boldsymbol{k}$, and coordinates as $x_1, x_2, x_3$ or $i, j, k$. |
-| <span id="n13.2">n13.2</span> | $\rho, \varphi, z$ | $\boldsymbol{r} = \rho~\boldsymbol{e}_{\rho} + z~\boldsymbol{e}_z$;<br>$\mathrm{d}\boldsymbol{r} = \mathrm{d}\rho~\boldsymbol{e}_{\rho} +\rho~\mathrm{d}\varphi~\boldsymbol{e}_{\varphi} + \mathrm{d}z~\boldsymbol{e}_z$ | Cylindrical coordinates | $\boldsymbol{e}_{\rho}(\varphi), \boldsymbol{e}_{\varphi}(\varphi), \boldsymbol{e}_z$ form a right-handed orthogonal system; see [Figure 2](#图-2).<br>If $z = 0$, then $\rho$ and $\varphi$ are polar coordinates on a plane. |
-| <span id="n13.3">n13.3</span> | $r, \vartheta, \varphi$ | $\boldsymbol{r} = r \boldsymbol{e}_r$;<br>$\mathrm{d}\boldsymbol{r} = \mathrm{d}r~\boldsymbol{e}_r + r~\mathrm{d}\vartheta~\boldsymbol{e}_{\vartheta} + r~\sin\vartheta~\mathrm{d}\varphi~\boldsymbol{e}_{\varphi}$ | Spherical coordinates | $\boldsymbol{e}_r(\vartheta, \varphi), \boldsymbol{e}_{\vartheta}(\vartheta, \varphi), \boldsymbol{e}_{\varphi}(\varphi)$ form a right-handed orthogonal system; see [Figure 3](#图-3). |
+| <span id="n13.1">n13.1</span> | $x, y, z$ | $\boldsymbol{r} = x \boldsymbol{e}_x + y \boldsymbol{e}_y + z \boldsymbol{e}_z$;<br>$\mathrm{d}\boldsymbol{r} = \mathrm{d}x~\boldsymbol{e}_x + \mathrm{d}y~\boldsymbol{e}_y + \mathrm{d}z~\boldsymbol{e}_z$ | Cartesian coordinates | The basis vectors $\boldsymbol{e}_x, \boldsymbol{e}_y, \boldsymbol{e}_z$ form a right-handed orthogonal system; see [Figure 1](#figure-1) and [Figure 4](#figure-4).<br>Basis vectors can also be denoted as $\boldsymbol{e}_1, \boldsymbol{e}_2, \boldsymbol{e}_3$ or $\boldsymbol{i}, \boldsymbol{j}, \boldsymbol{k}$, and coordinates as $x_1, x_2, x_3$ or $i, j, k$. |
+| <span id="n13.2">n13.2</span> | $\rho, \varphi, z$ | $\boldsymbol{r} = \rho~\boldsymbol{e}_{\rho} + z~\boldsymbol{e}_z$;<br>$\mathrm{d}\boldsymbol{r} = \mathrm{d}\rho~\boldsymbol{e}_{\rho} +\rho~\mathrm{d}\varphi~\boldsymbol{e}_{\varphi} + \mathrm{d}z~\boldsymbol{e}_z$ | Cylindrical coordinates | $\boldsymbol{e}_{\rho}(\varphi), \boldsymbol{e}_{\varphi}(\varphi), \boldsymbol{e}_z$ form a right-handed orthogonal system; see [Figure 2](#figure-2).<br>If $z = 0$, then $\rho$ and $\varphi$ are polar coordinates on a plane. |
+| <span id="n13.3">n13.3</span> | $r, \vartheta, \varphi$ | $\boldsymbol{r} = r \boldsymbol{e}_r$;<br>$\mathrm{d}\boldsymbol{r} = \mathrm{d}r~\boldsymbol{e}_r + r~\mathrm{d}\vartheta~\boldsymbol{e}_{\vartheta} + r~\sin\vartheta~\mathrm{d}\varphi~\boldsymbol{e}_{\varphi}$ | Spherical coordinates | $\boldsymbol{e}_r(\vartheta, \varphi), \boldsymbol{e}_{\vartheta}(\vartheta, \varphi), \boldsymbol{e}_{\varphi}(\varphi)$ form a right-handed orthogonal system; see [Figure 3](#figure-3). |
 
-If a [left-handed coordinate system](#图-5) is used instead of a [right-handed coordinate system](#图-4), it should be explicitly stated beforehand to avoid misuse of signs.
+If a [left-handed coordinate system](#figure-5) is used instead of a [right-handed coordinate system](#figure-4), it should be explicitly stated beforehand to avoid misuse of signs.
 
 ![](./images/symbol-1.svg)
 
-**Figure 1** Right-handed Cartesian coordinate system
+<span id="figure-1">**Figure 1**</span> Right-handed Cartesian coordinate system
 
 ![](./images/symbol-2.svg)
 
-**Figure 2** Right-handed cylindrical coordinate system
+<span id="figure-2">**Figure 2**</span> Right-handed cylindrical coordinate system
 
 ![](./images/symbol-3.svg)
 
-**Figure 3** Right-handed spherical coordinate system
+<span id="figure-3">**Figure 3**</span> Right-handed spherical coordinate system
 
 ![](./images/symbol-4.svg)
 
-**Figure 4** Right-handed coordinate system
+<span id="figure-4">**Figure 4**</span> Right-handed coordinate system
 
 ![](./images/symbol-5.svg)
 
-**Figure 5** Left-handed coordinate system
+<span id="figure-5">**Figure 5**</span> Left-handed coordinate system
 
 ## Scalars and Vectors
 

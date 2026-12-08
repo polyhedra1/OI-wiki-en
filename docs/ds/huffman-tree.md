@@ -39,28 +39,28 @@ The Huffman algorithm is used to construct a Huffman tree. The steps are as foll
 
 ???+ note "Lemma"
     The two leaf nodes with the smallest weights in an optimal prefix coding tree (Huffman tree) are always the deepest leaf nodes, and adjusting these two nodes to be sibling nodes will at least not destroy the optimality of the coding tree.
-
-??? note "Proof"
-    We use proof by contradiction. Suppose that in an optimal prefix coding tree, there exist two leaf nodes with the smallest weights that are not the deepest leaf nodes. Let these two nodes be $a$ and $b$, and assume their depth is less than some deepest leaf node $c$. We can swap $a$ and $c$, or $b$ and $c$. Since the Huffman algorithm ensures that the tree merges the smallest weight leaf nodes at each level, the WPL of the tree will decrease after the swap. This contradiction shows that the assumption is false; therefore, the two leaf nodes with the smallest weights must be the deepest.
     
-    Next, suppose these two smallest-weight leaf nodes are $a$ and $b$, and they have the same depth. If they are not sibling nodes in an optimal prefix coding tree, assume there exist other nodes $c$ and $d$ that are siblings of $a$ and $b$ respectively (e.g., $a$ and $c$ are siblings, $b$ and $d$ are siblings). We can merge $a$ and $b$ into a subtree.
-    
-    -   If the sum of the weights of $a$ and $b$ is less than the weight of $c$ or $d$, we can merge the newly formed subtree with the node of larger weight (e.g., $c$ or $d$) to form a new subtree, which would decrease the WPL.
-    -   If the sum of the weights of $a$ and $b$ is not less than the weights of $c$ and $d$, we can simply adjust $a$ and $b$ to be siblings, and $c$ and $d$ as another pair of siblings; the WPL will not increase.
-    
-    Therefore, after such adjustments, optimality is not destroyed, which proves the lemma.
+    ??? note "Proof"
+        We use proof by contradiction. Suppose that in an optimal prefix coding tree, there exist two leaf nodes with the smallest weights that are not the deepest leaf nodes. Let these two nodes be $a$ and $b$, and assume their depth is less than some deepest leaf node $c$. We can swap $a$ and $c$, or $b$ and $c$. Since the Huffman algorithm ensures that the tree merges the smallest weight leaf nodes at each level, the WPL of the tree will decrease after the swap. This contradiction shows that the assumption is false; therefore, the two leaf nodes with the smallest weights must be the deepest.
+        
+        Next, suppose these two smallest-weight leaf nodes are $a$ and $b$, and they have the same depth. If they are not sibling nodes in an optimal prefix coding tree, assume there exist other nodes $c$ and $d$ that are siblings of $a$ and $b$ respectively (e.g., $a$ and $c$ are siblings, $b$ and $d$ are siblings). We can merge $a$ and $b$ into a subtree.
+        
+        -   If the sum of the weights of $a$ and $b$ is less than the weight of $c$ or $d$, we can merge the newly formed subtree with the node of larger weight (e.g., $c$ or $d$) to form a new subtree, which would decrease the WPL.
+        -   If the sum of the weights of $a$ and $b$ is not less than the weights of $c$ and $d$, we can simply adjust $a$ and $b$ to be siblings, and $c$ and $d$ as another pair of siblings; the WPL will not increase.
+        
+        Therefore, after such adjustments, optimality is not destroyed, which proves the lemma.
 
 ???+ note "Theorem"
     The prefix coding tree obtained by the Huffman algorithm is an optimal prefix coding tree.
-
-??? note "Proof"
-    We use mathematical induction to prove this theorem.
     
-    -   **Base Case**: When the number of characters $n = 2$, it is obvious that merging the two characters directly into a tree results in an optimal coding tree.
-    -   **Inductive Hypothesis**: Assume that for $n = k$ ($k \geq 2$) characters, the Huffman algorithm produces an optimal prefix coding tree.
-    -   **Inductive Step**: For $n = k + 1$ characters, we select the two characters with the smallest weights and merge them into a subtree, with the root of the subtree acting as a virtual character (virtual node). According to the lemma, this operation does not destroy the optimality of the prefix coding tree. At this point, the virtual character and the remaining $k-1$ characters form a set of $k$ characters. According to the inductive hypothesis, the Huffman algorithm produces an optimal prefix coding tree for $k$ characters.
-    
-    Therefore, by mathematical induction, the Huffman algorithm produces an optimal prefix coding tree for any number of characters $n$.
+    ??? note "Proof"
+        We use mathematical induction to prove this theorem.
+        
+        -   **Base Case**: When the number of characters $n = 2$, it is obvious that merging the two characters directly into a tree results in an optimal coding tree.
+        -   **Inductive Hypothesis**: Assume that for $n = k$ ($k \geq 2$) characters, the Huffman algorithm produces an optimal prefix coding tree.
+        -   **Inductive Step**: For $n = k + 1$ characters, we select the two characters with the smallest weights and merge them into a subtree, with the root of the subtree acting as a virtual character (virtual node). According to the lemma, this operation does not destroy the optimality of the prefix coding tree. At this point, the virtual character and the remaining $k-1$ characters form a set of $k$ characters. According to the inductive hypothesis, the Huffman algorithm produces an optimal prefix coding tree for $k$ characters.
+        
+        Therefore, by mathematical induction, the Huffman algorithm produces an optimal prefix coding tree for any number of characters $n$.
 
 ## Huffman Coding
 

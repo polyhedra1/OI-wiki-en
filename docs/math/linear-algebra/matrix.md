@@ -279,7 +279,7 @@ Take the [Fibonacci Sequence](../combinatorics/fibonacci.md) as an example. In t
 
 If a problem asks for the $n$-th term of the Fibonacci sequence, the simplest method is direct iteration. However, if $n$ reaches the $10^{18}$ level, iteration is not feasible. In this case, we can consider matrix acceleration.
 
-According to the [matrix form of the Fibonacci recurrence formula](../combinatorics/fibonacci.md#矩阵形式):
+According to the [matrix form of the Fibonacci recurrence formula](../combinatorics/fibonacci.md#matrix-form):
 
 $$
 \begin{bmatrix}
