@@ -12,20 +12,19 @@ window.MathJax = {
     ignoreHtmlClass: ".*|",
     processHtmlClass: "arithmatex"
   },
-  chtml: {
-    matchFontHeight: false
+  svg: {
+    fontCache: "local"
   }
 };
 
 document$.subscribe(() => {
   if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
-    MathJax.startup.promise = MathJax.startup.promise.then(() => {
-      if (MathJax.startup.output) {
-        MathJax.startup.output.clearCache();
-      }
-      MathJax.typesetClear();
-      MathJax.texReset();
-      return MathJax.typesetPromise();
-    });
+    MathJax.startup.promise = MathJax.startup.promise
+      .catch(() => {})
+      .then(() => {
+        MathJax.typesetClear();
+        MathJax.texReset();
+        return MathJax.typesetPromise();
+      });
   }
 });
