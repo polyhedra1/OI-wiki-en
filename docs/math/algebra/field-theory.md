@@ -275,12 +275,12 @@ Generally, for an irreducible polynomial $f(x)$ over a field $F$, if there are d
     This provides operation rules similar to those in the complex field. Most readers might be unfamiliar with such a root $\alpha$, but this does not hinder calculations in such a field. In fact, $[\mathbf F_2(\alpha):\mathbf F_2]=2$, so as a linear space $|\mathbf F_2(\alpha)|=4$, meaning this constructs a finite field of size $4$. We will see later that all finite fields are constructed in this way.
 
 For small-scale operations, the operation of taking the remainder modulo $f(x)$ for a monic polynomial can usually be performed by substituting
-    
-    $$
+
+$$
 x^n=-a_{n-1}x^{n-1}-\cdots-a_1x-a_0
 $$
-    
-    to reduce the degree of the target polynomial. Moreover, for low-degree extensions, one can often directly derive the operation rules for coefficients and use an implementation similar to a complex number class, without needing to perform modulo operations every time.
+
+to reduce the degree of the target polynomial. Moreover, for low-degree extensions, one can often directly derive the operation rules for coefficients and use an implementation similar to a complex number class, without needing to perform modulo operations every time.
 
 As an instance of a simple algebraic extension, one can refer to the [Reference Implementation](#reference-implementation) of finite fields below.
 

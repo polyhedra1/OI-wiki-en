@@ -23,7 +23,7 @@ Let us consider how to quickly find the leftmost position that a hanging line ca
 
 ### Algorithm
 
-Define $l_i$ as the leftmost position that the hanging line at position $i$ can currently extend to. Initially, $l_i = $ $i$. We need to determine whether it can extend further to the left:
+Define $l_i$ as the leftmost position that the hanging line at position $i$ can currently extend to. Initially, $l_i = i$. We need to determine whether it can extend further to the left:
 
 -   If the current $l_i = 1$, it has already reached the boundary, so it cannot.
 -   If the current $a_i > a_{l_i - 1}$, the current hanging line cannot extend any further to the left from its reached position.

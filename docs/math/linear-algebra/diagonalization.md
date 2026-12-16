@@ -178,32 +178,41 @@ Although a nilpotent matrix cannot be similar to a diagonal matrix, it can be si
 ### Some Theorems
 
 1.  Let $T$ be a nilpotent transformation on space $V$, and
+
     $$
     h(x)=a_0+a_1x+\cdots+a_mx^m
     $$
+
     be a polynomial. Then the linear transformation $h(T)$ has an inverse if and only if $a_0 \neq 0$. When $h(T)$ is invertible, the inverse of $h(T)$ is also a polynomial in $T$.
 
 2.  Let $T$ be a nilpotent transformation on space $V$, $W$ be an $r$-dimensional $T$-cyclic subspace, and $\xi$ be a vector in $W$. If there exists an integer $k$ such that
+
     $$
     T^{r-k}(\xi)=0
     $$
+
     then there exists a vector $\eta$ in $W$ such that
+
     $$
     \xi=T^k(\eta)
     $$
 
 3.  Let $T$ be a nilpotent transformation on an $n$-dimensional space $V$, and $x^r$ be the minimal polynomial of $T$. Let $W_1$ be an $r$-dimensional $T$-cyclic subspace. Then there exists a complementary subspace $W_2$ of $W_1$ such that:
+
     $$
     V=W_1\oplus W_2
     $$
+
     and $W_2$ is also invariant under $T$.
 
 4.  Let $T$ be a nilpotent transformation on an $n$-dimensional space $V$. Then $V$ can be decomposed into a direct sum of $T$-cyclic subspaces:
+
     $$
     V=W_1\oplus W_2\oplus\cdots\oplus W_S
     $$
 
 5.  Every $n$-th order nilpotent matrix is similar to a matrix of the form:
+
     $$
     N=\begin{pmatrix}
     N_{r_1} &   &   & 0\\
@@ -212,6 +221,7 @@ Although a nilpotent matrix cannot be similar to a diagonal matrix, it can be si
     0 &   &   & N_{r_S}\\
     \end{pmatrix}
     $$
+
     where each $N_{r_i}$ is an $r_i$-th order nilpotent Jordan block.
 
 6.  If the $T$-cyclic subspaces $W_i$ are ordered by dimension $r_i$ in descending order $r_1 \geq \cdots \geq r_S$, then the method of decomposing $V$ into $T$-cyclic subspaces is uniquely determined by $T$.

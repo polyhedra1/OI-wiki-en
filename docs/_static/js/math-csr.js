@@ -3,7 +3,10 @@ window.MathJax = {
     inlineMath: [["\\(", "\\)"]],
     displayMath: [["\\[", "\\]"]],
     processEscapes: true,
-    processEnvironments: true
+    processEnvironments: true,
+    macros: {
+      LaTeX: "\\text{L}\\kern-.32em\\raise.22em{\\scriptstyle\\text{A}}\\kern-.15em\\text{T}\\kern-.16em\\lower.22em{\\text{E}}\\kern-.12em\\text{X}"
+    }
   },
   options: {
     ignoreHtmlClass: ".*|",
@@ -15,10 +18,14 @@ window.MathJax = {
 };
 
 document$.subscribe(() => {
-  if (window.MathJax && window.MathJax.typesetPromise) {
-    MathJax.startup.output.clearCache();
-    MathJax.typesetClear();
-    MathJax.texReset();
-    MathJax.typesetPromise();
+  if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+    MathJax.startup.promise = MathJax.startup.promise.then(() => {
+      if (MathJax.startup.output) {
+        MathJax.startup.output.clearCache();
+      }
+      MathJax.typesetClear();
+      MathJax.texReset();
+      return MathJax.typesetPromise();
+    });
   }
 });

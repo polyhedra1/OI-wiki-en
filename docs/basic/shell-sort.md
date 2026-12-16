@@ -228,6 +228,7 @@ With these two theorems, we can prove Propositions 1 and 2.
     $$
     \sum_{i=k}^{\lfloor \log_2 n\rfloor}{O(n^{3/2}/2^{i-k})}=O(n^{3/2})
     $$
+
     - For the remaining terms where $h_t< \sqrt{n}$, the complexity of the first two terms is still $O(n^{3/2})$, while for subsequent terms $h_t$, by Theorem 2, the time complexity is:
     
     $$

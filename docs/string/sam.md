@@ -194,9 +194,9 @@ Before discussing the algorithm itself, let us summarize the previous content an
 - For any state $v \neq t_0$, the suffix link is defined as an edge connecting to the state corresponding to the suffix of $\operatorname{longest}(v)$ with length $\operatorname{minlen}(v) - 1$. All suffix links form a tree rooted at $t_0$. This tree also represents the inclusion relationship between $\operatorname{endpos}$ sets.
 - For any state $v \neq t_0$, $\operatorname{minlen}(v)$ can be expressed using the suffix link $\operatorname{link}(v)$:
 
- $$
- \operatorname{minlen}(v)=\operatorname{len}(\operatorname{link}(v))+1.
- $$
+    $$
+    \operatorname{minlen}(v)=\operatorname{len}(\operatorname{link}(v))+1.
+    $$
 
 - If we traverse the suffix links starting from any state $v_0$, we will always reach the initial state $t_0$. In this case, we obtain a sequence of disjoint intervals $[\operatorname{minlen}(v_i), \operatorname{len}(v_i)]$, and their union forms the continuous interval $[0, \operatorname{len}(v_0)]$.
 

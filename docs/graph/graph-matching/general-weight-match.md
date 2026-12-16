@@ -69,15 +69,15 @@ According to the complementary slackness conditions, we have the following corre
 
 - For any selected edge $e$, we must have $z_e = 0$.
 
- $$
- x_e>0 \longrightarrow z_e=0,\quad \forall e\in E
- $$
+    $$
+    x_e>0 \longrightarrow z_e=0,\quad \forall e\in E
+    $$
 
 - For any selected set $B$, $z_B > 0 \longrightarrow x(\gamma(B))= \left\lfloor \dfrac{|B|}2 \right\rfloor$, which means that for every set $B$ with $z_B > 0$, a number of edges equal to half of the set's size are selected. In other words, set $B$ is a blossom, and we select an edge within the blossom for augmentation. Meanwhile, we add a condition: $x(\delta(B)) = 1$, meaning $z_B > 0$ is meaningful only when blossom $B$ has exactly one edge connected to the outside.
 
- $$
- z_B>0 \longrightarrow x(\gamma(B))=\left\lfloor\frac{|B|}2\right\rfloor, x(\delta(B))=1\quad \forall B\in O
- $$
+    $$
+    z_B>0 \longrightarrow x(\gamma(B))=\left\lfloor\frac{|B|}2\right\rfloor, x(\delta(B))=1\quad \forall B\in O
+    $$
 
 Using the concept of **equality edges** combined with the previous blossom algorithm: we continuously expand using augmenting paths formed by "equality edges". Since the edges used for expansion are all "equality edges", the resulting maximum weight perfect matching will still consist entirely of "equality edges".
 

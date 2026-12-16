@@ -545,72 +545,72 @@ The reduction process is specifically as follows:
 
 - When $b \ge c$, the beginning of the operation sequence has $\lfloor b/c\rfloor$ $U$'s. Calculate their product directly and remove these $U$'s from the operation sequence. At this point, the number of $U$'s preceding the $i$-th $R$ is equal to
 
- $$
- \left\lfloor\dfrac{ai+b}{c}\right\rfloor - \left\lfloor\dfrac{b}{c}\right\rfloor = \left\lfloor\dfrac{ai+(b\bmod c)}{c}\right\rfloor.
- $$
+    $$
+    \left\lfloor\dfrac{ai+b}{c}\right\rfloor - \left\lfloor\dfrac{b}{c}\right\rfloor = \left\lfloor\dfrac{ai+(b\bmod c)}{c}\right\rfloor.
+    $$
 
- Therefore, this is equivalent to changing the line segment parameters from $(a, b, c, n)$ to $(a, b \bmod c, c, n)$. So, for this case, we have
+    Therefore, this is equivalent to changing the line segment parameters from $(a, b, c, n)$ to $(a, b \bmod c, c, n)$. So, for this case, we have
 
- $$
- F(a,b,c,n,U,R) = U^{\lfloor b/c\rfloor}F(a,b\bmod c,c,n,U,R).
- $$
+    $$
+    F(a,b,c,n,U,R) = U^{\lfloor b/c\rfloor}F(a,b\bmod c,c,n,U,R).
+    $$
 
 - When $a \ge c$, every $R$ in the operation sequence is preceded by at least $\lfloor a/c\rfloor$ $U$'s, which can be merged into $R$. That is, $R$ can be replaced by $U^{\lfloor a/c\rfloor}R$. In the merged string, the number of $U$'s preceding the $i$-th $R$ is equal to
 
- $$
- \left\lfloor\dfrac{ai+b}{c}\right\rfloor - \left\lfloor\dfrac{a}{c}\right\rfloor i = \left\lfloor\dfrac{(a\bmod c)i+b}{c}\right\rfloor.
- $$
+    $$
+    \left\lfloor\dfrac{ai+b}{c}\right\rfloor - \left\lfloor\dfrac{a}{c}\right\rfloor i = \left\lfloor\dfrac{(a\bmod c)i+b}{c}\right\rfloor.
+    $$
 
- Therefore, this is equivalent to changing the line segment parameters from $(a, b, c, n)$ to $(a \bmod c, b, c, n)$. So, for this case, we have
+    Therefore, this is equivalent to changing the line segment parameters from $(a, b, c, n)$ to $(a \bmod c, b, c, n)$. So, for this case, we have
 
- $$
- F(a,b,c,n,U,R) = F(a\bmod c,b,c,n,U,U^{\lfloor a/c\rfloor}R).
- $$
+    $$
+    F(a,b,c,n,U,R) = F(a\bmod c,b,c,n,U,U^{\lfloor a/c\rfloor}R).
+    $$
 
 - For the remaining cases, it is necessary to swap the horizontal and vertical coordinates, which is basically swapping $U$ and $R$, except that the parameters of the line segment after swapping need to be calculated carefully. According to the definition of the operation sequence, it is necessary to determine the coefficients $(a', b', c', n')$ such that in the operation sequence before the transformation, the number of $R$'s preceding the $j$-th $U$ is exactly $\lfloor(a'j+b')/c'\rfloor$ and there are a total of $n'$ $U$'s. According to the definition,
 
- $$
- n'=\left\lfloor\dfrac{an+b}{c}\right\rfloor = m,
- $$
+    $$
+    n'=\left\lfloor\dfrac{an+b}{c}\right\rfloor = m,
+    $$
 
- The number of $R$'s preceding the $j$-th $U$ is equal to the largest $i$ such that
+    The number of $R$'s preceding the $j$-th $U$ is equal to the largest $i$ such that
 
- $$
- \begin{aligned}
- \left\lfloor\dfrac{ai+b}{c}\right\rfloor < j 
- &\iff \dfrac{ai+b}{c} < j \iff i < \dfrac{cj-b}{a} \\
- &\iff i < \left\lceil\dfrac{cj-b}{a}\right\rceil = \left\lfloor\dfrac{cj-b - 1}{a}\right\rfloor + 1.
- \end{aligned}
- $$
+    $$
+    \begin{aligned}
+    \left\lfloor\dfrac{ai+b}{c}\right\rfloor < j
+    &\iff \dfrac{ai+b}{c} < j \iff i < \dfrac{cj-b}{a} \\
+    &\iff i < \left\lceil\dfrac{cj-b}{a}\right\rceil = \left\lfloor\dfrac{cj-b - 1}{a}\right\rfloor + 1.
+    \end{aligned}
+    $$
 
- Therefore, $i = \lfloor(cj-b-1)/a\rfloor$. This derivation process is similar to the derivation of the Class Euclidean Algorithm mentioned earlier, also utilizing the properties of the floor and ceiling functions.
+    Therefore, $i = \lfloor(cj-b-1)/a\rfloor$. This derivation process is similar to the derivation of the Class Euclidean Algorithm mentioned earlier, also utilizing the properties of the floor and ceiling functions.
 
- There are two details to handle:
+    There are two details to handle:
 
- - The intercept term $-(b+1)/a$ is negative. Note that if the line segment is shifted to the left by one unit, the intercept term can be restored to a non-negative value, because $(c-b-1)/a \ge 0$ always holds. Therefore, the first segment $R^{\lfloor(c-b-1)/a\rfloor}U$ before the swap can be extracted, and only the $U$'s and $R$'s in the remaining operation sequence are swapped;
- - After swapping $U$ and $R$, there are extra $U$'s at the end. Therefore, before swapping $U$ and $R$, it is necessary to first extract the last segment of $R$'s. The number of $R$'s in this segment is $n - \lfloor(cm-b-1)/a\rfloor$.
+    - The intercept term $-(b+1)/a$ is negative. Note that if the line segment is shifted to the left by one unit, the intercept term can be restored to a non-negative value, because $(c-b-1)/a \ge 0$ always holds. Therefore, the first segment $R^{\lfloor(c-b-1)/a\rfloor}U$ before the swap can be extracted, and only the $U$'s and $R$'s in the remaining operation sequence are swapped;
+    - After swapping $U$ and $R$, there are extra $U$'s at the end. Therefore, before swapping $U$ and $R$, it is necessary to first extract the last segment of $R$'s. The number of $R$'s in this segment is $n - \lfloor(cm-b-1)/a\rfloor$.
 
- After removing several characters from the beginning and end, the number of $R$'s preceding the $j$-th $U$ becomes:
+    After removing several characters from the beginning and end, the number of $R$'s preceding the $j$-th $U$ becomes:
 
- $$
- \left\lfloor\dfrac{c(j+1)-b-1}{a}\right\rfloor - \left\lfloor\dfrac{c-b-1}{a}\right\rfloor = \left\lfloor\dfrac{cj+(c-b-1)\bmod a}{a}\right\rfloor.
- $$
+    $$
+    \left\lfloor\dfrac{c(j+1)-b-1}{a}\right\rfloor - \left\lfloor\dfrac{c-b-1}{a}\right\rfloor = \left\lfloor\dfrac{cj+(c-b-1)\bmod a}{a}\right\rfloor.
+    $$
 
- Recall that the number of $U$'s in the sequence before the swap is $m = \lfloor(an+b)/c\rfloor$. The aforementioned left-shift operation by one unit requires ensuring that there is at least one $U$ before the swap, i.e., $m > 0$. Using this condition, it can be divided into two cases:
+    Recall that the number of $U$'s in the sequence before the swap is $m = \lfloor(an+b)/c\rfloor$. The aforementioned left-shift operation by one unit requires ensuring that there is at least one $U$ before the swap, i.e., $m > 0$. Using this condition, it can be divided into two cases:
 
- - For the case $m > 0$, after handling the two points above, the operation sequence after swapping $U$ and $R$ corresponds to the valid sequence of a line segment with parameters $(c, (c-b-1) \bmod a, a, m-1)$. So, we have
+    - For the case $m > 0$, after handling the two points above, the operation sequence after swapping $U$ and $R$ corresponds to the valid sequence of a line segment with parameters $(c, (c-b-1) \bmod a, a, m-1)$. So, we have
 
- $$
- F(a,b,c,n,U,R) = R^{\lfloor(c-b-1)/a\rfloor}UF(c,(c-b-1)\bmod a,a,m-1,R,U)R^{n-\lfloor(cm-b-1)/a\rfloor}.
- $$
+        $$
+        F(a,b,c,n,U,R) = R^{\lfloor(c-b-1)/a\rfloor}UF(c,(c-b-1)\bmod a,a,m-1,R,U)R^{n-\lfloor(cm-b-1)/a\rfloor}.
+        $$
 
- - In particular, for the case $m = 0$, the operation sequence before the swap contains only $n$ $R$'s, so no swap is needed, and it can be returned directly:
+    - In particular, for the case $m = 0$, the operation sequence before the swap contains only $n$ $R$'s, so no swap is needed, and it can be returned directly:
 
- $$
- F(a,b,c,n,U,R) = R^n.
- $$
+        $$
+        F(a,b,c,n,U,R) = R^n.
+        $$
 
- Unlike the Class Euclidean Algorithm, this special case of the Universal Euclidean Algorithm needs to be handled separately; otherwise, it will fail to calculate correctly due to involving negative powers.
+    Unlike the Class Euclidean Algorithm, this special case of the Universal Euclidean Algorithm needs to be handled separately; otherwise, it will fail to calculate correctly due to involving negative powers.
 
 Using these discussions, the problem can be solved recursively.
 
@@ -995,6 +995,7 @@ Using the Universal Euclidean Algorithm, the implementation for the template pro
         $$
         F(k,n,U,R) = F(k-\lfloor k\rfloor,n,U,U^{\lfloor k\rfloor} R).
         $$
+
         - If $k < 1$, then swap $U$ and $R$ in the operation sequence and discard the trailing $U$ (which was the $R$ before swapping). Let $m = \lfloor kn \rfloor$, then:
         
         $$
