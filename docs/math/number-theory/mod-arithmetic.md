@@ -92,7 +92,7 @@ In addition to these basic operations, the following operations can also be perf
 - [Binomial Coefficient](./lucas.md)
 - [Square Root Modulo a Prime](./quad-residue.md#square-root-modulo-p)
 - [Discrete Logarithm](./discrete-logarithm.md)
-- [General Root Extraction Modulo $m$](./residue.md#extracting-roots-modulo)
+- [General Root Extraction Modulo $m$](./residue.md#extracting-roots-modulo-m)
 
 These operations are usually simpler when the modulus is a prime number. For composite moduli, extended versions of the corresponding algorithms and the [Chinese Remainder Theorem](./crt.md) are often required. Most of these operations modulo $m$ can be seen as solving certain congruence equations. For general methods of solving congruence equations, refer to the [Congruence Equation](./congruence-equation.md) page.
 

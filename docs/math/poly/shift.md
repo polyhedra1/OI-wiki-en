@@ -160,7 +160,7 @@ $$
 n!\equiv \left(\prod _ {i=0}^{v-1}g(iv)\right)\cdot \prod _ {i=v^2+1}^n i\pmod{p}
 $$
 
-where $\prod _ {i=v^2+1}^n i$ can be computed in $O(\sqrt{
+where $\prod _ {i=v^2+1}^n i$ can be computed in $O(\sqrt{n})$ time directly, and $\prod_{i=0}^{v-1} g(iv)$ can be computed in $O(\sqrt{n}\log n)$ time via polynomial sample shift.
 
 ### Prefix Sum of Binomial Coefficients Modulo a Prime
 

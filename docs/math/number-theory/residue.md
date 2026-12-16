@@ -135,7 +135,7 @@ The preceding discussion applies to the general case. When primitive roots exist
 
 This theorem shows that when primitive roots exist, all $k$-th roots of unity exhibit the structure of a [cyclic group](../algebra/group-theory.md#cyclic-groups), and the primitive $k$-th roots of unity are the generators of this cyclic group. As we will see shortly, the Tonelli-Shanks algorithm exploits this fact to accelerate the discrete logarithm part of square root computations.
 
-## Extracting Roots Modulo $
+## Extracting Roots Modulo $m$
 
 Furthermore, we can consider the total time complexity of the algorithm. The time complexities for computing $\varphi(m)$, $d$, and $\ell$ are all $O(\log m)$. Next, we need to perform prime factorization $d=\prod_p{p^e}$, which can be completed in $O(m^{1/4})$ time using the [Pollard Rho Algorithm](./pollard-rho.md#pollard-rho-algorithm). Finally, the total time complexity of sequentially finding the $p^e$-th roots is
 

@@ -41,7 +41,7 @@ When the modulus is an odd prime, we have the following theorem:
         \left(a^{\frac{p-1}{2}}+1\right)\left(a^{\frac{p-1}{2}}-1\right)\equiv 0\pmod p,
         $$
         
-        Therefore, for any $
+        Therefore, for any $a \not\equiv 0 \pmod p$, we have $a^{\frac{p-1}{2}} \equiv \pm 1 \pmod p$. If $a$ is a quadratic residue modulo $p$, say $a \equiv x^2 \pmod p$, then $a^{\frac{p-1}{2}} \equiv x^{p-1} \equiv 1 \pmod p$ by Fermat's Little Theorem. Conversely, since $x^{\frac{p-1}{2}} - 1 \equiv 0 \pmod p$ has at most $\frac{p-1}{2}$ roots and there are exactly $\frac{p-1}{2}$ quadratic residues modulo $p$, the quadratic residues are precisely the solutions to $a^{\frac{p-1}{2}} \equiv 1 \pmod p$, while the quadratic non-residues satisfy $a^{\frac{p-1}{2}} \equiv -1 \pmod p$.
 
 ### Quadratic Reciprocity Law
 
@@ -180,7 +180,7 @@ We can further generalize the modulus to an **integer** (by supplying definition
 
 ## Square Root Modulo $p$
 
-This section discusses algorithms for extracting square roots modulo a number. Specifically, we mainly introduce the case where the modulus is a prime. For general moduli, refer to the discussion on [Higher-Degree Roots Modulo a Prime](./residue.md#extracting-roots-modulo).
+This section discusses algorithms for extracting square roots modulo a number. Specifically, we mainly introduce the case where the modulus is a prime. For general moduli, refer to the discussion on [Higher-Degree Roots Modulo a Prime](./residue.md#extracting-roots-modulo-m).
 
 ### Algorithms for Special Cases
 

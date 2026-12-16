@@ -316,7 +316,7 @@ Note that determining whether a number is a primitive root requires knowing the 
 In contrast to the local concept of the order of an element modulo $m$, the Carmichael function is a global concept. It is the least common period of the powers of all integers coprime to $m$.
 
 ???+ abstract "Carmichael Function"
-    For $m\in\mathbf N_+$$, let $\lambda(m)$ be the smallest positive integer $n$ such that the congruence $a^n\equiv 1\pmod m$ holds for all $a\perp m$. The function $\lambda:\mathbf N_+\to\mathbf N_+$ is called the **Carmichael Function**.
+    For $m\in\mathbf N_+$, let $\lambda(m)$ be the smallest positive integer $n$ such that the congruence $a^n\equiv 1\pmod m$ holds for all $a\perp m$. The function $\lambda:\mathbf N_+\to\mathbf N_+$ is called the **Carmichael Function**.
 
 According to [Property 2](#cyclic-structure-of-powers), the fact that $a^n\equiv 1\pmod m$ holds for all $a\perp m$ implies that $\delta_m(a)\mid n$ for all $a\perp m$. In other words, any positive integer $n$ satisfying this condition must be a common multiple of all $\delta_m(a)$. Therefore, the smallest such $n$ is their least common multiple:
 

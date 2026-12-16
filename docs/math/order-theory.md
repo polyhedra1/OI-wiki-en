@@ -70,7 +70,7 @@ For finite posets, we can use Hasse diagrams to intuitively represent the partia
     For a finite poset $S$ and a partial order $\preceq$ on it, define $x\prec y\iff (x\preceq y\land x\neq y)$. Its corresponding **Hasse diagram** is a graph $G=\langle V,E\rangle$ satisfying the following conditions:
     
     -   $V=S$,
-    -   $E=\{(x,y)\in S\times S
+    -   $E=\{(x,y)\in S\times S \mid x\prec y \text{ and there is no } z\in S \text{ such that } x\prec z\prec y\}$.
 
 ### Directed Sets and Lattices
 
@@ -182,4 +182,4 @@ We can use Dilworth's Theorem to prove the following theorem:
     For all test data, the missile heights are positive integers not exceeding $5\times 10^4$.
     
     ??? note "Solution"
-        Let there be $n$ missiles in total, and the height of the $i$-th missile be $h_i$. Then the set $\{(i,h_i)\
+        Let there be $n$ missiles in total, and the height of the $i$-th missile be $h_i$. Then the set $\{(i,h_i)\mid 1\le i\le n\}$ forms a partially ordered set under $(i,h_i)\preceq(j,h_j)\iff (i\le j \land h_i\ge h_j)$. The maximum number of missiles a single system can intercept is the length of the longest non-increasing subsequence, and by Dilworth's theorem the minimum number of systems required equals the length of the longest strictly increasing subsequence.

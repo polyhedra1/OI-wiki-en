@@ -43,4 +43,4 @@ A fundamental problem in combinatorial optimization is finding the maximum match
 
 See the [Maximum Bipartite Matching](./bigraph-match.md) page.
 
-In unweighted bipartite graphs, it can be solved in $O(|V||E|)$ time using the Kuhn's algorithm, or in $
+In unweighted bipartite graphs, it can be solved in $O(|V||E|)$ time using Kuhn's algorithm, or in $O(\sqrt{|V|}|E|)$ time using the Hopcroft–Karp algorithm (or Dinic's algorithm).
